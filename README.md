@@ -1,8 +1,8 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 114 US online stores and records every price: 57,883 prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 60,086 prices in the latest run."></picture></p>
 
 # Shopify price monitor
 
-**Every price, sale and stock change from 114 US online stores, checked every day and delivered as a clean spreadsheet.**
+**Every price, sale and stock change from 117 US online stores, checked every day and delivered as a clean spreadsheet.**
 
 [![Last run](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/last-run.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml)
 [![Days running](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/days-running.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/runs.jsonl)
@@ -27,28 +27,28 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Big Agnes | [Gold Camp 3 Footprint](https://www.bigagnes.com/products/gold-camp-3-footprint) | $25.00 | $50.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 
-The full table has 57,883 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 60,086 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 28 November 2026: 3 items back in stock, 28 product options removed. The biggest moves:
+In the run of 28 November 2026: 85 price drops, 53 price rises, 13 sales started, 25 sales ended, 296 items sold out, 35 items back in stock, 77 new product options, 47 product options removed. 4 stores were read for the first time; their 2,173 product options are a starting point, not changes. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Saris | [BLE Bluetooth USB Adapter For Use With BlueGiga Dongle and OTA Firmware Updates](https://saris.com/products/bluetooth-usb-adapter) | Back in stock | $24.99 | $24.99 |
-| Saris | [Hatch Huggers SL, Secure Your Bike Rack With Added Customization](https://saris.com/products/hatch-huggers-sl) | Back in stock | $24.99 | $24.99 |
-| Saris | [MTR Upper Wheel Wedge (Passenger Side (Right) Wheel Wedge)](https://saris.com/products/mtr-upper-wheel-wedge) | Back in stock | $19.99 | $19.99 |
-| Takeya | Actives Kids Water Bottle With Straw Lid - customized (14oz / Blush) | Removed | $32.98 |  |
-| Takeya | Actives Water Bottle With Spout Lid - customized (18oz / Onyx) | Removed | $34.98 |  |
-| Takeya | Actives Water Bottle With Spout Lid - customized (18oz / Blush) | Removed | $40.97 |  |
-| Takeya | Actives Water Bottle With Spout Lid - customized (18oz / Tart Orange) | Removed | $26.28 |  |
-| Takeya | Actives Water Bottle With Spout Lid - customized (22oz / Midnight) | Removed | $35.98 |  |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Blue/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Pink/White)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Green/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones (black-1)](https://www.alteclansing.com/products/comfort-q-2-0-headphones-black) | Price up, Sale ended (+100.0%) | $34.99 | $69.99 |
+| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
+| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Gray/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
+| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Purple/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
+| Altec Lansing | [Altec Lansing RockBox XL Speaker (Steel Gray)](https://www.alteclansing.com/products/rockbox-xl) | Price up, Sale ended (+100.0%) | $99.99 | $199.99 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-114 US online stores in 10 categories, all read every day.
+117 US online stores in 10 categories, all read every day.
 
 | Category | Stores | |
 |---|---:|---|
@@ -58,20 +58,20 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 | Home & kitchen | 11 | Albany Park, Field Company, GIR, Gravity Blanket, Keap, Klean Kanteen, NEST New York, Onsen, Schoolhouse, Sheets & Giggles, Takeya |
 | Outdoor | 10 | Aer, Barebones Living, Big Agnes, Cabeau, Hyperlite Mountain Gear, Pa'lante Packs, Paravel, Timbuk2, Tortuga, Tower Paddle Boards |
 | Coffee & tea | 12 | AeroPress, Dogwood Coffee, Elixr Coffee, Four Barrel Coffee, Heine Brothers' Coffee, Kettl, Madcap Coffee, Numi Organic Tea, Pique, Prodigal, Sweet Bloom Coffee, Verve Coffee Roasters |
-| Fitness | 14 | American Barbell, Assault Fitness, Darc Sport, Elevate Jump Ropes, Gamma Sports, Get RX'd, Hyperwear, JOOLA, OOFOS, Peak Pilates, Saris, SPIbelt, Stamina Products, Vatic Pro |
-| Pet | 9 | Boxiecat, Earthbath, Exotic Nutrition, Jones Natural Chews, Mighty Paw, Modkat, P.L.A.Y. Pet Lifestyle and You, Pawstruck, The Honest Kitchen |
-| Tech accessories | 12 | Azio, Bandolier, Incipio, Juuk Design, Pebblebee, PolarPro, Rain Design, Sabrent, Scosche, Tom Bihn, VIVO, Workrite Ergonomics |
+| Fitness | 15 | American Barbell, Assault Fitness, Darc Sport, Elevate Jump Ropes, Gamma Sports, Get RX'd, Hyperwear, JOOLA, OOFOS, Paddletek, Peak Pilates, Saris, SPIbelt, Stamina Products, Vatic Pro |
+| Pet | 10 | Boxiecat, Earthbath, Exotic Nutrition, Jones Natural Chews, Mighty Paw, Modkat, P.L.A.Y. Pet Lifestyle and You, Pawstruck, Pupford, The Honest Kitchen |
+| Tech accessories | 13 | Azio, Bandolier, BodyGuardz, Incipio, Juuk Design, Pebblebee, PolarPro, Rain Design, Sabrent, Scosche, Tom Bihn, VIVO, Workrite Ergonomics |
 | Toys & kids | 16 | Angel Dear, Baby Brezza, Clixo, Foamnasium, GroVia, HABA USA, Little Partners, Maple Landmark, Mockingbird, Nanit, Newton Baby, Nugget, Snuggle Me Organic, Sphero, Ubbi, WildBird |
 
-JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. Store #5 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #88 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #264 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #130 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #151 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #155 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #158 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #163 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #279 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #175 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #192 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #193 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #197 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #288 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #305 (retired on 28 Nov 2026) is no longer read; its history stays in the data.
+JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. Store #5 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #88 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #264 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #130 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #151 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #155 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #158 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #163 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #175 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #192 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #197 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #288 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #305 (retired on 28 Nov 2026) is no longer read; its history stays in the data.
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 113 of 113 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 113 of 114 stores proved US dollars.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,232 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 113 of 114 stores updated; 1 kept their previous prices.
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 491 page requests in 31.7 minutes, and no store blocked us.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 115 of 115 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 115 of 117 stores proved US dollars.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,239 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 115 of 117 stores updated; 2 kept their previous prices.
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 508 page requests in 33.5 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 35."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 36."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
