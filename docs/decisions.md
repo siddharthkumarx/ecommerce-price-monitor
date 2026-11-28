@@ -927,6 +927,13 @@ once, at least 24 hours after that run, at the normal recon pace. If the retry s
 no 429 (and passes everything else), the earlier 429 no longer drops it; if it sees
 a 429 again, it stays out for good and is not retried again.
 
+Result (`recon-010`, 28 Nov 22:41 to 22:58 UTC, 24 stores, 196 requests, no 429, no
+cooldown): every retry was clean, so no earlier 429 drops these stores any more. One
+store joins, BodyGuardz (tech accessories, `no_ban`). Nine passed but their Terms ban
+robots (not added); Splits59, Spigen (`no_ban`) and LoveShackFancy (`none_found`) are
+"catalog too large" (the variant cap is unchanged, F1-SCALE); two are excluded for
+alcohol; the rest are `ban` and too large.
+
 ## D-053 - Quarantine for 14 days means retirement (2026-11-28, owner answer, to build)
 
 A store quarantined 14 days in a row is retired with the reason. A replacement is

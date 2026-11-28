@@ -2,7 +2,7 @@
 
 ## Continue here (f1-expand)
 
-Status: **RUNNING** (28 Nov 2026). Task F1-SCALE PART 0: safety rules first, then
+Status: **DONE** (28 Nov 2026). Task F1-SCALE PART 0: safety rules first, then
 simplify, then the owner's answers and re-checks. Current rules: `docs/rules.md`.
 
 1. Part 1, safety rules (D-040 to D-045) - `done`. Terms classifier fails closed,
@@ -16,11 +16,10 @@ simplify, then the owner's answers and re-checks. Current rules: `docs/rules.md`
 3. Owner answers (D-052 to D-053, D-045, D-047, D-050) - `done` as decisions; D-052
    is in `sources.py`; D-050 (dashboard history JSON) and D-053 (quarantine) are for a
    later part.
-4. recon-010, the one 429 retry of 24 stores (D-052) - `todo`: request committed;
-   start by hand after 22:36 UTC on 28 Nov (24 hours after recon-007). Then, in one go:
-   restore Pupford (`store-193`) and Paddletek (`store-279`) with `pricemon.retire
-   --restore` (D-055), regenerate the list (116 plus what recon-010 adds), gate, one
-   published run on `main`.
+4. recon-010, the one 429 retry of 24 stores (D-052) - `done`: no 429 in any retry;
+   BodyGuardz joins. Pupford and Paddletek restored by name (D-055). List: 117 stores
+   (100 `no_ban`, 17 `none_found`), 14 retired. One published run on `main` - see the
+   last `data: run` commit.
 
 ## F1-EXPAND (done)
 
@@ -34,8 +33,8 @@ has published.
    recon-007: 320, recon-008: 172 in the thin categories) - `done`.
 3. Recon with the Terms field: recon-005 to recon-009 committed - `done`.
    Verify: `checks/results/recon-00N/recon.md`.
-4. Store list: 114 stores (97 `no_ban`, 17 `none_found`) from recon-001..009 and the Terms
-   checks terms-001..002 (15 retired for a Terms ban, D-045), regenerated
+4. Store list: 117 stores (100 `no_ban`, 17 `none_found`) from recon-001..010 and the
+   Terms checks terms-001..002 (D-045, D-052, D-055), regenerated
    with `python -m pricemon.sources --stores-yml` - `done` (batch 1: 71 stores; batch 2:
    58 new, D-036).
 5. Public data holds only listed and retired stores (`pricemon.publicdata`, D-036) - `done`;

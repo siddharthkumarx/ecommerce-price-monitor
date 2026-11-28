@@ -158,7 +158,7 @@ def test_committed_config_retires_jlab() -> None:
     assert "jlab" not in {s.id for s in load_stores(ROOT / "config" / "stores.yml")}
     # Stores whose Terms turned out to ban robots are retired by number only (D-044).
     hidden = [r for r in retired if r.id.startswith("store-")]
-    assert len(hidden) == 15
+    assert len(hidden) == 13  # 15 in D-045, two back by name in D-055
     assert all(r.name == f"Store #{int(r.id[6:])}" and r.reason for r in hidden)
 
 

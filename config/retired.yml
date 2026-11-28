@@ -48,11 +48,6 @@ retired:
     category: fitness
     retired_on: 2026-11-28
     reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
-  - id: store-279
-    name: "Store #279"
-    category: fitness
-    retired_on: 2026-11-28
-    reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
   - id: store-175
     name: "Store #175"
     category: fitness
@@ -60,11 +55,6 @@ retired:
     reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
   - id: store-192
     name: "Store #192"
-    category: pet
-    retired_on: 2026-11-28
-    reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
-  - id: store-193
-    name: "Store #193"
     category: pet
     retired_on: 2026-11-28
     reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
