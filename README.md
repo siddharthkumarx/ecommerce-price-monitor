@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 60,086 prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 60,042 prices in the latest run."></picture></p>
 
 # Shopify price monitor
 
@@ -17,7 +17,7 @@
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 28 November 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 29 November 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
@@ -27,22 +27,22 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Big Agnes | [Gold Camp 3 Footprint](https://www.bigagnes.com/products/gold-camp-3-footprint) | $25.00 | $50.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 
-The full table has 60,086 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 60,042 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 28 November 2026: 85 price drops, 53 price rises, 13 sales started, 25 sales ended, 296 items sold out, 35 items back in stock, 77 new product options, 47 product options removed. 4 stores were read for the first time; their 2,173 product options are a starting point, not changes. The biggest moves:
+In the run of 29 November 2026: 7 price drops, 3 price rises, 117 items sold out, 2 items back in stock, 11 new product options, 55 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Blue/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Pink/White)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Green/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones (black-1)](https://www.alteclansing.com/products/comfort-q-2-0-headphones-black) | Price up, Sale ended (+100.0%) | $34.99 | $69.99 |
-| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
-| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Gray/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
-| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Purple/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
-| Altec Lansing | [Altec Lansing RockBox XL Speaker (Steel Gray)](https://www.alteclansing.com/products/rockbox-xl) | Price up, Sale ended (+100.0%) | $99.99 | $199.99 |
+| HyperX | [HyperX Bundle - Dual OMEN 27 Inch QHD 320Hz Gaming Monitors](https://hyperx.com/products/hyperx-bundle-dual-omen-27-inch-qhd-320hz-gaming-monitors) | Price down (-42.9%) | $663.99 | $378.99 |
+| HyperX | [HyperX Bundle - Dual OMEN 27 Inch QHD 240Hz Gaming Monitors](https://hyperx.com/products/hyperx-bundle-dual-omen-27-inch-qhd-240hz-gaming-monitors) | Price down (-33.6%) | $511.99 | $339.98 |
+| HyperX | [HyperX Bundle - OMEN OLED 27 Inch QHD 240Hz Monitor, Cloud III S Wireless headset (Black)](https://hyperx.com/products/hyperx-bundle-omen-oled-27q-monitor-cloud-iii-s-wireless-headset) | Price up (+24.0%) | $499.98 | $619.98 |
+| HyperX | [HyperX Bundle - OMEN OLED 27 Inch QHD 240Hz Monitor, Cloud III S Wireless headset (Black-Blue)](https://hyperx.com/products/hyperx-bundle-omen-oled-27q-monitor-cloud-iii-s-wireless-headset) | Price up (+24.0%) | $499.98 | $619.98 |
+| HyperX | [HyperX Bundle - OMEN OLED 27 Inch QHD 240Hz Monitor, Cloud III S Wireless headset (Black-Red)](https://hyperx.com/products/hyperx-bundle-omen-oled-27q-monitor-cloud-iii-s-wireless-headset) | Price up (+24.0%) | $499.98 | $619.98 |
+| HyperX | [HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse (Black)](https://hyperx.com/products/hyperx-bundle-omen-27-fhd-144hz-gaming-monitor-cloud-iii-wired-headset-pulsefire-saga-wired-mouse) | Price down (-5.5%) | $200.99 | $189.99 |
+| HyperX | [HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse (Black-Red)](https://hyperx.com/products/hyperx-bundle-omen-27-fhd-144hz-gaming-monitor-cloud-iii-wired-headset-pulsefire-saga-wired-mouse) | Price down (-5.5%) | $200.99 | $189.99 |
+| HyperX | [HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse (Black-Blue)](https://hyperx.com/products/hyperx-bundle-omen-27-fhd-144hz-gaming-monitor-cloud-iii-wired-headset-pulsefire-saga-wired-mouse) | Price down (-5.5%) | $200.99 | $189.99 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
@@ -67,11 +67,11 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 115 of 115 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 115 of 117 stores proved US dollars.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 116 of 116 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 116 of 117 stores proved US dollars.
 - **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,239 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 115 of 117 stores updated; 2 kept their previous prices.
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 508 page requests in 33.5 minutes, and no store blocked us.
+- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 116 of 117 stores updated; 1 kept their previous prices.
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 507 page requests in 32.8 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 36."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 37."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -114,7 +114,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 31 of 31 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 13 of 13 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 32 of 32 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 14 of 14 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -133,7 +133,7 @@ After the free sample, you get a quote: a fixed monthly price for a running moni
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 28 November 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 29 November 2026.
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
@@ -152,16 +152,16 @@ The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/si
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
-| `observed_at` | UTC time | Run that saw the change | `2026-11-28T06:17:09Z` |
-| `store_id` | text | Store | `joola` |
-| `variant_id` | integer | Product option | `44994480505046` |
-| `product_title` | text | Product name | `iPONG V300 Table Tennis Training Robot` |
+| `observed_at` | UTC time | Run that saw the change | `2026-11-29T06:17:15Z` |
+| `store_id` | text | Store | `hyperx` |
+| `variant_id` | integer | Product option | `67733905047709` |
+| `product_title` | text | Product name | `HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse` |
 | `event` | text | One of: `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed` | `price_down` |
-| `old_price_cents` | integer or empty | Price before, US cents | `19995` |
-| `new_price_cents` | integer or empty | Price after, US cents | `10497` |
-| `old_compare_at_cents` | integer or empty | "Was" price before | `19995` |
-| `new_compare_at_cents` | integer or empty | "Was" price after | `19995` |
-| `price_change_pct` | number or empty | Price change in percent, for price events | `-47.5` |
+| `old_price_cents` | integer or empty | Price before, US cents | `20099` |
+| `new_price_cents` | integer or empty | Price after, US cents | `18999` |
+| `old_compare_at_cents` | integer or empty | "Was" price before | `39997` |
+| `new_compare_at_cents` | integer or empty | "Was" price after | `39997` |
+| `price_change_pct` | number or empty | Price change in percent, for price events | `-5.5` |
 
 The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases), one release per month: `events-YYYY-MM-DD.parquet` holds every change event of that day (the change-log fields above) and `snapshot-YYYY-MM.parquet` every open row at the end of the month (the snapshot fields above). Each file is written once, after its day or month is over, and never replaced.
 
