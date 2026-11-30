@@ -1,0 +1,851 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-11-30T06:17:17Z,aer,6596585750624,39444979351648,travel-pack-3-small,Travel Pack 3 Small,Black [Final Sale],out_of_stock,19465,19465,22900,22900,
+2026-11-30T06:17:17Z,altec-lansing,8218407534874,44889270518042,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Hero Blue,price_down,1599,1299,1999,1999,-18.8
+2026-11-30T06:17:17Z,altec-lansing,8218408354074,44889274712346,shockwave-200,Altec Lansing Shockwave 200 Party Speaker,Black,price_down,12999,9999,22999,22999,-23.1
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909560529178,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Funky Green,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909560561946,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Groovy Orange,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909560594714,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Pop Pink,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909560627482,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Electric Purple,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909560660250,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Classic Red,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407600410,44909585793306,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Wave Blue,price_down,2499,1999,3499,3499,-20.0
+2026-11-30T06:17:17Z,altec-lansing,8218407534874,45461457895706,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Princess Pink,price_down,1599,1299,1999,1999,-18.8
+2026-11-30T06:17:17Z,altec-lansing,8425553854746,45635325427994,nanobuds-3-0,Altec Lansing NanoBuds 3.0 Headphones,Black,price_down,1799,1499,2999,2999,-16.7
+2026-11-30T06:17:17Z,altec-lansing,8425554182426,45635327885594,nanobuds-sport-2-0,Altec Lansing NanoBuds Sport 2.0 Headphones,Black,price_up,2499,2999,4999,4999,20.0
+2026-11-30T06:17:17Z,altec-lansing,8930081603866,47708685861146,altec-lansing-nanobuds-anc-2-0,Altec Lansing NanoBuds ANC 2.0,Default Title,price_down,4999,3499,5999,5999,-30.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,price_down,1999,1499,,2499,-25.0
+2026-11-30T06:17:17Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,discount_start,1999,1499,,2499,
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,price_down,4999,2499,,4999,-50.0
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,discount_start,4999,2499,,4999,
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,price_down,4999,2499,,4999,-50.0
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,discount_start,4999,2499,,4999,
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,price_down,4999,2499,,4999,-50.0
+2026-11-30T06:17:17Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,discount_start,4999,2499,,4999,
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,price_down,6999,2999,,6999,-57.2
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,discount_start,6999,2999,,6999,
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,price_down,6999,2999,,6999,-57.2
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,discount_start,6999,2999,,6999,
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,price_down,6999,2999,,6999,-57.2
+2026-11-30T06:17:17Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,discount_start,6999,2999,,6999,
+2026-11-30T06:17:17Z,altec-lansing,9535961170202,49437959586074,hydrablast-2-0,Altec Lansing HydraBlast 2.0 EVERYTHINGPROOF® Speaker,Black Gray,price_down,5999,4999,8999,8999,-16.7
+2026-11-30T06:17:17Z,altec-lansing,9535961170202,49437959618842,hydrablast-2-0,Altec Lansing HydraBlast 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,price_down,5999,4999,8999,8999,-16.7
+2026-11-30T06:17:17Z,altec-lansing,9536004489498,50807937663258,sonic-boom-120,Altec Lansing Sonic Boom 120 Rugged EVERYTHINGPROOF® Portable Party Speaker,black-1,price_down,12999,9999,17999,17999,-23.1
+2026-11-30T06:17:17Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,price_down,6999,3499,,6999,-50.0
+2026-11-30T06:17:17Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,discount_start,6999,3499,,6999,
+2026-11-30T06:17:17Z,altec-lansing,10049662386458,51328077234458,toughboxx-black-orange,Altec Lansing ToughBoxx,Black/Orange,price_down,9999,8999,12999,12999,-10.0
+2026-11-30T06:17:17Z,altec-lansing,10049663926554,51328094404890,soundrover-view-black,Altec Lansing SoundRover View,Black,price_down,24999,22999,29999,29999,-8.0
+2026-11-30T06:17:17Z,altec-lansing,10050124611866,51331178135834,studio-mic1-black,Altec Lansing Studio Mic1,Black,price_down,2499,1999,3999,3999,-20.0
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,price_down,3999,1999,,3499,-50.0
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,discount_start,3999,1999,,3499,
+2026-11-30T06:17:17Z,altec-lansing,10050417131802,51332654268698,comfort-pro-anc-headphones-black,Altec Lansing Comfort Pro ANC Headphones,Black,price_down,6999,5999,7999,7999,-14.3
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,price_down,3999,1999,,3499,-50.0
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,discount_start,3999,1999,,3499,
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,price_down,3999,1999,,3499,-50.0
+2026-11-30T06:17:17Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,discount_start,3999,1999,,3499,
+2026-11-30T06:17:17Z,angel-dear,9661457465579,48775812186347,christmas-teddy-bears-uni-long-sleeve-loungewear-set,Christmas Teddy Bears Uni - Bamboo - Long Sleeve Loungewear Set,7/8Y,out_of_stock,3240,3240,3600,3600,
+2026-11-30T06:17:17Z,audeze,8207145140302,44819880738894,black-friday-sale-2026,Black Friday Sale 2026,MM-500 B-Stock,out_of_stock,119900,119900,169900,169900,
+2026-11-30T06:17:17Z,bandolier,1493706440740,11835620294692,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone XS / X,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,11835620327460,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone XR,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,11835620360228,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone XS Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,11835620589604,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone XS / X,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,11835620622372,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone XR,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,11835620655140,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone XS Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,11835620720676,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone XS / X,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,11835620786212,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone XS Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,11964057944100,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 876 Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,11964097658916,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone SE / 876,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,11964097691684,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 876 Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,12094476091428,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone SE / 876,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,12094476124196,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 876 Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,31283337789476,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 11 Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,31283337822244,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 11ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,31283337855012,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 11,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,31283337920548,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 11 Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,31283337986084,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 11,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,31283338051620,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 11 Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,31283338084388,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 11ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,31283338117156,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 11,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,32415469928484,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 12 Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,32415469961252,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 12/12Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,32415469994020,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone 12ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,32415470059556,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 12 Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,32415470157860,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 12 Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,32415470190628,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 12/12Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,32415470223396,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,_ / iPhone 12ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,32456159461412,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,_ / iPhone SE / 876,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,32631130062884,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 11ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,32631130095652,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 12/12Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,32631130128420,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,_ / iPhone 12ProMax,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,39581503160356,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,13 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,39581503160356,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,13 / iPhone Regular,out_of_stock,8260,5900,11800,11800,
+2026-11-30T06:17:17Z,bandolier,1493706440740,39581503193124,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,13 / iPhone Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,39581503225892,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,13 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,39581503258660,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,13 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,39581503291428,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,13 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,39581503324196,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,13 / iPhone Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,39581503356964,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,13 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,39581503389732,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,13 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,39581503422500,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,13 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,39581503455268,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,13 / iPhone Mini,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,39581503488036,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,13 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,39581503520804,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,13 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706440740,40410469072932,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,14 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40410469138468,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,14 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40410469171236,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,14 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40410469204004,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,14 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,40416668287012,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,14 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,40416669859876,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,14 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706604580,40416669958180,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,14 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706604580,40416670154788,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,14 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,40416672251940,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,14 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706637348,40416672612388,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,14 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706637348,40416674349092,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,14 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7291219673124,40689362927652,mila-magsafe-charging-crossbody-bandolier-tan-gold,Mila MagSafe Charging Crossbody Bandolier - Tan/Gold,13 / iPhone Regular,out_of_stock,7680,7680,12800,12800,
+2026-11-30T06:17:17Z,bandolier,1493706440740,40743639416868,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,15 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40743639449636,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,15 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40743639482404,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,15 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,40743639515172,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,15 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,40743639580708,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,15 / iPhone Regular,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706604580,40743639613476,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,15 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706604580,40743639646244,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,15 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,40743639679012,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,15 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,40743639810084,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,15 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,40743639842852,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,15 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,40743639875620,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,15 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,40743639908388,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,15 / iPhone Plus,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,40743639973924,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,15 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,40743640006692,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,15 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,1493706440740,41832437448740,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,16 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,41832437481508,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,16 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,41832437514276,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,16 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,41832437547044,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,16 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,41832437579812,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,16 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,41832437612580,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,16 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,41832437645348,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,16 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,41832437678116,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,16 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,41832437743652,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,16 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,41832437776420,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,16 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,41832437809188,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,16 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,41832437841956,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,16 / iPhone Plus,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,4981783330852,41863915110436,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,16 / iPhone Regular,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,41863915143204,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,16 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,41863915175972,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,16 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,41863915208740,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,16 / iPhone Plus,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971324452,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,13 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971357220,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,13 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971389988,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,14 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971422756,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,14 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971455524,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,15 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971488292,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,15 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971521060,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,15 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971553828,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,16 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971586596,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,16 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971619364,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,16 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971652132,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,17 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971684900,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,17 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,42426971717668,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,17 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,42603666178084,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,17 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,42603666210852,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,17 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,42603666243620,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,17 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,42603666276388,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,17 / iPhone Air,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,42603666374692,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,17 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,42603666407460,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,17 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,42603666440228,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,17 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,42603666472996,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,17 / iPhone Air,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,42603666604068,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,17 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,42603666636836,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,17 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,4981783330852,42603666669604,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,17 / iPhone Regular,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,42603666702372,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,17 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,4981783330852,42603666735140,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,17 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361613348,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,14 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361646116,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,14 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361678884,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,15 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361711652,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,15 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361744420,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,16 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361777188,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,16 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361809956,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,16 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361842724,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,17 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361875492,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,17 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361908260,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,17 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,42604361941028,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,17 / iPhone Air,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705516855332,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705516888100,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705516920868,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705516953636,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,16 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705516986404,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705517019172,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705517051940,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705517084708,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,7973686837284,42705517117476,donna-crossbody-phone-case-metallic-chrome-pewter,Donna Crossbody Phone Case - Metallic Chrome/Pewter,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,1493706637348,42982398591012,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,17 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,4981783330852,42991670591524,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,17 / iPhone Air,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,7938254274596,42991692120100,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,15 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207584874532,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,13 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207584907300,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207584940068,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207584972836,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585005604,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,16 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585038372,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585071140,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585103908,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585136676,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585169444,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,43207585202212,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,17 / iPhone Air,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585234980,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,13 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585267748,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585300516,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,15 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585333284,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585366052,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585398820,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,16 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585431588,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585464356,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585497124,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585529892,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585562660,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,43207585595428,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,17 / iPhone Air,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589036068,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,13 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589068836,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,14 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589101604,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,15 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589134372,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,16 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589167140,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,16 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589199908,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,17 / iPhone Regular,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589232676,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,17 / iPhone Pro,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110190395428,43207589265444,hailey-side-slot-leather-crossbody-bandolier-saddle-brown-gold,Hailey Side Slot Leather Crossbody Bandolier - Saddle Brown/Gold,17 / iPhone Pro Max,price_down,7080,5900,11800,11800,-16.7
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600308260,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,14 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600341028,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,15 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600373796,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,15 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600406564,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,16 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600439332,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,16 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600472100,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,16 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600504868,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,17 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600537636,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,17 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600570404,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,17 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,43207600603172,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,17 / iPhone Air,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528100388,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,14 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528133156,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,15 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528165924,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,16 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528198692,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,16 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528231460,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,17 / iPhone Regular,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528264228,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,17 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586245156,43234528296996,hailey-chrome-crossbody-phone-case-chrome-black-rose-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Rose Gold,17 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528755748,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,15 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528788516,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,15 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528821284,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,16 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528854052,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,16 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528886820,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,16 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528952356,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,17 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234528985124,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,17 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8118586441764,43234529214500,hailey-chrome-crossbody-phone-case-black-chrome-silver,Hailey Chrome Crossbody Phone Case - Black/Chrome Silver,17 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,43750890143780,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,17 / iPhone Air,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113521700,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,13 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113718308,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,14 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113751076,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113783844,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113816612,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113849380,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113882148,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113914916,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,16 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113947684,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926113980452,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045566840868,50926114013220,donna-chrome-crossbody-phone-case-pink-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Pink Wave/Chrome Gold,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116306980,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,13 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116339748,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,14 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116372516,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116405284,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116438052,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116470820,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116503588,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116536356,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,16 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116569124,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116601892,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11045567070244,50926116634660,donna-chrome-crossbody-phone-case-periwinkle-wave-chrome-gold,Donna Chrome Crossbody Phone Case - Periwinkle Wave/Chrome Gold,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914806308,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,13 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914839076,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,14 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914839076,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,14 / iPhone Pro,back_in_stock,6400,8960,12800,12800,
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914871844,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,14 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914904612,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,15 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914937380,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,15 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249914970148,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,16 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249915002916,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,16 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51249915035684,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,17 / iPhone Regular,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141120196644,51249927913508,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,16 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141120196644,51249927946276,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,16 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141120196644,51249927979044,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,16 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141120196644,51249928011812,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,17 / iPhone Regular,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141115904036,51250137595940,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,17 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141120196644,51374076100644,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,17 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141120196644,51374080819236,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,17 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,51431618084900,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706440740,51431623720996,hailey-side-slot-leather-crossbody-bandolier-black-gold,Hailey Side Slot Leather Crossbody Bandolier - Black/Gold,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141115904036,51431661961252,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,18 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141115904036,51431668023332,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,18 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,1493706604580,51431749648420,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,51431751319588,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706604580,51431751319588,hailey-side-slot-leather-crossbody-bandolier-black-pewter,Hailey Side Slot Leather Crossbody Bandolier - Black/Pewter,18 / iPhone Pro Max,out_of_stock,8260,5900,11800,11800,
+2026-11-30T06:17:17Z,bandolier,1493706637348,51431757479972,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,1493706637348,51431769079844,hailey-side-slot-leather-crossbody-bandolier-black-silver,Hailey Side Slot Leather Crossbody Bandolier - Black/Silver,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,4981783330852,51431774552100,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,4981783330852,51431776714788,hailey-side-slot-bandolier-greige-silver,Hailey Side Slot Leather Crossbody Bandolier - Greige/Silver,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,51431802208292,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7901257826340,51431803453476,hailey-side-slot-leather-crossbody-bandolier-cognac-gold,Hailey Side Slot Leather Crossbody Bandolier - Cognac/Gold,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,51431809122340,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,18 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,51431811448868,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,18 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,7938254274596,51431811448868,hailey-chrome-crossbody-phone-case-chrome-black-gold,Hailey Chrome Crossbody Phone Case - Chrome Black/Gold,18 / iPhone Pro Max,out_of_stock,8960,6400,12800,12800,
+2026-11-30T06:17:17Z,bandolier,8110194917412,51431813775396,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,18 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110194917412,51431813775396,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,18 / iPhone Pro,out_of_stock,8960,6400,12800,12800,
+2026-11-30T06:17:17Z,bandolier,8110194917412,51431814201380,hailey-chrome-crossbody-phone-case-chrome-navy-gold,Hailey Chrome Crossbody Phone Case - Navy Chrome/Gold,18 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,8110189641764,51431815675940,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,18 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189641764,51431817543716,donna-chrome-crossbody-phone-case-ivory-chrome-gold,Donna Chrome Crossbody Phone Case - Ivory/Chrome Gold,18 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,51431820099620,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,18 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,8110189674532,51431821606948,donna-chrome-crossbody-phone-case-tan-chrome-gold,Donna Chrome Crossbody Phone Case - Tan/Chrome Gold,18 / iPhone Pro Max,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11141120196644,51431979483172,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,18 / iPhone Pro Max,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141120196644,51431995179044,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,18 / iPhone Pro,price_down,8260,5900,11800,11800,-28.6
+2026-11-30T06:17:17Z,bandolier,11141115904036,51433359245348,donna-chrome-crossbody-phone-case-stone-chrome-gold,Donna Chrome Crossbody Phone Case - Stone/Chrome Gold,17 / iPhone Pro,price_up,6400,8960,12800,12800,40.0
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470438957092,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,13 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470439284772,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,14 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470439481380,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,14 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470439514148,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,15 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470439710756,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,15 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470439940132,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,16 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470440005668,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,16 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470440071204,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,17 / iPhone Regular,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470440103972,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,18 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51470440235044,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,18 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470446657572,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,14 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470446788644,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,14 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470446919716,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,15 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470446952484,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,15 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470447050788,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,16 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470447116324,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,16 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470447181860,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,17 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470447280164,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,18 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51470447312932,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,18 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468153380,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,13 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468349988,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,14 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468415524,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,14 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468579364,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,15 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468579364,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,15 / iPhone Pro,out_of_stock,8960,6400,12800,12800,
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468775972,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,15 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468874276,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,16 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470468939812,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,16 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470469103652,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,17 / iPhone Regular,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470469333028,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,18 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51470469431332,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,18 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229425008676,51480352456740,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,17 / iPhone Pro Max,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229425008676,51480355799076,hailey-chrome-crossbody-phone-case-black-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Black Embossed Woven/Chrome Gold,17 / iPhone Pro,price_down,7680,6400,12800,12800,-16.7
+2026-11-30T06:17:17Z,bandolier,11229429334052,51480363728932,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,17 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229429334052,51480367398948,hailey-chrome-crossbody-phone-case-tomato-red-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Tomato Red  Embossed Woven/Chrome Gold,17 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51480375820324,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,17 / iPhone Pro Max,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,bandolier,11229443620900,51480378048548,hailey-chrome-crossbody-phone-case-latte-embossed-woven-chrome-gold,Hailey Chrome Crossbody Phone Case - Latte Embossed Woven/Chrome Gold,17 / iPhone Pro,price_down,8960,6400,12800,12800,-28.6
+2026-11-30T06:17:17Z,beauty-bakerie,6371603137,43096473206974,cranberry-stiletto-lip-whip,Cranberry Stiletto Matte Lip Whip,Default Title,removed,1540,,2200,,
+2026-11-30T06:17:17Z,beautyblender,7727735308332,43813888655404,eclipse-blend-store-2-piece-set,Eclipse Blend & Store 2-Piece Set,Default Title,out_of_stock,1100,1100,2200,2200,
+2026-11-30T06:17:17Z,big-agnes,7827783581945,43495325040889,divide,Divide,"25"" x 72""",out_of_stock,10396,10396,12995,12995,
+2026-11-30T06:17:17Z,big-agnes,8428974702841,45228906578169,atss8x22,Tent Stuff Sack 8”x22”,Default Title,out_of_stock,900,900,1500,1500,
+2026-11-30T06:17:17Z,big-agnes,9035862540537,47058811912441,ms-tonal-trail-sign,M's Tonal Trail Sign T-Shirt,XL,out_of_stock,2397,2397,3995,3995,
+2026-11-30T06:17:17Z,camille-rose,7841306607765,43256554422421,coconut-water-conditioner,Coconut Water Curl Conditioner,Default Title,out_of_stock,1000,1000,,,
+2026-11-30T06:17:17Z,crosley,12562328387902,54067786809662,cr3517a,Voyager Cd Player,Dune,out_of_stock,7900,7900,,,
+2026-11-30T06:17:17Z,crosley,12747675697470,54985560588606,cf1241,Eugene Record Player Stand With Vinyl Storage,Mahogany,out_of_stock,32900,32900,,,
+2026-11-30T06:17:17Z,dagne-dover,6590693769287,39460915019847,landon-carryall-extra-large-onyx-reset,"Landon Carryall in Onyx, Extra Large",Default Title,out_of_stock,18900,18900,27000,27000,
+2026-11-30T06:17:17Z,dagne-dover,6590695014471,39460918263879,landon-carryall-medium-dark-moss-reset,"Landon Carryall in Dark Moss, Medium",Default Title,out_of_stock,14700,14700,21000,21000,
+2026-11-30T06:17:17Z,dagne-dover,6590696390727,39460919935047,mara-phone-sling-storm-reset,Mara Phone Sling in Storm,Default Title,out_of_stock,5250,5250,7500,7500,
+2026-11-30T06:17:17Z,dagne-dover,6590696489031,39460920066119,mara-phone-sling-dune-reset,Mara Phone Sling in Dune,Default Title,out_of_stock,5250,5250,7500,7500,
+2026-11-30T06:17:17Z,dagne-dover,6590697668679,39460921344071,indi-diaper-backpack-large-storm-reset,"Indi Diaper Backpack in Storm, Large",Default Title,out_of_stock,17500,17500,25000,25000,
+2026-11-30T06:17:17Z,dagne-dover,6658967175239,39673010159687,allyn-tote-medium-bone-reset,"Allyn Tote in Bone, Medium",Default Title,back_in_stock,28000,28000,40000,40000,
+2026-11-30T06:17:17Z,dagne-dover,6863703277639,40348072411207,apr23-sweatpants-4extra-large-onyx,"Varsity Logo Sweatpants in Onyx, 4X",Default Title,out_of_stock,5250,5250,7500,7500,
+2026-11-30T06:17:17Z,dagne-dover,7481814777927,42613233909831,landon-carryall-large-cherry,"Landon Carryall in Cherry, Large",Default Title,out_of_stock,16800,16800,24000,24000,
+2026-11-30T06:17:17Z,dagne-dover,7623402258503,43042020950087,andre-backpack-onyx,Andre Backpack in Onyx,Default Title,out_of_stock,14700,14700,21000,21000,
+2026-11-30T06:17:17Z,dagne-dover,7647605260359,43157914845255,super-soft-sling-trench,Super Soft Sling in Trench,Default Title,out_of_stock,5950,5950,8500,8500,
+2026-11-30T06:17:17Z,dagne-dover,7647605325895,43157914910791,super-soft-sling-fuschia,Super Soft Sling in Fuchsia,Default Title,out_of_stock,5950,5950,8500,8500,
+2026-11-30T06:17:17Z,dagne-dover,9102826274887,49823125897287,allyn-tote-in-brownstone-medium,"Allyn Tote in Brownstone, Medium",Default Title,new,,28000,,40000,
+2026-11-30T06:17:17Z,dagne-dover,9102828568647,49823135662151,allyn-tote-in-brownstone-large,"Allyn Tote in Brownstone, Large",Default Title,new,,29750,,42500,
+2026-11-30T06:17:17Z,dagne-dover,9102835023943,49823163088967,landon-carryall-in-concrete-extra-large,"Landon Carryall in Concrete, Extra Large",Default Title,out_of_stock,18900,18900,27000,27000,
+2026-11-30T06:17:17Z,dagne-dover,9102842953799,49823197331527,landon-carryall-in-concrete-large,"Landon Carryall in Concrete, Large",Default Title,out_of_stock,16800,16800,24000,24000,
+2026-11-30T06:17:17Z,dagne-dover,9103200256071,49824016662599,hunter-toiletry-bag-in-bubble-gum-large,"Hunter Toiletry Bag in Bubble Gum, Large",Default Title,out_of_stock,5250,5250,7500,7500,
+2026-11-30T06:17:17Z,dagne-dover,9103408824391,49825707688007,nora-shoulder-bag-in-stoop,Nora Shoulder Bag in Stoop,Default Title,out_of_stock,9100,9100,13000,13000,
+2026-11-30T06:17:17Z,dagne-dover,9103413772359,49825742880839,rhys-backpack-in-brownstone,Rhys Backpack in Brownstone,Default Title,out_of_stock,14000,14000,20000,20000,
+2026-11-30T06:17:17Z,dagne-dover,9103429140551,49825790230599,indi-diaper-backpack-in-stoop-large,"Indi Diaper Backpack in Stoop, Large",Default Title,out_of_stock,17500,17500,25000,25000,
+2026-11-30T06:17:17Z,danessa-myricks-beauty,7962666598647,43961186910455,yummy-skin-blurring-balm-powder,Yummy Skin Blurring Balm Powder,8.5,out_of_stock,3900,3900,,,
+2026-11-30T06:17:17Z,danessa-myricks-beauty,8410438762743,45175235412215,colorfix-mattes,Colorfix Mattes,Primary Yellow,out_of_stock,2200,2200,,,
+2026-11-30T06:17:17Z,danessa-myricks-beauty,10047482331383,51006144315639,glosswork-4d-ultra-shine-plumping-gloss,Glosswork 4D Ultra Shine Plumping Gloss,Hot Girl Peach,out_of_stock,2600,2600,,,
+2026-11-30T06:17:17Z,danessa-myricks-beauty,10047482331383,51006144577783,glosswork-4d-ultra-shine-plumping-gloss,Glosswork 4D Ultra Shine Plumping Gloss,Black Currant,out_of_stock,2600,2600,,,
+2026-11-30T06:17:17Z,dogwood-coffee,7751731347498,43859557744682,colombia-development-lot,COLOMBIA // DEVELOPMENT LOT,2lb bag,out_of_stock,5600,5600,,,
+2026-11-30T06:17:17Z,elevate-jump-ropes,9777646534997,50242103968085,elevate-speed-rope-max-purity,Speed Jump Rope – White,Default Title,out_of_stock,2999,2999,,,
+2026-11-30T06:17:17Z,elevate-jump-ropes,9777646862677,50242104885589,inferno-beaded-jump-rope,Inferno - Beaded Jump Rope,Default Title,out_of_stock,2999,2999,,,
+2026-11-30T06:17:17Z,elevate-jump-ropes,9777646993749,50242105082197,jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,10x 1x 50MIN,price_down,55800,55700,,,-0.2
+2026-11-30T06:17:17Z,elevate-jump-ropes,9777647583573,50242105999701,online-jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,10x 50MIN,price_down,44700,44600,,,-0.2
+2026-11-30T06:17:17Z,elevate-jump-ropes,11565126779221,54842693714261,elevate-rope-gift-card,Elevate Rope gift card,"€10,00",price_down,1115,1114,,,-0.1
+2026-11-30T06:17:17Z,elevate-jump-ropes,11565126779221,54842693747029,elevate-rope-gift-card,Elevate Rope gift card,"€25,00",price_down,2789,2784,,,-0.2
+2026-11-30T06:17:17Z,elevate-jump-ropes,11565126779221,54842693779797,elevate-rope-gift-card,Elevate Rope gift card,"€50,00",price_down,5577,5568,,,-0.2
+2026-11-30T06:17:17Z,elevate-jump-ropes,11565126779221,54842693812565,elevate-rope-gift-card,Elevate Rope gift card,"€100,00",price_down,11155,11136,,,-0.2
+2026-11-30T06:17:17Z,foamnasium,8288113098840,43789324222552,spot-clearance,Spot Clearance,Timeless Classic / Vinyl Gull Gray,removed,5450,,10900,,
+2026-11-30T06:17:17Z,get-rx-d,9838740799783,50046300553511,rx3-adjustable-foot-plate,RX3 Adjustable Foot Plate 2.0,Default Title,out_of_stock,10500,10500,,,
+2026-11-30T06:17:17Z,get-rx-d,9838774026535,50046440341799,rx3-tornado-pivot-arms-cable-set-for-42-26-crossbars,"RX3 Tornado Pivot Arms Cable Set for 42"" + 26"" Crossbars (92"" height)",Default Title,out_of_stock,4000,4000,,,
+2026-11-30T06:17:17Z,gir,3270058115136,26883430776896,spoonula,GIR Spoonula,Red / Mini,out_of_stock,746,746,995,995,
+2026-11-30T06:17:17Z,gir,4193610661966,30387036160078,gir-ultimate-mini-flex-mat-set,Flex Mat Set,Coral / Ultimate + Mini,out_of_stock,1647,1647,2995,2995,
+2026-11-30T06:17:17Z,gir,7510846701764,42624399016132,3-piece-spoonula-set,3-Piece Spoonula Set,Slate,out_of_stock,2621,2621,3495,3495,
+2026-11-30T06:17:17Z,gir,7510846701764,42624399081668,3-piece-spoonula-set,3-Piece Spoonula Set,Red,out_of_stock,2621,2621,3495,3495,
+2026-11-30T06:17:17Z,gir,7253895315652,42756687003844,oven-mitts-set-of-2,Oven Mitts - Set of 2,Red,out_of_stock,2240,2240,3200,3200,
+2026-11-30T06:17:17Z,gravity-blanket,4881334435914,43424300793930,gravity-blanket,Original Weighted Blanket,Navy / 20lb,out_of_stock,22900,22900,22900,22900,
+2026-11-30T06:17:17Z,gravity-blanket,4881334435914,43424300826698,gravity-blanket,Original Weighted Blanket,White / 25lb,out_of_stock,24900,24900,24900,24900,
+2026-11-30T06:17:17Z,gravity-blanket,4660673347658,67647270092874,weighted-blanket-for-kids,Kids Original Weighted Blanket,Navy / 7 lbs,out_of_stock,16900,16900,16900,16900,
+2026-11-30T06:17:17Z,haba-usa,6721300070498,39820937822306,spaghetti-bolognese,Spaghetti Bolognese Soft Play Food,Default Title,out_of_stock,1499,1499,,,
+2026-11-30T06:17:17Z,haba-usa,7177046884450,41251204923490,colored-building-blocks-46-pc-set,Colored Wooden Building Blocks - 46 Piece Set,Default Title,out_of_stock,8999,8999,,,
+2026-11-30T06:17:17Z,haba-usa,7302930792546,41756829679714,snug-up-doll-lauren,Snug Up Doll Lauren,Default Title,out_of_stock,1999,1999,,,
+2026-11-30T06:17:17Z,haba-usa,7302932168802,41756832497762,haba-cars-action-ramp,HABA Cars - Stunt Jump,Default Title,out_of_stock,2999,2999,,,
+2026-11-30T06:17:17Z,haba-usa,7441995432034,42271111872610,haba-cars-ultimate-bundle,HABA Cars - Ultimate Bundle,Default Title,out_of_stock,9999,9999,12497,12497,
+2026-11-30T06:17:17Z,hyperlite-mountain-gear,6588846538797,42157624459309,til-the-end-tee,Til the End Tee,S / Black/Grey,out_of_stock,3200,3200,,,
+2026-11-30T06:17:17Z,hyperwear,8099254272277,48323866886421,storage-options,SandBell Med Ball Dumbbell Storage Solutions,Dumbbell Storage Rack,out_of_stock,5999,5999,12499,12499,
+2026-11-30T06:17:17Z,hyperx,7018526179485,41031691239581,hyperx-cloud-alpha,HyperX Cloud Alpha – Gaming Headset,Black-Red,out_of_stock,4499,4499,9999,9999,
+2026-11-30T06:17:17Z,hyperx,8370379882653,45662621139101,hyperx-cloud-mini-wireless-headset,HyperX Cloud Mini – Wireless Gaming Headset,White,out_of_stock,3499,3499,4999,4999,
+2026-11-30T06:17:17Z,hyperx,8467933102237,46039593681053,hyperx-bundle-cloud-alpha-wired-headset-quadcast-2-microphone,"HyperX Bundle - Cloud Alpha Wired Headset, QuadCast 2 Microphone",Black,out_of_stock,14499,14499,24998,24998,
+2026-11-30T06:17:17Z,hyperx,8572403744925,46470466142365,omen-transcend-31-5-inch-uhd-240hz-oled-gaming-monitor,OMEN Transcend 31.5 inch UHD 240Hz OLED Gaming Monitor  - OMEN Transcend 32,Black,price_down,129999,59999,,129999,-53.8
+2026-11-30T06:17:17Z,hyperx,8572403744925,46470466142365,omen-transcend-31-5-inch-uhd-240hz-oled-gaming-monitor,OMEN Transcend 31.5 inch UHD 240Hz OLED Gaming Monitor  - OMEN Transcend 32,Black,discount_start,129999,59999,,129999,
+2026-11-30T06:17:17Z,hyperx,8572403744925,46470466142365,omen-transcend-31-5-inch-uhd-240hz-oled-gaming-monitor,OMEN Transcend 31.5 inch UHD 240Hz OLED Gaming Monitor  - OMEN Transcend 32,Black,out_of_stock,129999,59999,,129999,
+2026-11-30T06:17:17Z,hyperx,8590862844061,46532370595997,hyperx-pulsefire-haste-2-s-wireless-gaming-mouse,HyperX Pulsefire Haste 2 S – Wireless Gaming Mouse,Navy,discount_start,6999,6999,,14999,
+2026-11-30T06:17:17Z,hyperx,8467933102237,47016774860957,hyperx-bundle-cloud-alpha-wired-headset-quadcast-2-microphone,"HyperX Bundle - Cloud Alpha Wired Headset, QuadCast 2 Microphone",Frost,out_of_stock,14499,14499,24998,24998,
+2026-11-30T06:17:17Z,hyperx,8721324015773,47259911717021,omen-27-inch-qhd-180hz-gaming-monitor-omen-27q-g2,OMEN 27 inch QHD 180Hz Gaming Monitor - OMEN 27q G2,Black,price_down,16099,14999,33999,33999,-6.8
+2026-11-30T06:17:17Z,hyperx,8721324081309,47259911749789,omen-27-inch-fhd-180hz-gaming-monitor-omen-27-g2,OMEN 27 inch FHD 180Hz Gaming Monitor - OMEN 27 G2,Black,price_down,17999,12999,27999,27999,-27.8
+2026-11-30T06:17:17Z,hyperx,8753944592541,47322241400989,omen-35l-gaming-desktop-gt17-0050m-pc,"OMEN 35L Gaming Desktop GT17-0050m PC, Windows 11 Home, AMD Ryzen™ 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070 Ti, Stealth Black",Shadow Black,price_down,290999,289999,449999,449999,-0.3
+2026-11-30T06:17:17Z,hyperx,8789866381469,47443466780829,omen-35l-gaming-desktop-gt16-0285t,"OMEN 35L Gaming Desktop GT16-0285t PC, Windows 11 Home, Intel® Core™ Ultra 9, 64GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Black",Shadow Black,price_down,369999,349999,649999,649999,-5.4
+2026-11-30T06:17:17Z,hyperx,8791875944605,47447396810909,omen-max-gaming-laptop-16,"OMEN MAX Gaming Laptop 16, Windows 11 Home, 16"", AMD Ryzen™ AI 9, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, WQXGA, Shadow black",Shadow Black,out_of_stock,269999,269999,389999,389999,
+2026-11-30T06:17:17Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,price_up,39999,49999,49999,,25.0
+2026-11-30T06:17:17Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,discount_end,39999,49999,49999,,
+2026-11-30T06:17:17Z,hyperx,8890475053213,47832997494941,omen-by-hp-23-8-inch-fhd-165hz-gaming-monitor-omen-24,OMEN by HP 23.8 inch FHD 165Hz Gaming Monitor - OMEN 24,Black,price_down,12999,8999,22999,22999,-30.8
+2026-11-30T06:17:17Z,hyperx,8927825920157,48320151715997,hyperx-omen-16-valorant-limited-edition-gaming-laptop,"HyperX OMEN 16 inch Gaming Laptop PC 16 Valorant edition, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, RIOT Blue",RIOT blue,out_of_stock,209999,209999,304999,304999,
+2026-11-30T06:17:17Z,hyperx,9024587366557,48797504143517,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1932nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5090, 2.5K, Shadow black",Shadow black aluminum,price_down,379999,374999,499999,499999,-1.3
+2026-11-30T06:17:17Z,hyperx,8637919690909,48826137575581,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Blue,out_of_stock,9499,9499,17999,17999,
+2026-11-30T06:17:17Z,hyperx,9065513287837,49013495562397,hyperx-omen-27-inch-qhd-320hz-gaming-monitor-omen-27qs-g3,HyperX OMEN 27 inch QHD 320Hz Gaming Monitor - OMEN 27qs  G3,Black,price_down,25699,20999,,34999,-18.3
+2026-11-30T06:17:17Z,hyperx,9065513287837,49013495562397,hyperx-omen-27-inch-qhd-320hz-gaming-monitor-omen-27qs-g3,HyperX OMEN 27 inch QHD 320Hz Gaming Monitor - OMEN 27qs  G3,Black,discount_start,25699,20999,,34999,
+2026-11-30T06:17:17Z,hyperx,9065513255069,49013495595165,hyperx-omen-27-inch-fhd-240hz-gaming-monitor-omen-27-g3,HyperX OMEN 27 inch FHD 240Hz Gaming Monitor - OMEN 27 G3,Black,price_down,16999,13999,24999,24999,-17.6
+2026-11-30T06:17:17Z,hyperx,9065513189533,49013495627933,hyperx-omen-34-inch-wqhd-200hz-curved-gaming-monitor-omen-34c-g3,HyperX OMEN 34 inch WQHD 200Hz Curved Gaming Monitor - OMEN 34c  G3,Black,price_down,37999,22799,,37999,-40.0
+2026-11-30T06:17:17Z,hyperx,9065513189533,49013495627933,hyperx-omen-34-inch-wqhd-200hz-curved-gaming-monitor-omen-34c-g3,HyperX OMEN 34 inch WQHD 200Hz Curved Gaming Monitor - OMEN 34c  G3,Black,discount_start,37999,22799,,37999,
+2026-11-30T06:17:17Z,hyperx,9065513386141,49013496119453,hyperx-omen-27-inch-qhd-240hz-gaming-monitor-omen-27q-g3,HyperX OMEN 27 inch QHD 240Hz Gaming Monitor - OMEN 27q  G3,Black,discount_start,19999,19999,,26999,
+2026-11-30T06:17:17Z,hyperx,15435418009757,67803314880669,hyperx-bundle-dual-omen-27-inch-qhd-240hz-gaming-monitors,HyperX Bundle - Dual OMEN 27 Inch QHD 240Hz Gaming Monitors,Default Title,out_of_stock,33998,33998,53998,53998,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7256405180592,42250484809904,awaken-hair-ceremony,Awaken Color Hair Ceremony,Default Title,back_in_stock,13600,13600,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7256405508272,42250485498032,boost-body-hair-ceremony,Boost Body Hair Ceremony,Default Title,back_in_stock,13800,13800,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7256410423472,42250496344240,harmonic-treatment-oil,Harmonic Treatment Oil,1oz,out_of_stock,2600,2600,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7256403837104,42833541497008,i-create-finish,I Create Finish,10oz,back_in_stock,2800,2800,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7428538728624,42986332913840,travel-trio-curly-stylers,Curly Styler Travel Trio,Default Title,back_in_stock,2700,2700,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,7512377852080,43531410112688,color-purity-swatch-book,True Color Shades,6A Dark Ash Blonde,back_in_stock,2790,2790,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,8009551478960,44965280121008,pomade-activate-launch-bundle,Pomade Activate Bundle,Default Title,back_in_stock,15600,15600,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,8009551741104,44965281202352,pomade-amplify-launch-bundle,Pomade Amplify Bundle,Default Title,back_in_stock,31200,31200,,,
+2026-11-30T06:17:17Z,innersense-organic-beauty,8008497529008,45141775057072,inner-reflection-sculpting-pomade,Inner Reflection Sculpting Pomade,3.4 oz,back_in_stock,2600,2600,,,
+2026-11-30T06:17:17Z,jeffree-star-cosmetics,8161202733183,44561717821567,sinister-smile-hoodie,Sinister Smile Crewneck,2XL,out_of_stock,5500,5500,,,
+2026-11-30T06:17:17Z,joola,8316379496662,44994576548054,dynaryz-zgr-table-tennis-rubber,JOOLA Dynaryz ZGR Table Tennis Rubber,Red / 2.0,out_of_stock,5995,5995,5995,5995,
+2026-11-30T06:17:17Z,joola,8316379496662,44994576613590,dynaryz-zgr-table-tennis-rubber,JOOLA Dynaryz ZGR Table Tennis Rubber,Black / 2.0,out_of_stock,5995,5995,5995,5995,
+2026-11-30T06:17:17Z,joola,8316388704470,44994615312598,ben-johns-hyperion-cfs-16mm-pickleball-paddle,JOOLA Hyperion CFS 16mm Pickleball Paddle,Default Title,price_down,8300,7995,15995,15995,-3.7
+2026-11-30T06:17:17Z,joola,8316389163222,44994617278678,ben-johns-hyperion-cas-16mm-pickleball-paddle,JOOLA Hyperion CAS 16mm Pickleball Paddle,Default Title,price_down,11995,5995,11995,11995,-50.0
+2026-11-30T06:17:17Z,joola,8316389163222,44994617278678,ben-johns-hyperion-cas-16mm-pickleball-paddle,JOOLA Hyperion CAS 16mm Pickleball Paddle,Default Title,discount_start,11995,5995,11995,11995,
+2026-11-30T06:17:17Z,joola,8761252708566,46241431027926,mens-warm-up-full-zip-jacket,Men's Warm Up Full Zip Jacket,M / Black,out_of_stock,1995,1995,9995,9995,
+2026-11-30T06:17:17Z,joola,8761252708566,46241431060694,mens-warm-up-full-zip-jacket,Men's Warm Up Full Zip Jacket,L / Black,out_of_stock,1995,1995,9995,9995,
+2026-11-30T06:17:17Z,joola,8762720518358,46245641846998,womens-ribbed-jacket,Women's Ribbed Jacket,S / Black,back_in_stock,1995,1995,9995,9995,
+2026-11-30T06:17:17Z,joola,8768995098838,46278170214614,mens-court-short-sleeve-fall,Men's Court Short Sleeve,S / Bordeaux,back_in_stock,1998,1998,3995,3995,
+2026-11-30T06:17:17Z,joola,8798892654806,46347163926742,vivid-outdoor-racket-set,Vivid Outdoor Racket Set,Default Title,out_of_stock,2394,2394,3995,3995,
+2026-11-30T06:17:17Z,joola,8867236675798,46536879931606,womens-club-sleeveless-polo,Women's Club Sleeveless Polo,S / NAVY HEATHER,back_in_stock,995,995,4495,4495,
+2026-11-30T06:17:17Z,joola,8865532379350,46707417546966,mens-quarter-zip-pullover,Men's Quarter Zip Pullover,XL / Charcoal Gray Heather,out_of_stock,1495,1495,6495,6495,
+2026-11-30T06:17:17Z,joola,8865465827542,46775240589526,mens-club-printed-polo,Men's Club Printed Polo,M / Safari Leopard - White,back_in_stock,1495,1495,6495,6495,
+2026-11-30T06:17:17Z,joola,8867236675798,46775359832278,womens-club-sleeveless-polo,Women's Club Sleeveless Polo,L / Sandstone Heather,out_of_stock,995,995,4495,4495,
+2026-11-30T06:17:17Z,joola,9110058860758,47313832542422,joola-hyperion-3s-dual-16mm-pickleball-paddle-1,JOOLA Hyperion 3S Dual 16mm Pickleball Paddle,Default Title,price_down,19995,9995,19995,19995,-50.0
+2026-11-30T06:17:17Z,joola,9110058860758,47313832542422,joola-hyperion-3s-dual-16mm-pickleball-paddle-1,JOOLA Hyperion 3S Dual 16mm Pickleball Paddle,Default Title,discount_start,19995,9995,19995,19995,
+2026-11-30T06:17:17Z,joola,9128807891158,47399654850774,hyperion-vision-16mm,JOOLA Hyperion Vision Pickleball Paddle,Default Title,price_down,8995,3995,8995,8995,-55.6
+2026-11-30T06:17:17Z,joola,9128807891158,47399654850774,hyperion-vision-16mm,JOOLA Hyperion Vision Pickleball Paddle,Default Title,discount_start,8995,3995,8995,8995,
+2026-11-30T06:17:17Z,joola,9216486965462,47703740580054,joola-hyperion-cfs-16mm-pickleball-paddle-vice,JOOLA Hyperion CFS 16mm Pickleball Paddle - Vice Blue,Default Title,price_down,15995,7995,15995,15995,-50.0
+2026-11-30T06:17:17Z,joola,9216486965462,47703740580054,joola-hyperion-cfs-16mm-pickleball-paddle-vice,JOOLA Hyperion CFS 16mm Pickleball Paddle - Vice Blue,Default Title,discount_start,15995,7995,15995,15995,
+2026-11-30T06:17:17Z,joola,8677447401686,47813087133910,mens-quarter-zip-pullover-fall,Men's Pickleball Pullover,S / Club Green Heather,back_in_stock,1495,1495,6495,6495,
+2026-11-30T06:17:17Z,joola,9250059780310,47827805896918,joola-agassi-pro-v-pickleball-paddle-1,JOOLA Agassi Pro V Pickleball Paddle,16mm / Royal Blue,back_in_stock,19995,19995,29995,29995,
+2026-11-30T06:17:17Z,joola,9461705801942,50062259716310,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,3XL / Tropical Glow/Copacabana,out_of_stock,3995,3995,3995,3995,
+2026-11-30T06:17:17Z,joola,8857755746518,68150602727638,mens-court-short-sleeve,Men's Court Short Sleeve,L / White,out_of_stock,3995,3995,3995,3995,
+2026-11-30T06:17:17Z,joola,8865532379350,68150606004438,mens-quarter-zip-pullover,Men's Quarter Zip Pullover,XS / Charcoal Gray Heather,back_in_stock,1495,1495,6495,6495,
+2026-11-30T06:17:17Z,joola,8759120560342,68150608756950,womens-knit-shorty-shorts,Women's Knit Shorty Shorts,L / Black,out_of_stock,495,495,2995,2995,
+2026-11-30T06:17:17Z,joola,8866562965718,68150612721878,womens-court-crop-tee,Women's Court Crop Tee,L / Navy,out_of_stock,995,995,3995,3995,
+2026-11-30T06:17:17Z,juvia-s-place,4578394144871,32310524837991,wahala-palette-eyeshadow-palette,The Wahala Palette,Default Title,back_in_stock,1140,1140,3800,3800,
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114221159,bronzed-duo-bronzer,Bronzed Duo,Deep Dark,price_up,1440,2400,2400,,66.7
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114221159,bronzed-duo-bronzer,Bronzed Duo,Deep Dark,discount_end,1440,2400,2400,,
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114253927,bronzed-duo-bronzer,Bronzed Duo,Dаrk,price_up,1440,2400,2400,,66.7
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114253927,bronzed-duo-bronzer,Bronzed Duo,Dаrk,discount_end,1440,2400,2400,,
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114286695,bronzed-duo-bronzer,Bronzed Duo,Tan,price_up,1440,2400,2400,,66.7
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39312114286695,bronzed-duo-bronzer,Bronzed Duo,Tan,discount_end,1440,2400,2400,,
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39314572378215,bronzed-duo-bronzer,Bronzed Duo,Medium,price_up,1440,2400,2400,,66.7
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39314572378215,bronzed-duo-bronzer,Bronzed Duo,Medium,discount_end,1440,2400,2400,,
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39314573000807,bronzed-duo-bronzer,Bronzed Duo,Light,price_up,1440,2400,2400,,66.7
+2026-11-30T06:17:17Z,juvia-s-place,6550539534439,39314573000807,bronzed-duo-bronzer,Bronzed Duo,Light,discount_end,1440,2400,2400,,
+2026-11-30T06:17:17Z,juvia-s-place,6659135406183,39709144547431,nubian-earth-collection,Nubian Earth Collection Bundle,Default Title,back_in_stock,8400,8400,14000,14000,
+2026-11-30T06:17:17Z,juvia-s-place,7168851771495,41110248456295,satin-creamy-lipstick,The Red Satin Creamy Lipstick,Red-y or Not,back_in_stock,450,450,1500,1500,
+2026-11-30T06:17:17Z,keap,11007113678,51037035594049,shop-by-scent,Winter Special Release,Lavender + Petals / Single,out_of_stock,5450,5450,5450,5450,
+2026-11-30T06:17:17Z,kettl,8098156773626,44827603730682,uji-no-sato-sencha,Uji No Sato Sencha,100g,out_of_stock,2000,2000,,,
+2026-11-30T06:17:17Z,kettl,8098147500282,45074453135610,matcha-chocolate-with-roasted-soba-crunch-6-pack,Matcha Chocolate with Roasted Soba Crunch - 6 Pack,Pack of 6,new,,7020,,,
+2026-11-30T06:17:17Z,kettl,8951567679738,47807853560058,tsuchiyama-matcha,Tsuchiyama Matcha,20g,out_of_stock,3800,3800,,,
+2026-11-30T06:17:17Z,kettl,8969271017722,47863544807674,horike-hakka-mint,Horike Hakka Mint,10g,out_of_stock,2500,2500,,,
+2026-11-30T06:17:17Z,kettl,9305019547898,67663825699066,class-los-angeles-the-matcha-latte-pouring-technique,"Class | Los Angeles: The Matcha Latte, Pouring & Technique",11/29 Sun @1:30pm,removed,7000,,,,
+2026-11-30T06:17:17Z,kettl,15445253161210,67809642447098,glass-tea-pot-round,Glass Tea Pot - Round,Default Title,out_of_stock,8000,8000,,,
+2026-11-30T06:17:17Z,kettl,15448907645178,67842822832378,class-los-angeles-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,"Class | Los Angeles, The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha",11/29 Sun 10:00am,removed,6500,,,,
+2026-11-30T06:17:17Z,kettl,15448907645178,67843428483322,class-los-angeles-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,"Class | Los Angeles, The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha",12/26 Sat 1:30pm,out_of_stock,6500,6500,,,
+2026-11-30T06:17:17Z,kettl,9228053381370,68006418252026,class-crafting-the-perfect-matcha-latte,Class | Crafting the Perfect Matcha Latte,12/05 Sat 09:30am,out_of_stock,6000,6000,,,
+2026-11-30T06:17:17Z,klean-kanteen,366907695,860232191,plastic-free-water-bottle-27oz,27oz Reflect with Bamboo Cap,Mirrored,back_in_stock,2471,2471,3295,3295,
+2026-11-30T06:17:17Z,klean-kanteen,366907695,860232195,plastic-free-water-bottle-27oz,27oz Reflect with Bamboo Cap,Brushed,back_in_stock,2471,2471,3295,3295,
+2026-11-30T06:17:17Z,klean-kanteen,366953115,34468565324,stainless-loop-cap,Classic Steel Loop Cap,Default Title,back_in_stock,972,972,1495,1495,
+2026-11-30T06:17:17Z,klean-kanteen,2221351469167,20697033408623,tkwide-insulated-wide-loop-cap,TKWide Loop Cap,Default Title,back_in_stock,972,972,1495,1495,
+2026-11-30T06:17:17Z,klean-kanteen,6189691175107,37914432864451,insulated-water-bottle-tkwide-32-oz-twist-straw-cap,32oz TKWide with Twist Cap,Black,out_of_stock,3521,3521,4695,4695,
+2026-11-30T06:17:17Z,klean-kanteen,6189704446147,37914469040323,insulated-water-bottle-tkwide-32-oz-chug-cap,32oz TKWide with Chug Cap,Black,out_of_stock,3521,3521,4695,4695,
+2026-11-30T06:17:17Z,klean-kanteen,2221321814127,41352333820099,tkwide-cafe-cap,TKWide Café Cap,Black,out_of_stock,972,972,1495,1495,
+2026-11-30T06:17:17Z,klean-kanteen,7527043498179,42384404840643,tkwide-twist-cap-maintenance-kit,TKWide Twist Cap Maintenance Kit,Black,out_of_stock,596,596,795,795,
+2026-11-30T06:17:17Z,klean-kanteen,7496503492803,42466042151107,26-oz-rise-insulated-tumbler-cup,26oz Rise Tumbler - SALE,Old Gold,out_of_stock,1048,1048,3495,3495,
+2026-11-30T06:17:17Z,klean-kanteen,366924671,42493068837059,stainless-steel-pint-cup-16oz-4-pack,16oz Pint Cup - 4 Pack,Black,back_in_stock,3371,3371,4495,4495,
+2026-11-30T06:17:17Z,klean-kanteen,4521682337903,42533448057027,insulated-food-container-16oz,16oz TKCanister Food Container,Brushed,out_of_stock,2771,2771,3695,3695,
+2026-11-30T06:17:17Z,klean-kanteen,366914023,42597302599875,water-bottle-wide-mouth-64-oz,64oz Wide with Loop Cap,Brushed,back_in_stock,2996,2996,3995,3995,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031053660532,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Corsair / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031053726068,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Clear Sky / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031053791604,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Black / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031053922676,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Sea Spray / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031053988212,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Shadow Lime / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14710098624884,52031054053748,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Tofu / Taupe,back_in_stock,5095,5095,6685,6685,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52031251513716,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Sea Spray,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097141899636,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Black,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097141932404,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Corsair,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097141965172,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Tofu,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097141997940,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Shadow Lime,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097142030708,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Clear Sky,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,14709888123252,52097142063476,insulated-water-bottle-bundle-32oz-three-caps,32oz TKWide - Made To Do More Bundle,Peach Parfait,removed,6095,,7685,,
+2026-11-30T06:17:17Z,klean-kanteen,3958249848943,54076714156404,tkwide-chug-cap,TKWide Chug Cap,Black,back_in_stock,972,972,1495,1495,
+2026-11-30T06:17:17Z,klean-kanteen,15017930424692,54303866159476,20oz-tkwide-insulated-water-bottle-twist-cap-straw-heart-lake-graphic,20oz TKWide with Twist Cap - Heart Lake,Default Title,removed,2921,,3895,,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291424116,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Baltic,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291456884,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Rose Violet,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291489652,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Garnet,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291522420,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,White Cap Gray,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291587956,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Black,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291620724,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Brushed,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291653492,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Corsair,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15044411785588,54553291751796,sports-bundle-chug-and-classic,Sports Bundle - Chug and Classic,Sea Spray,out_of_stock,6195,6195,6890,6890,
+2026-11-30T06:17:17Z,klean-kanteen,15059836928372,54611525239156,18oz-classic-with-loop-cap,18oz Classic with Loop Cap,Peach Parfait,out_of_stock,1295,1295,1995,1995,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919589986676,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Cayenne Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919590019444,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Dazzling Blue Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919590052212,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Parakeet Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919590084980,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Cashmere Rose Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919590117748,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Wax Yellow Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15044412113268,54919590150516,sports-bundle-with-straw-caps,Sports Bundle with Straw Caps,Black / Baltic Kaleidoscope,out_of_stock,6595,6595,7790,7790,
+2026-11-30T06:17:17Z,klean-kanteen,15314350670196,56151764337012,12oz-camp-mug-sale,12oz Camp Mug - SALE,Matte White,price_down,2171,1447,2895,2895,-33.3
+2026-11-30T06:17:17Z,klean-kanteen,15314350670196,56151764369780,12oz-camp-mug-sale,12oz Camp Mug - SALE,Matte Black,price_down,2171,1447,2895,2895,-33.3
+2026-11-30T06:17:17Z,klean-kanteen,15314350670196,56884712178036,12oz-camp-mug-sale,12oz Camp Mug - SALE,Dark Denim,price_down,2171,1447,2895,2895,-33.3
+2026-11-30T06:17:17Z,lady-white-co,7123708149842,40447201673298,our-t-shirt-black-mushroom,OUR T-SHIRT - BLACK MUSHROOM,S,out_of_stock,7000,7000,,,
+2026-11-30T06:17:17Z,lady-white-co,7143932100690,40494990131282,super-weighted-hoodie-pewter,SUPER WEIGHTED HOODIE - PEWTER,M,out_of_stock,16200,16200,27000,27000,
+2026-11-30T06:17:17Z,lady-white-co,7399159791698,41243550515282,mini-hoodie-pigment-chalk,MINI HOODIE - PIGMENT CHALK,M,out_of_stock,13800,13800,23000,23000,
+2026-11-30T06:17:17Z,lady-white-co,7462976946258,42066507333714,wool-button-up-slate-grey,WOOL BUTTON UP - SLATE GREY,S,out_of_stock,16500,16500,27500,27500,
+2026-11-30T06:17:17Z,lady-white-co,7462977503314,42066511888466,francisco-button-down-black-mushroom,FRANCISCO BUTTON DOWN - BLACK MUSHROOM,M,out_of_stock,15000,15000,25000,25000,
+2026-11-30T06:17:17Z,lady-white-co,7462978322514,42066514444370,relaxed-sweatshirt-sand,RELAXED SWEATSHIRT - SAND,L,out_of_stock,12000,12000,20000,20000,
+2026-11-30T06:17:17Z,lady-white-co,7463630831698,42067752616018,teddy-cardigan-black,TEDDY CARDIGAN - BLACK,M,out_of_stock,18000,18000,30000,30000,
+2026-11-30T06:17:17Z,lady-white-co,7485309583442,42144988758098,our-t-shirt-heather-grey,OUR T-SHIRT - HEATHER GREY,L,out_of_stock,7000,7000,,,
+2026-11-30T06:17:17Z,lady-white-co,7503606218834,42201681625170,mini-crewneck-pigment-charcoal,MINI CREWNECK - PIGMENT CHARCOAL,S,out_of_stock,13200,13200,22000,22000,
+2026-11-30T06:17:17Z,lady-white-co,7503607758930,42202463010898,ring-sweater-pigment-chalk,RING SWEATER - PIGMENT CHALK,L,out_of_stock,15000,15000,25000,25000,
+2026-11-30T06:17:17Z,lady-white-co,7503609266258,42203310391378,mini-hoodie-pigment-elm,MINI HOODIE - PIGMENT ELM,L,out_of_stock,13800,13800,23000,23000,
+2026-11-30T06:17:17Z,lady-white-co,7503609561170,42203571486802,super-weighted-hoodie-elm,SUPER WEIGHTED HOODIE - ELM,M,out_of_stock,15000,15000,25000,25000,
+2026-11-30T06:17:17Z,lady-white-co,7494014894162,42236995469394,bartlett-button-down-oak-grey,BARTLETT BUTTON DOWN - OAK GREY,L,out_of_stock,15000,15000,25000,25000,
+2026-11-30T06:17:17Z,lady-white-co,7494013222994,42237039870034,mesh-t-shirt-oak-grey,MESH T-SHIRT - OAK GREY,XL,out_of_stock,7200,7200,12000,12000,
+2026-11-30T06:17:17Z,lady-white-co,7494013026386,42237040722002,mesh-t-shirt-dark-kelp,MESH T-SHIRT - DARK KELP,L,out_of_stock,7200,7200,12000,12000,
+2026-11-30T06:17:17Z,lady-white-co,7513989677138,42248831041618,our-t-shirt-elm,OUR T-SHIRT - ELM,S,out_of_stock,4200,4200,7000,7000,
+2026-11-30T06:17:17Z,lady-white-co,7566837612626,42357334704210,binded-dry-lite-t-shirt-white,BINDED DRY-LITE T-SHIRT - WHITE,L,out_of_stock,9000,9000,15000,15000,
+2026-11-30T06:17:17Z,lady-white-co,7566838005842,42357336014930,sheer-gauze-t-shirt-solar-grey,SHEER GAUZE T-SHIRT - SOLAR GREY,M,out_of_stock,9600,9600,16000,16000,
+2026-11-30T06:17:17Z,lady-white-co,7567438544978,42359055777874,washed-twill-cap-flint,WASHED TWILL CAP - FLINT,OS,out_of_stock,9600,9600,16000,16000,
+2026-11-30T06:17:17Z,lady-white-co,7640709333074,42630203965522,our-t-shirt-abyss-copy,OUR T-SHIRT - ANVIL GREY,S,out_of_stock,7000,7000,,,
+2026-11-30T06:17:17Z,lady-white-co,7109832376402,42766833254482,municipal-t-shirt-off-white,MUNICIPAL T-SHIRT - OFF WHITE,XXL,out_of_stock,8000,8000,,,
+2026-11-30T06:17:17Z,linksoul,7406558150731,41625649807435,ls8199-fir,Soul Canvas 5-Panel Snapback Hat,fir,removed,1900,,3800,,
+2026-11-30T06:17:17Z,linksoul,7407861071947,41632858767435,ls1434p-huckleberry-branches,Printed Palomar Performance Polo,huckleberry branches / s,removed,7350,,9800,,
+2026-11-30T06:17:17Z,linksoul,7407861071947,41632858800203,ls1434p-huckleberry-branches,Printed Palomar Performance Polo,huckleberry branches / m,removed,7350,,9800,,
+2026-11-30T06:17:17Z,linksoul,7407861071947,41632858832971,ls1434p-huckleberry-branches,Printed Palomar Performance Polo,huckleberry branches / l,removed,7350,,9800,,
+2026-11-30T06:17:17Z,linksoul,7407861071947,41632858865739,ls1434p-huckleberry-branches,Printed Palomar Performance Polo,huckleberry branches / xl,removed,7350,,9800,,
+2026-11-30T06:17:17Z,linksoul,7407861071947,41632858898507,ls1434p-huckleberry-branches,Printed Palomar Performance Polo,huckleberry branches / xxl,removed,7350,,9800,,
+2026-11-30T06:17:17Z,linksoul,7517841391691,42002485313611,ls6200-reef,Solid Boardwalker Short,reef / 34 / 8,out_of_stock,4300,4300,8600,8600,
+2026-11-30T06:17:17Z,linksoul,7626842505291,42228509179979,ls1479-dark-grey-heather,The Bloom Icon Tee,dark grey heather / s,out_of_stock,3800,3800,3800,3800,
+2026-11-30T06:17:17Z,linksoul,7725450723403,42444249202763,ls6249-true-black,Camino Utility Pant,true black / 33 / 34,out_of_stock,11800,11800,,,
+2026-11-30T06:17:17Z,linksoul,8053349154891,43032988057675,ls1435l-agave-heather,Logo AC Breeze Polo,agave heather / m,out_of_stock,9800,9800,9800,9800,
+2026-11-30T06:17:17Z,maple-landmark,10456927142027,51365383110795,customized-nametrain-2,Customized NameTrain,Default Title,removed,6300,,,,
+2026-11-30T06:17:17Z,maple-landmark,10456927305867,51365383995531,customized-nametrain-3,Customized NameTrain,Default Title,removed,5600,,,,
+2026-11-30T06:17:17Z,maple-landmark,10456927600779,51365384683659,customized-nametrain-4,Customized NameTrain,Default Title,removed,4200,,,,
+2026-11-30T06:17:17Z,maple-landmark,10456929435787,51365397463179,customized-nametrain-5,Customized NameTrain,Default Title,removed,8400,,,,
+2026-11-30T06:17:17Z,maple-landmark,10456967348363,51366525993099,customized-nametrain-6,Customized NameTrain,Default Title,removed,9370,,,,
+2026-11-30T06:17:17Z,maple-landmark,10457908019339,51369818652811,customized-nametrain-7,Customized NameTrain,Default Title,removed,7700,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458505052299,51371592286347,customized-nametrain-20,Customized NameTrain,Default Title,removed,7670,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458533068939,51371668242571,customized-nametrain-23,Customized NameTrain,Default Title,removed,4200,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458533134475,51371668373643,customized-nametrain-24,Customized NameTrain,Default Title,removed,4200,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458550501515,51371889918091,customized-nametrain-25,Customized NameTrain,Default Title,removed,7000,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458697269387,51372088197259,customized-nametrain-26,Customized NameTrain,Default Title,removed,5600,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458801635467,51372463620235,customized-nametrain-27,Customized NameTrain,Default Title,removed,6300,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458900529291,51373201883275,customized-nametrain-32,Customized NameTrain,Default Title,removed,4200,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458916782219,51373247201419,customized-nametrain-33,Customized NameTrain,Default Title,removed,6820,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458917372043,51373249233035,customized-nametrain-54,Customized NameTrain,Default Title,removed,4200,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458921238667,51373255917707,customized-nametrain-55,Customized NameTrain,Default Title,removed,5120,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458921926795,51373257359499,customized-nametrain-56,Customized NameTrain,Default Title,removed,5120,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458924384395,51373261324427,customized-nametrain-57,Customized NameTrain,Default Title,removed,4900,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458925203595,51373262897291,customized-nametrain-58,Customized NameTrain,Default Title,removed,4900,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458925400203,51373263192203,customized-nametrain-59,Customized NameTrain,Default Title,removed,6300,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458928251019,51373267615883,customized-nametrain-60,Customized NameTrain,Default Title,removed,13300,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458933067915,51373272825995,customized-nametrain-61,Customized NameTrain,Default Title,removed,5120,,,,
+2026-11-30T06:17:17Z,maple-landmark,10458962428043,51373333086347,customized-nametrain-62,Customized NameTrain,Default Title,removed,7670,,,,
+2026-11-30T06:17:17Z,maple-landmark,10459015643275,51373698580619,customized-nametrain-63,Customized NameTrain,Default Title,removed,4900,,,,
+2026-11-30T06:17:17Z,maple-landmark,10459940290699,51381240987787,customized-nametrain-35,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10459940356235,51381241184395,customized-nametrain-36,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10459940487307,51381241479307,customized-nametrain-37,Customized NameTrain,Default Title,new,,6300,,,
+2026-11-30T06:17:17Z,maple-landmark,10459941634187,51381252653195,customized-nametrain-38,Customized NameTrain,Default Title,new,,6300,,,
+2026-11-30T06:17:17Z,maple-landmark,10459944878219,51381298954379,customized-nametrain-39,Customized NameTrain,Default Title,new,,6300,,,
+2026-11-30T06:17:17Z,maple-landmark,10459946320011,51381306949771,customized-nametrain-40,Customized NameTrain,Default Title,new,,6300,,,
+2026-11-30T06:17:17Z,maple-landmark,10459947565195,51381326282891,customized-nametrain-41,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10459951333515,51381363343499,customized-nametrain-42,Customized NameTrain,Default Title,new,,6300,,,
+2026-11-30T06:17:17Z,maple-landmark,10459952251019,51381364261003,customized-nametrain-43,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10459952644235,51381366980747,customized-nametrain-44,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10459954806923,51381386641547,customized-nametrain-45,Customized NameTrain,Default Title,new,,7530,,,
+2026-11-30T06:17:17Z,maple-landmark,10459958050955,51381405778059,customized-nametrain-46,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10460128346251,51382623109259,customized-nametrain-47,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10460128805003,51382624125067,customized-nametrain-48,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10460148039819,51382759456907,customized-nametrain-49,Customized NameTrain,Default Title,new,,8400,,,
+2026-11-30T06:17:17Z,maple-landmark,10460149383307,51382773416075,customized-nametrain-50,Customized NameTrain,Default Title,new,,9100,,,
+2026-11-30T06:17:17Z,maple-landmark,10460179890315,51382944825483,customized-nametrain-51,Customized NameTrain,Default Title,new,,5120,,,
+2026-11-30T06:17:17Z,maple-landmark,10460180512907,51382945513611,customized-nametrain-52,Customized NameTrain,Default Title,new,,5120,,,
+2026-11-30T06:17:17Z,maple-landmark,10460180545675,51382945546379,customized-nametrain-53,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10460245655691,51383162994827,customized-nametrain-64,Customized NameTrain,Default Title,new,,4200,,,
+2026-11-30T06:17:17Z,maple-landmark,10460245721227,51383163093131,customized-nametrain-65,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10460341174411,51383267098763,customized-nametrain-66,Customized NameTrain,Default Title,new,,4200,,,
+2026-11-30T06:17:17Z,maple-landmark,10460341305483,51383268311179,customized-nametrain-67,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10460456452235,51384427905163,customized-nametrain-68,Customized NameTrain,Default Title,new,,5830,,,
+2026-11-30T06:17:17Z,maple-landmark,10460608856203,51384655904907,customized-nametrain-69,Customized NameTrain,Default Title,new,,6610,,,
+2026-11-30T06:17:17Z,maple-landmark,10460656828555,51384778981515,customized-nametrain-2,Customized NameTrain,Default Title,new,,5970,,,
+2026-11-30T06:17:17Z,maple-landmark,10460671115403,51384798281867,customized-nametrain-3,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10460758704267,51384952225931,customized-nametrain-4,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10460803498123,51385042632843,customized-nametrain-5,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10460809166987,51385051578507,customized-nametrain-6,Customized NameTrain,Default Title,new,,8450,,,
+2026-11-30T06:17:17Z,maple-landmark,10460830105739,51385150865547,customized-nametrain-7,Customized NameTrain,Default Title,new,,6820,,,
+2026-11-30T06:17:17Z,maple-landmark,10460949119115,51385346719883,customized-nametrain-20,Customized NameTrain,Default Title,new,,5600,,,
+2026-11-30T06:17:17Z,maple-landmark,10460966355083,51385453510795,customized-nametrain-23,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10461030908043,51385531924619,customized-nametrain-24,Customized NameTrain,Default Title,new,,3500,,,
+2026-11-30T06:17:17Z,maple-landmark,10461065576587,51385588023435,customized-nametrain-25,Customized NameTrain,Default Title,new,,6455,,,
+2026-11-30T06:17:17Z,maple-landmark,10461065609355,51385588088971,customized-nametrain-26,Customized NameTrain,Default Title,new,,6455,,,
+2026-11-30T06:17:17Z,maple-landmark,10461065740427,51385588613259,customized-nametrain-27,Customized NameTrain,Default Title,new,,4900,,,
+2026-11-30T06:17:17Z,maple-landmark,10461066100875,51385589235851,customized-nametrain-32,Customized NameTrain,Default Title,new,,6175,,,
+2026-11-30T06:17:17Z,mighty-paw,5989482594483,37257047933107,sport-collar-2-0,Sport Collar 2.0,Large / Green,out_of_stock,450,450,,,
+2026-11-30T06:17:17Z,milani-cosmetics,10460022607,47968487567,strobelight-instant-glow-powder,Strobelight Instant Glow Powder Highlighter,01  Afterglow,out_of_stock,649,649,1299,1299,
+2026-11-30T06:17:17Z,milani-cosmetics,11809813647,47991660623,duo-sharpener,Duo Sharpener,Default Title,out_of_stock,399,399,799,799,
+2026-11-30T06:17:17Z,milani-cosmetics,4294219956318,30933348286558,make-it-last-setting-spray-jumbo-size,Make It Last Original - Natural Finish Setting Spray Jumbo Size,Default Title,out_of_stock,2149,2149,,,
+2026-11-30T06:17:17Z,milani-cosmetics,4342362112094,31140879532126,conceal-perfect-cream-to-powder,Conceal + Perfect Smooth Finish Cream To Powder,CREAMY NATURAL,out_of_stock,1299,1299,,,
+2026-11-30T06:17:17Z,milani-cosmetics,6030884765872,37691803730096,supercharged-brightening-undereye-tint,Supercharged Brightening Undereye Tint,110 Pink,out_of_stock,1199,1199,,,
+2026-11-30T06:17:17Z,milani-cosmetics,6030884765872,37691803762864,supercharged-brightening-undereye-tint,Supercharged Brightening Undereye Tint,120 Peach,out_of_stock,1199,1199,,,
+2026-11-30T06:17:17Z,milani-cosmetics,6733374816432,41029726798000,color-fetish-nude-lipstick,Color Fetish Matte Lipstick,350 Fleur,out_of_stock,1199,1199,,,
+2026-11-30T06:17:17Z,milani-cosmetics,7614102405296,43586675671216,supercharged-bronzer-multistick,Supercharged Bronzer Multistick,160 Bronze Voltage,out_of_stock,499,499,999,999,
+2026-11-30T06:17:17Z,milani-cosmetics,7241258991792,44481023443120,highly-rated-lash-extensions-mascara,Highly Rated Lash Extensions Lengthening Tubing Mascara,110 Black,out_of_stock,1499,1499,,,
+2026-11-30T06:17:17Z,nest-new-york,8189675438280,44558306607304,indigo-eau-de-parfum-50ml-2,Indigo Eau de Parfum,Default Title,out_of_stock,9800,9800,,,
+2026-11-30T06:17:17Z,nest-new-york,8238928265416,44760567447752,holiday-3-wick-candle-2,Holiday 3-Wick Candle,Holiday,out_of_stock,9200,9200,,,
+2026-11-30T06:17:17Z,nest-new-york,8252883992776,44841989243080,holiday-candle-duo,Holiday Candle Duo,Default Title,out_of_stock,11700,11700,13800,13800,
+2026-11-30T06:17:17Z,nest-new-york,8344640061640,45222502596808,voyages-winter-soiree-candle-280g,VOYAGES Winter Soirée Candle (280g),Default Title,out_of_stock,13500,13500,,,
+2026-11-30T06:17:17Z,nest-new-york,8344659656904,45222561382600,holiday-birchwood-pine-3-wick-duo,Holiday & Birchwood Pine 3-Wick Duo,Default Title,out_of_stock,18400,18400,,,
+2026-11-30T06:17:17Z,nest-new-york,8344659820744,45222561546440,holiday-winter-chai-3-wick-candle-duo,Holiday & Winter Chai 3-Wick Candle Duo,Default Title,out_of_stock,18400,18400,,,
+2026-11-30T06:17:17Z,nest-new-york,8344660213960,45222561972424,birchwood-pine-blue-cypress-snow-3-wick-duo,Birchwood Pine & Blue Cypress & Snow 3-Wick Duo,Default Title,new,,18400,,,
+2026-11-30T06:17:17Z,nest-new-york,8357038751944,45264215834824,holiday-candle-reed-diffuser-trio,Holiday Candle & Reed Diffuser Trio,Default Title,out_of_stock,21200,21200,,,
+2026-11-30T06:17:17Z,nest-new-york,8357237620936,45264845144264,apricot-tea-classic-candle-copy,Apricot Tea Classic Candle,Apricot Tea,new,,5200,,,
+2026-11-30T06:17:17Z,nest-new-york,8358268993736,45266973229256,holiday-birchwood-pine-reed-diffuser-gift-set,Holiday & Birchwood Pine Gold Reed Diffuser Gift Set,Default Title,new,,14600,,,
+2026-11-30T06:17:17Z,newton-baby,7422936187077,46057790701765,hudson-3-in-1-convertible-crib-with-toddler-bed-conversion-kit,Hudson Convertible Crib,Lilac,removed,59900,,,,
+2026-11-30T06:17:17Z,newton-baby,7422936187077,51149262684357,hudson-3-in-1-convertible-crib-with-toddler-bed-conversion-kit,Hudson Convertible Crib,Lilac,new,,59900,,,
+2026-11-30T06:17:17Z,nugget,8161551745224,44446147805384,sarahs-silks-red-playsilk,Classic Playsilk in Red,Default Title,out_of_stock,2000,2000,,,
+2026-11-30T06:17:17Z,nugget,8168248836296,44467090981064,sarahs-silks-blossom-cape,Silk Cape in Blossom,Default Title,out_of_stock,3800,3800,,,
+2026-11-30T06:17:17Z,nugget,8236244664520,44747774165192,sarahs-silks-primary-playsilk-set,"Classic Playsilks, Set of Six",Default Title,out_of_stock,9600,9600,,,
+2026-11-30T06:17:17Z,onsen,12297445067,40494396768335,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Denim / Set of 4,out_of_stock,5900,5900,11800,11800,
+2026-11-30T06:17:17Z,onsen,6974016225359,40586814160975,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Denim,out_of_stock,27993,27993,53200,53200,
+2026-11-30T06:17:17Z,onsen,12297266251,40780562825295,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Set of 2,out_of_stock,11570,11570,17800,17800,
+2026-11-30T06:17:17Z,onsen,12297266251,40780562858063,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Set of 4,out_of_stock,19580,19580,35600,35600,
+2026-11-30T06:17:17Z,onsen,6974016225359,40780563546191,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Sage,out_of_stock,27993,27993,53200,53200,
+2026-11-30T06:17:17Z,onsen,7107291414607,40791812145231,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Denim,out_of_stock,14693,14693,26600,26600,
+2026-11-30T06:17:17Z,onsen,7107291414607,40791812341839,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Sage,out_of_stock,14693,14693,26600,26600,
+2026-11-30T06:17:17Z,onsen,7624967225423,42257479499855,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Denim,out_of_stock,14160,14160,23700,23700,
+2026-11-30T06:17:17Z,onsen,7624967225423,42257479598159,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Sage,out_of_stock,14160,14160,23700,23700,
+2026-11-30T06:17:17Z,onsen,7624967225423,44297516941391,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Denim / Cinder Grey,out_of_stock,14160,14160,23700,23700,
+2026-11-30T06:17:17Z,onsen,7107291414607,44297553313871,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Denim / Cinder Grey,out_of_stock,14693,14693,26600,26600,
+2026-11-30T06:17:17Z,onsen,7703258890319,46054806618191,sculpted-terry-6pc-towel-bundle,Sculpted Terry 6pc Towel Bundle,Chambray,out_of_stock,7144,7144,10990,10990,
+2026-11-30T06:17:17Z,oofos,6845910286451,40097107542131,mens-ooahh-sport-flex-sandal-navy,Men's OOahh Sport Flex Sandal - Navy,10 / Navy,back_in_stock,6396,6396,7995,7995,
+2026-11-30T06:17:17Z,oofos,6845910286451,40097107574899,mens-ooahh-sport-flex-sandal-navy,Men's OOahh Sport Flex Sandal - Navy,11 / Navy,out_of_stock,6396,6396,7995,7995,
+2026-11-30T06:17:17Z,oofos,7366300827763,41218237431923,mens-oocoozie-thermo-mule-black,Men's OOcoozie Thermo Mule - Black,10 / Black Thermo,out_of_stock,9596,9596,11995,11995,
+2026-11-30T06:17:17Z,oofos,7366300827763,42097264918643,mens-oocoozie-thermo-mule-black,Men's OOcoozie Thermo Mule - Black,13 / Black Thermo,out_of_stock,9596,9596,11995,11995,
+2026-11-30T06:17:17Z,oofos,7742076485747,42186014163059,womens-oocoozie-thermo-mule-stardust-1,Women's OOcoozie Thermo Mule - Stardust,7.5 / White & Stardust Thermo,back_in_stock,9596,9596,11995,11995,
+2026-11-30T06:17:17Z,oofos,7770895712371,42292879818867,mens-oocoozie-thermo-mule-alpine-moss,Men's OOcoozie Thermo Mule - Alpine Moss,12 / Black & Alpine Moss Thermo,out_of_stock,9596,9596,11995,11995,
+2026-11-30T06:17:17Z,oofos,7807670190195,42457934495859,womens-oomy-stride-black,Women's OOmy Stride - Black,9 / Black,out_of_stock,9596,9596,11995,11995,
+2026-11-30T06:17:17Z,oofos,8069322014835,43642036879475,womens-oomega-londoner-almond,Women's OOmega Londoner - Almond,8.5 / White & Almond,back_in_stock,12796,12796,15995,15995,
+2026-11-30T06:17:17Z,oofos,8271162540147,44993547960435,mens-oomy-zen-sunburst-final-sale,Men's OOmy Zen - Sunburst (FINAL SALE),10.5 / Chalk & Sunburst,out_of_stock,4799,4799,9995,9995,
+2026-11-30T06:17:17Z,oofos,8278652420211,45049062326387,womens-ooahh-sport-slide-sandal-green-camo,Women's OOahh Sport Slide Sandal - Green Camo (FINAL SALE),10 / Green Camo,out_of_stock,4499,4499,6995,6995,
+2026-11-30T06:17:17Z,oofos,8278657794163,45049102172275,mens-ooahh-sport-slide-sandal-green-camo,Men's OOahh Sport Slide Sandal - Green Camo (FINAL SALE),5 / Green Camo,out_of_stock,4499,4499,6995,6995,
+2026-11-30T06:17:17Z,oofos,8290097168499,45092060954739,womens-ooriginal-sport-sandal-lavender-bliss,Women's OOriginal Sport Sandal - Lavender Bliss (SALE),10 / Black & Lavender,back_in_stock,4299,4299,6995,6995,
+2026-11-30T06:17:17Z,oofos,8290104508531,45092083695731,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (SALE),6 / Black & Lavender,out_of_stock,4499,4499,7995,7995,
+2026-11-30T06:17:17Z,oofos,8290104508531,45092083794035,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (SALE),9 / Black & Lavender,back_in_stock,4499,4499,7995,7995,
+2026-11-30T06:17:17Z,oofos,8290201337971,45092413735027,womens-oolala-luxe-sandal-rosewood,Women's OOlala Luxe Sandal - Rosewood (SALE),6 / Black & Rosewood,out_of_stock,4999,4999,7495,7495,
+2026-11-30T06:17:17Z,oofos,8290201337971,45092413767795,womens-oolala-luxe-sandal-rosewood,Women's OOlala Luxe Sandal - Rosewood (SALE),7 / Black & Rosewood,back_in_stock,4999,4999,7495,7495,
+2026-11-30T06:17:17Z,oofos,8296505049203,45115687436403,womens-ooriginal-sport-sandal-oasis,Women's OOriginal Sport Sandal - Oasis (SALE),14 / Black & Oasis,out_of_stock,4299,4299,6995,6995,
+2026-11-30T06:17:17Z,oofos,8337470521459,45255499219059,mens-ooriginal-sport-sandal-night-camo,Men's OOriginal Sport Sandal - Night Camo (SALE),5 / Night Camo,out_of_stock,4299,4299,6995,6995,
+2026-11-30T06:17:17Z,oofos,8360255357043,45355175706739,womens-oocloog-limited-edition-clog-meadow,Women's OOcloog Limited Edition Clog - Meadow,8 / Meadow,out_of_stock,7196,7196,8995,8995,
+2026-11-30T06:17:17Z,oofos,8368520495219,45376497778803,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,11 / Nomad,out_of_stock,10396,10396,12995,12995,
+2026-11-30T06:17:17Z,oofos,8369286447219,45380353589363,womens-glide-gray,Women's Glide - Gray,5 / Gray,back_in_stock,7596,7596,9495,9495,
+2026-11-30T06:17:17Z,oofos,8369286447219,45380353654899,womens-glide-gray,Women's Glide - Gray,6.5 / Gray,back_in_stock,7596,7596,9495,9495,
+2026-11-30T06:17:17Z,oofos,8369286447219,45380353720435,womens-glide-gray,Women's Glide - Gray,7.5 / Gray,out_of_stock,7596,7596,9495,9495,
+2026-11-30T06:17:17Z,oofos,8369294966899,45380369055859,mens-glide-gray,Men's Glide - Gray,9 / Gray,out_of_stock,7596,7596,9495,9495,
+2026-11-30T06:17:17Z,oofos,8391935459443,45461964718195,womens-oomega-posh-mule-black,Women's OOmega Posh Mule - Black,6 / Black,out_of_stock,11196,11196,13995,13995,
+2026-11-30T06:17:17Z,oofos,8391935459443,45461964816499,womens-oomega-posh-mule-black,Women's OOmega Posh Mule - Black,7.5 / Black,out_of_stock,11196,11196,13995,13995,
+2026-11-30T06:17:17Z,oofos,8392663924851,45465574572147,womens-oocoozie-sherpa-mule-cafe-spice,Women's OOcoozie Sherpa Mule - Café Spice,6.5 / Café Spice,out_of_stock,12995,12995,,,
+2026-11-30T06:17:17Z,oofos,10318213480563,50522008846451,womens-oocloog-luxe-clog-basalt,Women's OOcloog Luxe Clog - Basalt,5 / Black & Basalt,back_in_stock,6796,6796,8495,8495,
+2026-11-30T06:17:17Z,paddletek,9027955327230,47560786968830,bantam-gto-c,Bantam GTO-C,Camo / 14.3 mm,out_of_stock,11999,11999,19999,19999,
+2026-11-30T06:17:17Z,pair-of-thieves,7635338461236,45058791997492,4-way-stetch-every-day-kit-cotton-stretch-boxer-briefs-dusk-underwear-4-pack,4-Way Stretch Every Day Kit Cotton Stretch Boxer Briefs (4-Pack),2XL / DUSK,out_of_stock,1999,1999,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635339149364,45058792947764,bowo-cushion-low-cut-taupe-socks-3-pack,BOWO Cushion Low-Cut (3-Pack),6-12 / TAUPE,removed,1299,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635344130100,45058804121652,quick-dry-action-blend-boxer-briefs-lavender-underwear-3-pack,Quick Dry Action Blend Boxer Briefs (3-Pack),L / LAVENDER,out_of_stock,2499,2499,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635346161716,45058811428916,ready-for-everything-supersoft-crew-neck-undershirt-white-shirt-2-pack,Ready For Everything SuperSoft Crew Neck Undershirt (2-Pack),L / WHITE,out_of_stock,2499,2499,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827681844,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),S / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827714612,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),M / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827747380,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),L / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827780148,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),XL / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827812916,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),2XL / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827845684,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),3XL / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349405748,45058827878452,ready-for-everything-supersoft-v-neck-undershirt-white-shirt-2-pack-105031-1000,Ready For Everything SuperSoft V-Neck Undershirt (2-Pack),4XL / WHITE,removed,2499,,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7635349930036,45058830368820,ready-for-everything-supersoft-crew-neck-undershirt-black-shirt-2-pack,Ready For Everything SuperSoft Crew Neck Undershirt (2-Pack),S / BLACK,out_of_stock,2499,2499,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7743770591284,45890074771508,supersoft-lounge-pants-emerald-bottoms-1-pack-106848-3204,Ready for Everything Lounge Pants (1-Pack),L / EMERALD,out_of_stock,2999,2999,,,
+2026-11-30T06:17:17Z,pair-of-thieves,7743771639860,45890079752244,superiair-boxer-briefs-assorted-underwear-3-pack-107219-9999,Superiair Boxer Briefs (3-Pack),M / ASSORTED,out_of_stock,1999,1999,,,
+2026-11-30T06:17:17Z,paravel,16079651012988,57274900251004,aviator-carry-on-plus-luggage-navy,Aviator Carry-On Plus Luggage | Bar Harbor Navy,Default Title,out_of_stock,34000,34000,42500,42500,
+2026-11-30T06:17:17Z,paravel,16083751108988,57310730715516,the-aviator-plus-luggage-set-navy,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,out_of_stock,125200,125200,156500,156500,
+2026-11-30T06:17:17Z,paravel,16083824247164,57311048728956,the-weekender-plus-bundle-navy,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,out_of_stock,53200,53200,66500,66500,
+2026-11-30T06:17:17Z,paravel,16085306212732,57320102592892,the-short-haul-plus-bundle-navy,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,out_of_stock,42800,42800,53500,53500,
+2026-11-30T06:17:17Z,pawstruck,4655977234498,32361648881730,daily-dental-chew-brush,Daily Dental Chew Brush,Large / 30 Pack,out_of_stock,4999,4999,4999,4999,
+2026-11-30T06:17:17Z,pawstruck,4655977234498,32377752879170,daily-dental-chew-brush,Daily Dental Chew Brush,Large / 120 Pack,out_of_stock,17999,17999,17999,17999,
+2026-11-30T06:17:17Z,peak-pilates,15425466597485,67946066378861,pilatesystem-deluxe-demo,PilateSystem® Deluxe (Demo),Default Title,out_of_stock,599500,599500,749500,749500,
+2026-11-30T06:17:17Z,pique,7494189154402,42456266080354,the-codex-sachet-holder-1,The Codex Sachet Holder,Default Title,removed,8800,,,,
+2026-11-30T06:17:17Z,pique,10412016500834,51098048528482,cyber-week-exclusive-gift,Cyber Week Exclusive Gifts: Codex Sachet Holder & Celestial Glass Cup,Default Title,price_down,13800,6000,,,-56.5
+2026-11-30T06:17:17Z,polarpro,6994292048057,41115973255353,bluemorphic-filter-quartzline,BlueMorphic Streak Filter,82mm / BlueMorphic Filter,out_of_stock,9999,9999,,,
+2026-11-30T06:17:17Z,polarpro,6994292048057,41115973320889,bluemorphic-filter-quartzline,BlueMorphic Streak Filter,82mm / FX 3-Pack (BlueMorphic/GoldMorphic/Mist),out_of_stock,27999,27999,,,
+2026-11-30T06:17:17Z,polarpro,6994380325049,41116048130233,goldmorphic-filter-quartzline,GoldMorphic Streak Filter,82mm / FX 3-Pack (BlueMorphic/GoldMorphic/Mist),out_of_stock,27999,27999,,,
+2026-11-30T06:17:17Z,polarpro,6994404704441,41116096757945,mist-filters-quartzline,Mist Diffusion Filters,82mm / FX 3-Pack (BlueMorphic/GoldMorphic/Mist),out_of_stock,27999,27999,,,
+2026-11-30T06:17:17Z,polarpro,4287256068180,42539154538681,quartzline-filters,QuartzLine | Camera Filters,BlueMorphic filter / 82mm,out_of_stock,9999,9999,,,
+2026-11-30T06:17:17Z,polarpro,7766039036089,44141028081849,chroma-vndpl-filter,Chroma VND/PL,2-5 Stop | Gold Mist / 95mm (c),out_of_stock,32999,32999,,,
+2026-11-30T06:17:17Z,polarpro,1320194867284,44298933436601,step-up-rings,Step-Up Rings,43mm - 49mm,out_of_stock,2999,2999,,,
+2026-11-30T06:17:17Z,polarpro,7951729164473,44382677336249,lightleak-lens,LightLeak Lens,28mm (The ONE) / Sony E mount,out_of_stock,7000,7000,12999,12999,
+2026-11-30T06:17:17Z,polarpro,7951729164473,44386443919545,lightleak-lens,LightLeak Lens,3-Pack / Sony E mount,out_of_stock,19000,19000,38999,38999,
+2026-11-30T06:17:17Z,polarpro,8282102497465,45563306311865,shift-diopter-shortstache-edition,SHIFT Diopter | Shortstache Edition,Helix,out_of_stock,39999,39999,,,
+2026-11-30T06:17:17Z,puro-sound-labs,8312263180443,45712017817755,scratch-dent-juniorjams-plus-volume-limited-on-ear-headphones-for-kids,Scratch & Dent - JuniorJams-Plus Volume Limited On-Ear Headphones For Kids,Purple,out_of_stock,3500,3500,6500,6500,
+2026-11-30T06:17:17Z,sabrent,7430229852417,41981126934785,bk-hdcc,3.5-Inch to x2 SSD / 2.5-Inch Internal Hard Drive Mounting Kit,Default Title,out_of_stock,999,999,1599,1599,
+2026-11-30T06:17:17Z,sabrent,7500830703873,42192369189121,ec-ocub,2.5-Inch SATA to USB 3.0 Enclosure,Default Title,out_of_stock,1199,1199,,,
+2026-11-30T06:17:17Z,saris,7660337791155,45893177737395,mhs-light-kit,Hitch Rack Light Kit,Superclamp G4 Rack,out_of_stock,18999,18999,,,
+2026-11-30T06:17:17Z,schoolhouse,9218792882328,49328914497688,cylinder-flush-mount,Cylinder Flush Mount,Laurel Gloss,out_of_stock,17900,17900,,,
+2026-11-30T06:17:17Z,schoolhouse,9412767809688,49922219016344,ashlar-rug-swatch-1,Ashlar Rug Swatch,"Fern / 12"" x 12""",out_of_stock,1000,1000,,,
+2026-11-30T06:17:17Z,schoolhouse,9412840194200,49922319253656,pieced-velvet-pillow-cover,Pieced Velvet Pillow Cover,"Brown / 12""x24"" / Cover Only",out_of_stock,3500,3500,8900,8900,
+2026-11-30T06:17:17Z,schoolhouse,9412840194200,49922319351960,pieced-velvet-pillow-cover,Pieced Velvet Pillow Cover,"Brown / 12""x24"" / Cover + Down Insert",out_of_stock,12900,12900,,,
+2026-11-30T06:17:17Z,schoolhouse,9412848844952,49922330689688,stillwater-sham,Stillwater Sham,Alder Green / Standard,out_of_stock,9900,9900,,,
+2026-11-30T06:17:17Z,schoolhouse,9412860149912,49922347925656,stillwater-quilt,Stillwater Quilt,Black / Full/Queen,out_of_stock,35900,35900,,,
+2026-11-30T06:17:17Z,schoolhouse,9412861362328,49922350579864,thistle-sheet-set,Thistle Sheet Set,Honey / Twin,out_of_stock,7900,7900,19900,19900,
+2026-11-30T06:17:17Z,schoolhouse,9601992982680,49972251918488,brake-angle-picture-ledge,Brake Angle Picture Ledge,Black Satin w/ Natural Brass,out_of_stock,5900,5900,14900,14900,
+2026-11-30T06:17:17Z,schoolhouse,9601994227864,49972253851800,oak-towel-ring,Oak Towel Ring,Oak,out_of_stock,3900,3900,9900,9900,
+2026-11-30T06:17:17Z,schoolhouse,9601995341976,49972256145560,brake-angle-picture-ledge-1,Brake Angle Picture Ledge,Black Satin,out_of_stock,5900,5900,14900,14900,
+2026-11-30T06:17:17Z,schoolhouse,10317792641176,67696730243224,andy-side-table,Andy Side Table,Lichen Satin w/ Oak,out_of_stock,29900,29900,49900,49900,
+2026-11-30T06:17:17Z,scotch-porter,2577605507,7525541571,moisturizing-beard-wash,Beard Wash,Warm Spice & Powdery Musk / 8 oz,out_of_stock,2200,2200,,,
+2026-11-30T06:17:17Z,scotch-porter,2597317699,7585840515,scotch-porter-ultimate-beard-collection,Ultimate Beard Collection,Default Title,out_of_stock,7999,7999,10900,10900,
+2026-11-30T06:17:17Z,scotch-porter,1557762736227,13288166064227,superior-beard-collection,Superior Beard Collection,Default Title,out_of_stock,6550,6550,9300,9300,
+2026-11-30T06:17:17Z,scotch-porter,3872730480739,29258222501987,beard-wash-beard-conditioner-bundle,Beard Wash & Conditioner Set,Default Title,out_of_stock,4400,4400,4400,4400,
+2026-11-30T06:17:17Z,scotch-porter,7998224269498,44255066980538,scotch-porter-beard-gro-bundle,Beard Gro Starter Set,Default Title,out_of_stock,2900,2900,3500,3500,
+2026-11-30T06:17:17Z,scotch-porter,2597798403,44287543673018,scotch-porter-beard-collection,Beard Collection Bundle,Default Title,out_of_stock,5950,5950,7900,7900,
+2026-11-30T06:17:17Z,sigma-beauty,7642430046361,43062641033369,f10-powder-blush-brush,F10 Powder/Blush Brush,Default Title,out_of_stock,1800,1800,3600,3600,
+2026-11-30T06:17:17Z,sigma-beauty,7642438893721,43062655320217,essential-travel-brush-set,Essential Travel Brush Set,Default Title,out_of_stock,6800,6800,13500,13500,
+2026-11-30T06:17:17Z,sigma-beauty,7697819599001,43288735350937,bonbon-eyeshadow-quad,Bonbon Eyeshadow Quad,Default Title,out_of_stock,1200,1200,2300,2300,
+2026-11-30T06:17:17Z,sigma-beauty,15396435558553,67588226187417,holiday-confections-collection,Holiday Confections Collection,Default Title,out_of_stock,4600,4600,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039381451030,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,800mm Wire (4-Pack),new,,1200,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039498858774,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,1200mm Wire (4-Pack),new,,2000,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039498891542,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,1400mm Wire (4-Pack),new,,2500,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039498924310,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,1600mm Wire (4-Pack),new,,2500,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039498957078,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,1800mm Wire (4-Pack),new,,2500,,,
+2026-11-30T06:17:17Z,sphero,15251543523373,68039498989846,blueprint-robotics-wire-packs,Blueprint Robotics Wire Packs,2000mm Wire (4-Pack),new,,2500,,,
+2026-11-30T06:17:17Z,sweet-bloom-coffee,10322475876417,50584285642817,los-chelazos-1,Los Chelazos,10oz Whole Bean,out_of_stock,2200,2200,,,
+2026-11-30T06:17:17Z,sweet-bloom-coffee,10322475876417,50584285675585,los-chelazos-1,Los Chelazos,2lb Whole Bean,out_of_stock,6300,6300,,,
+2026-11-30T06:17:17Z,sweet-bloom-coffee,10322475876417,50584285708353,los-chelazos-1,Los Chelazos,5lb Whole Bean,out_of_stock,15000,15000,,,
+2026-11-30T06:17:17Z,sweet-bloom-coffee,10400479707201,50892650250305,jorge-rojas-sidra-26,Jorge Rojas,10oz Whole Bean,out_of_stock,3500,3500,,,
+2026-11-30T06:17:17Z,sweet-bloom-coffee,10400479707201,50892650283073,jorge-rojas-sidra-26,Jorge Rojas,2lb Whole Bean,out_of_stock,10000,10000,,,
+2026-11-30T06:17:17Z,takeya,8238382809197,45739705172077,takeya-sport-water-bottle-customized-115,Takeya Sport Water Bottle - customized,22oz / Indigo / Spout,removed,4098,,,,
+2026-11-30T06:17:17Z,takeya,8238496448621,45740672745581,takeya-sport-water-bottle-customized-116,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,removed,4697,,,,
+2026-11-30T06:17:17Z,takeya,8238558478445,45741026607213,straw-tumbler-with-handle-customized-19,Straw Tumbler With Handle - customized,40oz / Vivacity Purple,removed,4598,,,,
+2026-11-30T06:17:17Z,takeya,8238612316269,45741403177069,takeya-sport-water-bottle-customized-117,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,removed,4697,,,,
+2026-11-30T06:17:17Z,takeya,8238670053485,45741791281261,takeya-sport-water-bottle-customized-118,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238747189357,45742496743533,actives-water-bottle-with-spout-lid-customized,Actives Water Bottle With Spout Lid - customized,64oz / Midnight,removed,6697,,,,
+2026-11-30T06:17:17Z,takeya,8238762000493,45742598684781,actives-water-bottle-with-spout-lid-customized-22,Actives Water Bottle With Spout Lid - customized,64oz / Midnight,removed,6697,,,,
+2026-11-30T06:17:17Z,takeya,8238769700973,45742641545325,takeya-sport-water-bottle-customized-339,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238777598061,45742700757101,takeya-sport-water-bottle-customized-340,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238786871405,45742788804717,takeya-sport-water-bottle-customized-341,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238797357165,45742863712365,takeya-sport-water-bottle-customized-342,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238802272365,45742894612589,takeya-sport-water-bottle-customized-343,Takeya Sport Water Bottle - customized,64oz / Indigo / Straw,removed,7197,,,,
+2026-11-30T06:17:17Z,takeya,8238833107053,45743122153581,takeya-sport-water-bottle-customized-344,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,removed,4697,,,,
+2026-11-30T06:17:17Z,takeya,8239198601325,45745200857197,actives-water-bottle-with-straw-lid-customized-167,Actives Water Bottle With Straw Lid - customized,18oz / Ombre Dream,removed,4097,,,,
+2026-11-30T06:17:17Z,takeya,8239201255533,45745211080813,actives-water-bottle-with-straw-lid-customized-168,Actives Water Bottle With Straw Lid - customized,18oz / Ombre Dream,removed,4097,,,,
+2026-11-30T06:17:17Z,takeya,8239635562605,45748243365997,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid-customized-10,Actives Kids Glow In The Dark Water Bottle With Straw Lid - customized,18oz / Lightning Green,removed,4097,,,,
+2026-11-30T06:17:17Z,the-honest-kitchen,8862611570938,47519416353018,whole-grain-chicken-essential-clusters-dry-dog-food,Whole Grain Chicken Essential Clusters,20 lb,out_of_stock,7999,7999,7999,7999,
+2026-11-30T06:17:17Z,tom-bihn,764997500991,8999173488703,the-truck,Truck,Nebulous Grey Ballistic,out_of_stock,7500,7500,,,
+2026-11-30T06:17:17Z,tom-bihn,5341165959,46385863557309,yarn-stuff-sack,Medium Yarn Stuff Sack,Ultraviolet 200 Halcyon,out_of_stock,2500,2500,,,
+2026-11-30T06:17:17Z,tom-bihn,1899378769983,46677508456637,synik-30,Synik 30,Black 420 Spectron/Cerise 200 Halcyon,out_of_stock,35500,35500,,,
+2026-11-30T06:17:17Z,tom-bihn,1899378769983,46927133671613,synik-30,Synik 30,Black 420 Spectron/Northwest Sky 200 Halcyon,out_of_stock,35500,35500,,,
+2026-11-30T06:17:17Z,tom-bihn,6880900808893,48352576635069,zeitgeist,Zeitgeist,Deep Blue Ballistic/Ultraviolet 200 Halcyon,out_of_stock,15000,15000,,,
+2026-11-30T06:17:17Z,tula-skincare,8935027704052,46120083521780,filter-primer-luna,Filter Primer,Regular,price_up,2280,3800,3800,3800,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935027704052,46120083521780,filter-primer-luna,Filter Primer,Regular,discount_end,2280,3800,3800,3800,
+2026-11-30T06:17:17Z,tula-skincare,8935027704052,46120083554548,filter-primer-luna,Filter Primer,Supersize,price_up,3900,6000,6000,6000,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935027704052,46120083554548,filter-primer-luna,Filter Primer,Supersize,discount_end,3900,6000,6000,6000,
+2026-11-30T06:17:17Z,tula-skincare,8935029178612,46120086536436,filter-primer-sunrise,Filter Primer,Regular,price_up,2280,3800,3800,,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935029178612,46120086536436,filter-primer-sunrise,Filter Primer,Regular,discount_end,2280,3800,3800,,
+2026-11-30T06:17:17Z,tula-skincare,8935029178612,46120086569204,filter-primer-sunrise,Filter Primer,Supersize,price_up,3900,6000,6000,,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935029178612,46120086569204,filter-primer-sunrise,Filter Primer,Supersize,discount_end,3900,6000,6000,,
+2026-11-30T06:17:17Z,tula-skincare,8935032586484,46120120156404,filter-primer-magic-hour,Filter Primer,Regular,price_up,2280,3800,3800,,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935032586484,46120120156404,filter-primer-magic-hour,Filter Primer,Regular,discount_end,2280,3800,3800,,
+2026-11-30T06:17:17Z,tula-skincare,8935032586484,46120120189172,filter-primer-magic-hour,Filter Primer,Supersize,price_up,3900,6000,6000,,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935032586484,46120120189172,filter-primer-magic-hour,Filter Primer,Supersize,discount_end,3900,6000,6000,,
+2026-11-30T06:17:17Z,tula-skincare,8935033274612,46120124055796,filter-primer-cosmos,Filter Primer,Regular,price_up,2280,3800,3800,,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935033274612,46120124055796,filter-primer-cosmos,Filter Primer,Regular,discount_end,2280,3800,3800,,
+2026-11-30T06:17:17Z,tula-skincare,8935033274612,46120124088564,filter-primer-cosmos,Filter Primer,Supersize,price_up,3900,6000,6000,,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935033274612,46120124088564,filter-primer-cosmos,Filter Primer,Supersize,discount_end,3900,6000,6000,,
+2026-11-30T06:17:17Z,tula-skincare,8935036092660,46120136802548,filter-primer-first-light,Filter Primer,Regular,price_up,2280,3800,3800,,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935036092660,46120136802548,filter-primer-first-light,Filter Primer,Regular,discount_end,2280,3800,3800,,
+2026-11-30T06:17:17Z,tula-skincare,8935036092660,46120136835316,filter-primer-first-light,Filter Primer,Supersize,price_up,3900,6000,6000,,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935036092660,46120136835316,filter-primer-first-light,Filter Primer,Supersize,discount_end,3900,6000,6000,,
+2026-11-30T06:17:17Z,tula-skincare,8935046840564,46120243855604,protect-and-glow,Protect + Glow SPF 30,Regular,price_up,2280,3800,3800,3800,66.7
+2026-11-30T06:17:17Z,tula-skincare,8935046840564,46120243855604,protect-and-glow,Protect + Glow SPF 30,Regular,discount_end,2280,3800,3800,3800,
+2026-11-30T06:17:17Z,tula-skincare,8935046840564,46120243888372,protect-and-glow,Protect + Glow SPF 30,Supersize,price_up,4060,5800,5800,5800,42.9
+2026-11-30T06:17:17Z,tula-skincare,8935046840564,46120243888372,protect-and-glow,Protect + Glow SPF 30,Supersize,discount_end,4060,5800,5800,5800,
+2026-11-30T06:17:17Z,tula-skincare,8935066271988,46120341045492,so-poreless,So Poreless,Default Title,price_up,2380,3400,3400,,42.9
+2026-11-30T06:17:17Z,tula-skincare,8935066271988,46120341045492,so-poreless,So Poreless,Default Title,discount_end,2380,3400,3400,,
+2026-11-30T06:17:17Z,tula-skincare,8935168409844,46120951677172,h2oasis,H₂Oasis™,Default Title,price_up,2380,3400,3400,,42.9
+2026-11-30T06:17:17Z,tula-skincare,8935168409844,46120951677172,h2oasis,H₂Oasis™,Default Title,discount_end,2380,3400,3400,,
+2026-11-30T06:17:17Z,tula-skincare,8935169425652,46120958853364,24-7-power-swipe,24-7 Power Swipe™,Default Title,out_of_stock,4400,4400,,,
+2026-11-30T06:17:17Z,tula-skincare,8935169949940,46120963571956,instant-de-puff,Instant De-Puff,Default Title,price_up,3770,5800,5800,,53.8
+2026-11-30T06:17:17Z,tula-skincare,8935169949940,46120963571956,instant-de-puff,Instant De-Puff,Default Title,discount_end,3770,5800,5800,,
+2026-11-30T06:17:17Z,tula-skincare,9217311113460,47200832356596,mystery-bundle-spend-200-get-200,FREE GIFT: 3-piece Full Size Mystery Gift Set ($104 value),Default Title,price_up,10000,10400,,,4.0
+2026-11-30T06:17:17Z,tula-skincare,8956525412596,47291182121204,beauty-sleep,Beauty Sleep,Default Title,price_up,4760,6800,6800,,42.9
+2026-11-30T06:17:17Z,tula-skincare,8956525412596,47291182121204,beauty-sleep,Beauty Sleep,Default Title,discount_end,4760,6800,6800,,
+2026-11-30T06:17:17Z,tula-skincare,9303435706612,47553705345268,the-cult-classic-travel-size,The Cult Classic - Travel Size,Default Title,price_up,980,1400,1400,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9303435706612,47553705345268,the-cult-classic-travel-size,The Cult Classic - Travel Size,Default Title,discount_end,980,1400,1400,,
+2026-11-30T06:17:17Z,tula-skincare,9303443374324,47553743716596,24-7-moisture-travel-size,24-7 Moisture - Travel Size,Default Title,price_up,1400,2000,2000,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9303443374324,47553743716596,24-7-moisture-travel-size,24-7 Moisture - Travel Size,Default Title,discount_end,1400,2000,2000,,
+2026-11-30T06:17:17Z,tula-skincare,9303466737908,47553843986676,24-7-moisture-intense-travel-size,24-7 Moisture Intense Travel-Size,Default Title,price_up,1400,2000,2000,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9303466737908,47553843986676,24-7-moisture-intense-travel-size,24-7 Moisture Intense Travel-Size,Default Title,discount_end,1400,2000,2000,,
+2026-11-30T06:17:17Z,tula-skincare,9303484203252,47553922072820,24-7-weightless-moisture-travel-size,24-7 Weightless Moisture Travel-Size,Default Title,price_up,1400,2000,2000,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9303484203252,47553922072820,24-7-weightless-moisture-travel-size,24-7 Weightless Moisture Travel-Size,Default Title,discount_end,1400,2000,2000,,
+2026-11-30T06:17:17Z,tula-skincare,9478849593588,48352724517108,the-cult-classic-luminous-brightening-cleanser-travel,The Cult Classic Luminous - Travel Size,Default Title,price_up,980,1400,1400,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9478849593588,48352724517108,the-cult-classic-luminous-brightening-cleanser-travel,The Cult Classic Luminous - Travel Size,Default Title,discount_end,980,1400,1400,,
+2026-11-30T06:17:17Z,tula-skincare,9478998655220,48353070874868,24-7-moisture-luminous-travel-size,24-7 Moisture Luminous - Travel Size,Default Title,price_up,1400,2000,2000,,42.9
+2026-11-30T06:17:17Z,tula-skincare,9478998655220,48353070874868,24-7-moisture-luminous-travel-size,24-7 Moisture Luminous - Travel Size,Default Title,discount_end,1400,2000,2000,,
+2026-11-30T06:17:17Z,vatic-pro,10478123974815,62078468653215,saga,Saga (14mm & 16mm) (Includes Paddle Cover),Flash / 14mm (Blackout Samurai) / Long Handle (5.75in),out_of_stock,4999,4999,9999,9999,
+2026-11-30T06:17:17Z,vivo,9715557531924,49958264963348,60-x-30-electric-desk,"0B Series - 60"" x 30"" Height Adjustable Electric Desk",Light Wood / White,out_of_stock,25999,25999,25999,25999,
+2026-11-30T06:17:17Z,vivo,9715557531924,49958265028884,60-x-30-electric-desk,"0B Series - 60"" x 30"" Height Adjustable Electric Desk",Dark Walnut / White,out_of_stock,25999,25999,25999,25999,
+2026-11-30T06:17:17Z,vivo,9715557531924,49958265159956,60-x-30-electric-desk,"0B Series - 60"" x 30"" Height Adjustable Electric Desk",Vintage Brown / White,out_of_stock,25999,25999,25999,25999,
+2026-11-30T06:17:17Z,vivo,9715557531924,49958265291028,60-x-30-electric-desk,"0B Series - 60"" x 30"" Height Adjustable Electric Desk",White / White,out_of_stock,25999,25999,25999,25999,
+2026-11-30T06:17:17Z,wildbird,6791521697858,42056369995842,desert-lark-solid,Desert Lark - Linen Sling,"Standard 74"" / Black",out_of_stock,6800,6800,,,
+2026-11-30T06:17:17Z,wildbird,7565812269122,42521808470082,acai-cloudblend-sleep-sack-tog-1,Açaí - CloudBlend™ Sleep Sack TOG 1,Large,out_of_stock,2640,2640,4400,4400,
+2026-11-30T06:17:17Z,wildbird,7573569437762,42544094511170,clementine-sunhat,Clementine - Sunhat,Large,out_of_stock,2640,2640,4400,4400,
