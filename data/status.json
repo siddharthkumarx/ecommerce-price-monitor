@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-01T06:51:06Z",
+  "generated_at": "2026-12-02T06:52:39Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 28,
-  "runs_total": 40,
-  "runs_good": 38,
+  "days_running": 29,
+  "runs_total": 41,
+  "runs_good": 39,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 33,
+    "delivered": 34,
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 16,
-      "on_time": 15,
+      "slots": 17,
+      "on_time": 16,
       "late": 0,
       "held": 1,
       "missed": 0
     },
-    "on_time_pct": 93.8,
+    "on_time_pct": 94.1,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).",
-    "slots": 34,
-    "on_time": 15,
+    "slots": 35,
+    "on_time": 16,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -41,16 +41,16 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261201T061714Z",
-    "started_at": "2026-12-01T06:17:14Z",
-    "status": "held",
-    "duration_s": 2032.7,
-    "stores_ok": 116,
+    "run_id": "20261202T061715Z",
+    "started_at": "2026-12-02T06:17:15Z",
+    "status": "partial",
+    "duration_s": 2124.6,
+    "stores_ok": 115,
     "stores_total": 117,
-    "rows_live": 60025,
+    "rows_live": 59398,
     "hold_reasons": [
-      "pebblebee: rows fell from 61 to 12"
+      "pebblebee: rows fell from 61 to 11"
     ]
   },
-  "rows_today": 0
+  "rows_today": 56894
 }
