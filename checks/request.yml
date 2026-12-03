@@ -1,15 +1,16 @@
 # Live check request. Started by hand only (D-051): Run workflow on
 # .github/workflows/checks.yml for the branch; results are committed to
 # checks/results/<id>/.
-# recon-011 (D-060, growth from 117 toward 150-160 stores): 192 US candidates never
-# contacted before, in the thinnest categories (apparel 93, outdoor 66, audio 33).
+# recon-012 (D-060, growth from 117 toward 150-160 stores): the second half of the
+# list, 196 US candidates never contacted before (pet 58, coffee & tea 47, home &
+# kitchen 46, beauty 33, tech accessories 12), after recon-011 (apparel, outdoor, audio).
 # Same politeness as recon-005 to recon-010: per shop 5 s + 0-3 s, run-wide 4 s + 0-2 s,
 # and the run-wide 429 cooldown of INC-004; the Terms field with the fail-closed
 # classifier and the full search (D-040, D-043). Only no_ban and none_found stores
-# that pass join the list. recon-012 reads the other half of the list afterwards.
-id: recon-011
+# that pass join the list.
+id: recon-012
 check: recon
-since: recon-011
+since: recon-012
 terms: true
 concurrency: 4
 delay_s: 5.0
