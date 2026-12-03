@@ -1,0 +1,139 @@
+# Monthly dataset release to Hugging Face and Kaggle (python -m pricemon.dataset,
+# docs/dataset-publishing.md). Off until the repository secrets HF_TOKEN and
+# KAGGLE_KEY exist: each upload is skipped, with a log line saying why, while its
+# secret is missing, and a scheduled run with neither secret builds nothing. Tokens
+# live only in GitHub secrets and reach only the upload step that needs them.
+name: dataset
+
+on:
+  schedule:
+    # The 1st of each month, after the daily run of 06:17 UTC: the release covers
+    # everything up to the end of the month before.
+    - cron: "41 10 1 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Release month, YYYY-MM; empty = the last finished month"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataset
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Which uploads are on
+        id: gate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          hf=false
+          kaggle=false
+          if [ -n "$HF_TOKEN" ]; then
+            hf=true
+          else
+            echo "::notice::Hugging Face upload skipped: the repository secret HF_TOKEN is not set (docs/dataset-publishing.md)."
+          fi
+          if [ -n "$KAGGLE_KEY" ]; then
+            kaggle=true
+          else
+            echo "::notice::Kaggle upload skipped: the repository secret KAGGLE_KEY is not set (docs/dataset-publishing.md)."
+          fi
+          if [ "$REF" != "refs/heads/main" ] && { [ "$hf" = true ] || [ "$kaggle" = true ]; }; then
+            echo "::notice::Uploads skipped: this run is on $REF; releases are uploaded from main only."
+            hf=false
+            kaggle=false
+          fi
+          build=false
+          if [ "$hf" = true ] || [ "$kaggle" = true ] || [ "$EVENT" = workflow_dispatch ]; then
+            build=true
+          else
+            echo "::notice::Dataset release is off: no upload is on, so nothing is built."
+          fi
+          echo "Hugging Face upload: $hf, Kaggle upload: $kaggle, build: $build"
+          {
+            echo "hf=$hf"
+            echo "kaggle=$kaggle"
+            echo "build=$build"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.gate.outputs.build == 'true'
+        with:
+          # The month-end snapshot comes from git history.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        if: steps.gate.outputs.build == 'true'
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install (locked, with the upload tools)
+        if: steps.gate.outputs.build == 'true'
+        run: uv sync --locked --no-dev --group publish
+
+      - name: Build the release
+        id: build
+        if: steps.gate.outputs.build == 'true'
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          uv run --no-sync python -m pricemon.dataset --month "$MONTH" --out work/dataset \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Keep the built release for review
+        if: steps.gate.outputs.build == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dataset-${{ steps.build.outputs.month }}
+          path: work/dataset/${{ steps.build.outputs.month }}/huggingface
+          retention-days: 7
+
+      - name: Upload to Hugging Face
+        if: steps.gate.outputs.hf == 'true' && github.ref == 'refs/heads/main'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          REPO: ${{ steps.build.outputs.huggingface_repo }}
+          DIR: ${{ steps.build.outputs.huggingface_dir }}
+          MONTH: ${{ steps.build.outputs.month }}
+        run: |
+          # --private only applies if the dataset repo does not exist yet.
+          uv run --no-sync hf upload "$REPO" "$DIR" . --repo-type dataset --private \
+            --commit-message "Release $MONTH" --delete "*.csv" --delete "*.parquet"
+          echo "Uploaded release $MONTH to https://huggingface.co/datasets/$REPO"
+
+      - name: Upload to Kaggle
+        if: steps.gate.outputs.kaggle == 'true' && github.ref == 'refs/heads/main'
+        env:
+          SECRET_KAGGLE: ${{ secrets.KAGGLE_KEY }}
+          DATASET: ${{ steps.build.outputs.kaggle_dataset }}
+          DIR: ${{ steps.build.outputs.kaggle_dir }}
+          MONTH: ${{ steps.build.outputs.month }}
+        run: |
+          # A new Kaggle API token (KGAT_...) or a legacy key (with the owner of the
+          # dataset id as the username).
+          case "$SECRET_KAGGLE" in
+            KGAT_*) export KAGGLE_API_TOKEN="$SECRET_KAGGLE" ;;
+            *) export KAGGLE_USERNAME="${DATASET%%/*}" KAGGLE_KEY="$SECRET_KAGGLE" ;;
+          esac
+          unset SECRET_KAGGLE
+          if uv run --no-sync kaggle datasets status "$DATASET"; then
+            uv run --no-sync kaggle datasets version -p "$DIR" -m "Release $MONTH" -t -r skip
+          else
+            # First release: created private; the owner makes it public after a look.
+            uv run --no-sync kaggle datasets create -p "$DIR" -t -r skip
+          fi
+          echo "Uploaded release $MONTH to https://www.kaggle.com/datasets/$DATASET"

@@ -12,3 +12,10 @@ company: SteadyData
 company_site: https://steadydata.co
 contact: https://steadydata.co/contact/
 email: hello@steadydata.co
+# SteadyData's insights page, linked from the dataset cards.
+insights: https://steadydata.co/insights/
+# Dataset mirrors of the monthly release (python -m pricemon.dataset,
+# .github/workflows/dataset.yml, docs/dataset-publishing.md). Change the owner part
+# if the Hugging Face or Kaggle username differs from the GitHub one.
+huggingface_dataset: siddharthkumarx/us-online-store-prices
+kaggle_dataset: siddharthkumarx/us-online-store-prices

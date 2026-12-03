@@ -25,6 +25,11 @@ dev = [
     "ruff>=0.17.3,<0.18",
     "types-pyyaml>=6.0.12",
 ]
+publish = [
+    "huggingface-hub==2.5.0",
+    "kaggle==2.2.5",
+    "six>=1.17",
+]
 
 [build-system]
 requires = ["uv_build>=0.11,<0.12"]
@@ -51,7 +56,7 @@ ignore = ["S101"]
 [tool.mypy]
 python_version = "3.12"
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "dataset"]
 
 [[tool.mypy.overrides]]
 module = ["protego", "pyarrow", "pyarrow.*"]

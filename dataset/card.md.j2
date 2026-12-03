@@ -1,0 +1,131 @@
+{# The description of the monthly dataset release, shared by the Hugging Face card
+   (site == "huggingface", after its YAML metadata) and the Kaggle description
+   (site == "kaggle"). Rendered by python -m pricemon.dataset; numbers come from the
+   release itself. #}
+# US online store prices, daily (SteadyData)
+
+Every price, sale and stock change of {{ stores_active }} US online stores on Shopify, checked once a day, with the list of every product option live at the end of each month. Published by **{{ company }}** ([steadydata.co]({{ company_site }})).
+
+- **Maintainer:** {{ author }}
+- **Insights and analysis built on this data:** [{{ insights }}]({{ insights }})
+- **Source code and the daily data:** [github.com/{{ repo_name }}]({{ repo }})
+- **Live dashboard:** [{{ dashboard }}]({{ dashboard }})
+
+## This release
+
+| | |
+|---|---|
+| Release | {{ m.release }} ({{ month_title }}) |
+| Change events | {{ "{:,}".format(m.rows.changes) }}, from {{ first_day }} to {{ last_day }} |
+| Snapshot | {{ "{:,}".format(m.rows.snapshot) }} product options live after the last run of {{ month_title }} ({{ snapshot_day }}) |
+| Stores | {{ stores_active }} read every day, {{ stores_retired }} retired (their history stays) |
+| Licence | CC BY-NC 4.0 (attribution, non-commercial) |
+
+Stores by category:
+
+| Category | Stores |
+|---|---:|
+{% for title, n in categories %}
+| {{ title }} | {{ n }} |
+{% endfor %}
+
+## Files
+
+| File | Content |
+|---|---|
+| `changes-YYYY-MM.csv`, `changes-YYYY-MM.parquet` | {{ table_text.changes }} |
+| `snapshot.csv`, `snapshot.parquet` | {{ table_text.snapshot }} |
+| `stores.csv`, `stores.parquet` | {{ table_text.stores }} |
+| `data_dictionary.csv` | Every field of every table, with its type and meaning |
+| `release.json` | Release month, coverage, row counts and the SHA-256 of every file |
+| `LICENSE` | CC BY-NC 4.0 |
+
+CSV and Parquet hold the same rows. Prices are integers in US cents (`2499` is $24.99). Times are UTC.
+
+{% if site == "huggingface" %}
+```python
+from datasets import load_dataset
+
+changes = load_dataset("{{ hf_repo }}", "changes", split="train")
+snapshot = load_dataset("{{ hf_repo }}", "snapshot", split="train")
+stores = load_dataset("{{ hf_repo }}", "stores", split="train")
+```
+{% else %}
+```python
+import glob
+import pandas as pd
+
+changes = pd.concat(pd.read_parquet(p) for p in sorted(glob.glob("changes-*.parquet")))
+snapshot = pd.read_parquet("snapshot.parquet")
+stores = pd.read_parquet("stores.parquet")
+```
+{% endif %}
+
+## Data dictionary
+
+{% for table, fields in dictionary.items() %}
+### {{ table }}
+
+{{ table_text[table] }}.
+
+| Field | Type | Meaning |
+|---|---|---|
+{% for name, kind, _, meaning in fields %}
+| `{{ name }}` | {{ kind }} | {{ meaning }} |
+{% endfor %}
+
+{% endfor %}
+Events: `price_down` and `price_up` (the price changed), `discount_start` and `discount_end` (a "was" price above the price appeared or went away), `out_of_stock` and `back_in_stock`, `new` (a product option seen for the first time) and `removed` (a product option no longer listed). The first run of a store records every option as `new`.
+
+## Method
+
+1. **Collect.** Once a day at 06:17 UTC, a scheduled job reads the public product catalog of each store (`/products.json`, asking for US prices), one request every few seconds, with each store's robots.txt respected. A store that asks the collector to slow down is read more slowly; one that keeps asking rests for 7 days. No proxies, no login, no anti-bot bypass.
+2. **Check.** Every row is validated (price above zero, a "was" price never below the price). One product per store is re-read from a second source on the same store and must match exactly, and every store must prove it showed US dollars. A run that looks wrong as a whole is held and publishes nothing; the last good data stays.
+3. **Keep the history.** Each price version is kept with the time it was first seen; every change becomes one event. A store that could not be read keeps its last good prices and produces no events for that day.
+4. **Release.** On the 1st of each month this release is rebuilt from the committed data of the repository, up to the end of the month before.
+
+The full design, decisions and incident log are in the [repository]({{ repo }}).
+
+## Coverage
+
+- **Stores:** {{ stores_active }} US direct-to-consumer brands on Shopify in {{ categories | length }} categories, chosen from public recon evidence; a store is excluded if its Terms of Service ban robots or reuse, or if it sells adult, tobacco, alcohol, cannabis or weapons products.
+- **Time:** from {{ first_day }} (the first run) to {{ last_day }}, one run a day (plus a few extra runs on 26 and 27 Nov 2026).
+- **Fields:** price, "was" (compare-at) price, in stock or not, product and option names and ids.
+
+## What is not covered
+
+- Cart-level promotions, discount codes, bundles, shipping, taxes and loyalty prices: only the list price a US visitor sees.
+- Prices outside the US, other currencies, marketplaces (Amazon and others) and stores not on Shopify.
+- Sales volumes, stock quantities, reviews, images and product descriptions.
+- Changes within a day: one reading per store per day, so a sale that starts and ends between two runs is not seen.
+- Days a store could not be read or was resting: its last good prices stay and no change is recorded until it is read again.
+- The names and product addresses of stores shown under a number ("Store #5"): they were retired because their Terms ban robots, and their rows carry no name, website or handle.
+
+## Update schedule
+
+A new release on the 1st of each month (UTC), covering everything up to the end of the month before. Files of past months never change. The repository itself is updated every day; use it for the latest data.
+
+## Licence and use
+
+A compilation of public facts (prices and stock) shared under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free to use with attribution, not for commercial use. Store and product names belong to their owners. For commercial use, contact [{{ email }}](mailto:{{ email }}).
+
+Attribution: "US online store prices, daily, by {{ owner }} ({{ company }}), {{ company_site }}, CC BY-NC 4.0".
+
+No personal data is collected. Store owners can ask for removal at [{{ email }}](mailto:{{ email }}): the store is removed from the repository within 24 hours, and a new release without it is built at once.
+
+## Need data like this for your own market?
+
+{{ company }} builds and runs monitors like this one for any set of online stores or websites, with a free sample first: [{{ contact }}]({{ contact }}).
+
+## Citation
+
+```bibtex
+@misc{steadydata_us_store_prices_{{ year }},
+  author = {Kumar, Siddharth},
+  title = {US online store prices, daily},
+  publisher = {{ "{" }}{{ company }}{{ "}" }},
+  year = {{ "{" }}{{ year }}{{ "}" }},
+  howpublished = {\url{{ "{" }}{{ repo }}{{ "}" }}},
+  note = {Release {{ m.release }}, CC BY-NC 4.0}
+}
+```
