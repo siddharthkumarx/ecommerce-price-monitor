@@ -70,7 +70,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 62 of 62 checked products matched exactly.
 - **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 59 of 117 stores proved US dollars.
 - **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 812 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 59 of 117 stores updated; 58 kept their previous prices.
+- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 59 of 117 stores updated; 58 kept their previous prices.
 - **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 316 page requests in 28.2 minutes, and no store blocked us.
 
 ## How it works
@@ -94,6 +94,7 @@ Real problems from building this monitor, with the fix for each. The full write-
 - **Free gifts looked like errors.** Free samples have a price of zero, and the checks treated them as broken data and held a whole run. Fix: free items are now left out on purpose and counted separately.
 - **"Slow down" was obeyed by one store only.** When Shopify asked us to wait a minute, only that store waited while the others carried on. Fix: when Shopify asks, every store pauses together, and the pace eases back only after a run of clean answers.
 - **Testing hit Shopify's rate limit.** Fix: the run stops politely instead of retrying, the store list was trimmed, and test runs are rationed.
+- **A few stores kept saying "slow down".** One or two stores ran out of retries on most days, so most runs were only partly updated. Fix: a store that asked to slow down is read more slowly and later the next day, gets one more try after a pause at the end of the run, and after 3 such days in a row rests for 7 days, shown as resting, with its last good prices kept.
 
 ## Who uses data like this
 
@@ -114,7 +115,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 35 of 36 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 17 of 18 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 35 of 36 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 17 of 18 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -172,7 +173,7 @@ The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price
 
 One scheduled GitHub Actions job (`.github/workflows/daily.yml`) runs `python -m pricemon.run`:
 
-1. **Fetch** (`polite.py`, `fetch.py`): robots.txt per RFC 9309 (Protego), `/products.json` pages with `country=US`, then one product per store per day cross-checked against `/products/<handle>.js` and the page's JSON-LD. Per-store delay with jitter, one run-wide pace for Shopify's shared edge (`EdgeGuard`): any 429 pauses every store for its `Retry-After` and slows the pace; a challenge page stops a store; persistent throttling halts the run; a 38-minute request budget keeps the job under 45 minutes.
+1. **Fetch** (`polite.py`, `fetch.py`): robots.txt per RFC 9309 (Protego), `/products.json` pages with `country=US`, then one product per store per day cross-checked against `/products/<handle>.js` and the page's JSON-LD. Per-store delay with jitter, one run-wide pace for Shopify's shared edge (`EdgeGuard`): any 429 pauses every store for its `Retry-After` and slows the pace; a challenge page stops a store; persistent throttling halts the run; a 38-minute request budget keeps the job under 45 minutes. Per-store pace memory (`pace.py`, `data/pace.json`): a store that answered 429/503 is read slower and late in its shard the next day, gets one late retry after a cooldown, and rests for 7 days after 3 rate-limited runs in a row (D-056).
 2. **Validate** (`models.py`, `normalize.py`, `guard.py`): Pydantic rows (integer cents, `compare_at >= price`, fixed availability values), then a batch guard that holds the run on row-count drops, unit-error price moves, unexplained mass changes, rejects or a non-USD currency proof.
 3. **History** (`history.py`, `changes.py`): an SCD2 merge in DuckDB; open versions are the committed snapshot, every change is an event in the committed change log, mirrored to immutable Parquet release files.
 4. **Outputs** (`outputs.py`, `sheets.py`, `site.py`, `readme.py`, `visuals.py`): change log, `runs.jsonl`, `status.json` and shields.io badges, Google Sheet, static dashboard, and this README with its visuals, re-rendered after every run.

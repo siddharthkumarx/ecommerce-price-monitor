@@ -100,10 +100,12 @@ compares the run with the last good run and **holds** it when:
 A held run writes `runs.jsonl` and `status.json` (status `held`, reasons) but
 does not touch the snapshot, change log, history or Sheet: the last good data
 stays live. If the same hold reason for the same stores repeats in the next run
-the condition is treated as real and accepted (recorded as
-`accepted_after_repeat` in `runs.jsonl`), so a genuine catalog cut does not hold
-the monitor forever. Only rows-drop holds are accepted this way (D-041): a currency,
-suspicious-price, reject or mass-change hold repeats until its cause is fixed.
+with the same lower count (within 10 %, D-056) the condition is treated as real and
+accepted (recorded as `accepted_after_repeat` and a plain note such as "pebblebee:
+catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog cut does not
+hold the monitor forever, while a one-off drop is held every time. Only rows-drop
+holds are accepted this way (D-041): a currency, suspicious-price, reject or
+mass-change hold repeats until its cause is fixed.
 
 ## History (SCD2 in DuckDB)
 

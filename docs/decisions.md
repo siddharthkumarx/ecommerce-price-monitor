@@ -971,3 +971,34 @@ stores are brought back by name with `python -m pricemon.retire --id <id> --rest
 own id again (product titles in those rows stay as they were scrubbed when they were
 retired; the next run reads their catalogs afresh). Applied with the recon-010
 regeneration, so one published run covers both: 116 stores plus what recon-010 adds.
+
+## D-056 - Pace memory, a late retry pass, resting stores, catalog shrink (2026-12-03, owner request)
+
+Since 28 Nov 2026 every daily run ended `partial`, mostly because one or two stores
+(Takeya, Darc Sport) ran out of retries on HTTP 429. The badges clients read showed
+amber although the system worked. The owner asked for, and this adds:
+
+- **Pace memory** (`pace.py`, `data/pace.json`, committed by every run). A store that
+  answered 429 or 503 starts the next run at twice its delay (capped at 32 s, retry
+  backoff stretched by the same factor) and late in its shard. Three clean runs in a
+  row bring it back to the normal pace. It only ever makes a store slower.
+- **One late retry pass** per shard (`run.py`): a store that failed only with 429/503
+  (retries exhausted) is read once more after a 120 s cooldown, one store at a time,
+  at twice its pace, at most 2 tries per request, only while the 38-minute budget
+  leaves 90 s, never after a halt and never when two more refusals could halt the run.
+- **Resting stores.** Rate-limited failures in 3 runs in a row (runs in which the
+  store was read; a halt, a block or a store not read never counts) rest the store
+  for 7 days: no request, last good prices stay live, every surface (runs.jsonl,
+  status.json, badge, feed.json, README, dashboard) shows it as resting and counts it
+  apart. A run is `partial` only when a non-resting store fails. After the rest it is
+  read again: a clean read ends the count, another rate-limited failure starts a new
+  rest at once. D-053 (14 days of quarantine means retirement) still applies to a
+  store that keeps resting; it stays the owner's decision.
+- **Catalog shrink.** A rows-drop hold is accepted on the next run only when it
+  repeats with the same lower count (within 10 %, at least 1 row) and becomes the new
+  baseline with a note in the run record (`notes`: "pebblebee: catalog shrank from 61
+  to 11"); a one-off drop, or a repeat at another count, is held again (amends D-041).
+
+The pace memory was seeded once from the committed run log (`runs.jsonl` replayed
+through the same rules): nine stores start slower, none rests. Polite rules are
+unchanged: no proxy, no faster pace, robots.txt as before.

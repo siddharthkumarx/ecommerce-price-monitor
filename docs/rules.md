@@ -57,6 +57,13 @@ and D-036.
 - Per shop: robots.txt respected, a delay with jitter between requests, retries only
   on 429, 5xx and network errors with `Retry-After` honoured. Run-wide: one shared
   pace and a 429 cooldown (INC-004) across all shards of a run.
+- **Pace memory (D-056).** A store that answered 429/503 starts the next run at twice
+  its delay (at most 32 s) and late in its shard; 3 clean runs restore the normal
+  pace. One late retry pass per shard reads a store that failed only with 429/503
+  once more, after 120 s, inside the budget.
+- **Resting (D-056).** Rate-limited failures in 3 runs in a row rest a store for 7
+  days: not read, last good prices kept, shown and counted as resting everywhere. A
+  run is partial only when a non-resting store fails.
 - Every store's US-dollar prices are proven each run, and one product per store is
   checked against a second source (`.js` and the product page, D-010).
 
@@ -72,7 +79,9 @@ and D-036.
 - The dashboard on Pages, deployed from `main` only (INC-011); the README and its
   visuals, re-rendered by every run.
 - A held run publishes nothing (D-006). Only a rows-drop hold is accepted by
-  repeating; any other hold repeats until its cause is fixed (D-041).
+  repeating, and only with the same lower count (within 10 %): the catalog really
+  shrank, noted in the run record (D-056). Any other hold repeats until its cause is
+  fixed (D-041).
 
 ## Live checks
 

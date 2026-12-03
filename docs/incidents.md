@@ -291,3 +291,16 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **Fix:** the `pages` job also needs `github.ref == 'refs/heads/main'`, so a branch
   run skips it. Regression test: `tests/test_workflows.py`
   (`test_pages_deploy_runs_on_main_only`).
+
+## INC-012 - Every daily run partial since 28 Nov: a few stores ran out of 429 retries (2026-12-03)
+
+- **Runs:** 28 Nov to 3 Dec 2026, all `partial` (1 Dec `held`). Causes in the run log:
+  Takeya and Darc Sport `retries exhausted: http 429`; Dagne Dover and Scosche `no
+  currency proof on sampled product pages` (not a rate limit, unchanged here); on 3 Dec
+  shard 2 halted after 8 429s in a row and 58 stores kept their previous prices.
+  Pebblebee's rows fell 61 -> 12 -> 11: held on 1 Dec, accepted on 2 Dec.
+- **Fix (D-056):** pace memory per store, one late retry pass per shard, resting
+  stores after 3 rate-limited runs in a row (shown as resting, never as ok), and a
+  rows-drop repeat accepted only with the same lower count, with a note. Regression
+  tests: `tests/test_pace.py`, `tests/test_late_retry.py`, `tests/test_resting.py`,
+  `tests/test_resting_surfaces.py`, `tests/test_catalog_shrink.py`.

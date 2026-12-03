@@ -58,8 +58,9 @@ Field definitions with real examples: the data dictionary in the [README](https:
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
-| `last_run.status` | `ok` (every store updated) or `partial` (some kept their last good prices) |
+| `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
+| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url` | The GitHub Actions run |
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
