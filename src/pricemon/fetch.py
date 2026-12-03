@@ -80,6 +80,9 @@ class StoreFetch:
     witnesses: list[WitnessResult] = field(default_factory=list)
     content_flags: dict[str, list[str]] = field(default_factory=dict)
     jsonld_disagrees: list[str] = field(default_factory=list)
+    # The late retry pass (D-056): None (not tried), "recovered", "failed again: ...",
+    # or "skipped: ...".
+    late_retry: str | None = None
 
     @property
     def complete(self) -> bool:
@@ -130,6 +133,7 @@ class StoreFetch:
             "witnesses": [w.__dict__ for w in self.witnesses],
             "content_flags": self.content_flags,
             "jsonld_disagrees": self.jsonld_disagrees,
+            "late_retry": self.late_retry,
         }
 
 

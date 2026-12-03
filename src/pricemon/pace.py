@@ -30,6 +30,7 @@ MAX_DELAY_S = 32.0
 CLEAN_RUNS_TO_DECAY = 3
 RATE_LIMIT_CAUSES = frozenset({"http 429", "http 503"})
 _RATE_LIMIT_REASON = re.compile(r"\bhttp (429|503)\b")
+_EXHAUSTED = re.compile(r"retries exhausted: http (429|503)$")
 
 
 @dataclass
@@ -76,6 +77,19 @@ def hit_rate_limit(f: StoreFetch) -> bool:
         return True
     reason = f.reason or ""
     return not _is_halt(reason) and bool(_RATE_LIMIT_REASON.search(reason))
+
+
+def late_retry_eligible(f: StoreFetch) -> bool:
+    """The store failed only because it kept answering 429 or 503: worth one more
+    try at the end of the shard, after a cooldown. A block, a challenge, a network
+    error or a halt never is."""
+    reason = f.reason or ""
+    return (
+        f.status == "failed"
+        and not _is_halt(reason)
+        and bool(_EXHAUSTED.search(reason))
+        and all(c in RATE_LIMIT_CAUSES for c in f.retry_causes)
+    )
 
 
 def _clean(f: StoreFetch) -> bool:

@@ -187,6 +187,11 @@ class EdgeGuard:
         self.current_interval_s = self.current_interval_s or self.interval_s
         self.t0 = self.t0 or self.clock()
 
+    @property
+    def consecutive_429(self) -> int:
+        """429s in a row with no success in between (the halt counts these)."""
+        return self._consecutive_429
+
     def check_deadline(self) -> None:
         if self.deadline is not None and self.clock() >= self.deadline and not self.halted_reason:
             self.halted_reason = "run halted: time budget reached"

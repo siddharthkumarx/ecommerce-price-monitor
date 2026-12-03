@@ -24,15 +24,20 @@ import argparse
 import asyncio
 import hashlib
 import json
+import math
 import os
 import sys
 import time
 import traceback
 from collections import Counter
+from collections.abc import Callable
+from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+import httpx
 
 from pricemon import __version__
 from pricemon.feed import publish as publish_feed
@@ -57,7 +62,7 @@ from pricemon.outputs import (
     read_runs,
     write_status,
 )
-from pricemon.pace import load_pace, save_pace, update_pace
+from pricemon.pace import MAX_DELAY_S, late_retry_eligible, load_pace, save_pace, update_pace
 from pricemon.polite import EdgeGuard, PoliteConfig, StoreSession, make_client
 from pricemon.schedule import dispatch_slot
 from pricemon.stores import Store, load_retired, load_stores, unlisted_ids
@@ -94,7 +99,7 @@ def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:
     """The store's pace: slower (delay and retry backoff stretched by the same
     factor) when the pace memory says so, never faster than the run's pace."""
     delay = cfg.store_delays.get(store_id)
-    if not delay or delay <= cfg.polite.delay_s:
+    if not delay or delay <= cfg.polite.delay_s or cfg.polite.delay_s <= 0:
         return cfg.polite
     factor = delay / cfg.polite.delay_s
     return replace(cfg.polite, delay_s=delay, backoff_base_s=cfg.polite.backoff_base_s * factor)
@@ -116,37 +121,132 @@ def shard_stores(stores: list[Store], day: Any, k: int, n: int) -> list[Store]:
 
 
 async def fetch_all(
-    stores: list[Store], cfg: RunConfig, day: Any, edge: EdgeGuard | None = None
+    stores: list[Store],
+    cfg: RunConfig,
+    day: Any,
+    edge: EdgeGuard | None = None,
+    client: httpx.AsyncClient | None = None,
 ) -> list[StoreFetch]:
     edge = edge or EdgeGuard(
         interval_s=cfg.edge_interval_s,
         jitter_s=cfg.edge_jitter_s,
         deadline=time.monotonic() + cfg.budget_s,
     )
+    guard = edge
     gate = asyncio.Semaphore(cfg.concurrency)
-    async with make_client() as client:
+    async with nullcontext(client) if client is not None else make_client() as http:
+
+        def session_for(store: Store, config: PoliteConfig) -> StoreSession:
+            # One time source for the run: the edge guard's clock and sleep.
+            return StoreSession(
+                client=http,
+                base_url=store.base_url,
+                config=config,
+                edge=guard,
+                sleep=guard.sleep,
+                clock=guard.clock,
+            )
 
         async def one(store: Store) -> StoreFetch:
             async with gate:
-                session = StoreSession(
-                    client=client,
-                    base_url=store.base_url,
-                    config=polite_for(cfg, store.id),
-                    edge=edge,
+                result = await fetch_store(
+                    session_for(store, polite_for(cfg, store.id)), store, day
                 )
-                result = await fetch_store(session, store, day)
-                print(
-                    f"{store.id:<24} {result.status:<8} products={len(result.products):<5} "
-                    f"reqs={result.requests:<3} {result.reason or ''}",
-                    flush=True,
-                )
+                _log(result)
                 return result
 
         # No store whose terms ban robots is ever listed: load_stores refuses one (D-042).
         # A store slowed by the pace memory goes last in its shard (D-056).
         order = sorted(daily_order(stores, day), key=lambda s: s.id in cfg.store_delays)
         results = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
+        await _late_pass(order, results, cfg, day, guard, session_for)
         return [results[s.id] for s in stores]
+
+
+def _log(result: StoreFetch, prefix: str = "") -> None:
+    print(
+        f"{prefix}{result.store_id:<24} {result.status:<8} products={len(result.products):<5} "
+        f"reqs={result.requests:<3} {result.reason or ''}",
+        flush=True,
+    )
+
+
+# The late retry pass (D-056): after the shard, a store that failed only with 429 or
+# 503 is read once more, one store at a time, after a cooldown, at twice its pace,
+# with at most LATE_ATTEMPTS tries per request, and only while the time budget
+# leaves LATE_STORE_S for it.
+LATE_COOLDOWN_S = 120.0
+LATE_STORE_S = 90.0
+LATE_ATTEMPTS = 2
+
+
+def _slower(config: PoliteConfig) -> PoliteConfig:
+    factor = min(MAX_DELAY_S, config.delay_s * 2) / config.delay_s if config.delay_s > 0 else 1.0
+    factor = max(1.0, factor)
+    return replace(
+        config,
+        delay_s=config.delay_s * factor,
+        backoff_base_s=config.backoff_base_s * factor,
+        max_attempts=min(config.max_attempts, LATE_ATTEMPTS),
+    )
+
+
+def _combine(first: StoreFetch, second: StoreFetch) -> StoreFetch:
+    """One store's result after the late pass: the late read if it succeeded, else
+    the first failure; the requests and retries of both passes stay counted."""
+    kept = second if second.complete else first
+    kept.requests = first.requests + second.requests
+    kept.retries = first.retries + second.retries
+    kept.retry_causes = first.retry_causes + second.retry_causes
+    kept.retry_details = first.retry_details + second.retry_details
+    kept.request_log = first.request_log + second.request_log
+    kept.elapsed_s = round(first.elapsed_s + second.elapsed_s, 1)
+    kept.late_retry = "recovered" if second.complete else f"failed again: {second.reason}"
+    return kept
+
+
+async def _late_pass(
+    order: list[Store],
+    results: dict[str, StoreFetch],
+    cfg: RunConfig,
+    day: Any,
+    edge: EdgeGuard,
+    session_for: Callable[[Store, PoliteConfig], StoreSession],
+) -> None:
+    todo = [s for s in order if late_retry_eligible(results[s.id])]
+    if not todo:
+        return
+
+    def left() -> float:
+        return math.inf if edge.deadline is None else edge.deadline - edge.clock()
+
+    def skip(stores: list[Store], why: str) -> None:
+        for s in stores:
+            results[s.id].late_retry = f"skipped: {why}"
+
+    if edge.halted_reason:
+        skip(todo, "the run halted")
+        return
+    if left() < LATE_COOLDOWN_S + LATE_STORE_S:
+        skip(todo, "not enough time left in the run budget")
+        return
+    print(f"late retry pass for {len(todo)} stores after {LATE_COOLDOWN_S:.0f}s", flush=True)
+    await edge.sleep(LATE_COOLDOWN_S)
+    for i, store in enumerate(todo):
+        if edge.halted_reason:
+            skip(todo[i:], "the run halted")
+            return
+        if left() < LATE_STORE_S:
+            skip(todo[i:], "not enough time left in the run budget")
+            return
+        if edge.consecutive_429 + LATE_ATTEMPTS >= edge.max_consecutive_429:
+            # One more refusal could halt the whole run: stop knocking (INC-005).
+            skip(todo[i:], "the edge is still answering 429")
+            return
+        config = _slower(polite_for(cfg, store.id))
+        second = await fetch_store(session_for(store, config), store, day)
+        results[store.id] = _combine(results[store.id], second)
+        _log(results[store.id], prefix="late ")
 
 
 def _env_run_meta() -> dict[str, Any]:
@@ -275,6 +375,12 @@ def process(
         "requests": sum(f.requests for f in fetches),
         "retries": sum(f.retries for f in fetches),
         "retry_causes": dict(Counter(c for f in fetches for c in f.retry_causes)),
+        "late_retries": {
+            "tried": sum(
+                1 for f in fetches if f.late_retry and not f.late_retry.startswith("skipped")
+            ),
+            "recovered": sum(1 for f in fetches if f.late_retry == "recovered"),
+        },
         "edge": _edge_json(edge) if edge is not None else None,
         # Sequential shards of a sharded run (D-031); [] for a single-job run.
         "shards": shards or [],
