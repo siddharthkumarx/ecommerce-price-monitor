@@ -41,6 +41,10 @@ from pricemon.witness import (
 PAGE_LIMIT = 250
 MAX_PAGES = 40
 SAMPLE_PER_STORE = 1
+# Products tried for the sample when the sampled one is not on the storefront (its
+# .js answers 404): still one witness per store, never more (INC-013).
+WITNESS_TRIES = 3
+_NOT_ON_STOREFRONT = (404, 410)
 
 # "resting": not read this run, the store rests after repeated rate limits (D-056).
 FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting"]
@@ -84,6 +88,8 @@ class StoreFetch:
     # The late retry pass (D-056): None (not tried), "recovered", "failed again: ...",
     # or "skipped: ...".
     late_retry: str | None = None
+    # Sampled products skipped because they are not on the storefront (INC-013).
+    witness_skipped: list[str] = field(default_factory=list)
 
     @property
     def complete(self) -> bool:
@@ -135,6 +141,7 @@ class StoreFetch:
             "content_flags": self.content_flags,
             "jsonld_disagrees": self.jsonld_disagrees,
             "late_retry": self.late_retry,
+            "witness_skipped": self.witness_skipped,
         }
 
 
@@ -177,12 +184,13 @@ def _variant_map(product: dict[str, Any]) -> dict[int, dict[str, Any]]:
     return {int(v["id"]): v for v in product["variants"] if isinstance(v.get("id"), int)}
 
 
-async def _witness_js(session: StoreSession, product: dict[str, Any], w: WitnessResult) -> None:
+async def _witness_js(session: StoreSession, product: dict[str, Any], w: WitnessResult) -> int:
+    """Compare the product's .js with the catalog; returns the HTTP status."""
     resp = await session.get(f"/products/{w.handle}.js")
     data = _json(resp)
     if resp.status_code != 200 or not isinstance(data, dict):
         w.js = "missing"
-        return
+        return resp.status_code
     catalog = _variant_map(product)
     for v in data.get("variants") or []:
         vid = v.get("id")
@@ -197,6 +205,7 @@ async def _witness_js(session: StoreSession, product: dict[str, Any], w: Witness
         w.js = "mismatch"
     else:
         w.js = "match"
+    return resp.status_code
 
 
 async def _witness_page(session: StoreSession, product: dict[str, Any], w: WitnessResult) -> None:
@@ -285,11 +294,23 @@ async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch
         out.status = "excluded"
         out.reason = "excluded category: " + ", ".join(sorted(out.content_flags))
         return
-    for product in sample_products(out.products, store.id, day):
+    # The day's sample, then the next products of the same order when a sampled
+    # product is listed in /products.json but not on the storefront (INC-013).
+    candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)
+    for product in candidates:
+        if len(out.witnesses) >= SAMPLE_PER_STORE:
+            break
         w = WitnessResult(product_id=int(product["id"]), handle=str(product["handle"]))
+        code = await _witness_js(session, product, w)
+        if code in _NOT_ON_STOREFRONT:
+            out.witness_skipped.append(f"{w.handle}: not on the storefront (http {code})")
+            continue
         out.witnesses.append(w)
-        await _witness_js(session, product, w)
         await _witness_page(session, product, w)
+    if not out.witnesses and out.witness_skipped:
+        out.status = "failed"
+        out.reason = "no currency proof: the sampled products are not on the storefront (http 404)"
+        return
     if not out.currencies:
         out.status, out.reason = "failed", "no currency proof on sampled product pages"
         return
