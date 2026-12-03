@@ -1,37 +1,15 @@
 # Live check request. Started by hand only (D-051): Run workflow on
 # .github/workflows/checks.yml for the branch; results are committed to
 # checks/results/<id>/.
-# recon-010 (D-052): the one retry of the stores dropped for 429s, at least 24 hours
-# after the run that dropped them, at the normal recon pace, with the Terms field
-# (fail-closed classifier and full search, D-040, D-043): the 19 stores of recon-007
-# (INC-010) and the 5 of recon-004. A 429 in this retry keeps a store out for good.
-id: recon-010
+# recon-011 (D-060, growth from 117 toward 150-160 stores): 192 US candidates never
+# contacted before, in the thinnest categories (apparel 93, outdoor 66, audio 33).
+# Same politeness as recon-005 to recon-010: per shop 5 s + 0-3 s, run-wide 4 s + 0-2 s,
+# and the run-wide 429 cooldown of INC-004; the Terms field with the fail-closed
+# classifier and the full search (D-040, D-043). Only no_ban and none_found stores
+# that pass join the list. recon-012 reads the other half of the list afterwards.
+id: recon-011
 check: recon
-only:
-  - HeadAmp
-  - Aviator Nation
-  - MOTHER Denim
-  - Naked Cashmere
-  - LoveShackFancy
-  - Hill House Home
-  - Alex Mill
-  - Saturdays NYC
-  - Brixton
-  - Splits59
-  - Madhappy
-  - Psycho Bunny
-  - Icelantic
-  - Tandem Coffee
-  - Spigen
-  - Barton Watch Bands
-  - BodyGuardz
-  - Art of Play
-  - Bowfish Kids
-  - Peach & Lily
-  - Coyuchi
-  - East Fork
-  - Estelle Colored Glass
-  - Miir
+since: recon-011
 terms: true
 concurrency: 4
 delay_s: 5.0

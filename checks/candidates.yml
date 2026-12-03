@@ -96,6 +96,40 @@ categories:
     - {store: "JDS Labs", domain: jdslabs.com, since: recon-007}
     - {store: "Gemini Sound", domain: geminisound.com, since: recon-007}
     - {store: "Massive Audio", domain: massiveaudio.com, since: recon-007}
+    # Added for recon-011 (3 Dec 2026, growth to 150-160 stores, thin categories first): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Magnepan", domain: magnepan.com, since: recon-011}
+    - {store: "Zu Audio", domain: zuaudio.com, since: recon-011}
+    - {store: "Bottlehead", domain: bottlehead.com, since: recon-011}
+    - {store: "Linsoul", domain: linsoul.com, since: recon-011}
+    - {store: "Odyssey Cases", domain: odysseygear.com, since: recon-011}
+    - {store: "Kicker", domain: kicker.com, since: recon-011}
+    - {store: "American Bass", domain: americanbassusa.com, since: recon-011}
+    - {store: "DD Audio", domain: ddaudio.com, since: recon-011}
+    - {store: "Diamond Audio", domain: diamondaudio.com, since: recon-011}
+    - {store: "Sound Qubed", domain: soundqubed.com, since: recon-011}
+    - {store: "Stinger", domain: stingerelectronics.com, since: recon-011}
+    - {store: "NVX Audio", domain: nvxaudio.com, since: recon-011}
+    - {store: "Sky High Car Audio", domain: skyhighcaraudio.com, since: recon-011}
+    - {store: "Sonic Electronix", domain: sonicelectronix.com, since: recon-011}
+    - {store: "Music Direct", domain: musicdirect.com, since: recon-011}
+    - {store: "Elusive Disc", domain: elusivedisc.com, since: recon-011}
+    - {store: "Brainwavz", domain: brainwavzaudio.com, since: recon-011}
+    - {store: "MartinLogan", domain: martinlogan.com, since: recon-011}
+    - {store: "Ascend Acoustics", domain: ascendacoustics.com, since: recon-011}
+    - {store: "Hsu Research", domain: hsuresearch.com, since: recon-011}
+    - {store: "Rythmik Audio", domain: rythmikaudio.com, since: recon-011}
+    - {store: "Power Sound Audio", domain: powersoundaudio.com, since: recon-011}
+    - {store: "GoldenEar", domain: goldenear.com, since: recon-011}
+    - {store: "Aperion Audio", domain: aperionaudio.com, since: recon-011}
+    - {store: "ZVOX", domain: zvox.com, since: recon-011}
+    - {store: "EarPeace", domain: earpeace.com, since: recon-011}
+    - {store: "Etymotic", domain: etymotic.com, since: recon-011}
+    - {store: "Decibullz", domain: decibullz.com, since: recon-011}
+    - {store: "Rogue Audio", domain: rogueaudio.com, since: recon-011}
+    - {store: "AudioQuest", domain: audioquest.com, since: recon-011}
+    - {store: "Kimber Kable", domain: kimber.com, since: recon-011}
+    - {store: "Blue Jeans Cable", domain: bluejeanscable.com, since: recon-011}
+    - {store: "Cardas Audio", domain: cardas.com, since: recon-011}
   apparel:
     - {store: Allbirds, domain: allbirds.com}
     - {store: Bombas, domain: bombas.com}
@@ -310,6 +344,100 @@ categories:
     - {store: "Code of Bell", domain: codeofbell.com, since: recon-008}
     - {store: "Kendra Scott", domain: kendrascott.com, since: recon-008}
     - {store: "Dossier", domain: dossier.co, since: recon-008}
+    # Added for recon-011 (3 Dec 2026, growth to 150-160 stores, thin categories first): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Myles Apparel", domain: mylesapparel.com, since: recon-011}
+    - {store: "Rowing Blazers", domain: rowingblazers.com, since: recon-011}
+    - {store: "Sid Mashburn", domain: sidmashburn.com, since: recon-011}
+    - {store: "Raleigh Workshop", domain: raleighworkshop.com, since: recon-011}
+    - {store: "Grayers", domain: grayers.com, since: recon-011}
+    - {store: "Duckworth", domain: duckworthco.com, since: recon-011}
+    - {store: "Voormi", domain: voormi.com, since: recon-011}
+    - {store: "Mountain Khakis", domain: mountainkhakis.com, since: recon-011}
+    - {store: "Solid & Striped", domain: solidandstriped.com, since: recon-011}
+    - {store: "Vitamin A", domain: vitaminaswim.com, since: recon-011}
+    - {store: "Montce", domain: montce.com, since: recon-011}
+    - {store: "Kortni Jeane", domain: kortnijeane.com, since: recon-011}
+    - {store: "Albion Fit", domain: albionfit.com, since: recon-011}
+    - {store: "Beach Riot", domain: beachriot.com, since: recon-011}
+    - {store: "Pepper", domain: wearpepper.com, since: recon-011}
+    - {store: "Kindred Bravely", domain: kindredbravely.com, since: recon-011}
+    - {store: "Hatch Collection", domain: hatchcollection.com, since: recon-011}
+    - {store: "Ingrid & Isabel", domain: ingridandisabel.com, since: recon-011}
+    - {store: "Ilana Kohn", domain: ilanakohn.com, since: recon-011}
+    - {store: "Caron Callahan", domain: caroncallahan.com, since: recon-011}
+    - {store: "Rachel Comey", domain: rachelcomey.com, since: recon-011}
+    - {store: "Batsheva", domain: batsheva.com, since: recon-011}
+    - {store: "Sea New York", domain: seanewyork.com, since: recon-011}
+    - {store: "Clare V.", domain: clarev.com, since: recon-011}
+    - {store: "Senreve", domain: senreve.com, since: recon-011}
+    - {store: "Mansur Gavriel", domain: mansurgavriel.com, since: recon-011}
+    - {store: "Trayvax", domain: trayvax.com, since: recon-011}
+    - {store: "Andar", domain: andar.com, since: recon-011}
+    - {store: "Distil Union", domain: distilunion.com, since: recon-011}
+    - {store: "Bison Made", domain: bisonmade.com, since: recon-011}
+    - {store: "Craft & Lore", domain: craftandlore.com, since: recon-011}
+    - {store: "Sarah Flint", domain: sarahflint.com, since: recon-011}
+    - {store: "M.Gemi", domain: mgemi.com, since: recon-011}
+    - {store: "Brother Vellies", domain: brothervellies.com, since: recon-011}
+    - {store: "Taos Footwear", domain: taosfootwear.com, since: recon-011}
+    - {store: "Soft Star Shoes", domain: softstarshoes.com, since: recon-011}
+    - {store: "Earth Runners", domain: earthrunners.com, since: recon-011}
+    - {store: "Bedrock Sandals", domain: bedrocksandals.com, since: recon-011}
+    - {store: "Ace Marks", domain: acemarks.com, since: recon-011}
+    - {store: "Hyer Boots", domain: hyerboots.com, since: recon-011}
+    - {store: "Chisos", domain: chisosboots.com, since: recon-011}
+    - {store: "Farm to Feet", domain: farmtofeet.com, since: recon-011}
+    - {store: "FITS", domain: fitssock.com, since: recon-011}
+    - {store: "Point6", domain: point6.com, since: recon-011}
+    - {store: "Balega", domain: balega.com, since: recon-011}
+    - {store: "Ball and Buck", domain: ballandbuck.com, since: recon-011}
+    - {store: "Melin", domain: melin.com, since: recon-011}
+    - {store: "Gigi Pip", domain: gigipip.com, since: recon-011}
+    - {store: "Dovetail Workwear", domain: dovetailworkwear.com, since: recon-011}
+    - {store: "Ginew", domain: ginew.com, since: recon-011}
+    - {store: "Railcar Fine Goods", domain: railcarfinegoods.com, since: recon-011}
+    - {store: "Shockoe Atelier", domain: shockoeatelier.com, since: recon-011}
+    - {store: "Everybody.World", domain: everybody.world, since: recon-011}
+    - {store: "Groceries Apparel", domain: groceriesapparel.com, since: recon-011}
+    - {store: "Known Supply", domain: knownsupply.com, since: recon-011}
+    - {store: "William Murray Golf", domain: williammurraygolf.com, since: recon-011}
+    - {store: "Bad Birdie", domain: badbirdie.com, since: recon-011}
+    - {store: "Barbell Apparel", domain: barbellapparel.com, since: recon-011}
+    - {store: "Catbird", domain: catbirdnyc.com, since: recon-011}
+    - {store: "AUrate", domain: auratenewyork.com, since: recon-011}
+    - {store: "Local Eclectic", domain: localeclectic.com, since: recon-011}
+    - {store: "Shady Rays", domain: shadyrays.com, since: recon-011}
+    - {store: "ROKA", domain: roka.com, since: recon-011}
+    - {store: "Glassy Eyewear", domain: glassyeyewear.com, since: recon-011}
+    - {store: "Crap Eyewear", domain: crapeyewear.com, since: recon-011}
+    - {store: "Proof Eyewear", domain: proofeyewear.com, since: recon-011}
+    - {store: "KREWE", domain: krewe.com, since: recon-011}
+    - {store: "Caddis", domain: caddislife.com, since: recon-011}
+    - {store: "Peepers", domain: peepers.com, since: recon-011}
+    - {store: "Coco and Breezy", domain: cocoandbreezy.com, since: recon-011}
+    - {store: "Nodus Watches", domain: noduswatches.com, since: recon-011}
+    - {store: "Lorier Watches", domain: lorierwatches.com, since: recon-011}
+    - {store: "Brew Watch Co.", domain: brew-watches.com, since: recon-011}
+    - {store: "Weiss Watch", domain: weisswatch.com, since: recon-011}
+    - {store: "Vaer Watches", domain: vaerwatches.com, since: recon-011}
+    - {store: "Martenero", domain: martenero.com, since: recon-011}
+    - {store: "Autodromo", domain: autodromo.com, since: recon-011}
+    - {store: "Eberjey", domain: eberjey.com, since: recon-011}
+    - {store: "Printfresh", domain: printfresh.com, since: recon-011}
+    - {store: "Lake Pajamas", domain: lakepajamas.com, since: recon-011}
+    - {store: "BedHead Pajamas", domain: bedheadpjs.com, since: recon-011}
+    - {store: "Barefoot Dreams", domain: barefootdreams.com, since: recon-011}
+    - {store: "Electric & Rose", domain: electricandrose.com, since: recon-011}
+    - {store: "Koral", domain: koral.com, since: recon-011}
+    - {store: "Ultracor", domain: ultracor.com, since: recon-011}
+    - {store: "Alala", domain: alalastyle.com, since: recon-011}
+    - {store: "Strut-This", domain: strutthis.com, since: recon-011}
+    - {store: "Roam Luggage", domain: roamluggage.com, since: recon-011}
+    - {store: "Thread Wallets", domain: threadwallets.com, since: recon-011}
+    - {store: "Smathers & Branson", domain: smathersandbranson.com, since: recon-011}
+    - {store: "State Bags", domain: statebags.com, since: recon-011}
+    - {store: "Parker Clay", domain: parkerclay.com, since: recon-011}
+    - {store: "ABLE", domain: livefashionable.com, since: recon-011}
   beauty:
     - {store: ColourPop, domain: colourpop.com}
     - {store: Kylie Cosmetics, domain: kyliecosmetics.com}
@@ -436,6 +564,40 @@ categories:
     - {store: "Thrive Causemetics", domain: thrivecausemetics.com, since: recon-007}
     - {store: "Mooncat", domain: mooncat.com, since: recon-007}
     - {store: "ILNP", domain: ilnp.com, since: recon-007}
+    # Added for recon-012 (3 Dec 2026, growth to 150-160 stores, second half of the recon-011 list): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Peace Out", domain: peaceoutskincare.com, since: recon-012}
+    - {store: "Bliss", domain: blissworld.com, since: recon-012}
+    - {store: "Biossance", domain: biossance.com, since: recon-012}
+    - {store: "Indie Lee", domain: indielee.com, since: recon-012}
+    - {store: "Marie Veronique", domain: marieveronique.com, since: recon-012}
+    - {store: "True Botanicals", domain: truebotanicals.com, since: recon-012}
+    - {store: "Beekman 1802", domain: beekman1802.com, since: recon-012}
+    - {store: "Alaffia", domain: alaffia.com, since: recon-012}
+    - {store: "Bread Beauty Supply", domain: breadbeautysupply.com, since: recon-012}
+    - {store: "Fable & Mane", domain: fableandmane.com, since: recon-012}
+    - {store: "Playa", domain: playabeauty.com, since: recon-012}
+    - {store: "IGK", domain: igkhair.com, since: recon-012}
+    - {store: "UNSUN", domain: unsuncosmetics.com, since: recon-012}
+    - {store: "Black Girl Sunscreen", domain: blackgirlsunscreen.com, since: recon-012}
+    - {store: "COOLA", domain: coola.com, since: recon-012}
+    - {store: "Bask", domain: basksuncare.com, since: recon-012}
+    - {store: "Salt & Stone", domain: saltandstone.com, since: recon-012}
+    - {store: "Each & Every", domain: eachandevery.com, since: recon-012}
+    - {store: "Hume Supernatural", domain: humesupernatural.com, since: recon-012}
+    - {store: "by Humankind", domain: byhumankind.com, since: recon-012}
+    - {store: "Plaine Products", domain: plaineproducts.com, since: recon-012}
+    - {store: "Lather", domain: lather.com, since: recon-012}
+    - {store: "Fig + Yarrow", domain: figandyarrow.com, since: recon-012}
+    - {store: "Primally Pure", domain: primallypure.com, since: recon-012}
+    - {store: "Dieux", domain: dieuxskin.com, since: recon-012}
+    - {store: "Lumin", domain: luminskin.com, since: recon-012}
+    - {store: "Huron", domain: huronmen.com, since: recon-012}
+    - {store: "Oars + Alps", domain: oarsandalps.com, since: recon-012}
+    - {store: "Jack Black", domain: getjackblack.com, since: recon-012}
+    - {store: "Disco", domain: discoskin.com, since: recon-012}
+    - {store: "Honest Amish", domain: honestamish.com, since: recon-012}
+    - {store: "Bossman", domain: bossmanbrand.com, since: recon-012}
+    - {store: "Live Bearded", domain: livebearded.com, since: recon-012}
   home_kitchen:
     - {store: Brooklinen, domain: brooklinen.com}
     - {store: Our Place, domain: fromourplace.com}
@@ -557,6 +719,53 @@ categories:
     - {store: "Albany Park", domain: albanypark.com, since: recon-007}
     - {store: "Sixpenny", domain: sixpenny.com, since: recon-007}
     - {store: "NEST New York", domain: nestnewyork.com, since: recon-007}
+    # Added for recon-012 (3 Dec 2026, growth to 150-160 stores, second half of the recon-011 list): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Sardel", domain: sardelkitchen.com, since: recon-012}
+    - {store: "Brooklyn Slate", domain: brooklynslate.com, since: recon-012}
+    - {store: "John Boos", domain: johnboos.com, since: recon-012}
+    - {store: "Virginia Boys Kitchens", domain: virginiaboyskitchens.com, since: recon-012}
+    - {store: "Epicurean", domain: epicureancs.com, since: recon-012}
+    - {store: "Ironwood Gourmet", domain: ironwoodgourmet.com, since: recon-012}
+    - {store: "ettitude", domain: ettitude.com, since: recon-012}
+    - {store: "Annie Selke", domain: annieselke.com, since: recon-012}
+    - {store: "Rough Linen", domain: roughlinen.com, since: recon-012}
+    - {store: "Avocado Green Mattress", domain: avocadogreenmattress.com, since: recon-012}
+    - {store: "Naturepedic", domain: naturepedic.com, since: recon-012}
+    - {store: "PlushBeds", domain: plushbeds.com, since: recon-012}
+    - {store: "Cuddledown", domain: cuddledown.com, since: recon-012}
+    - {store: "Pacific Coast Feather", domain: pacificcoast.com, since: recon-012}
+    - {store: "Maison Louis Marie", domain: maisonlouismarie.com, since: recon-012}
+    - {store: "Fontana Candle Co.", domain: fontanacandleco.com, since: recon-012}
+    - {store: "Bridgewater Candle", domain: bridgewatercandle.com, since: recon-012}
+    - {store: "Root Candles", domain: rootcandles.com, since: recon-012}
+    - {store: "Antique Candle Co.", domain: antiquecandleco.com, since: recon-012}
+    - {store: "Thymes", domain: thymes.com, since: recon-012}
+    - {store: "Archipelago Botanicals", domain: archipelagobotanicals.com, since: recon-012}
+    - {store: "Illume", domain: illumecandles.com, since: recon-012}
+    - {store: "Truman's", domain: trumans.com, since: recon-012}
+    - {store: "Bon Ami", domain: bonami.com, since: recon-012}
+    - {store: "Dr. Bronner's", domain: drbronner.com, since: recon-012}
+    - {store: "Aunt Fannie's", domain: auntfannies.com, since: recon-012}
+    - {store: "Full Circle Home", domain: fullcirclehome.com, since: recon-012}
+    - {store: "Skura Style", domain: skurastyle.com, since: recon-012}
+    - {store: "Marley's Monsters", domain: marleysmonsters.com, since: recon-012}
+    - {store: "Food Huggers", domain: foodhuggers.com, since: recon-012}
+    - {store: "Stojo", domain: stojo.co, since: recon-012}
+    - {store: "Dash", domain: bydash.com, since: recon-012}
+    - {store: "ThermoWorks", domain: thermoworks.com, since: recon-012}
+    - {store: "Fat Daddio's", domain: fatdaddios.com, since: recon-012}
+    - {store: "Emile Henry USA", domain: emilehenryusa.com, since: recon-012}
+    - {store: "Jono Pandolfi", domain: jonopandolfi.com, since: recon-012}
+    - {store: "Felt+Fat", domain: feltandfat.com, since: recon-012}
+    - {store: "Haand", domain: haand.com, since: recon-012}
+    - {store: "Cedar & Moss", domain: cedarandmoss.com, since: recon-012}
+    - {store: "Medley", domain: medleyhome.com, since: recon-012}
+    - {store: "Maiden Home", domain: maidenhome.com, since: recon-012}
+    - {store: "Thuma", domain: thuma.co, since: recon-012}
+    - {store: "The Citizenry", domain: the-citizenry.com, since: recon-012}
+    - {store: "Minna", domain: minna-goods.com, since: recon-012}
+    - {store: "Tumble", domain: tumble.com, since: recon-012}
+    - {store: "Brook Farm General Store", domain: brookfarmgeneralstore.com, since: recon-012}
   outdoor:
     - {store: Cotopaxi, domain: cotopaxi.com}
     - {store: BioLite, domain: bioliteenergy.com}
@@ -672,6 +881,73 @@ categories:
     - {store: "Kahtoola", domain: kahtoola.com, since: recon-007}
     - {store: "Sunday Afternoons", domain: sundayafternoons.com, since: recon-007}
     - {store: "Crazy Creek", domain: crazycreek.com, since: recon-007}
+    # Added for recon-011 (3 Dec 2026, growth to 150-160 stores, thin categories first): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Katabatic Gear", domain: katabaticgear.com, since: recon-011}
+    - {store: "Superior Wilderness Designs", domain: swdbackpacks.com, since: recon-011}
+    - {store: "Mountain Laurel Designs", domain: mountainlaureldesigns.com, since: recon-011}
+    - {store: "BearVault", domain: bearvault.com, since: recon-011}
+    - {store: "Ursack", domain: ursack.com, since: recon-011}
+    - {store: "TOAKS", domain: toaksoutdoor.com, since: recon-011}
+    - {store: "Fenix Lighting", domain: fenixlighting.com, since: recon-011}
+    - {store: "MPOWERD", domain: mpowerd.com, since: recon-011}
+    - {store: "ORCA Coolers", domain: orcacoolers.com, since: recon-011}
+    - {store: "RTIC Outdoors", domain: rticoutdoors.com, since: recon-011}
+    - {store: "Engel Coolers", domain: engelcoolers.com, since: recon-011}
+    - {store: "Grizzly Coolers", domain: grizzlycoolers.com, since: recon-011}
+    - {store: "Bison Coolers", domain: bisoncoolers.com, since: recon-011}
+    - {store: "Canyon Coolers", domain: canyoncoolers.com, since: recon-011}
+    - {store: "Outdoor Research", domain: outdoorresearch.com, since: recon-011}
+    - {store: "Simms Fishing", domain: simmsfishing.com, since: recon-011}
+    - {store: "Redington", domain: redington.com, since: recon-011}
+    - {store: "Tenkara USA", domain: tenkarausa.com, since: recon-011}
+    - {store: "Catch Co.", domain: catchco.com, since: recon-011}
+    - {store: "Mad Rock", domain: madrock.com, since: recon-011}
+    - {store: "Sterling Rope", domain: sterlingrope.com, since: recon-011}
+    - {store: "ClimbOn", domain: climbon.com, since: recon-011}
+    - {store: "Rhino Skin Solutions", domain: rhinoskinsolutions.com, since: recon-011}
+    - {store: "Wolf Tooth Components", domain: wolftoothcomponents.com, since: recon-011}
+    - {store: "Paul Component Engineering", domain: paulcomp.com, since: recon-011}
+    - {store: "King Cage", domain: kingcage.com, since: recon-011}
+    - {store: "Rockgeist", domain: rockgeist.com, since: recon-011}
+    - {store: "Swift Industries", domain: builtbyswift.com, since: recon-011}
+    - {store: "Road Runner Bags", domain: roadrunnerbags.com, since: recon-011}
+    - {store: "Pactimo", domain: pactimo.com, since: recon-011}
+    - {store: "Shredly", domain: shredly.com, since: recon-011}
+    - {store: "Wild Rye", domain: wildrye.com, since: recon-011}
+    - {store: "Club Ride", domain: clubrideapparel.com, since: recon-011}
+    - {store: "Fasthouse", domain: fasthouse.com, since: recon-011}
+    - {store: "Hala Gear", domain: halagear.com, since: recon-011}
+    - {store: "Sea Eagle", domain: seaeagle.com, since: recon-011}
+    - {store: "Advanced Elements", domain: advancedelements.com, since: recon-011}
+    - {store: "Aqua-Bound", domain: aquabound.com, since: recon-011}
+    - {store: "Werner Paddles", domain: wernerpaddle.com, since: recon-011}
+    - {store: "Astral", domain: astraldesigns.com, since: recon-011}
+    - {store: "Kokatat", domain: kokatat.com, since: recon-011}
+    - {store: "Never Summer", domain: neversummer.com, since: recon-011}
+    - {store: "4FRNT", domain: 4frnt.com, since: recon-011}
+    - {store: "J Skis", domain: jskis.com, since: recon-011}
+    - {store: "Voile", domain: voile.com, since: recon-011}
+    - {store: "Gordini", domain: gordini.com, since: recon-011}
+    - {store: "Turtle Fur", domain: turtlefur.com, since: recon-011}
+    - {store: "Seirus", domain: seirus.com, since: recon-011}
+    - {store: "Kodiak Canvas", domain: kodiakcanvas.com, since: recon-011}
+    - {store: "TETON Sports", domain: tetonsports.com, since: recon-011}
+    - {store: "ALPS Mountaineering", domain: alpsmountaineering.com, since: recon-011}
+    - {store: "Breeo", domain: breeo.co, since: recon-011}
+    - {store: "Fireside Outdoor", domain: firesideoutdoor.com, since: recon-011}
+    - {store: "Wise Owl Outfitters", domain: wiseowloutfitters.com, since: recon-011}
+    - {store: "Nomadix", domain: nomadix.com, since: recon-011}
+    - {store: "UltrAspire", domain: ultraspire.com, since: recon-011}
+    - {store: "Topo Athletic", domain: topoathletic.com, since: recon-011}
+    - {store: "Territory Run Co.", domain: territoryrun.co, since: recon-011}
+    - {store: "BOCO Gear", domain: bocogear.com, since: recon-011}
+    - {store: "Headsweats", domain: headsweats.com, since: recon-011}
+    - {store: "Coolibar", domain: coolibar.com, since: recon-011}
+    - {store: "Baboon to the Moon", domain: baboontothemoon.com, since: recon-011}
+    - {store: "WaterField Designs", domain: sfbags.com, since: recon-011}
+    - {store: "Alpaka", domain: alpakagear.com, since: recon-011}
+    - {store: "Renogy", domain: renogy.com, since: recon-011}
+    - {store: "Lion Energy", domain: lionenergy.com, since: recon-011}
   coffee_tea:
     # Added for recon-005 (27 Nov 2026, F1-EXPAND): a new category; never contacted before.
     - {store: "Counter Culture Coffee", domain: counterculturecoffee.com, since: recon-005}
@@ -749,6 +1025,54 @@ categories:
     - {store: "Cafe Grumpy", domain: cafegrumpy.com, since: recon-007}
     - {store: "Art of Tea", domain: artoftea.com, since: recon-007}
     - {store: "Plum Deluxe", domain: plumdeluxe.com, since: recon-007}
+    # Added for recon-012 (3 Dec 2026, growth to 150-160 stores, second half of the recon-011 list): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Proud Mary Coffee", domain: proudmarycoffee.com, since: recon-012}
+    - {store: "Augie's Coffee", domain: augiescoffee.com, since: recon-012}
+    - {store: "Klatch Coffee", domain: klatchcoffee.com, since: recon-012}
+    - {store: "Groundwork Coffee", domain: groundworkcoffee.com, since: recon-012}
+    - {store: "Mother Tongue Coffee", domain: mothertonguecoffee.com, since: recon-012}
+    - {store: "Andytown Coffee", domain: andytownsf.com, since: recon-012}
+    - {store: "Saint Frank Coffee", domain: saintfrankcoffee.com, since: recon-012}
+    - {store: "Wrecking Ball Coffee", domain: wreckingballcoffee.com, since: recon-012}
+    - {store: "Highwire Coffee", domain: highwirecoffee.com, since: recon-012}
+    - {store: "Vigilante Coffee", domain: vigilantecoffee.com, since: recon-012}
+    - {store: "Compass Coffee", domain: compasscoffee.com, since: recon-012}
+    - {store: "Kickapoo Coffee", domain: kickapoocoffee.com, since: recon-012}
+    - {store: "Anodyne Coffee", domain: anodynecoffee.com, since: recon-012}
+    - {store: "Sparrow Coffee", domain: sparrowcoffee.com, since: recon-012}
+    - {store: "Passion House Coffee", domain: passionhousecoffee.com, since: recon-012}
+    - {store: "Halfwit Coffee", domain: halfwitcoffee.com, since: recon-012}
+    - {store: "Blueprint Coffee", domain: blueprintcoffee.com, since: recon-012}
+    - {store: "Quills Coffee", domain: quillscoffee.com, since: recon-012}
+    - {store: "Variety Coffee", domain: varietycoffeeroasters.com, since: recon-012}
+    - {store: "Parlor Coffee", domain: parlorcoffee.com, since: recon-012}
+    - {store: "Brooklyn Roasting Company", domain: brooklynroasting.com, since: recon-012}
+    - {store: "Birch Coffee", domain: birchcoffee.com, since: recon-012}
+    - {store: "Rival Bros", domain: rivalbros.com, since: recon-012}
+    - {store: "Broadsheet Coffee", domain: broadsheetcoffee.com, since: recon-012}
+    - {store: "Speckled Ax", domain: speckledax.com, since: recon-012}
+    - {store: "Merit Coffee", domain: meritcoffee.com, since: recon-012}
+    - {store: "Cat & Cloud", domain: catandcloud.com, since: recon-012}
+    - {store: "Ristretto Roasters", domain: ristrettoroasters.com, since: recon-012}
+    - {store: "Caffe Vita", domain: caffevita.com, since: recon-012}
+    - {store: "Dote Coffee", domain: dotecoffee.com, since: recon-012}
+    - {store: "Elm Coffee Roasters", domain: elmcoffeeroasters.com, since: recon-012}
+    - {store: "Novo Coffee", domain: novocoffee.com, since: recon-012}
+    - {store: "OZO Coffee", domain: ozocoffee.com, since: recon-012}
+    - {store: "Caffe Ibis", domain: caffeibis.com, since: recon-012}
+    - {store: "Cartel Coffee Lab", domain: cartelcoffeelab.com, since: recon-012}
+    - {store: "In Pursuit of Tea", domain: inpursuitoftea.com, since: recon-012}
+    - {store: "Tea Forte", domain: teaforte.com, since: recon-012}
+    - {store: "Floating Leaves Tea", domain: floatingleaves.com, since: recon-012}
+    - {store: "Rocky's Matcha", domain: rockysmatcha.com, since: recon-012}
+    - {store: "Dona Chai", domain: donachai.com, since: recon-012}
+    - {store: "Blue Lotus Chai", domain: bluelotuschai.com, since: recon-012}
+    - {store: "Hugo Tea", domain: hugotea.com, since: recon-012}
+    - {store: "Chemex", domain: chemexcoffeemaker.com, since: recon-012}
+    - {store: "Weber Workshops", domain: weberworkshops.com, since: recon-012}
+    - {store: "Flair Espresso", domain: flairespresso.com, since: recon-012}
+    - {store: "Steeped Coffee", domain: steepedcoffee.com, since: recon-012}
+    - {store: "Javy Coffee", domain: javycoffee.com, since: recon-012}
   fitness:
     # Added for recon-005 (27 Nov 2026, F1-EXPAND): a new category; never contacted before.
     - {store: "Crossrope", domain: crossrope.com, since: recon-005}
@@ -964,6 +1288,65 @@ categories:
     - {store: "Jinx", domain: jinx.com, since: recon-007}
     - {store: "Sundays for Dogs", domain: sundaysfordogs.com, since: recon-007}
     - {store: "Wild Earth", domain: wildearth.com, since: recon-007}
+    # Added for recon-012 (3 Dec 2026, growth to 150-160 stores, second half of the recon-011 list): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Ware of the Dog", domain: wareofthedog.com, since: recon-012}
+    - {store: "Outward Hound", domain: outwardhound.com, since: recon-012}
+    - {store: "Tuffy", domain: tuffytoys.com, since: recon-012}
+    - {store: "Fluff & Tuff", domain: fluffandtuff.com, since: recon-012}
+    - {store: "Gold Paw Series", domain: goldpawseries.com, since: recon-012}
+    - {store: "Leashboss", domain: leashboss.com, since: recon-012}
+    - {store: "Mendota Pet", domain: mendotapet.com, since: recon-012}
+    - {store: "Kuranda", domain: kuranda.com, since: recon-012}
+    - {store: "K&H Pet Products", domain: khpet.com, since: recon-012}
+    - {store: "PetFusion", domain: petfusion.com, since: recon-012}
+    - {store: "Majestic Pet", domain: majesticpet.com, since: recon-012}
+    - {store: "Dogbed4less", domain: dogbed4less.com, since: recon-012}
+    - {store: "Dr. Elsey's", domain: drelseys.com, since: recon-012}
+    - {store: "Litter-Robot", domain: litter-robot.com, since: recon-012}
+    - {store: "Yeowww!", domain: yeowww.com, since: recon-012}
+    - {store: "Catamazing", domain: catamazing.com, since: recon-012}
+    - {store: "SnugglyCat", domain: snugglycat.com, since: recon-012}
+    - {store: "The Refined Feline", domain: refinedfeline.com, since: recon-012}
+    - {store: "Stella & Chewy's", domain: stellaandchewys.com, since: recon-012}
+    - {store: "Primal Pet Foods", domain: primalpetfoods.com, since: recon-012}
+    - {store: "Smallbatch Pets", domain: smallbatchpets.com, since: recon-012}
+    - {store: "Vital Essentials", domain: vitalessentials.com, since: recon-012}
+    - {store: "Grandma Lucy's", domain: grandmalucys.com, since: recon-012}
+    - {store: "Cloud Star", domain: cloudstar.com, since: recon-012}
+    - {store: "Charlee Bear", domain: charleebear.com, since: recon-012}
+    - {store: "Riley's Organics", domain: rileysorganics.com, since: recon-012}
+    - {store: "Bixbi", domain: bixbipet.com, since: recon-012}
+    - {store: "Etta Says", domain: ettasays.com, since: recon-012}
+    - {store: "Plato Pet Treats", domain: platopettreats.com, since: recon-012}
+    - {store: "Natural Farm", domain: naturalfarmpet.com, since: recon-012}
+    - {store: "Barkworthies", domain: barkworthies.com, since: recon-012}
+    - {store: "Wuffes", domain: wuffes.com, since: recon-012}
+    - {store: "Fera Pet Organics", domain: ferapets.com, since: recon-012}
+    - {store: "Doggie Dailies", domain: doggiedailies.com, since: recon-012}
+    - {store: "Kin+Kind", domain: kinandkind.com, since: recon-012}
+    - {store: "Skout's Honor", domain: skoutshonor.com, since: recon-012}
+    - {store: "TropiClean", domain: tropiclean.com, since: recon-012}
+    - {store: "Isle of Dogs", domain: isleofdogs.com, since: recon-012}
+    - {store: "Chris Christensen", domain: chrissystems.com, since: recon-012}
+    - {store: "Hertzko", domain: hertzko.com, since: recon-012}
+    - {store: "Dustin's Fishtanks", domain: dustinsfishtanks.com, since: recon-012}
+    - {store: "Tidal Gardens", domain: tidalgardens.com, since: recon-012}
+    - {store: "World Wide Corals", domain: worldwidecorals.com, since: recon-012}
+    - {store: "Top Shelf Aquatics", domain: topshelfaquatics.com, since: recon-012}
+    - {store: "AlgaeBarn", domain: algaebarn.com, since: recon-012}
+    - {store: "NilocG Aquatics", domain: nilocg.com, since: recon-012}
+    - {store: "Josh's Frogs", domain: joshsfrogs.com, since: recon-012}
+    - {store: "Zen Habitats", domain: zenhabitats.com, since: recon-012}
+    - {store: "The Bio Dude", domain: thebiodude.com, since: recon-012}
+    - {store: "Alcott", domain: alcottadventures.com, since: recon-012}
+    - {store: "Chai's Choice", domain: chaischoice.com, since: recon-012}
+    - {store: "Joyride Harness", domain: joyrideharness.com, since: recon-012}
+    - {store: "Coastal Pet", domain: coastalpet.com, since: recon-012}
+    - {store: "Pawtitas", domain: pawtitas.com, since: recon-012}
+    - {store: "Fringe Studio", domain: fringestudio.com, since: recon-012}
+    - {store: "Sassy Woof", domain: sassywoof.com, since: recon-012}
+    - {store: "Tall Tails", domain: talltailsdog.com, since: recon-012}
+    - {store: "BeOneBreed", domain: beonebreed.com, since: recon-012}
   tech_accessories:
     # Added for recon-005 (27 Nov 2026, F1-EXPAND): a new category; never contacted before.
     - {store: "Rokform", domain: rokform.com, since: recon-005}
@@ -1100,6 +1483,19 @@ categories:
     - {store: "Incipio", domain: incipio.com, since: recon-008}
     - {store: "Think Tank Photo", domain: thinktankphoto.com, since: recon-008}
     - {store: "Analogue", domain: analogue.co, since: recon-008}
+    # Added for recon-012 (3 Dec 2026, growth to 150-160 stores, second half of the recon-011 list): never contacted before; US small/medium brands per desk research, recon checks the platform, the catalog cap and the Terms.
+    - {store: "Plugable", domain: plugable.com, since: recon-012}
+    - {store: "Kinesis", domain: kinesis-ergo.com, since: recon-012}
+    - {store: "Mechanical Keyboards", domain: mechanicalkeyboards.com, since: recon-012}
+    - {store: "UPLIFT Desk", domain: upliftdesk.com, since: recon-012}
+    - {store: "Tether Tools", domain: tethertools.com, since: recon-012}
+    - {store: "Really Right Stuff", domain: reallyrightstuff.com, since: recon-012}
+    - {store: "BlackRapid", domain: blackrapid.com, since: recon-012}
+    - {store: "Lofree", domain: lofree.co, since: recon-012}
+    - {store: "Moshi", domain: moshi.com, since: recon-012}
+    - {store: "CLCKR", domain: clckr.com, since: recon-012}
+    - {store: "Slickwraps", domain: slickwraps.com, since: recon-012}
+    - {store: "Skinit", domain: skinit.com, since: recon-012}
   toys_kids:
     # Added for recon-005 (27 Nov 2026, F1-EXPAND): a new category; never contacted before.
     - {store: "Tegu", domain: tegu.com, since: recon-005}
