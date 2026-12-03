@@ -232,7 +232,10 @@ def test_feed_counts_on_time_only_from_the_trigger_in_the_committed_run_log() ->
     runs = [json.loads(x) for x in (ROOT / "data" / "runs.jsonl").read_text().splitlines() if x]
     since = trigger_since(runs)
     sched = feed["schedule"]
-    assert sched["delivered"] == sched["slots"]
+    # A held slot (1 Dec 2026, a rows drop) is due but not delivered; none is missed.
+    status = json.loads((ROOT / "data" / "status.json").read_text())["schedule"]
+    assert sched["delivered"] == status["on_time"] + status["late"]
+    assert sched["delivered"] + status["held"] + sched["missed"] == sched["slots"]
     if since is None:
         assert (sched["on_time_since"], sched["on_time_pct"]) == (None, None)
     else:
