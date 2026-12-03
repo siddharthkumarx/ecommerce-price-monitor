@@ -68,8 +68,10 @@ commit on `main`).
   7 days as a download on the run page (`dataset-YYYY-MM`), so you can look at the
   files before any upload.
 - **An older month:** run the workflow by hand with the month set, e.g. `2026-11`.
-- **Store opt-out:** retire or withdraw the store as usual (`docs/rules.md`), then run
-  the workflow by hand: the new release no longer has it. Hugging Face keeps earlier
+- **Store opt-out:** withdraw the store (`uv run python -m pricemon.retire --id <id>
+  --withdraw`, `docs/rules.md`), commit, then run the workflow by hand: the new release
+  no longer has it. Retiring alone is not enough: a retired store's history stays in
+  `data/` and so in the release. Hugging Face keeps earlier
   commits of the dataset repo; to drop them too, squash its history (Hugging Face:
   `HfApi().super_squash_history(repo_id, repo_type="dataset")`). On Kaggle, delete the
   old versions under **Settings**.

@@ -555,6 +555,8 @@ def build(
             f"changes-{mm}",
         )
 
+    if first_seen is None or last_seen is None or not last_seen.startswith(month):
+        raise ExportError(f"no change events in {month}")
     source = month_snapshot(month, out / "src")
     if source is None:
         raise ExportError(f"no committed snapshot before the end of {month}")

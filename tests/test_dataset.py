@@ -354,7 +354,7 @@ def test_the_huggingface_card_has_the_metadata_and_the_owner_links(repo: dict[st
         'load_dataset("siddharthkumarx/us-online-store-prices", "changes"',
         "| Release | 2026-11 (November 2026) |",
         "| Change events | 5, from 30 October 2026 to 29 November 2026 |",
-        "| Stores | 2 read every day, 1 retired (their history stays) |",
+        "| Stores today | 2 read every day, 1 retired (their history stays) |",
     ):
         assert text in body, text
     for leftover in ("{{", "{%", "{#", "<handle>", "<store"):
@@ -503,3 +503,17 @@ def test_no_token_is_committed_for_the_dataset_mirrors() -> None:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         assert not pattern.search(text), name
+
+
+def test_a_month_without_change_events_is_refused(repo: dict[str, Path]) -> None:
+    for name in ("2026-11-04.csv", "2026-11-29.csv"):
+        (repo["data"] / "changes" / "2026" / name).write_text(CHANGES_HEADER + "\n")
+    with pytest.raises(ExportError, match="no change events in 2026-11"):
+        _build(repo)
+
+
+def test_kaggle_creates_the_dataset_only_when_it_is_not_found() -> None:
+    steps = _workflow()["jobs"]["release"]["steps"]
+    run = next(s for s in steps if s.get("name") == "Upload to Kaggle")["run"]
+    assert "grep -qiE '404|not found'" in run
+    assert run.index("datasets version") < run.index("datasets create") < run.index("exit 1")

@@ -130,10 +130,14 @@ jobs:
             *) export KAGGLE_USERNAME="${DATASET%%/*}" KAGGLE_KEY="$SECRET_KAGGLE" ;;
           esac
           unset SECRET_KAGGLE
-          if uv run --no-sync kaggle datasets status "$DATASET"; then
+          if status="$(uv run --no-sync kaggle datasets status "$DATASET" 2>&1)"; then
             uv run --no-sync kaggle datasets version -p "$DIR" -m "Release $MONTH" -t -r skip
-          else
+          elif printf '%s' "$status" | grep -qiE '404|not found'; then
             # First release: created private; the owner makes it public after a look.
             uv run --no-sync kaggle datasets create -p "$DIR" -t -r skip
+          else
+            printf '%s\n' "$status"
+            echo "::error::Kaggle status check failed for $DATASET; nothing uploaded."
+            exit 1
           fi
           echo "Uploaded release $MONTH to https://www.kaggle.com/datasets/$DATASET"
