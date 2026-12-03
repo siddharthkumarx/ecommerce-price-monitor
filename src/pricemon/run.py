@@ -62,7 +62,16 @@ from pricemon.outputs import (
     read_runs,
     write_status,
 )
-from pricemon.pace import MAX_DELAY_S, late_retry_eligible, load_pace, save_pace, update_pace
+from pricemon.pace import (
+    MAX_DELAY_S,
+    REST_AFTER,
+    RESTING,
+    PaceState,
+    late_retry_eligible,
+    load_pace,
+    save_pace,
+    update_pace,
+)
 from pricemon.polite import EdgeGuard, PoliteConfig, StoreSession, make_client
 from pricemon.schedule import dispatch_slot
 from pricemon.stores import Store, load_retired, load_stores, unlisted_ids
@@ -347,7 +356,17 @@ def process(
         )
         rows_live = len(result.open_versions)
 
-    failed = [f for f in fetches if not f.complete]
+    # Pace memory for the next run (D-056), updated for held runs too: it is about
+    # how the stores answered, not about the data.
+    pace = load_pace(data)
+    started_rest = set(update_pace(pace, fetches, run_at, cfg.polite.delay_s))
+    if cfg.stores.exists():
+        listed = {s.id for s in load_stores(cfg.stores)}
+        pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
+    # A resting store is counted apart and never makes the run partial (D-056).
+    resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
+    resting_ids = {f.store_id for f in resting}
+    failed = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
     status = "held" if held else ("partial" if failed else "ok")
     record: dict[str, Any] = {
         "run_id": run_at.strftime("%Y%m%dT%H%M%SZ"),
@@ -357,10 +376,11 @@ def process(
         "status": status,
         **_env_run_meta(),
         "stores_total": len(fetches),
-        "stores_ok": len(fetches) - len(failed),
+        "stores_ok": sum(1 for f in fetches if f.complete),
         "stores_not_updated": [
             {"store_id": f.store_id, "status": f.status, "reason": f.reason} for f in failed
         ],
+        "stores_resting": [_resting_json(f, pace, f.store_id in started_rest) for f in resting],
         "rows_observed": len(rows),
         "rows_live": rows_live,
         "rows_rejected": sum(rejected.values()),
@@ -395,13 +415,6 @@ def process(
         },
         "stores": [f.report() for f in fetches],
     }
-    # Pace memory for the next run (D-056), written for held runs too: it is about
-    # how the stores answered, not about the data.
-    pace = load_pace(data)
-    update_pace(pace, fetches, run_at, cfg.polite.delay_s)
-    if cfg.stores.exists():
-        listed = {s.id for s in load_stores(cfg.stores)}
-        pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
     save_pace(data, pace, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     append_run(data, record)
@@ -416,6 +429,41 @@ def process(
             print(f"public feed not written: {type(exc).__name__}: {exc}", flush=True)
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
+
+
+def _resting_json(f: StoreFetch, pace: PaceState, new: bool) -> dict[str, Any]:
+    entry = pace.stores.get(f.store_id)
+    reason = (
+        f"{RESTING}: {f.reason} in {REST_AFTER} runs in a row" if new else (f.reason or RESTING)
+    )
+    return {
+        "store_id": f.store_id,
+        "status": "resting",
+        "reason": reason,
+        "since": entry.resting_since if entry else None,
+        "until": entry.resting_until if entry else None,
+        "new": new,
+    }
+
+
+def resting_fetch(store: Store, run_at: datetime, until: datetime) -> StoreFetch:
+    """A store not read in this run because it rests (D-056)."""
+    f = StoreFetch(store_id=store.id, host=store.host, observed_at=run_at)
+    f.status = "resting"
+    f.reason = f"{RESTING} until {until:%-d %b %Y}"
+    return f
+
+
+def split_resting(
+    stores: list[Store], pace: PaceState, run_at: datetime
+) -> tuple[list[Store], dict[str, StoreFetch]]:
+    """The stores to read, and a resting fetch for each store that rests now."""
+    resting: dict[str, StoreFetch] = {}
+    for s in stores:
+        until = pace.resting_until(s.id, run_at)
+        if until is not None:
+            resting[s.id] = resting_fetch(s, run_at, until)
+    return [s for s in stores if s.id not in resting], resting
 
 
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
@@ -455,7 +503,9 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     k, n = cfg.shard
     started = time.monotonic()
     stores = shard_stores(load_stores(cfg.stores), run_at.date(), k, n)
-    cfg.store_delays = load_pace(cfg.data).delays()
+    pace = load_pace(cfg.data)
+    cfg.store_delays = pace.delays()
+    to_read, resting = split_resting(stores, pace, run_at)
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(
         interval_s=cfg.edge_interval_s,
@@ -467,14 +517,15 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
         # An earlier shard was refused by the edge: this one sends no request.
         edge.halted_reason = f"halted in an earlier shard ({prev_halt})"
         raw = []
-        for s in stores:
+        for s in to_read:
             f = StoreFetch(store_id=s.id, host=s.host, observed_at=run_at)
             f.reason = "not read: the run halted in an earlier shard"
             raw.append(f)
         print(f"shard {k}/{n}: not read, {edge.halted_reason}", flush=True)
     else:
-        raw = asyncio.run(fetch_all(stores, cfg, run_at.date(), edge))
-    fetches = raw
+        raw = asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
+    read = {f.store_id: f for f in raw}
+    fetches = [resting.get(s.id) or read[s.id] for s in stores]
     payload = {
         "run_at": iso(run_at),
         "shard": [k, n],
@@ -536,11 +587,16 @@ def read_shards(
     edge.current_interval_s = edge.current_interval_s or cfg.edge_interval_s
     edge.halted_reason = "; ".join(halted) or None
     fetches = []
+    pace = load_pace(cfg.data)
     for s in stores:
         found = by_id.get(s.id)
         if found is None:
-            found = StoreFetch(store_id=s.id, host=s.host, observed_at=run_at)
-            found.reason = "not read: its shard did not finish"
+            until = pace.resting_until(s.id, run_at)
+            if until is not None:
+                found = resting_fetch(s, run_at, until)
+            else:
+                found = StoreFetch(store_id=s.id, host=s.host, observed_at=run_at)
+                found.reason = "not read: its shard did not finish"
         fetches.append(found)
     return fetches, edge, sorted(shards, key=lambda x: int(x["shard"][0]))
 
@@ -566,8 +622,13 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         if cfg.fetch_in:
             fetches, edge, shards = read_shards(cfg, stores, run_at)
         else:
-            cfg.store_delays = load_pace(cfg.data).delays()
-            fetches = asyncio.run(fetch_all(stores, cfg, run_at.date(), edge))
+            pace = load_pace(cfg.data)
+            cfg.store_delays = pace.delays()
+            to_read, resting = split_resting(stores, pace, run_at)
+            read = {
+                f.store_id: f for f in asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
+            }
+            fetches = [resting.get(s.id) or read[s.id] for s in stores]
         code, record = process(cfg, fetches, run_at, started, edge, shards)
     except Exception as exc:
         append_run(

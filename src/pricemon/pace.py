@@ -1,4 +1,4 @@
-"""Per-store pace memory, committed in ``data/pace.json`` (D-056).
+"""Per-store pace memory and resting stores, committed in ``data/pace.json`` (D-056).
 
 A store that answered "slow down" (HTTP 429, or 503) in a run starts the next run
 at a slower pace for its host: twice its delay of that run, up to ``MAX_DELAY_S``,
@@ -6,6 +6,13 @@ with the retry backoff stretched by the same factor, and late in its shard. Afte
 ``CLEAN_RUNS_TO_DECAY`` clean runs in a row (read, no 429 or 503) it is back at the
 normal pace. The run-wide pace (``EdgeGuard``) and robots.txt rules are unchanged:
 this only ever makes a store slower.
+
+A store that fails with rate limits in ``REST_AFTER`` runs in a row (runs in which
+it was read and answered 429 or 503 until its retries ran out; a halt, a block or a
+store not read never counts) rests for ``REST_DAYS`` days: it is not read, keeps its
+last good prices, and every surface shows it as "resting (rate-limited)". After the
+rest it is read again; a clean read ends the count, another rate-limited failure
+sends it back to rest at once.
 
 The state is read by every shard (from the commit the run started on) and written
 by the process step, which commits it with the rest of ``data/``.
@@ -17,7 +24,7 @@ import json
 import re
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +35,9 @@ STATE_FILE = "pace.json"
 BASE_DELAY_S = 4.0
 MAX_DELAY_S = 32.0
 CLEAN_RUNS_TO_DECAY = 3
+REST_AFTER = 3
+REST_DAYS = 7
+RESTING = "resting (rate-limited)"
 RATE_LIMIT_CAUSES = frozenset({"http 429", "http 503"})
 _RATE_LIMIT_REASON = re.compile(r"\bhttp (429|503)\b")
 _EXHAUSTED = re.compile(r"retries exhausted: http (429|503)$")
@@ -43,9 +53,14 @@ class StorePace:
     clean_runs: int = 0
     # The last run in which the store answered 429 or 503.
     last_rate_limited: str | None = None
+    # Runs in a row in which the store failed with rate limits.
+    rate_limited_runs: int = 0
+    # The current or last rest (UTC ISO), until a clean read clears it.
+    resting_since: str | None = None
+    resting_until: str | None = None
 
     def empty(self) -> bool:
-        return self.delay_s is None
+        return self.delay_s is None and not self.rate_limited_runs and not self.resting_until
 
 
 @dataclass
@@ -58,6 +73,21 @@ class PaceState:
 
     def slowed_ids(self) -> set[str]:
         return {sid for sid, e in self.stores.items() if e.delay_s}
+
+    def resting_until(self, store_id: str, at: datetime) -> datetime | None:
+        """The end of the store's rest if it is resting at ``at``, else None."""
+        entry = self.stores.get(store_id)
+        if entry is None or not entry.resting_until:
+            return None
+        until = _parse(entry.resting_until)
+        return until if until > at else None
+
+    def resting_since(self, store_id: str) -> str | None:
+        entry = self.stores.get(store_id)
+        return entry.resting_since if entry else None
+
+    def resting_ids(self, at: datetime) -> set[str]:
+        return {sid for sid in self.stores if self.resting_until(sid, at)}
 
     def delays(self) -> dict[str, float]:
         return {sid: e.delay_s for sid, e in sorted(self.stores.items()) if e.delay_s}
@@ -92,6 +122,19 @@ def late_retry_eligible(f: StoreFetch) -> bool:
     )
 
 
+def rate_limit_failure(f: StoreFetch) -> bool:
+    """The store was not read because it kept answering 429 or 503 (retries ran out,
+    or it asked us to wait longer than we wait). A challenge or block served with a
+    429 is a block, and a run-wide halt is not the store's answer."""
+    reason = f.reason or ""
+    return (
+        f.status == "failed"
+        and not _is_halt(reason)
+        and not reason.startswith("blocked")
+        and bool(_RATE_LIMIT_REASON.search(reason))
+    )
+
+
 def _clean(f: StoreFetch) -> bool:
     return f.complete and not hit_rate_limit(f)
 
@@ -101,11 +144,24 @@ def update_pace(
     fetches: Iterable[StoreFetch],
     run_at: datetime,
     base_delay: float = BASE_DELAY_S,
-) -> None:
-    """Apply one run's outcome to the pace memory, in place."""
-    stamp = run_at.strftime("%Y-%m-%dT%H:%M:%SZ")
+) -> list[str]:
+    """Apply one run's outcome to the pace memory, in place. Returns the stores that
+    start a rest with this run."""
+    stamp = _iso(run_at)
+    started_rest: list[str] = []
     for f in fetches:
+        if f.status == "resting":
+            continue  # not read: nothing new about it
         entry = state.stores.get(f.store_id) or StorePace()
+        if rate_limit_failure(f):
+            entry.rate_limited_runs += 1
+            if entry.rate_limited_runs >= REST_AFTER:
+                entry.resting_since = stamp
+                entry.resting_until = _iso(run_at + timedelta(days=REST_DAYS))
+                started_rest.append(f.store_id)
+        elif f.complete:
+            entry.rate_limited_runs = 0
+            entry.resting_since = entry.resting_until = None
         if hit_rate_limit(f):
             used = max(base_delay, entry.delay_s or 0.0)
             entry.delay_s = min(MAX_DELAY_S, used * 2)
@@ -120,6 +176,15 @@ def update_pace(
             state.stores.pop(f.store_id, None)
         else:
             state.stores[f.store_id] = entry
+    return started_rest
+
+
+def _iso(t: datetime) -> str:
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _parse(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
 def load_pace(data: Path) -> PaceState:
@@ -140,7 +205,7 @@ def save_pace(data: Path, state: PaceState, run_at: datetime) -> Path:
     path = data / STATE_FILE
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "updated_at": run_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_at": _iso(run_at),
         "note": "Per-store pace memory (D-056), written by every run; do not edit by hand.",
         "stores": state.to_json(),
     }

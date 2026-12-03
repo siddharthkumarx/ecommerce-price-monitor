@@ -42,7 +42,8 @@ PAGE_LIMIT = 250
 MAX_PAGES = 40
 SAMPLE_PER_STORE = 1
 
-FetchStatus = Literal["ok", "failed", "mismatch", "excluded"]
+# "resting": not read this run, the store rests after repeated rate limits (D-056).
+FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting"]
 
 
 @dataclass
