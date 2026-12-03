@@ -60,7 +60,11 @@ run-wide by `EdgeGuard`:
    reproducible. For each: `GET /products/<handle>.js?country=US` (integer cents;
    price and availability must match `/products.json` for every shared variant)
    and `GET /products/<handle>?country=US` (JSON-LD offers: `priceCurrency`,
-   `price`, `availability`; `Shopify.currency.active`).
+   `price`, `availability`; `Shopify.currency.active`). A sampled product whose
+   `.js` answers 404/410 is not on the storefront: the next product of the same
+   order is tried, at most `WITNESS_TRIES` (INC-013). Witness 429s pause witness
+   requests (never the run); paused checks are deferred to the end of the shard
+   (`run._witness_pass`, INC-014).
 4. **Content screen:** the catalog is screened for excluded categories; a hit not
    reviewed in `config/screen-review.yml` stops the store (`excluded`) and alerts.
 5. **Currency proof:** every sampled product page must show USD (JSON-LD

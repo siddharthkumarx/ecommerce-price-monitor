@@ -1018,3 +1018,11 @@ and `held` measure the data. A held slot is still not `delivered`. The owner als
 approved the D-056 pace-memory seed and the 10 % tolerance for "the same lower
 count".
 
+## D-058 - A witness throttle never stops catalog reads (2026-12-03, owner request)
+
+Witness requests (product `.js` and page) are a second source, not the catalog. Their
+429s pause only witness requests and defer the checks to the end of the shard
+(INC-014); the run halts only on robots.txt or catalog 429s. A sampled product that
+is not on the storefront is replaced by the next of the day's order (INC-013). The
+currency rule (D-006) is unchanged: a store without proof fails and publishes
+nothing. Same pace, same robots rules, no extra witness per store.

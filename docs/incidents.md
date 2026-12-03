@@ -296,11 +296,48 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 
 - **Runs:** 28 Nov to 3 Dec 2026, all `partial` (1 Dec `held`). Causes in the run log:
   Takeya and Darc Sport `retries exhausted: http 429`; Dagne Dover and Scosche `no
-  currency proof on sampled product pages` (not a rate limit, unchanged here); on 3 Dec
-  shard 2 halted after 8 429s in a row and 58 stores kept their previous prices.
+  currency proof on sampled product pages` (not a rate limit: INC-013); on 3 Dec
+  shard 2 halted after 8 429s in a row and 58 stores kept their previous prices
+  (INC-014).
   Pebblebee's rows fell 61 -> 12 -> 11: held on 1 Dec, accepted on 2 Dec.
 - **Fix (D-056):** pace memory per store, one late retry pass per shard, resting
   stores after 3 rate-limited runs in a row (shown as resting, never as ok), and a
   rows-drop repeat accepted only with the same lower count, with a note. Regression
   tests: `tests/test_pace.py`, `tests/test_late_retry.py`, `tests/test_resting.py`,
   `tests/test_resting_surfaces.py`, `tests/test_catalog_shrink.py`.
+
+## INC-013 - "No currency proof" for products missing from the storefront (2026-12-03)
+
+- **Runs:** Dagne Dover on 28 and 29 Nov, Scosche on 30 Nov and 3 Dec 2026: `no
+  currency proof on sampled product pages`.
+- **Cause (run log):** each day the sampled product was listed in `/products.json`
+  but not on the storefront: its `.js` and its product page both answered 404, so no
+  page showed a currency. Other products of the same stores show USD; the stores do
+  show their currency.
+- **Fix:** a sampled product whose `.js` answers 404 or 410 is skipped and the
+  witness moves to the next product of the day's sample order, at most
+  `WITNESS_TRIES` (3) products, still one witness per store and no page request for a
+  skipped product. The skips are logged per store (`witness_skipped`). The currency
+  rule is unchanged: a page that loads without a currency still fails the store, and
+  a store with no sampled product on the storefront fails with "no currency proof:
+  the sampled products are not on the storefront (http 404)". Regression test:
+  `tests/test_witness_fallback.py`.
+
+## INC-014 - One throttled page type halted a whole shard (2026-12-03)
+
+- **Run:** 3 Dec 2026, shard 2 of 2: 55 requests in 662 s, then `run halted: edge
+  throttling persisted (8 429s in a row)`; 53 of its 58 stores sent no request and
+  kept their previous prices.
+- **Cause (run log):** every 429 of the shard was on a witness request (product `.js`
+  or product page, `Retry-After: 60`) while robots.txt and `/products.json` kept
+  answering 200. Witness 429s counted towards the run-wide halt, so 8 of them in a row
+  stopped every catalog read too.
+- **Fix:** witness 429s count towards a witness pause (4 in a row), never towards the
+  halt; only robots.txt and catalog 429s can halt the run. While paused, a store's
+  witness check is deferred and its catalog kept; after the shard and a 180 s
+  cooldown the deferred checks run one store at a time on each store's own session.
+  If product pages are still throttled, the remaining stores fail honestly with "no
+  currency proof: product pages rate-limited for this run" and nothing unproven is
+  published. Such a failure is not counted towards resting (it is the storefront's
+  throttle, not the store's catalog). The run record counts `witness_deferred` and
+  the edge `witness_pauses`. Regression test: `tests/test_witness_throttle.py`.

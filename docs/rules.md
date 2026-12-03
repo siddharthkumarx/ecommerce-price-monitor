@@ -66,6 +66,10 @@ and D-036.
   run is partial only when a non-resting store fails.
 - Every store's US-dollar prices are proven each run, and one product per store is
   checked against a second source (`.js` and the product page, D-010).
+  A sampled product missing from the storefront (404) moves the check to the next
+  product of the day's order, at most 3 (INC-013). Witness 429s pause only the
+  witness checks, which run once more at the end of the shard; only robots.txt and
+  catalog 429s can halt a run (INC-014). No proof, no publish (D-006).
 
 ## What is published
 
