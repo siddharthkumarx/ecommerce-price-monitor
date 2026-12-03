@@ -992,8 +992,15 @@ amber although the system worked. The owner asked for, and this adds:
   status.json, badge, feed.json, README, dashboard) shows it as resting and counts it
   apart. A run is `partial` only when a non-resting store fails. After the rest it is
   read again: a clean read ends the count, another rate-limited failure starts a new
-  rest at once. D-053 (14 days of quarantine means retirement) still applies to a
-  store that keeps resting; it stays the owner's decision.
+  rest at once. A read that fails for another reason (block, network, mismatch)
+  breaks the streak, and 429s in a run the edge halted for throttling (a run-wide
+  limit, not one store's) slow stores down but never count towards a rest. An alert
+  is raised when more than 20 % of stores are not read (failed or resting) or when 2
+  stores start a rest in one run. The late pass stops at the first block, so it can
+  never trip the run-wide breaker for later shards. D-053 (14 days of quarantine
+  means retirement) still applies to a store that keeps resting; it stays the
+  owner's decision. Retire, withdraw and restore also rewrite `stores_resting`,
+  `notes`, the run's pace map and `data/pace.json`, then refresh `status.json`.
 - **Catalog shrink.** A rows-drop hold is accepted on the next run only when it
   repeats with the same lower count (within 10 %, at least 1 row) and becomes the new
   baseline with a note in the run record (`notes`: "pebblebee: catalog shrank from 61

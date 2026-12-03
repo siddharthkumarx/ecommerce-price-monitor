@@ -118,8 +118,54 @@ def _hide_entry(entry: dict[str, Any], new: str, pattern: re.Pattern[str]) -> No
         entry["jsonld_disagrees"] = [HIDDEN for _ in entry["jsonld_disagrees"]]
 
 
+def _rename_notes(
+    record: dict[str, Any], old: str, new: str, pattern: re.Pattern[str] | None
+) -> None:
+    """Notes start with the store id ("pebblebee: catalog shrank ...", D-056)."""
+    notes = record.get("notes") or []
+    for i, note in enumerate(notes):
+        if str(note).startswith(f"{old}:"):
+            rest = str(note)[len(old) + 1 :].strip()
+            notes[i] = f"{new}: {scrub(rest, pattern, '') if pattern else rest}"
+
+
+def _rekey_pace(record: dict[str, Any], old: str, new: str | None) -> None:
+    """The run record's per-store pace map (D-056): renamed, or dropped when new is None."""
+    slower = (record.get("pace") or {}).get("slower_next_run") or {}
+    if old in slower:
+        value = slower.pop(old)
+        if new is not None:
+            slower[new] = value
+
+
+def refresh_status(data: Path) -> Path | None:
+    """status.json and badges again from the rewritten run log (they name stores)."""
+    from pricemon.outputs import build_status, read_runs, write_status
+
+    path = data / "status.json"
+    if not path.exists():
+        return None
+    write_status(data, build_status(read_runs(data), datetime.now(UTC)))
+    return path
+
+
+def _drop_pace(data: Path, store_id: str) -> Path | None:
+    """Take a store out of the pace memory (D-056); the path if it changed."""
+    path = data / "pace.json"
+    if not path.exists():
+        return None
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if store_id not in (raw.get("stores") or {}):
+        return None
+    del raw["stores"][store_id]
+    path.write_text(json.dumps(raw, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path
+
+
 def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[str]) -> None:
-    for key in ("stores", "stores_not_updated"):
+    _rename_notes(record, old, new, pattern)
+    _rekey_pace(record, old, new)
+    for key in ("stores", "stores_not_updated", "stores_resting"):
         for entry in record.get(key) or []:
             if entry.get("store_id") == old:
                 _hide_entry(entry, new, pattern)
@@ -164,6 +210,12 @@ def hide_store(data: Path, old: str, new: str, words: set[str]) -> list[Path]:
         if dirty:
             runs.write_text("\n".join(out) + "\n", encoding="utf-8")
             changed.append(runs)
+            status = refresh_status(data)
+            if status:
+                changed.append(status)
+    pace = _drop_pace(data, old)
+    if pace:
+        changed.append(pace)
     return changed
 
 
@@ -232,7 +284,15 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
                 continue
             record = json.loads(line)
             hit = False
-            for key in ("stores", "stores_not_updated"):
+            if store_id in ((record.get("pace") or {}).get("slower_next_run") or {}):
+                _rekey_pace(record, store_id, None)
+                hit = True
+            notes = record.get("notes") or []
+            kept_notes = [n for n in notes if not str(n).startswith(f"{store_id}:")]
+            if len(kept_notes) != len(notes):
+                record["notes"] = kept_notes
+                hit = True
+            for key in ("stores", "stores_not_updated", "stores_resting"):
                 entries = record.get(key) or []
                 kept = [s for s in entries if s.get("store_id") != store_id]
                 if len(kept) != len(entries):
@@ -252,6 +312,12 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
         if dirty:
             runs.write_text("\n".join(out) + "\n", encoding="utf-8")
             changed.append(runs)
+            status = refresh_status(data)
+            if status:
+                changed.append(status)
+    pace = _drop_pace(data, store_id)
+    if pace:
+        changed.append(pace)
     return changed
 
 
@@ -287,7 +353,9 @@ def restore_store(data: Path, hidden_id: str, store_id: str) -> list[Path]:
                 out.append(line)
                 continue
             record = json.loads(line)
-            for key in ("stores", "stores_not_updated"):
+            _rename_notes(record, hidden_id, store_id, None)
+            _rekey_pace(record, hidden_id, store_id)
+            for key in ("stores", "stores_not_updated", "stores_resting"):
                 for entry in record.get(key) or []:
                     if entry.get("store_id") == hidden_id:
                         entry["store_id"] = store_id
@@ -308,6 +376,9 @@ def restore_store(data: Path, hidden_id: str, store_id: str) -> list[Path]:
         if dirty:
             runs.write_text("\n".join(out) + "\n", encoding="utf-8")
             changed.append(runs)
+            status = refresh_status(data)
+            if status:
+                changed.append(status)
     return changed
 
 

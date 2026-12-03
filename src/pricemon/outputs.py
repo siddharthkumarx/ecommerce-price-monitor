@@ -108,6 +108,7 @@ def build_status(
                 "stores_total": last.get("stores_total"),
                 "rows_live": last.get("rows_live"),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
+                "stores_not_updated": last.get("stores_not_updated") or [],
                 # Resting stores (D-056): not read, counted apart from the stores updated.
                 "stores_resting": len(last.get("stores_resting") or []),
                 "resting": [

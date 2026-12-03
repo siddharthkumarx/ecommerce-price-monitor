@@ -160,7 +160,7 @@ def test_dashboard_shows_resting(resting_run: tuple[Path, Path, dict[str, Any]])
 def test_an_alert_lists_resting_stores_and_resting_alone_raises_none() -> None:
     from pricemon.alert import needs_alert, render
 
-    resting = [{"store_id": "takeya", "until": "2026-12-11T06:17:00Z", "reason": "x"}] * 5
+    resting = [{"store_id": "takeya", "until": "2026-12-11T06:17:00Z", "reason": "x"}]
     assert not needs_alert(0, {"status": "ok", "stores_total": 10, "stores_resting": resting})
     text = render(3, {"run_id": "r", "status": "held", "stores_resting": resting[:1]}, None)
     assert "- resting `takeya` until 2026-12-11T06:17:00Z: x" in text

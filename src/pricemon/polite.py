@@ -192,6 +192,12 @@ class EdgeGuard:
         """429s in a row with no success in between (the halt counts these)."""
         return self._consecutive_429
 
+    @property
+    def recent_blocks(self) -> int:
+        """Stores blocked within the breaker's window."""
+        now = self.clock()
+        return sum(1 for t, _ in self._blocks if now - t <= self.window_s)
+
     def check_deadline(self) -> None:
         if self.deadline is not None and self.clock() >= self.deadline and not self.halted_reason:
             self.halted_reason = "run halted: time budget reached"

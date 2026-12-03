@@ -347,8 +347,10 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     by_cat: dict[str, list[Store]] = defaultdict(list)
     for s in stores:
         by_cat[s.category].append(s)
-    not_updated = {s["store_id"]: s for s in (last or {}).get("stores_not_updated") or []}
-    resting = {r["store_id"]: r for r in (last or {}).get("resting") or []}
+    # Per-store states of the last published (ok or partial) run: a held or crashed
+    # run changed no store's data, and its record may list no store at all.
+    not_updated = {s["store_id"]: s for s in (last_good or {}).get("stores_not_updated") or []}
+    resting = {r["store_id"]: r for r in (last_good or {}).get("stores_resting") or []}
     store_rows: list[list[str]] = []
     cats = [c for c in CATEGORY_TITLES if c in by_cat] + sorted(set(by_cat) - set(CATEGORY_TITLES))
     for cat in cats:
@@ -391,7 +393,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         if rest
                         else tag(state["status"], "look")
                         if state
-                        else (tag("updated", "good") if last else "-")
+                        else (tag("updated", "good") if last_good else "-")
                     )
                     + "</td>",
                 ]

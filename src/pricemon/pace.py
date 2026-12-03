@@ -144,6 +144,8 @@ def update_pace(
     fetches: Iterable[StoreFetch],
     run_at: datetime,
     base_delay: float = BASE_DELAY_S,
+    *,
+    run_wide_throttle: bool = False,
 ) -> list[str]:
     """Apply one run's outcome to the pace memory, in place. Returns the stores that
     start a rest with this run."""
@@ -153,7 +155,9 @@ def update_pace(
         if f.status == "resting":
             continue  # not read: nothing new about it
         entry = state.stores.get(f.store_id) or StorePace()
-        if rate_limit_failure(f):
+        if rate_limit_failure(f) and run_wide_throttle:
+            pass  # the shared edge throttled the whole run: no evidence about this store
+        elif rate_limit_failure(f):
             entry.rate_limited_runs += 1
             if entry.rate_limited_runs >= REST_AFTER:
                 entry.resting_since = stamp
@@ -162,6 +166,10 @@ def update_pace(
         elif f.complete:
             entry.rate_limited_runs = 0
             entry.resting_since = entry.resting_until = None
+        elif not _is_halt(f.reason or ""):
+            # Read, but failed for another reason (block, network, mismatch): the
+            # rate-limited runs are no longer in a row.
+            entry.rate_limited_runs = 0
         if hit_rate_limit(f):
             used = max(base_delay, entry.delay_s or 0.0)
             entry.delay_s = min(MAX_DELAY_S, used * 2)

@@ -3,9 +3,10 @@
     python -m pricemon.alert --data data --code 3 --out alert.md
 
 Alert when the run crashed (1) or was held (3), when the pipeline step produced
-no exit code (killed, timed out), or when a partial run (2) left more than
-``PARTIAL_ALERT_SHARE`` of stores not updated. Writes ``--out`` only when an alert
-is needed; the workflow opens or comments on the ``run-alert`` issue from it.
+no exit code (killed, timed out), or when an ok or partial run left more than
+``PARTIAL_ALERT_SHARE`` of stores not read (not updated or resting), or when
+``RESTS_STARTED_ALERT`` stores started a rest in one run (D-056). Writes ``--out``
+only when an alert is needed; the workflow opens or comments on the ``run-alert`` issue from it.
 """
 
 from __future__ import annotations
@@ -19,13 +20,22 @@ from pricemon.outputs import read_runs
 PARTIAL_ALERT_SHARE = 0.20
 
 
+# Two or more stores starting a rest in one run looks like a run-wide limit, not
+# one store's (D-056): the owner should look.
+RESTS_STARTED_ALERT = 2
+
+
 def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
     if code in (None, 1, 3) or record is None:
         return True
-    if code == 2:
+    if code in (0, 2):
         total = record.get("stores_total") or 0
-        not_updated = len(record.get("stores_not_updated") or [])
-        return bool(total) and not_updated / total > PARTIAL_ALERT_SHARE
+        resting = record.get("stores_resting") or []
+        # Resting stores are not read either: they count towards the share (D-056).
+        not_read = len(record.get("stores_not_updated") or []) + len(resting)
+        if total and not_read / total > PARTIAL_ALERT_SHARE:
+            return True
+        return sum(1 for r in resting if r.get("new")) >= RESTS_STARTED_ALERT
     return False
 
 

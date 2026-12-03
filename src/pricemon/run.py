@@ -203,7 +203,9 @@ def _slower(config: PoliteConfig) -> PoliteConfig:
 def _combine(first: StoreFetch, second: StoreFetch) -> StoreFetch:
     """One store's result after the late pass: the late read if it succeeded, else
     the first failure; the requests and retries of both passes stay counted."""
-    kept = second if second.complete else first
+    # The latest answer wins when it is a read or a block: a store that blocked the
+    # late try is blocked, not rate-limited.
+    kept = second if second.complete or (second.reason or "").startswith("blocked") else first
     kept.requests = first.requests + second.requests
     kept.retries = first.retries + second.retries
     kept.retry_causes = first.retry_causes + second.retry_causes
@@ -247,6 +249,10 @@ async def _late_pass(
             return
         if left() < LATE_STORE_S:
             skip(todo[i:], "not enough time left in the run budget")
+            return
+        if edge.recent_blocks:
+            # A block could trip the run-wide breaker and stop later shards: stop here.
+            skip(todo[i:], "a store blocked the late pass")
             return
         if edge.consecutive_429 + LATE_ATTEMPTS >= edge.max_consecutive_429:
             # One more refusal could halt the whole run: stop knocking (INC-005).
@@ -364,7 +370,12 @@ def process(
     # Pace memory for the next run (D-056), updated for held runs too: it is about
     # how the stores answered, not about the data.
     pace = load_pace(data)
-    started_rest = set(update_pace(pace, fetches, run_at, cfg.polite.delay_s))
+    # When the edge halted the run for throttling, the 429s were the shared edge's,
+    # not one store's: they slow the stores down but never put one to rest.
+    run_wide = bool(edge and edge.halted_reason and "edge throttling" in edge.halted_reason)
+    started_rest = set(
+        update_pace(pace, fetches, run_at, cfg.polite.delay_s, run_wide_throttle=run_wide)
+    )
     if cfg.stores.exists():
         listed = {s.id for s in load_stores(cfg.stores)}
         pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
