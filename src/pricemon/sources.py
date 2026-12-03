@@ -67,6 +67,8 @@ USED_PATHS = (
     ("robots_product_js", "/products/*.js"),
     ("robots_product_page", "/products/<handle>"),
 )
+# Stop reasons that drop a store in any run (D-004).
+STOP_MARKERS = ("blocked", "challenge", "http 429", "robots.txt unreachable")
 
 
 REVIEW_PATH = Path("config/screen-review.yml")
@@ -259,8 +261,8 @@ class StoreRecord:
         for i, (rid, r) in enumerate(recon):
             superseded = any(v > screens[i] for v in screens[i + 1 :])
             stopped = r.get("stopped_reason") or ""
-            markers = ("blocked", "challenge", "http 429", "robots.txt unreachable")
-            if any(m in stopped for m in markers) and not (i in lifted and _only_429_stop(stopped)):
+            stop_drops = any(m in stopped for m in STOP_MARKERS)
+            if stop_drops and not (i in lifted and _only_429_stop(stopped)):
                 reasons.append(f"{rid}: {stopped}")
             if i not in lifted:
                 reasons += [f"{rid}: {x}" for x in _retry_429(r)]
@@ -279,10 +281,18 @@ class StoreRecord:
             reasons.append(f"{rid}: terms ban, not monitored (D-036)")
         latest = self.latest
         if not latest["passed"]:
-            covered = ("blocked", "robots", "needed 429", "excluded category")
+            stop = latest.get("stopped_reason") or ""
+            covered: tuple[str, ...] = ("robots", "needed 429", "excluded category")
+            if any(m in stop for m in STOP_MARKERS):
+                # Fail closed: "blocked" is covered only by a stop marker above; a 5xx
+                # or network error that outlasted the retries drops the store here.
+                covered += ("blocked",)
             other = [f for f in latest["fail_reasons"] if not f.startswith(covered)]
             if other:
-                reasons.append(f"{self.latest_id}: " + ", ".join(other))
+                why = ", ".join(other)
+                if stop and any(f.startswith("blocked") for f in other):
+                    why += f" ({stop})"
+                reasons.append(f"{self.latest_id}: {why}")
         # Keep order, drop exact duplicates.
         return list(dict.fromkeys(reasons))
 
