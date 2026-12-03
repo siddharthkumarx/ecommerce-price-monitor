@@ -60,6 +60,18 @@ class StoreStopped(Exception):
         self.reason = reason
 
 
+class WitnessDeferred(Exception):
+    """Witness requests (product .js and page) are paused for now (INC-014): the
+    store's witness check is deferred to the end of the shard."""
+
+
+# Witness requests: the second-source checks. Shopify can throttle these storefront
+# pages while the catalog (/products.json) still answers (INC-014).
+WITNESS_KINDS = frozenset({"product .js", "product page"})
+# Witness 429s in a row (no witness success between) that pause witness requests.
+WITNESS_PAUSE_AFTER = 4
+
+
 class RobotsDisallowed(Exception):
     """robots.txt disallows the requested URL for our user agent."""
 
@@ -180,6 +192,9 @@ class EdgeGuard:
     _next_at: float = 0.0
     _streak: int = 0
     _consecutive_429: int = 0
+    _witness_429: int = 0
+    witness_paused: bool = False
+    witness_pauses: int = 0
     _blocks: list[tuple[float, str]] = field(default_factory=list)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
@@ -211,11 +226,21 @@ class EdgeGuard:
                 self.clock() + self.current_interval_s + self.rng.uniform(0.0, self.jitter_s)
             )
 
-    def throttled(self, retry_after_s: float) -> None:
-        """A 429 anywhere: pause the whole run and slow the run-wide pace."""
+    def throttled(self, retry_after_s: float, kind: str = "") -> None:
+        """A 429 anywhere: pause the whole run and slow the run-wide pace.
+
+        A 429 on a witness page counts towards the witness pause, never towards the
+        run halt: a throttled storefront page says nothing about the catalog (INC-014).
+        """
         self.throttle_events += 1
         self._streak = 0
-        self._consecutive_429 += 1
+        if kind in WITNESS_KINDS:
+            self._witness_429 += 1
+            if self._witness_429 >= WITNESS_PAUSE_AFTER and not self.witness_paused:
+                self.witness_paused = True
+                self.witness_pauses += 1
+        else:
+            self._consecutive_429 += 1
         if self._consecutive_429 >= self.max_consecutive_429 and self.halted_reason is None:
             # The edge keeps refusing this IP: stop knocking (INC-005).
             self.halted_reason = (
@@ -229,8 +254,15 @@ class EdgeGuard:
             self.max_interval_s, self.current_interval_s * self.backoff_factor
         )
 
-    def succeeded(self) -> None:
+    def resume_witnesses(self) -> None:
+        """Allow witness requests again (the deferred pass, after its cooldown)."""
+        self.witness_paused = False
+        self._witness_429 = 0
+
+    def succeeded(self, kind: str = "") -> None:
         self._consecutive_429 = 0
+        if kind in WITNESS_KINDS:
+            self._witness_429 = 0
         self._streak += 1
         if self._streak >= self.ease_after and self.current_interval_s > self.interval_s:
             self.current_interval_s = max(
@@ -317,6 +349,8 @@ class StoreSession:
                 self.edge.check_deadline()
                 if self.edge.halted_reason:
                     raise self._stop(self.edge.halted_reason)
+                if kind in WITNESS_KINDS and self.edge.witness_paused:
+                    raise WitnessDeferred(kind)
             await self._wait_turn()
             if self.edge is not None:
                 await self.edge.wait_turn()
@@ -335,7 +369,7 @@ class StoreSession:
                 if resp.status_code != 429 and resp.status_code < 500:
                     self._next_at = self.clock() + self._gap()
                     if self.edge is not None:
-                        self.edge.succeeded()
+                        self.edge.succeeded(kind)
                     return resp
                 last_problem = f"http {resp.status_code}"
                 # A challenge served with 429/503 is a block, not a rate limit: never retry it.
@@ -348,13 +382,17 @@ class StoreSession:
                 backoff = self.config.backoff_base_s * 2 ** (attempt - 1)
                 wait = max(backoff, retry_after or 0.0)
                 if resp.status_code == 429 and self.edge is not None:
-                    self.edge.throttled(wait)
+                    self.edge.throttled(wait, kind)
             if attempt < attempts:
                 self.retries_made += 1
                 self.retry_causes.append(last_problem)
                 ra = "-" if retry_after is None else f"{retry_after:g}s"
                 self.retry_details.append(f"{last_problem} on {kind}, retry-after {ra}")
                 self._next_at = self.clock() + wait + self.rng.uniform(0.0, self.config.jitter_s)
+        if kind in WITNESS_KINDS and last_problem == "http 429" and self.edge is not None:
+            # A throttled product page waits for the deferred witness pass (INC-014):
+            # the catalog read so far is kept, and no catalog is read twice.
+            raise WitnessDeferred(kind)
         raise self._stop(f"retries exhausted: {last_problem}")
 
     # -- public API ---------------------------------------------------------

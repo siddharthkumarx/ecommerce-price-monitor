@@ -25,7 +25,7 @@ from typing import Any, Literal
 import httpx
 
 from pricemon.normalize import slim_product
-from pricemon.polite import RobotsDisallowed, StoreSession, StoreStopped
+from pricemon.polite import RobotsDisallowed, StoreSession, StoreStopped, WitnessDeferred
 from pricemon.screen import screen_content
 from pricemon.stores import Store
 from pricemon.witness import (
@@ -90,6 +90,12 @@ class StoreFetch:
     late_retry: str | None = None
     # Sampled products skipped because they are not on the storefront (INC-013).
     witness_skipped: list[str] = field(default_factory=list)
+    # The witness check waits for the end of the shard: witness requests were paused
+    # because product pages answered 429 (INC-014). Never true in a finished result.
+    witness_pending: bool = False
+    # The deferred witness check (INC-014): None (not deferred), "recovered" or
+    # "failed: ...".
+    witness_deferred: str | None = None
 
     @property
     def complete(self) -> bool:
@@ -142,6 +148,7 @@ class StoreFetch:
             "jsonld_disagrees": self.jsonld_disagrees,
             "late_retry": self.late_retry,
             "witness_skipped": self.witness_skipped,
+            "witness_deferred": self.witness_deferred,
         }
 
 
@@ -264,21 +271,68 @@ async def fetch_store(session: StoreSession, store: Store, day: date) -> StoreFe
     out = StoreFetch(store_id=store.id, host=store.host, observed_at=datetime.now(UTC))
     try:
         await _fetch(session, store, day, out)
+    except WitnessDeferred:
+        _defer(out)
     except StoreStopped as exc:
         out.status, out.reason = "failed", exc.reason
     except RobotsDisallowed as exc:
         out.status, out.reason = "failed", f"robots.txt disallows {exc}"
     except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
         out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
+    _account(session, out, started)
+    return out
+
+
+def _defer(out: StoreFetch) -> None:
+    """The witness check waits for the end of the shard; the catalog is kept for it."""
+    out.status, out.reason = "failed", "witness deferred: product pages rate-limited"
+    out.witness_pending = True
+    out.witnesses, out.witness_skipped = [], []
+
+
+def _account(session: StoreSession, out: StoreFetch, started: float) -> None:
     out.requests = session.requests_made
     out.retries = session.retries_made
     out.retry_causes = list(session.retry_causes)
     out.retry_details = list(session.retry_details)
     out.request_log = list(session.request_log)
-    out.elapsed_s = round(time.monotonic() - started, 1)
-    if out.status != "ok":
-        out.products = [] if out.status == "failed" else out.products
-    return out
+    out.elapsed_s = round(out.elapsed_s + time.monotonic() - started, 1)
+    if out.status == "failed" and not out.witness_pending:
+        out.products = []
+
+
+WITNESS_THROTTLED = "no currency proof: product pages rate-limited for this run"
+
+
+def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:
+    """A deferred witness check that cannot run: the store fails honestly and nothing
+    unproven is published (D-006)."""
+    out.witness_pending = False
+    out.status, out.reason = "failed", why
+    out.witness_deferred = f"failed: {why}"
+    out.products, out.witnesses = [], []
+
+
+async def resume_witness(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
+    """Run a deferred witness check on the store's own session (INC-014)."""
+    started = time.monotonic()
+    out.witness_pending = False
+    out.status, out.reason = "failed", None
+    try:
+        await _witness_phase(session, store, day, out)
+    except WitnessDeferred:
+        _defer(out)
+    except StoreStopped as exc:
+        out.status, out.reason = "failed", exc.reason
+    except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
+        out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
+    if out.witness_pending:
+        give_up_witness(out)
+    elif out.complete:
+        out.witness_deferred = "recovered"
+    else:
+        out.witness_deferred = f"failed: {out.reason}"
+    _account(session, out, started)
 
 
 async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
@@ -294,6 +348,10 @@ async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch
         out.status = "excluded"
         out.reason = "excluded category: " + ", ".join(sorted(out.content_flags))
         return
+    await _witness_phase(session, store, day, out)
+
+
+async def _witness_phase(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
     # The day's sample, then the next products of the same order when a sampled
     # product is listed in /products.json but not on the storefront (INC-013).
     candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)

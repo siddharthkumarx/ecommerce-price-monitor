@@ -41,7 +41,13 @@ import httpx
 
 from pricemon import __version__
 from pricemon.feed import publish as publish_feed
-from pricemon.fetch import StoreFetch, fetch_store
+from pricemon.fetch import (
+    WITNESS_THROTTLED,
+    StoreFetch,
+    fetch_store,
+    give_up_witness,
+    resume_witness,
+)
 from pricemon.guard import PrevVersion, accept_repeat, check_batch, same_shrink, shrink_note
 from pricemon.history import (
     connect,
@@ -156,11 +162,12 @@ async def fetch_all(
                 clock=guard.clock,
             )
 
+        sessions: dict[str, StoreSession] = {}
+
         async def one(store: Store) -> StoreFetch:
             async with gate:
-                result = await fetch_store(
-                    session_for(store, polite_for(cfg, store.id)), store, day
-                )
+                session = sessions[store.id] = session_for(store, polite_for(cfg, store.id))
+                result = await fetch_store(session, store, day)
                 _log(result)
                 return result
 
@@ -168,6 +175,7 @@ async def fetch_all(
         # A store slowed by the pace memory goes last in its shard (D-056).
         order = sorted(daily_order(stores, day), key=lambda s: s.id in cfg.store_delays)
         results = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
+        await _witness_pass(order, results, sessions, day, guard)
         await _late_pass(order, results, cfg, day, guard, session_for)
         return [results[s.id] for s in stores]
 
@@ -178,6 +186,58 @@ def _log(result: StoreFetch, prefix: str = "") -> None:
         f"reqs={result.requests:<3} {result.reason or ''}",
         flush=True,
     )
+
+
+# The deferred witness pass (INC-014): product pages answered 429 so often that
+# witness requests were paused while the catalogs kept being read. After the shard and
+# a cooldown, the deferred witness checks run one store at a time on each store's own
+# session; if product pages are still throttled (the pause trips again), the rest fail
+# honestly ("no currency proof"), and nothing unproven is published.
+WITNESS_COOLDOWN_S = 180.0
+WITNESS_STORE_S = 30.0
+
+
+async def _witness_pass(
+    order: list[Store],
+    results: dict[str, StoreFetch],
+    sessions: dict[str, StoreSession],
+    day: Any,
+    edge: EdgeGuard,
+) -> None:
+    todo = [s for s in order if results[s.id].witness_pending]
+    if not todo:
+        return
+
+    def left() -> float:
+        return math.inf if edge.deadline is None else edge.deadline - edge.clock()
+
+    def give_up(stores: list[Store], why: str) -> None:
+        for s in stores:
+            give_up_witness(
+                results[s.id], f"{WITNESS_THROTTLED} ({why})" if why else WITNESS_THROTTLED
+            )
+            _log(results[s.id], prefix="witness ")
+
+    if edge.halted_reason:
+        give_up(todo, "the run halted")
+        return
+    if left() < WITNESS_COOLDOWN_S + WITNESS_STORE_S:
+        give_up(todo, "")
+        return
+    print(
+        f"deferred witness pass for {len(todo)} stores after {WITNESS_COOLDOWN_S:.0f}s", flush=True
+    )
+    await edge.sleep(WITNESS_COOLDOWN_S)
+    edge.resume_witnesses()
+    for i, store in enumerate(todo):
+        if edge.halted_reason:
+            give_up(todo[i:], "the run halted")
+            return
+        if edge.witness_paused or left() < WITNESS_STORE_S:
+            give_up(todo[i:], "")
+            return
+        await resume_witness(sessions[store.id], store, day, results[store.id])
+        _log(results[store.id], prefix="witness ")
 
 
 # The late retry pass (D-056): after the shard, a store that failed only with 429 or
@@ -417,6 +477,12 @@ def process(
             ),
             "recovered": sum(1 for f in fetches if f.late_retry == "recovered"),
         },
+        # Witness checks deferred to the end of a shard because product pages answered
+        # 429 (INC-014), and how many of them were proven there.
+        "witness_deferred": {
+            "deferred": sum(1 for f in fetches if f.witness_deferred),
+            "recovered": sum(1 for f in fetches if f.witness_deferred == "recovered"),
+        },
         "edge": _edge_json(edge) if edge is not None else None,
         # Sequential shards of a sharded run (D-031); [] for a single-job run.
         "shards": shards or [],
@@ -487,6 +553,7 @@ def split_resting(
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
     return {
         "throttle_events": edge.throttle_events,
+        "witness_pauses": edge.witness_pauses,
         "cooldown_s": round(edge.cooldown_s, 1),
         "final_interval_s": round(edge.current_interval_s, 2),
         "halted_reason": edge.halted_reason,
@@ -586,6 +653,7 @@ def read_shards(
             by_id[fetch.store_id] = fetch
         e = payload["edge"]
         edge.throttle_events += int(e["throttle_events"])
+        edge.witness_pauses += int(e.get("witness_pauses") or 0)
         edge.cooldown_s += float(e["cooldown_s"])
         edge.current_interval_s = max(edge.current_interval_s, float(e["final_interval_s"]))
         if e.get("halted_reason"):
