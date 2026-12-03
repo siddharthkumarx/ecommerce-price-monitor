@@ -79,6 +79,11 @@ and D-036.
 - GitHub Releases (D-047): release `history-YYYY-MM` with `events-YYYY-MM-DD.parquet`
   and `snapshot-YYYY-MM.parquet`, built from committed data, uploaded from `main`
   only, once, never replaced or deleted.
+- Hugging Face and Kaggle (D-059): one release a month, on the 1st, up to the end of
+  the month before, built from committed data by `.github/workflows/dataset.yml` and
+  uploaded from `main` only while the secrets `HF_TOKEN` and `KAGGLE_KEY` exist. Same
+  columns and licence (CC BY-NC 4.0) as `data/`; stores neither listed nor retired are
+  left out.
 - Google Sheet (optional): tabs `changes_30d` and `runs` (D-048).
 - The dashboard on Pages, deployed from `main` only (INC-011); the README and its
   visuals, re-rendered by every run.

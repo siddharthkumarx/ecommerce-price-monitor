@@ -1026,3 +1026,31 @@ Witness requests (product `.js` and page) are a second source, not the catalog. 
 is not on the storefront is replaced by the next of the day's order (INC-013). The
 currency rule (D-006) is unchanged: a store without proof fails and publishes
 nothing. Same pace, same robots rules, no extra witness per store.
+
+## D-059 - A monthly dataset release on Hugging Face and Kaggle (2026-12-03, owner request)
+
+The data is also published as a dataset on Hugging Face and Kaggle, under the
+SteadyData name ("Siddharth Kumar, Founder, SteadyData"), linking to
+https://steadydata.co/insights/ and this repository.
+
+- **What.** `python -m pricemon.dataset` (also `dataset/export.py`) builds one release
+  per finished UTC month from committed data only: `changes-YYYY-MM` for every month
+  so far, the month-end `snapshot` (the committed snapshot of the last commit of the
+  month, as in D-047), `stores`, each as CSV and Parquet, plus `data_dictionary.csv`,
+  the CC BY-NC 4.0 `LICENSE` and `release.json` (coverage, row counts, SHA-256). The
+  Hugging Face card (YAML metadata) and the Kaggle `dataset-metadata.json` are
+  rendered from one description, `dataset/card.md.j2`.
+- **Content policy, as for `data/`.** A fixed column list (no images, no
+  descriptions); change events of a store neither listed nor retired stop the build;
+  month-end snapshot rows of such a store (withdrawn, or renamed under a number after
+  the month ended) are left out; broken rows (unknown event, price not above zero, a
+  "was" price below the price, duplicates) stop the build.
+- **When and how.** `.github/workflows/dataset.yml`, on the 1st of each month at
+  10:41 UTC or by hand. Off until the repository secrets `HF_TOKEN` and `KAGGLE_KEY`
+  exist: each missing secret skips its upload with a log line, and a scheduled run
+  with neither builds nothing. Uploads from `main` only; each secret reaches only its
+  own upload step. The upload tools (`huggingface-hub`, `kaggle`) are pinned in the
+  `publish` group of `uv.lock` (hashes, pip-audit). A new Hugging Face repo and the
+  first Kaggle dataset are created private; the owner makes them public after a look.
+- **Why monthly.** The repository stays the daily source; a monthly release keeps the
+  mirrors small in commits and versions, and the files of past months never change.

@@ -201,6 +201,7 @@ uv run python -m pricemon.site --data data --out site # build the dashboard (off
 uv run python -m pricemon.visuals                     # README visuals from data/ (offline)
 uv run python -m pricemon.readme                      # README.md + data/README.md from templates/
 uv run python -m pricemon.feed                        # data/public/feed.json from runs.jsonl + status.json
+uv run python dataset/export.py [--month YYYY-MM]     # monthly HF/Kaggle release into work/dataset/ (D-059)
 scripts/make_media.sh                                # dashboard PNG, social preview, LinkedIn video
 ```
 
@@ -219,6 +220,7 @@ site/           built dashboard
 docs/           maintainers (this guide), sources, architecture, build-progress, decisions,
                 incidents, publish-checklist, repo-settings
 templates/      README.md.j2, DATASET_CARD.md.j2 (sources of the generated READMEs)
+dataset/        export.py and card.md.j2: the monthly Hugging Face / Kaggle release
 assets/         generated visuals, icons (Simple Icons, CC0), LICENSES.md
 tests/          pytest with golden fixtures in tests/fixtures/
 ```

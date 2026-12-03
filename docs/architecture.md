@@ -33,6 +33,7 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `normalize.py` | Raw Shopify JSON to `VariantRow` (integer cents, UTC, fixed availability values). |
 | `history.py` | DuckDB SCD2 merge, snapshot CSV. |
 | `releases.py` | The history mirror on GitHub Releases: immutable per-day event files and month-end snapshots (D-047). |
+| `dataset.py` | The monthly dataset release for Hugging Face and Kaggle: every month's change events, the month-end snapshot, the stores, a data dictionary and both cards, built from committed data (D-059). |
 | `retire.py` | Retire a store (with `--hide-name` for a Terms ban), or withdraw one by hand (D-044, D-049). |
 | `changes.py` | Change events between the previous and new open versions. |
 | `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). |
@@ -145,6 +146,11 @@ and `snapshot-YYYY-MM.parquet` (the committed snapshot at the end of the month, 
 from git history) for every month that is over. A file is uploaded once and never
 replaced or deleted, so a run that failed after its upload cannot leave the mirror
 ahead of git, and a failed upload is repaired by the next run.
+
+Once a month, `.github/workflows/dataset.yml` builds a dataset release from the same
+committed data (`pricemon.dataset`, D-059) and uploads it to Hugging Face and Kaggle,
+only from `main` and only while the secrets `HF_TOKEN` and `KAGGLE_KEY` exist
+(`docs/dataset-publishing.md`).
 
 ## Changes
 

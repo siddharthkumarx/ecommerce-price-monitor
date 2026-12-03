@@ -170,3 +170,9 @@ item says how to verify it.
     `docs/maintainers.md`, "On-time trigger". Verify: `uv run pytest
     tests/test_schedule.py`; on GitHub, a `daily, slot auto` run at 06:17 UTC that
     ran, and the late `daily, schedule` run of the same day skipped.
+34. **Dataset on Hugging Face and Kaggle** - `done`, off until the owner adds the
+    secrets (D-059). `src/pricemon/dataset.py` (`dataset/export.py`),
+    `dataset/card.md.j2`, `.github/workflows/dataset.yml`. Owner steps:
+    `docs/dataset-publishing.md`. Verify: `uv run pytest tests/test_dataset.py`;
+    on GitHub, a manual `dataset` run on `main` without secrets logs both "upload
+    skipped" lines and keeps the built release as a run download.
