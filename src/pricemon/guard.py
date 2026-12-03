@@ -2,14 +2,16 @@
 
 A held run keeps the last good data live (docs/architecture.md, "Validation and
 batch guard"; docs/decisions.md D-006, D-008). Every hold reason has a stable
-``key``. Only a rows-drop hold that repeats for the same reason in the next run is
-accepted as a real change (a store really shrank); every other hold repeats until
-the cause is fixed (D-041).
+``key``. Only a rows-drop hold that repeats for the same reason, with the same lower
+count, in the next run is accepted as a real change (a store's catalog really
+shrank, D-056) and noted in the run record; every other hold repeats until the
+cause is fixed (D-041).
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+import re
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from pricemon.models import VariantRow
@@ -43,6 +45,15 @@ class PrevVersion:
 class Hold:
     key: str
     message: str
+    # Rows-drop holds: the row counts before and now (D-056).
+    rows_before: int | None = None
+    rows_now: int | None = None
+
+    def to_json(self) -> dict[str, object]:
+        out: dict[str, object] = {"key": self.key, "message": self.message}
+        if self.rows_before is not None:
+            out["rows_before"], out["rows_now"] = self.rows_before, self.rows_now
+        return out
 
 
 @dataclass
@@ -122,6 +133,8 @@ def check_batch(
                 Hold(
                     f"rows_drop:{store_id}",
                     f"{store_id}: rows fell from {stats.rows_before} to {stats.rows_now}",
+                    stats.rows_before,
+                    stats.rows_now,
                 )
             )
 
@@ -155,7 +168,12 @@ def check_batch(
 
     if before_total and now_total < before_total * (1 - RUN_ROWS_DROP):
         result.holds.append(
-            Hold("rows_drop:run", f"run rows fell from {before_total} to {now_total}")
+            Hold(
+                "rows_drop:run",
+                f"run rows fell from {before_total} to {now_total}",
+                before_total,
+                now_total,
+            )
         )
     if result.matched >= RUN_MATCHED_MIN:
         if result.suspicious / result.matched > RUN_SUSPICIOUS_SHARE:
@@ -194,3 +212,40 @@ def accept_repeat(
         and previous_status == "held"
         and set(current_keys) <= set(previous_keys)
     )
+
+
+# "The same lower count" (D-056): equal within 10 %, at least 1 row, so a catalog
+# that shrank from 61 to 12 and then to 11 is one shrink, not two glitches.
+SAME_COUNT_SHARE = 0.10
+_FELL = re.compile(r"rows fell from (\d+) to (\d+)")
+
+
+def _rows_now(hold: Mapping[str, object]) -> int | None:
+    value = hold.get("rows_now")
+    if isinstance(value, int):
+        return value
+    found = _FELL.search(str(hold.get("message") or ""))  # records before D-056
+    return int(found.group(2)) if found else None
+
+
+def same_shrink(current: list[Hold], previous_holds: Sequence[Mapping[str, object]]) -> bool:
+    """Every rows-drop hold of this run repeats one of the previous run with the same
+    lower count. A one-off drop, or a drop to another count, is not a shrink."""
+    before = {str(h.get("key")): _rows_now(h) for h in previous_holds}
+    for hold in current:
+        if hold.rows_now is None:
+            return False
+        prev = before.get(hold.key)
+        if prev is None:
+            return False
+        if abs(hold.rows_now - prev) > max(1.0, SAME_COUNT_SHARE * prev):
+            return False
+    return bool(current)
+
+
+def shrink_note(hold: Hold) -> str:
+    """The plain note an accepted shrink leaves in the run record."""
+    name = hold.key.removeprefix(REPEATABLE_PREFIX)
+    if name == "run":
+        return f"run: catalogs shrank from {hold.rows_before} to {hold.rows_now} rows"
+    return f"{name}: catalog shrank from {hold.rows_before} to {hold.rows_now}"

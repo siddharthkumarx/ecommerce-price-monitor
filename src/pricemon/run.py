@@ -42,7 +42,7 @@ import httpx
 from pricemon import __version__
 from pricemon.feed import publish as publish_feed
 from pricemon.fetch import StoreFetch, fetch_store
-from pricemon.guard import PrevVersion, accept_repeat, check_batch
+from pricemon.guard import PrevVersion, accept_repeat, check_batch, same_shrink, shrink_note
 from pricemon.history import (
     connect,
     load_snapshot,
@@ -331,9 +331,14 @@ def process(
     guard = check_batch(per_store, prev, rejected, non_usd)
     history = read_runs(data)
     last = history[-1] if history else None
-    accepted = guard.held and accept_repeat(
-        guard.keys, last["status"] if last else None, (last or {}).get("guard", {}).get("keys", [])
+    last_guard = (last or {}).get("guard") or {}
+    # A rows drop repeated with the same lower count is a real shrink (D-056).
+    accepted = (
+        guard.held
+        and accept_repeat(guard.keys, last["status"] if last else None, last_guard.get("keys", []))
+        and same_shrink(guard.holds, last_guard.get("holds") or [])
     )
+    notes = [shrink_note(h) for h in guard.holds] if accepted else []
     held = guard.held and not accepted
 
     events_by_type: dict[str, int] = {}
@@ -406,7 +411,7 @@ def process(
         "shards": shards or [],
         "guard": {
             "keys": guard.keys,
-            "holds": [{"key": h.key, "message": h.message} for h in guard.holds],
+            "holds": [h.to_json() for h in guard.holds],
             "accepted_after_repeat": accepted,
             "matched": guard.matched,
             "price_changed": guard.price_changed,
@@ -414,6 +419,8 @@ def process(
             "suspicious": guard.suspicious,
         },
         "stores": [f.report() for f in fetches],
+        # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
+        "notes": notes,
     }
     save_pace(data, pace, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
