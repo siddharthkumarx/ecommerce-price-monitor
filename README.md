@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 59,398 prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 64,080 prices in the latest run."></picture></p>
 
 # Shopify price monitor
 
@@ -17,32 +17,32 @@
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 2 December 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 3 December 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
 | Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | $24.99 | $49.99 | yes |
 | Big Agnes | [Fly Creek HV 1 Carbon Footprint](https://www.bigagnes.com/products/fly-creek-hv-1-carbon-footprint) | $35.00 | $70.00 | yes |
+| Dagne Dover | [Rhys Backpack in Washed Lilac](https://www.dagnedover.com/products/rhys-drawstring-pack-washed-lilac) | $100.00 | $200.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 | Gamma Sports | [Ergonomic Micro-Shear Cutter (Right Hand)](https://gammasports.com/products/mxehc) | $14.88 | $29.99 | yes |
-| Incipio | [Incipio Duo for Magsafe for iPhone Air (Black)](https://incipio.com/products/duo-for-magsafe-for-iphone-17-copy) | $14.99 | $29.99 | yes |
 
-The full table has 59,398 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 64,080 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 2 December 2026: 351 price drops, 6,115 price rises, 276 sales started, 5,824 sales ended, 585 items sold out, 620 items back in stock, 481 new product options, 1,108 product options removed. The biggest moves:
+In the run of 3 December 2026: 7 price drops, 387 price rises, 2 sales started, 368 sales ended, 90 items sold out, 541 items back in stock, 4,868 new product options, 186 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| PolarPro | [The Blade](https://www.polarpro.com/products/the-blade) | Price up, Sale ended, Back in stock (+333.3%) | $30.00 | $129.99 |
-| Camille Rose | [Rejuva Boost Guava Mango](https://www.camillerose.com/products/rejuva-boost-guava-mango) | Price up (+260.0%) | $10.00 | $36.00 |
-| Camille Rose | [Rejuva Boost Orange Zest](https://www.camillerose.com/products/rejuva-boost-orange-zest) | Price up (+260.0%) | $10.00 | $36.00 |
-| Camille Rose | [Rejuva Boost Raspberry Lemonade](https://www.camillerose.com/products/rejuva-boost-raspberry-lemonade) | Price up (+260.0%) | $10.00 | $36.00 |
-| Altec Lansing | [Altec Lansing Mix 2.0 Party Speaker (Black)](https://www.alteclansing.com/products/mix-2-0) | Price up, Sale ended (+214.3%) | $69.99 | $219.99 |
-| PolarPro | [Center Split Filter (Helix)](https://www.polarpro.com/products/center-split-filter) | Price up, Sale ended (+200.0%) | $50.00 | $149.99 |
-| PolarPro | [FilmVault (35mm / 5-Roll)](https://www.polarpro.com/products/filmvault) | Price up, Sale ended (+200.0%) | $20.00 | $59.99 |
-| PolarPro | [FilmVault (120 Medium Format / 5-Roll)](https://www.polarpro.com/products/filmvault) | Price up, Sale ended, Back in stock (+200.0%) | $20.00 | $59.99 |
+| Dagne Dover | [Extend Protection Plan (Rae Roll-Top Dry Bag in Cherry-42613234892871 / 2 Year / Extend Protection Plan with Accident Coverage)](https://www.dagnedover.com/products/extend-f7b766c7-011e-4884-816f-0511b7eca75f) | Price up (+44.2%) | $3.39 | $4.89 |
+| Beauty Bakerie | [003 - Pretzelvania InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/003-pretzelvania) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [004 - Baking My Heart InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/004-baking-my-heart) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [008 - Karak Chai InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/008-karak-chai) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [009 - Sodium Cute InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/009-sodium-cute) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [011 - Sundae InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/011-sundae) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [012 - Jamsterdam InstaBake 3-in-1 Hydrating Concealer](https://www.beautybakerie.com/products/012-jamsterdam) | Price up (+42.9%) | $7.00 | $10.00 |
+| Beauty Bakerie | [323 W InstaBake Aqua Glass Foundation](https://www.beautybakerie.com/products/323-foundation) | Price up (+42.9%) | $9.80 | $14.00 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
@@ -67,11 +67,11 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 115 of 115 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 115 of 117 stores proved US dollars.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,244 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 115 of 117 stores updated; 2 kept their previous prices.
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 514 page requests in 35.4 minutes, and no store blocked us.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 62 of 62 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: 59 of 117 stores proved US dollars.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 812 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: 59 of 117 stores updated; 58 kept their previous prices.
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: 316 page requests in 28.2 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 39."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 40."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -114,7 +114,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 34 of 35 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 16 of 17 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 35 of 36 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 17 of 18 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -133,7 +133,7 @@ After the free sample, you get a quote: a fixed monthly price for a running moni
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 2 December 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 3 December 2026.
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
@@ -152,16 +152,16 @@ The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/si
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
-| `observed_at` | UTC time | Run that saw the change | `2026-12-02T06:17:15Z` |
-| `store_id` | text | Store | `altec-lansing` |
-| `variant_id` | integer | Product option | `49438053171482` |
-| `product_title` | text | Product name | `Altec Lansing HydraShock 2.0 EVERYTHINGPROOF® Speaker` |
+| `observed_at` | UTC time | Run that saw the change | `2026-12-03T06:17:09Z` |
+| `store_id` | text | Store | `juvia-s-place` |
+| `variant_id` | integer | Product option | `41921655799911` |
+| `product_title` | text | Product name | `Nudes Bundle` |
 | `event` | text | One of: `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed` | `price_down` |
-| `old_price_cents` | integer or empty | Price before, US cents | `16999` |
-| `new_price_cents` | integer or empty | Price after, US cents | `12999` |
-| `old_compare_at_cents` | integer or empty | "Was" price before | `(empty)` |
-| `new_compare_at_cents` | integer or empty | "Was" price after | `16999` |
-| `price_change_pct` | number or empty | Price change in percent, for price events | `-23.5` |
+| `old_price_cents` | integer or empty | Price before, US cents | `2040` |
+| `new_price_cents` | integer or empty | Price after, US cents | `1360` |
+| `old_compare_at_cents` | integer or empty | "Was" price before | `3400` |
+| `new_compare_at_cents` | integer or empty | "Was" price after | `3400` |
+| `price_change_pct` | number or empty | Price change in percent, for price events | `-33.3` |
 
 The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases), one release per month: `events-YYYY-MM-DD.parquet` holds every change event of that day (the change-log fields above) and `snapshot-YYYY-MM.parquet` every open row at the end of the month (the snapshot fields above). Each file is written once, after its day or month is over, and never replaced.
 
