@@ -1,0 +1,78 @@
+{
+  "note": "Per-store pace memory (D-056), written by every run; do not edit by hand.",
+  "stores": {
+    "darc-sport": {
+      "clean_runs": 1,
+      "delay_s": 32.0,
+      "last_rate_limited": "2026-12-02T06:17:15Z",
+      "rate_limited_runs": 0,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "four-barrel-coffee": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 0,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "hyperwear": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "sigma-beauty": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "spibelt": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 0,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "takeya": {
+      "clean_runs": 1,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-02T06:17:15Z",
+      "rate_limited_runs": 0,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "timbuk2": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 0,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "verve-coffee-roasters": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    },
+    "workrite-ergonomics": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-03T06:17:09Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    }
+  },
+  "updated_at": "2026-12-03T06:17:09Z"
+}
