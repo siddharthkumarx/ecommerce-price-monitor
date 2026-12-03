@@ -82,6 +82,22 @@ def test_robots_and_content_flags_drop() -> None:
     ]
 
 
+def test_a_5xx_that_outlasted_the_retries_drops_the_store() -> None:
+    # recon-011: "blocked" with no block page; the store must not reach the ranking.
+    row = _row(
+        "Down",
+        passed=False,
+        reachable=False,
+        variants=None,
+        fail_reasons=["blocked"],
+        stopped_reason="retries exhausted: http 500",
+    )
+    (rec,) = collect([_run("recon-011", row)])
+    assert rec.drop_reasons() == ["recon-011: blocked (retries exhausted: http 500)"]
+    groups = classify([rec])
+    assert [r.store for r in groups["dropped"]] == ["Down"]
+
+
 def test_selection_prefers_us_then_larger_catalogs() -> None:
     rows = [
         _row("Big", variants=2000),
