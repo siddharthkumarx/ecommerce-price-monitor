@@ -265,11 +265,14 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     in_stock = sum(int(s["in_stock"]) for s in summary.values())
     discounted = sum(int(s["discounted"]) for s in summary.values())
 
+    # Resting stores (D-056): said next to the status, never hidden, never "ok".
+    resting_n = int((last or {}).get("stores_resting") or 0)
+    resting_txt = f" · {resting_n} resting" if resting_n else ""
     if last:
         tone = "good" if last["status"] == "ok" else "look"
         pill = (
             f'<span class="dot {tone}" aria-hidden="true"></span>Latest run '
-            f"{esc(when_label(last['started_at']))}: {esc(last['status'])}"
+            f"{esc(when_label(last['started_at']))}: {esc(last['status'])}{resting_txt}"
         )
     else:
         pill = '<span class="dot" aria-hidden="true"></span>No runs yet'
@@ -283,7 +286,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 when_label(last["started_at"]) if last else "none yet",
                 (
                     f"{last['status']} · {last.get('stores_ok', 0)} of "
-                    f"{last.get('stores_total', 0)} stores · "
+                    f"{last.get('stores_total', 0)} stores{resting_txt} · "
                     f"{(last.get('duration_s') or 0) / 60:.1f} min"
                 )
                 if last
@@ -345,6 +348,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     for s in stores:
         by_cat[s.category].append(s)
     not_updated = {s["store_id"]: s for s in (last or {}).get("stores_not_updated") or []}
+    resting = {r["store_id"]: r for r in (last or {}).get("resting") or []}
     store_rows: list[list[str]] = []
     cats = [c for c in CATEGORY_TITLES if c in by_cat] + sorted(set(by_cat) - set(CATEGORY_TITLES))
     for cat in cats:
@@ -357,6 +361,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             agg = summary.get(s.id, {})
             v = int(agg.get("variants", 0))
             state = not_updated.get(s.id)
+            rest = resting.get(s.id)
             url = display.store_url(s.id)
             name = esc(display.name(s.id))
             store_rows.append(
@@ -377,7 +382,14 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     td(usd(agg.get("median_price_cents")), num=True),
                     "<td>"
                     + (
-                        tag(state["status"], "look")
+                        tag(
+                            f"resting until {parse_iso(rest['until']).strftime('%-d %b')}"
+                            if rest.get("until")
+                            else "resting",
+                            "look",
+                        )
+                        if rest
+                        else tag(state["status"], "look")
                         if state
                         else (tag("updated", "good") if last else "-")
                     )
@@ -486,7 +498,11 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 "<td>" + tag(r["status"], "good" if r["status"] == "ok" else "look") + "</td>",
                 td(state_words.get(states.get(r["run_id"], ""), "extra run")),
                 td(f"{(r.get('duration_s') or 0) / 60:.1f} min", num=True),
-                td(f"{r.get('stores_ok', '-')}/{r.get('stores_total', '-')}", num=True),
+                td(
+                    f"{r.get('stores_ok', '-')}/{r.get('stores_total', '-')}"
+                    + (f" + {len(r['stores_resting'])} resting" if r.get("stores_resting") else ""),
+                    num=True,
+                ),
                 td(f"{r.get('rows_live', 0):,}", num=True),
                 td(f"{sum((r.get('events') or {}).values()):,}", num=True),
                 id_cell,

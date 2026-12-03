@@ -239,6 +239,14 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "throttle_events": (run.get("edge") or {}).get("throttle_events", 0),
         "duration_min": round((run.get("duration_s") or 0) / 60, 1),
         "status": run.get("status"),
+        # Resting stores (D-056), named on the README like every listed store.
+        "resting": [
+            {
+                "store_id": r["store_id"],
+                "until": parse_iso(r["until"]).strftime("%-d %b %Y") if r.get("until") else "",
+            }
+            for r in run.get("stores_resting") or []
+        ],
     }
 
 
@@ -274,4 +282,6 @@ def collect(
         events = run.get("events") or {}
         facts.first_run = bool(events) and {k for k, v in events.items() if v} <= {"new"}
         facts.quality = _quality(run)
+        for r in facts.quality["resting"]:
+            r["name"] = display.name(r["store_id"])
     return facts

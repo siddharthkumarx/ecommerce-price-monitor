@@ -28,7 +28,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 
 ## Dataset summary
 
-- **Latest run:** {{ f.run_date }}, {{ f.run_time }}, status `{{ q.status }}`, {{ q.stores_ok }} of {{ q.stores_total }} stores updated.
+- **Latest run:** {{ f.run_date }}, {{ f.run_time }}, status `{{ q.status }}`, {{ q.stores_ok }} of {{ q.stores_total }} stores updated{% if q.resting %}, {{ q.resting|length }} resting (rate-limited): {% for r in q.resting %}{{ r.name }} until {{ r.until }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}.
 - **Rows in the latest snapshot:** {{ "{:,}".format(f.snapshot_rows) }} product options.
 - **Stores by category:** {% for cat, n in categories|dictsort %}{{ cat }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}. The list and the evidence for every included and excluded store: [docs/sources.md]({{ repo_url }}/blob/{{ pub.branch }}/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus {{ bfcm_extra }} extra runs for Black Friday on 26 and 27 Nov 2026).
@@ -58,8 +58,9 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
-| `last_run.status` | `ok` (every store updated) or `partial` (some kept their last good prices) |
+| `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
+| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url` | The GitHub Actions run |
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |

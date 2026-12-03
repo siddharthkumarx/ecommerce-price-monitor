@@ -145,6 +145,23 @@ def _schedule(sched: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, Any]]:
+    out = []
+    for r in run.get("stores_resting") or []:
+        cat = categories.get(r["store_id"], "")
+        out.append(
+            {
+                "status": "resting",
+                "reason": "rate-limited",
+                "category": category_title(cat) if cat else "",
+                "category_id": cat,
+                "since": r.get("since"),
+                "until": r.get("until"),
+            }
+        )
+    return out
+
+
 def _public(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
@@ -215,6 +232,10 @@ def build_feed(
             "duration_s": float(last.get("duration_s") or 0),
             "stores_added": len(last.get("stores_added") or []),
             "baseline_rows": int(last.get("baseline_rows") or 0),
+            # Added with D-056: stores resting after rate limits in 3 runs in a row, not
+            # read until "until"; counted apart from stores_ok, never named here.
+            "stores_resting": len(last.get("stores_resting") or []),
+            "resting": _resting(last, {s.id: s.category for s in stores}),
         },
         "checks": checks(last),
         "totals": {

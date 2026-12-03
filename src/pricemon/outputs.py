@@ -108,6 +108,12 @@ def build_status(
                 "stores_total": last.get("stores_total"),
                 "rows_live": last.get("rows_live"),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
+                # Resting stores (D-056): not read, counted apart from the stores updated.
+                "stores_resting": len(last.get("stores_resting") or []),
+                "resting": [
+                    {"store_id": r["store_id"], "until": r.get("until")}
+                    for r in last.get("stores_resting") or []
+                ],
             }
             if last
             else None
@@ -149,8 +155,13 @@ def write_status(data: Path, status: dict[str, Any]) -> None:
     last = status["last_run"]
     if last:
         when = parse_iso(last["started_at"]).strftime("%Y-%m-%d %H:%M UTC")
+        # A resting store is said, never hidden; it does not make an ok run amber (D-056).
+        resting = int(last.get("stores_resting") or 0)
+        extra = f" · {resting} resting" if resting else ""
         last_badge = _badge(
-            "last run", f"{when} {last['status']}", TEAL if last["status"] == "ok" else AMBER
+            "last run",
+            f"{when} {last['status']}{extra}",
+            TEAL if last["status"] == "ok" else AMBER,
         )
     else:
         last_badge = _badge("last run", "none yet", AMBER)

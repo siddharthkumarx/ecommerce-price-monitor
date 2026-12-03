@@ -49,7 +49,11 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 
 ## Stores in the monitor
 
+{% if q.resting -%}
+{{ stores|length }} US online stores in {{ f.store_table|length }} categories, read every day. Resting after repeated rate limits: {% for r in q.resting %}{{ r.name|md }} (not read until {{ r.until }}){% if not loop.last %}, {% endif %}{% endfor %}; {{ "its" if q.resting|length == 1 else "their" }} last good prices stay live.
+{%- else -%}
 {{ stores|length }} US online stores in {{ f.store_table|length }} categories, all read every day.
+{%- endif %}
 
 | Category | Stores | |
 |---|---:|---|
@@ -65,7 +69,7 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: {{ q.js_match }} of {{ q.js_checked }} checked products matched exactly.
 - **Real US prices.** Every request asks for US prices, and every run proves that the store showed US dollars. Latest run: {{ q.usd_stores }} of {{ q.stores_total }} stores proved US dollars.
 - **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: {{ q.rows_rejected }} rows set aside, {{ "{:,}".format(q.free_variants) }} free gifts and samples left out on purpose, {{ "held" if q.held else "not held" }}.
-- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. Latest run: {{ q.stores_ok }} of {{ q.stores_total }} stores updated{% if q.not_updated %}; {{ q.not_updated|length }} kept their previous prices{% endif %}.
+- **Nothing silently missing.** A store that could not be read keeps its last good prices and is marked as not updated, so you always know how fresh each row is. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: {{ q.stores_ok }} of {{ q.stores_total }} stores updated{% if q.not_updated %}; {{ q.not_updated|length }} kept their previous prices{% endif %}{% if q.resting %}; {{ q.resting|length }} resting (rate-limited){% endif %}.
 - **Collected politely.** One store page every few seconds, each store's robots.txt respected, and the run slows down or stops as soon as a store asks. Latest run: {{ "{:,}".format(q.requests) }} page requests in {{ q.duration_min }} minutes, and {% if q.blocked %}{{ q.blocked }} store{{ "s" if q.blocked != 1 else "" }} blocked us (their last good prices stayed live){% else %}no store blocked us{% endif %}.
 
 ## How it works
@@ -109,7 +113,7 @@ Real problems from building this monitor, with the fix for each. The full write-
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day; the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge]({{ repo_url }}/actions/workflows/daily.yml) shows the time of the latest run. {{ sched.delivered }} of {{ sched.slots }} due runs so far were delivered. {% if sched.on_time_since %}Since the on-time trigger took over from GitHub's scheduler, {{ on_time.value }} started on time (within {{ sched.on_time_window_h }} hours).{% else %}From the next run on, each run is started on time by a direct trigger, with GitHub's schedule kept as the fallback.{% endif %} {{ sched.note }}
+Every store is read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge]({{ repo_url }}/actions/workflows/daily.yml) shows the time of the latest run. {{ sched.delivered }} of {{ sched.slots }} due runs so far were delivered. {% if sched.on_time_since %}Since the on-time trigger took over from GitHub's scheduler, {{ on_time.value }} started on time (within {{ sched.on_time_window_h }} hours).{% else %}From the next run on, each run is started on time by a direct trigger, with GitHub's schedule kept as the fallback.{% endif %} {{ sched.note }}
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
