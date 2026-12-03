@@ -29,7 +29,7 @@ import sys
 import time
 import traceback
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -57,6 +57,7 @@ from pricemon.outputs import (
     read_runs,
     write_status,
 )
+from pricemon.pace import load_pace, save_pace, update_pace
 from pricemon.polite import EdgeGuard, PoliteConfig, StoreSession, make_client
 from pricemon.schedule import dispatch_slot
 from pricemon.stores import Store, load_retired, load_stores, unlisted_ids
@@ -85,6 +86,18 @@ class RunConfig:
     # carry over to this shard (D-033).
     edge_from: list[Path] = field(default_factory=list)
     run_at: datetime | None = None
+    # Per-store delays from the pace memory (D-056): store id -> seconds.
+    store_delays: dict[str, float] = field(default_factory=dict)
+
+
+def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:
+    """The store's pace: slower (delay and retry backoff stretched by the same
+    factor) when the pace memory says so, never faster than the run's pace."""
+    delay = cfg.store_delays.get(store_id)
+    if not delay or delay <= cfg.polite.delay_s:
+        return cfg.polite
+    factor = delay / cfg.polite.delay_s
+    return replace(cfg.polite, delay_s=delay, backoff_base_s=cfg.polite.backoff_base_s * factor)
 
 
 def daily_order(stores: list[Store], day: Any) -> list[Store]:
@@ -116,7 +129,10 @@ async def fetch_all(
         async def one(store: Store) -> StoreFetch:
             async with gate:
                 session = StoreSession(
-                    client=client, base_url=store.base_url, config=cfg.polite, edge=edge
+                    client=client,
+                    base_url=store.base_url,
+                    config=polite_for(cfg, store.id),
+                    edge=edge,
                 )
                 result = await fetch_store(session, store, day)
                 print(
@@ -127,7 +143,8 @@ async def fetch_all(
                 return result
 
         # No store whose terms ban robots is ever listed: load_stores refuses one (D-042).
-        order = daily_order(stores, day)
+        # A store slowed by the pace memory goes last in its shard (D-056).
+        order = sorted(daily_order(stores, day), key=lambda s: s.id in cfg.store_delays)
         results = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
         return [results[s.id] for s in stores]
 
@@ -272,6 +289,15 @@ def process(
         },
         "stores": [f.report() for f in fetches],
     }
+    # Pace memory for the next run (D-056), written for held runs too: it is about
+    # how the stores answered, not about the data.
+    pace = load_pace(data)
+    update_pace(pace, fetches, run_at, cfg.polite.delay_s)
+    if cfg.stores.exists():
+        listed = {s.id for s in load_stores(cfg.stores)}
+        pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
+    save_pace(data, pace, run_at)
+    record["pace"] = {"slower_next_run": pace.delays()}
     append_run(data, record)
     write_status(data, build_status(read_runs(data), datetime.now(UTC)))
     # The public feed: only a published (ok or partial) run rewrites it, so a held
@@ -323,6 +349,7 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     k, n = cfg.shard
     started = time.monotonic()
     stores = shard_stores(load_stores(cfg.stores), run_at.date(), k, n)
+    cfg.store_delays = load_pace(cfg.data).delays()
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(
         interval_s=cfg.edge_interval_s,
@@ -433,6 +460,7 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         if cfg.fetch_in:
             fetches, edge, shards = read_shards(cfg, stores, run_at)
         else:
+            cfg.store_delays = load_pace(cfg.data).delays()
             fetches = asyncio.run(fetch_all(stores, cfg, run_at.date(), edge))
         code, record = process(cfg, fetches, run_at, started, edge, shards)
     except Exception as exc:
