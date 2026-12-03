@@ -1009,3 +1009,12 @@ amber although the system worked. The owner asked for, and this adds:
 The pace memory was seeded once from the committed run log (`runs.jsonl` replayed
 through the same rules): nine stores start slower, none rests. Polite rules are
 unchanged: no proxy, no faster pace, robots.txt as before.
+
+## D-057 - On time is about the schedule only (2026-12-03, owner decision)
+
+A run that started within 2 hours of its slot counts as on time even when the batch
+guard held its data: the on-time badge measures the schedule, the last-run badge
+and `held` measure the data. A held slot is still not `delivered`. The owner also
+approved the D-056 pace-memory seed and the 10 % tolerance for "the same lower
+count".
+

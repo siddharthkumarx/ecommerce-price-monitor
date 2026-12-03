@@ -279,12 +279,22 @@ def accounting(
     ``delivered`` counts the slots that got a good run, late or not. The on-time count
     shown to readers starts at the first slot dispatched by the on-time trigger
     (``on_time_since``): ``since`` holds the counts from that slot on, and
-    ``on_time_pct`` is computed only from those slots (None before).
+    ``on_time_pct`` is computed only from those slots (None before). ``on_time``
+    counts slots whose run started within the window, held runs included (schedule
+    only); ``held`` still counts held slots, and they are not ``delivered``.
     """
     states = slot_states(runs, now, crons)
     since = trigger_since(runs)
     after = [s for s in states if since is not None and s.slot >= since and s.state != "pending"]
-    since_on_time = sum(1 for s in after if s.state == "on_time")
+
+    def ran_on_time(s: SlotState) -> bool:
+        # On time is about the schedule only (owner, 3 Dec 2026): a held run that
+        # started within the window was on time; it is still not "delivered".
+        if s.state == "on_time":
+            return True
+        return s.state == "held" and _parse(s.started_at) - s.slot <= ON_TIME
+
+    since_on_time = sum(1 for s in after if ran_on_time(s))
 
     def of(kind: str) -> list[SlotState]:
         return [s for s in states if s.state == kind]
@@ -307,7 +317,7 @@ def accounting(
         "on_time_pct": round(100 * since_on_time / len(after), 1) if after else None,
         "note": schedule_note(runs, states, since),
         "slots": len(judged),
-        "on_time": len(of("on_time")),
+        "on_time": sum(1 for s in states if ran_on_time(s)),
         "late": len(of("late")),
         "held": len(of("held")),
         "missed": len(of("missed")),

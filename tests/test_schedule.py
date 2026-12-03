@@ -238,9 +238,10 @@ def test_slot_states_on_time_late_held_missed_pending() -> None:
         (10, "pending"),
     ]
     acc = accounting(runs, at(10, 7), active_crons())
+    # The held run of 8 Nov started within 2 h: on time (schedule only), still held.
     assert (acc["slots"], acc["on_time"], acc["late"], acc["held"], acc["missed"]) == (
         6,
-        1,
+        2,
         2,
         1,
         2,
