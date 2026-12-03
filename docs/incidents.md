@@ -338,6 +338,10 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   cooldown the deferred checks run one store at a time on each store's own session.
   If product pages are still throttled, the remaining stores fail honestly with "no
   currency proof: product pages rate-limited for this run" and nothing unproven is
-  published. Such a failure is not counted towards resting (it is the storefront's
-  throttle, not the store's catalog). The run record counts `witness_deferred` and
-  the edge `witness_pauses`. Regression test: `tests/test_witness_throttle.py`.
+  published. Such a failure neither counts towards resting nor breaks a resting
+  streak (it is the storefront's throttle, not the store's catalog; the store's own
+  429s still slow its pace). While product pages stay throttled the late retry pass
+  re-reads no catalog. The pause is on only in the daily run: recon and checks keep
+  their old witness rules. The run record counts `witness_deferred` and the edge
+  `witness_pauses`. Regression tests: `tests/test_witness_throttle.py`,
+  `tests/test_review_inc014.py`.

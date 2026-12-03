@@ -161,6 +161,8 @@ class SlotState:
     state: str  # on_time | late | held | missed | pending
     run_id: str = ""
     started_at: str = ""
+    # The slot's first run, good or held (D-057: on time is about the schedule only).
+    first_at: datetime | None = None
 
 
 def slot_states(
@@ -196,14 +198,15 @@ def slot_states(
         day_end = slot.replace(hour=0, minute=0, second=0) + timedelta(days=1)
         end = min(nxt, day_end) if nxt else day_end
         filled = [g for g in good if slot <= g[0] < end]
+        held_here = [h for h in held if slot <= h[0] < end]
+        first_at = min((x[0] for x in filled + held_here), default=None)
         if filled:
             t, run_id, started = filled[0]
             state = "on_time" if t - slot <= ON_TIME else "late"
-            out.append(SlotState(slot, state, run_id, started))
+            out.append(SlotState(slot, state, run_id, started, first_at))
             continue
-        held_here = [h for h in held if slot <= h[0] < end]
         if held_here:
-            out.append(SlotState(slot, "held", held_here[0][1], held_here[0][2]))
+            out.append(SlotState(slot, "held", held_here[0][1], held_here[0][2], first_at))
         elif now < end:
             out.append(SlotState(slot, "pending"))
         else:
@@ -288,11 +291,12 @@ def accounting(
     after = [s for s in states if since is not None and s.slot >= since and s.state != "pending"]
 
     def ran_on_time(s: SlotState) -> bool:
-        # On time is about the schedule only (owner, 3 Dec 2026): a held run that
-        # started within the window was on time; it is still not "delivered".
+        # On time is about the schedule only (owner, 3 Dec 2026): the slot's first run,
+        # good or held, started within the window. A held slot is still not
+        # "delivered", and a later good run that repaired it does not make it late.
         if s.state == "on_time":
             return True
-        return s.state == "held" and _parse(s.started_at) - s.slot <= ON_TIME
+        return s.first_at is not None and s.first_at - s.slot <= ON_TIME
 
     since_on_time = sum(1 for s in after if ran_on_time(s))
 

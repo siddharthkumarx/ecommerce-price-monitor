@@ -99,7 +99,7 @@ def test_persistent_catalog_throttling_still_halts_the_run() -> None:
 
 
 def test_witness_429s_do_not_count_towards_the_halt() -> None:
-    edge = EdgeGuard()
+    edge = EdgeGuard(witness_pause=True)  # the daily run's guard
     for _ in range(20):
         edge.throttled(1.0, kind="product .js")
     assert edge.halted_reason is None

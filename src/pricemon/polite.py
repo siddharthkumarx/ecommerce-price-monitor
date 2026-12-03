@@ -191,6 +191,9 @@ class EdgeGuard:
     cooldown_s: float = 0.0
     _next_at: float = 0.0
     _streak: int = 0
+    # The daily run's witness pause (INC-014). Off for recon and checks, whose
+    # witness 429s keep counting towards the halt as before.
+    witness_pause: bool = False
     _consecutive_429: int = 0
     _witness_429: int = 0
     witness_paused: bool = False
@@ -234,7 +237,7 @@ class EdgeGuard:
         """
         self.throttle_events += 1
         self._streak = 0
-        if kind in WITNESS_KINDS:
+        if self.witness_pause and kind in WITNESS_KINDS:
             self._witness_429 += 1
             if self._witness_429 >= WITNESS_PAUSE_AFTER and not self.witness_paused:
                 self.witness_paused = True
@@ -389,7 +392,12 @@ class StoreSession:
                 ra = "-" if retry_after is None else f"{retry_after:g}s"
                 self.retry_details.append(f"{last_problem} on {kind}, retry-after {ra}")
                 self._next_at = self.clock() + wait + self.rng.uniform(0.0, self.config.jitter_s)
-        if kind in WITNESS_KINDS and last_problem == "http 429" and self.edge is not None:
+        if (
+            kind in WITNESS_KINDS
+            and last_problem == "http 429"
+            and self.edge is not None
+            and self.edge.witness_pause
+        ):
             # A throttled product page waits for the deferred witness pass (INC-014):
             # the catalog read so far is kept, and no catalog is read twice.
             raise WitnessDeferred(kind)

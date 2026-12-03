@@ -148,6 +148,7 @@ async def fetch_all(
         deadline=time.monotonic() + cfg.budget_s,
     )
     guard = edge
+    guard.witness_pause = True  # the daily run defers throttled witness checks (INC-014)
     gate = asyncio.Semaphore(cfg.concurrency)
     async with nullcontext(client) if client is not None else make_client() as http:
 
@@ -194,7 +195,7 @@ def _log(result: StoreFetch, prefix: str = "") -> None:
 # session; if product pages are still throttled (the pause trips again), the rest fail
 # honestly ("no currency proof"), and nothing unproven is published.
 WITNESS_COOLDOWN_S = 180.0
-WITNESS_STORE_S = 30.0
+WITNESS_STORE_S = 90.0
 
 
 async def _witness_pass(
@@ -222,7 +223,7 @@ async def _witness_pass(
         give_up(todo, "the run halted")
         return
     if left() < WITNESS_COOLDOWN_S + WITNESS_STORE_S:
-        give_up(todo, "")
+        give_up(todo, "not enough time left in the run budget")
         return
     print(
         f"deferred witness pass for {len(todo)} stores after {WITNESS_COOLDOWN_S:.0f}s", flush=True
@@ -233,8 +234,11 @@ async def _witness_pass(
         if edge.halted_reason:
             give_up(todo[i:], "the run halted")
             return
-        if edge.witness_paused or left() < WITNESS_STORE_S:
+        if edge.witness_paused:
             give_up(todo[i:], "")
+            return
+        if left() < WITNESS_STORE_S:
+            give_up(todo[i:], "not enough time left in the run budget")
             return
         await resume_witness(sessions[store.id], store, day, results[store.id])
         _log(results[store.id], prefix="witness ")
@@ -273,6 +277,7 @@ def _combine(first: StoreFetch, second: StoreFetch) -> StoreFetch:
     kept.request_log = first.request_log + second.request_log
     kept.elapsed_s = round(first.elapsed_s + second.elapsed_s, 1)
     kept.late_retry = "recovered" if second.complete else f"failed again: {second.reason}"
+    kept.witness_deferred = second.witness_deferred or first.witness_deferred
     return kept
 
 
@@ -309,6 +314,11 @@ async def _late_pass(
             return
         if left() < LATE_STORE_S:
             skip(todo[i:], "not enough time left in the run budget")
+            return
+        if edge.witness_paused:
+            # Product pages are still throttled: a late read could never be proven, so
+            # it would only re-read the catalog for nothing (INC-014).
+            skip(todo[i:], "product pages still rate-limited")
             return
         if edge.recent_blocks:
             # A block could trip the run-wide breaker and stop later shards: stop here.

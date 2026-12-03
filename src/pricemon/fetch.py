@@ -324,6 +324,8 @@ async def resume_witness(session: StoreSession, store: Store, day: date, out: St
         _defer(out)
     except StoreStopped as exc:
         out.status, out.reason = "failed", exc.reason
+    except RobotsDisallowed as exc:
+        out.status, out.reason = "failed", f"robots.txt disallows {exc}"
     except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
         out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
     if out.witness_pending:
@@ -354,6 +356,7 @@ async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch
 async def _witness_phase(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
     # The day's sample, then the next products of the same order when a sampled
     # product is listed in /products.json but not on the storefront (INC-013).
+    gone: set[int] = set()
     candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)
     for product in candidates:
         if len(out.witnesses) >= SAMPLE_PER_STORE:
@@ -361,13 +364,17 @@ async def _witness_phase(session: StoreSession, store: Store, day: date, out: St
         w = WitnessResult(product_id=int(product["id"]), handle=str(product["handle"]))
         code = await _witness_js(session, product, w)
         if code in _NOT_ON_STOREFRONT:
+            gone.add(code)
             out.witness_skipped.append(f"{w.handle}: not on the storefront (http {code})")
             continue
         out.witnesses.append(w)
         await _witness_page(session, product, w)
     if not out.witnesses and out.witness_skipped:
         out.status = "failed"
-        out.reason = "no currency proof: the sampled products are not on the storefront (http 404)"
+        codes = "/".join(str(c) for c in sorted(gone))
+        out.reason = (
+            f"no currency proof: the sampled products are not on the storefront (http {codes})"
+        )
         return
     if not out.currencies:
         out.status, out.reason = "failed", "no currency proof on sampled product pages"

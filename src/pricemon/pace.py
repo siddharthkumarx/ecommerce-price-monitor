@@ -28,7 +28,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import StoreFetch
+from pricemon.fetch import WITNESS_THROTTLED, StoreFetch
 
 STATE_FILE = "pace.json"
 # The daily per-store delay (RunConfig.polite, D-005).
@@ -157,6 +157,8 @@ def update_pace(
         entry = state.stores.get(f.store_id) or StorePace()
         if rate_limit_failure(f) and run_wide_throttle:
             pass  # the shared edge throttled the whole run: no evidence about this store
+        elif (f.reason or "").startswith(WITNESS_THROTTLED):
+            pass  # product pages throttled for the shard (INC-014): no evidence either way
         elif rate_limit_failure(f):
             entry.rate_limited_runs += 1
             if entry.rate_limited_runs >= REST_AFTER:

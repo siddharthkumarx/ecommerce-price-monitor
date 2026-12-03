@@ -42,3 +42,12 @@ def test_a_held_run_that_started_late_is_not_on_time() -> None:
     runs = [_run(22, "ok"), {**_run(23, "held"), "started_at": "2026-11-23T10:00:00Z"}]
     status = build_status(runs, datetime(2026, 11, 23, 12, tzinfo=UTC), active_crons())
     assert status["schedule"]["since"]["on_time"] == 1
+
+
+def test_a_held_slot_repaired_later_the_same_day_stays_on_time() -> None:
+    repaired = {**_run(23, "ok"), "run_id": "r23b", "started_at": "2026-11-23T12:00:00Z"}
+    runs = [_run(22, "ok"), _run(23, "held"), repaired]
+    status = build_status(runs, datetime(2026, 11, 23, 13, tzinfo=UTC), active_crons())
+    sched = status["schedule"]
+    assert sched["since"]["on_time"] == 2
+    assert sched["delivered"] == 2
