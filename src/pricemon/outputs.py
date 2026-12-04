@@ -119,7 +119,7 @@ def build_status(
             if last
             else None
         ),
-        "rows_today": todays[-1]["rows_observed"] if todays else 0,
+        "rows_today": todays[-1].get("rows_observed", 0) if todays else 0,
     }
 
 
