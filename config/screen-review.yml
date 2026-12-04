@@ -267,3 +267,19 @@ reviews:
     titles: ["Dr.Prepare Smart Battery Box with USB, 12V/24V Cigarette Lighter, and Anderson P"]
     verdict: false_positive
     reason: "A 12 V car-socket (\"cigarette lighter\") battery box; the store sells solar and power gear."
+  # Reviewed from checks/results/recon-012/recon.json (field content_flags; screen v2).
+  - store: "Saint Frank Coffee"
+    category: alcohol
+    titles: ["Saint Frank Wine Key"]
+    verdict: false_positive
+    reason: "A wine key is a corkscrew (bar tool); the store sells coffee and brewing gear."
+  - store: "Vigilante Coffee"
+    category: alcohol
+    titles: ["Las Flores Pink Bourbon Decaf"]
+    verdict: false_positive
+    reason: "Pink Bourbon is a coffee variety; a decaf coffee."
+  - store: "Sparrow Coffee"
+    category: alcohol
+    titles: ["Brazil Bourbon Natural"]
+    verdict: false_positive
+    reason: "Bourbon is a coffee variety; a natural-process Brazilian coffee."
