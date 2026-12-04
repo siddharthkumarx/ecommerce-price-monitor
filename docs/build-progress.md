@@ -1,5 +1,19 @@
 # Build progress
 
+## F1-GROW (D-060)
+
+Status: **DONE on branch** (4 Dec 2026). Grow the monitor from 117 to 150-160 stores
+under the current rules (`docs/rules.md`).
+
+1. Candidates: 388 new in `checks/candidates.yml` (recon-011: apparel, outdoor, audio;
+   recon-012: pet, coffee & tea, home & kitchen, beauty, tech accessories) - `done`.
+2. recon-011 and recon-012 committed (`checks/results/`) - `done`.
+3. Store list: 157 stores (135 `no_ban`, 22 `none_found`), 40 new, none dropped,
+   regenerated with `python -m pricemon.sources --stores-yml`; 3 shards - `done`.
+4. Next: the first daily run after `main` is fast-forwarded reads 157 stores in 3
+   shards and re-renders the README, dashboard, feed and badges. Optional: the one
+   D-052 retry of the 15 stores dropped for 429s, from 5 Dec.
+
 ## Continue here (f1-expand)
 
 Status: **DONE** (28 Nov 2026). Task F1-SCALE PART 0: safety rules first, then

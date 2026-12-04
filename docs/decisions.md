@@ -1054,3 +1054,42 @@ https://steadydata.co/insights/ and this repository.
   first Kaggle dataset are created private; the owner makes them public after a look.
 - **Why monthly.** The repository stays the daily source; a monthly release keeps the
   mirrors small in commits and versions, and the files of past months never change.
+
+## D-060 - Growth to 157 stores from recon-011 and recon-012 (2026-12-04, owner request)
+
+The owner asked for 150 to 160 stores under the same rules (`docs/rules.md`): US small
+and medium brands, no giants, no Amazon, no marketplaces; only `no_ban` and
+`none_found` Terms, the fail-closed classifier unchanged; the same pace, no proxies;
+the 10 categories, thinnest first.
+
+- **Candidates.** 388 US brands never contacted before, from desk research, deduped
+  against every domain and name in `checks/candidates.yml`: recon-011 took apparel 93,
+  outdoor 66 and audio 33; recon-012 pet 58, coffee & tea 47, home & kitchen 46,
+  beauty 33 and tech accessories 12. Two recons in a row (one checks run at a time,
+  INC-010) kept each under the 300-minute job limit.
+- **Recon (same settings as recon-005 to recon-010).** recon-011: 192 stores, 1,040
+  requests, 2 h; 88 passed, 68 of them `ban` (not added), 20 listable. recon-012: 196
+  stores, 1,001 requests, 1 h 37 min; 104 passed, 88 `ban`, 16 listable. About one in
+  ten candidates is listable, as before: most Shopify stores keep the template's
+  "spider, crawl, or scrape" sentence.
+- **Content screen.** Four hits reviewed as false positives by exact title
+  (`config/screen-review.yml`, D-016): Renogy (a 12 V "cigarette lighter" battery
+  box), Saint Frank Coffee (a wine key), Vigilante Coffee and Sparrow Coffee
+  ("Bourbon", a coffee variety). Fenix Lighting stays out: one of its "holster"
+  titles is not clearly a flashlight holster.
+- **Result.** 157 stores (135 `no_ban`, 22 `none_found`), 40 new, none dropped, no
+  `ban` store. New per category: apparel 6 (14), audio 6 (16), beauty 4 (16), coffee
+  & tea 9 (21), outdoor 9 (19), pet 4 (14), tech accessories 2 (15); fitness (15),
+  home & kitchen (11) and toys & kids (16) unchanged. 75 non-Shopify stores join
+  `docs/other-platforms.md`.
+- **Fix (`sources.py`).** recon-011 recorded a store stopped by http 500 after its
+  retries (MartinLogan) as "blocked" with no block marker; the store had no drop
+  reason and crashed the ranking. A failed latest run now always drops the store
+  (fail closed); the list from recon-001 to recon-010 is unchanged.
+- **Shards and budget.** 3 shards (one per 60 stores, D-033) of 52 to 53 stores. Over
+  the next 30 daily orders the heaviest shard needs about 297 requests (robots.txt,
+  catalog pages from the recon product count, the checks), below the 322 of the
+  heaviest 59-store shard now, which took about 16 to 19 minutes; the 38-minute budget
+  holds (D-020).
+- **Not yet.** 15 stores dropped for 429s (recon-011: 10, recon-012: 5) may have the
+  one retry of D-052 from 24 hours after their recon, at the normal pace.
