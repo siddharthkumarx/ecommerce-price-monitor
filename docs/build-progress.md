@@ -235,6 +235,23 @@ new rest does not raise an alert. An alert issue (`run-alert`) means fewer than 
 published or a store held: read its list, each line gives the reason and
 `last_ok_at`.
 
+## F1-GROW (D-068, was D-060 on its branch)
+
+Status: **READY, NOT MERGED** (rebased on `main` 6 Dec 2026, branch `f1-157-ready`;
+was **DONE on branch** `popo/magical-curie-bhb3f4`, 4 Dec 2026). Merge gate (D-076):
+7 green runs in a row on `main`, as `docs/rules.md` defines them. Grow the monitor from 117 to 150-160 stores
+under the current rules (`docs/rules.md`).
+
+1. Candidates: 388 new in `checks/candidates.yml` (recon-011: apparel, outdoor, audio;
+   recon-012: pet, coffee & tea, home & kitchen, beauty, tech accessories) - `done`.
+2. recon-011 and recon-012 committed (`checks/results/`) - `done`.
+3. Store list: 157 stores (135 `no_ban`, 22 `none_found`), 40 new, none dropped,
+   regenerated with `python -m pricemon.sources --stores-yml`; 3 shards - `done`.
+4. Next, when the gate is met: set the two start dates in `config/store-start.yml`
+   (group 1 on the merge day, group 2 seven days later), fast-forward `main`; the
+   first run reads 137 stores, the run a week later 157, in 3 shards. Optional: the one
+   D-052 retry of the 15 stores dropped for 429s, from 5 Dec.
+
 ## Continue here (f1-expand)
 
 Status: **DONE** (28 Nov 2026). Task F1-SCALE PART 0: safety rules first, then
