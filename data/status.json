@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-03T06:45:22Z",
+  "generated_at": "2026-12-04T06:59:03Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 30,
-  "runs_total": 42,
-  "runs_good": 40,
+  "days_running": 31,
+  "runs_total": 43,
+  "runs_good": 41,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 35,
+    "delivered": 36,
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 18,
-      "on_time": 17,
+      "slots": 19,
+      "on_time": 19,
       "late": 0,
       "held": 1,
       "missed": 0
     },
-    "on_time_pct": 94.4,
+    "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).",
-    "slots": 36,
-    "on_time": 17,
+    "slots": 37,
+    "on_time": 19,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -41,14 +41,23 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261203T061709Z",
-    "started_at": "2026-12-03T06:17:09Z",
+    "run_id": "20261204T061715Z",
+    "started_at": "2026-12-04T06:17:15Z",
     "status": "partial",
-    "duration_s": 1693.5,
-    "stores_ok": 59,
+    "duration_s": 2508.8,
+    "stores_ok": 116,
     "stores_total": 117,
-    "rows_live": 64080,
-    "hold_reasons": []
+    "rows_live": 63618,
+    "hold_reasons": [],
+    "stores_not_updated": [
+      {
+        "reason": "retries exhausted: http 429",
+        "status": "failed",
+        "store_id": "darc-sport"
+      }
+    ],
+    "stores_resting": 0,
+    "resting": []
   },
-  "rows_today": 34883
+  "rows_today": 57909
 }
