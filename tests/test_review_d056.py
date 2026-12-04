@@ -154,6 +154,9 @@ def _resting_data(tmp_path: Path) -> tuple[Path, Path]:
             "run_id": "n",
             "started_at": "2026-12-04T06:17:00Z",
             "status": "ok",
+            # A real run record always has it; without it the status render fails on
+            # the day the record is dated (2026-12-04).
+            "rows_observed": 11,
             "notes": ["alphacorp: catalog shrank from 61 to 11"],
         }
         fh.write(json.dumps(note) + "\n")

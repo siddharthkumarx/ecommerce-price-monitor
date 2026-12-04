@@ -2,8 +2,10 @@
 
 Usage::
 
-    python -m pricemon.sources checks/results/recon-00*/recon.json > docs/sources.md
-    python -m pricemon.sources --stores-yml checks/results/recon-00*/recon.json > config/stores.yml
+    python -m pricemon.sources --out docs/sources.md \
+        checks/results/recon-0*/recon.json checks/results/terms-0*/terms.json
+    python -m pricemon.sources --stores-yml --out config/stores.yml \
+        checks/results/recon-0*/recon.json checks/results/terms-0*/terms.json
 
 Every recon file is evidence. A store is dropped when **any** run shows one of
 (docs/decisions.md, D-004):
@@ -67,7 +69,8 @@ USED_PATHS = (
     ("robots_product_js", "/products/*.js"),
     ("robots_product_page", "/products/<handle>"),
 )
-# Stop reasons that drop a store in any run (D-004).
+# Stop reasons that drop a store in any run (D-004), except a 429 stop that a clean
+# D-052 retry lifted.
 STOP_MARKERS = ("blocked", "challenge", "http 429", "robots.txt unreachable")
 
 
@@ -287,12 +290,13 @@ class StoreRecord:
                 # Fail closed: "blocked" is covered only by a stop marker above; a 5xx
                 # or network error that outlasted the retries drops the store here.
                 covered += ("blocked",)
-            other = [f for f in latest["fail_reasons"] if not f.startswith(covered)]
+            other = [
+                f"{f} ({stop})" if stop and f.startswith("blocked") else f
+                for f in latest["fail_reasons"]
+                if not f.startswith(covered)
+            ]
             if other:
-                why = ", ".join(other)
-                if stop and any(f.startswith("blocked") for f in other):
-                    why += f" ({stop})"
-                reasons.append(f"{self.latest_id}: {why}")
+                reasons.append(f"{self.latest_id}: " + ", ".join(other))
         # Keep order, drop exact duplicates.
         return list(dict.fromkeys(reasons))
 
