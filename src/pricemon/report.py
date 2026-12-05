@@ -218,6 +218,12 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
     js_checked = sum(1 for w in witnesses if w.get("js") in ("match", "mismatch"))
     js_match = sum(1 for w in witnesses if w.get("js") == "match")
     usd_stores = sum(1 for s in stores if s.get("currencies") == ["USD"])
+    # Stores published on a USD proof from an earlier run of the last 7 days (D-060).
+    usd_reused = sum(
+        1
+        for s in stores
+        if s.get("status") == "ok" and str(s.get("currency_check") or "").startswith("proven 2")
+    )
     blocked = sum(1 for s in stores if (s.get("reason") or "").startswith("blocked"))
     return {
         "stores_total": run.get("stores_total", 0),
@@ -230,6 +236,7 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "js_checked": js_checked,
         "js_match": js_match,
         "usd_stores": usd_stores,
+        "usd_reused": usd_reused,
         "blocked": blocked,
         "held": run.get("status") == "held",
         "hold_reasons": [h["message"] for h in run.get("guard", {}).get("holds", [])],

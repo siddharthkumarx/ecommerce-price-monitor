@@ -150,6 +150,14 @@ def td(value: object, num: bool = False, cls: str = "") -> str:
     return f'<td class="{classes}">{esc(value)}</td>' if classes else f"<td>{esc(value)}</td>"
 
 
+def _not_updated(state: dict[str, Any]) -> str:
+    """A store the latest run did not update, and when its shown prices were read
+    (D-061): "failed · prices of 3 Dec"."""
+    when = state.get("last_ok_at")
+    shown = f" · prices of {parse_iso(when).strftime('%-d %b')}" if when else ""
+    return f"{state['status']}{shown}"
+
+
 def tag(text: str, tone: str) -> str:
     return (
         f'<span class="tag"><span class="dot {tone}" aria-hidden="true"></span>{esc(text)}</span>'
@@ -391,7 +399,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                             "look",
                         )
                         if rest
-                        else tag(state["status"], "look")
+                        else tag(_not_updated(state), "look")
                         if state
                         else (tag("updated", "good") if last_good else "-")
                     )

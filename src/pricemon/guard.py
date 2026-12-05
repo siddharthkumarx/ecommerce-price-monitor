@@ -6,6 +6,14 @@ batch guard"; docs/decisions.md D-006, D-008). Every hold reason has a stable
 count, in the next run is accepted as a real change (a store's catalog really
 shrank, D-056) and noted in the run record; every other hold repeats until the
 cause is fixed (D-041).
+
+Per-store holds (D-062): a hold about one store (``currency:<id>``, ``rejects:<id>``,
+``rows_drop:<id>``, ``suspicious:<id>``) holds that store only; it keeps its last good
+rows and the other stores publish. The run-wide checks (``*:run``) look at the stores
+that would publish, and still hold the whole run: a price move or row drop across
+them, non-USD prices on ``CURRENCY_RUN_STORES`` stores or more (the runner's location,
+D-006), or store holds on more than ``STORE_HOLDS_RUN_SHARE`` of the stores read (a
+cause unlikely to be one store's).
 """
 
 from __future__ import annotations
@@ -27,6 +35,12 @@ STORE_SUSPICIOUS_MIN = 10
 MASS_CHANGE_SHARE = 0.90
 RUN_MATCHED_MIN = 200
 REJECT_SHARE = 0.02
+# Non-USD prices on this many stores in one run hold the run (D-006, D-062).
+CURRENCY_RUN_STORES = 2
+# Store holds on more than this share of the stores read hold the run (D-062).
+STORE_HOLDS_RUN_SHARE = 0.20
+STORE_HOLDS_RUN_MIN = 3
+RUN_SUFFIX = ":run"
 
 
 @dataclass(frozen=True)
@@ -66,9 +80,20 @@ class StoreGuardStats:
     suspicious: int = 0
 
 
+def hold_store(key: str) -> str | None:
+    """The store a hold key is about; None for a run-wide key."""
+    if key.endswith(RUN_SUFFIX):
+        return None
+    return key.split(":", 1)[1] if ":" in key else None
+
+
 @dataclass
 class GuardResult:
+    # Every hold found, store and run-wide (the run record's ``guard.holds``).
     holds: list[Hold] = field(default_factory=list)
+    # Store rows-drop holds accepted as a real shrink (they repeat with the same lower
+    # count, D-056): that store publishes, with a note.
+    accepted: list[Hold] = field(default_factory=list)
     stores: dict[str, StoreGuardStats] = field(default_factory=dict)
     matched: int = 0
     price_changed: int = 0
@@ -77,11 +102,27 @@ class GuardResult:
 
     @property
     def held(self) -> bool:
+        """Whether any hold was found (a store's or the run's)."""
         return bool(self.holds)
 
     @property
     def keys(self) -> list[str]:
         return sorted(h.key for h in self.holds)
+
+    @property
+    def run_holds(self) -> list[Hold]:
+        return [h for h in self.holds if hold_store(h.key) is None]
+
+    @property
+    def held_stores(self) -> dict[str, list[str]]:
+        """Stores held this run (not accepted), with their hold messages."""
+        accepted = {h.key for h in self.accepted}
+        out: dict[str, list[str]] = {}
+        for h in self.holds:
+            store = hold_store(h.key)
+            if store is not None and h.key not in accepted:
+                out.setdefault(store, []).append(h.message)
+        return out
 
 
 def _suspicious(old: int, new: int) -> bool:
@@ -94,6 +135,7 @@ def check_batch(
     previous: Mapping[str, Mapping[int, PrevVersion]],
     rejected: Mapping[str, int],
     non_usd: Mapping[str, list[str]],
+    previous_holds: Sequence[Mapping[str, object]] = (),
 ) -> GuardResult:
     """Compare complete store fetches with the last good open versions.
 
@@ -101,20 +143,27 @@ def check_batch(
     ``previous``: last good open versions per store, keyed by variant id.
     ``rejected``: rows rejected by validation per store.
     ``non_usd``: currencies other than USD seen in a store's currency proof.
+    ``previous_holds``: the holds of the previous run record (per-store acceptance of
+    a repeated shrink, D-056).
     """
     result = GuardResult()
     for store_id, currencies in sorted(non_usd.items()):
         result.holds.append(
             Hold(f"currency:{store_id}", f"{store_id}: currency proof shows {currencies}")
         )
+    if len(non_usd) >= CURRENCY_RUN_STORES:
+        result.holds.append(
+            Hold(
+                "currency:run",
+                f"{len(non_usd)} stores show non-USD prices: the runner's location or a "
+                "shared setting, not one store",
+            )
+        )
 
-    before_total = now_total = 0
     for store_id, rows in sorted(current.items()):
         prev = previous.get(store_id, {})
         stats = StoreGuardStats(rows_before=len(prev), rows_now=len(rows))
         result.stores[store_id] = stats
-        before_total += len(prev)
-        now_total += len(rows)
 
         n_rejected = rejected.get(store_id, 0)
         seen = len(rows) + n_rejected
@@ -166,33 +215,46 @@ def check_batch(
                 )
             )
 
-    if before_total and now_total < before_total * (1 - RUN_ROWS_DROP):
+    result.accepted = accepted_shrinks(result.holds, previous_holds)
+    held = set(result.held_stores)
+    if len(held) >= STORE_HOLDS_RUN_MIN and len(held) > STORE_HOLDS_RUN_SHARE * len(current):
         result.holds.append(
             Hold(
-                "rows_drop:run",
-                f"run rows fell from {before_total} to {now_total}",
-                before_total,
-                now_total,
+                "store_holds:run",
+                f"{len(held)} of {len(current)} stores read were held by a check: a cause "
+                "unlikely to be one store's",
             )
         )
-    if result.matched >= RUN_MATCHED_MIN:
-        if result.suspicious / result.matched > RUN_SUSPICIOUS_SHARE:
+    _check_run(result, {s: st for s, st in result.stores.items() if s not in held})
+    return result
+
+
+def _check_run(result: GuardResult, stores: Mapping[str, StoreGuardStats]) -> None:
+    """The run-wide checks, over the stores that would publish (D-062)."""
+    before = sum(s.rows_before for s in stores.values())
+    now = sum(s.rows_now for s in stores.values())
+    matched = sum(s.matched for s in stores.values())
+    suspicious = sum(s.suspicious for s in stores.values())
+    unexplained = sum(s.unexplained for s in stores.values())
+    if before and now < before * (1 - RUN_ROWS_DROP):
+        result.holds.append(
+            Hold("rows_drop:run", f"run rows fell from {before} to {now}", before, now)
+        )
+    if matched >= RUN_MATCHED_MIN:
+        if suspicious / matched > RUN_SUSPICIOUS_SHARE:
             result.holds.append(
                 Hold(
                     "suspicious:run",
-                    f"{result.suspicious} of {result.matched} matched prices moved by a "
-                    "suspicious factor",
+                    f"{suspicious} of {matched} matched prices moved by a suspicious factor",
                 )
             )
-        if result.unexplained / result.matched > MASS_CHANGE_SHARE:
+        if unexplained / matched > MASS_CHANGE_SHARE:
             result.holds.append(
                 Hold(
                     "mass_change:run",
-                    f"{result.unexplained} of {result.matched} matched prices changed "
-                    "without a compare-at price",
+                    f"{unexplained} of {matched} matched prices changed without a compare-at price",
                 )
             )
-    return result
 
 
 # Hold keys a repeat may accept: a store or the run really shrank (D-041). A
@@ -241,6 +303,27 @@ def same_shrink(current: list[Hold], previous_holds: Sequence[Mapping[str, objec
         if abs(hold.rows_now - prev) > max(1.0, SAME_COUNT_SHARE * prev):
             return False
     return bool(current)
+
+
+def accepted_shrinks(
+    holds: list[Hold], previous_holds: Sequence[Mapping[str, object]]
+) -> list[Hold]:
+    """Store rows-drop holds accepted as a real shrink (D-056, D-062): every hold of the
+    store is a rows drop, and it repeats a hold of the previous run record with the
+    same lower count. That store was not published in the previous run (its hold held
+    it, or held the run), so nothing unchecked was published in between."""
+    by_store: dict[str, list[Hold]] = {}
+    for h in holds:
+        store = hold_store(h.key)
+        if store is not None:
+            by_store.setdefault(store, []).append(h)
+    out: list[Hold] = []
+    for store_holds in by_store.values():
+        if all(h.key.startswith(REPEATABLE_PREFIX) for h in store_holds) and same_shrink(
+            store_holds, previous_holds
+        ):
+            out += store_holds
+    return out
 
 
 def shrink_note(hold: Hold) -> str:

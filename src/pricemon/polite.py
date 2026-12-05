@@ -61,15 +61,42 @@ class StoreStopped(Exception):
 
 
 class WitnessDeferred(Exception):
-    """Witness requests (product .js and page) are paused for now (INC-014): the
-    store's witness check is deferred to the end of the shard."""
+    """This store's witness request (product .js or page) answered 429, or witness
+    requests are cooling down after 429s from several stores (INC-015): the store's
+    witness check waits for the end of the shard; its catalog is kept."""
 
 
 # Witness requests: the second-source checks. Shopify can throttle these storefront
-# pages while the catalog (/products.json) still answers (INC-014).
+# pages while the catalog (/products.json) still answers (INC-014, INC-015).
 WITNESS_KINDS = frozenset({"product .js", "product page"})
-# Witness 429s in a row (no witness success between) that pause witness requests.
-WITNESS_PAUSE_AFTER = 4
+# Request classes for the store-scoped rules of the daily run (INC-015): a 429 is one
+# store's answer unless CLASS_WIDE_HOSTS different stores answer 429 for the same class
+# in a row, with no success of that class in between.
+CATALOG, WITNESS = "catalog", "witness"
+CLASS_WIDE_HOSTS = 3
+# Block reasons that are challenge or captcha pages: only these count towards the
+# circuit breaker (INC-015). A plain 401/403 or a password page stops one store.
+_CHALLENGES = frozenset(
+    reason for _, reason in (*_CHALLENGE_MARKERS, ("/challenge", "shopify bot challenge"))
+)
+
+
+def request_class(kind: str) -> str:
+    return WITNESS if kind in WITNESS_KINDS else CATALOG
+
+
+def is_challenge(reason: str) -> bool:
+    """Whether a stop reason is a challenge or captcha page (the breaker's signal)."""
+    return any(c in reason for c in _CHALLENGES)
+
+
+class WitnessThrottled(Exception):
+    """A witness request still answered 429 after its retries (store-scoped mode):
+    the store's second source is rate-limited for this run (INC-015)."""
+
+    def __init__(self, kind: str) -> None:
+        super().__init__(kind)
+        self.kind = kind
 
 
 class RobotsDisallowed(Exception):
@@ -157,18 +184,30 @@ class EdgeGuard:
     """Run-wide pacing and circuit breaker shared by every store session.
 
     Shopify throttles per client IP across all shops on its edge, so per-store
-    delays alone let the run as a whole go too fast (docs/incidents.md, INC-001),
-    and a 429 from any store is a signal for the whole run (INC-004):
+    delays alone let the run as a whole go too fast (docs/incidents.md, INC-001).
 
-    * ``throttled(retry_after)`` pauses **every** store until Retry-After has passed
-      and multiplies the run-wide interval by ``backoff_factor`` (up to
-      ``max_interval_s``);
-    * ``succeeded()`` eases the interval back towards ``interval_s`` after
-      ``ease_after`` successes in a row;
     * ``deadline`` (monotonic seconds) is the run's time budget: once passed, no
       new request starts and sessions stop with ``run halted: time budget``;
-    * ``max_consecutive_429`` 429s in a row with no success in between mean the
-      edge refuses this IP for now: the run halts instead of knocking (INC-005).
+    * ``succeeded()`` eases the interval back towards ``interval_s`` after
+      ``ease_after`` successes in a row;
+    * the circuit breaker halts the run when ``trip_after`` stores answered with a
+      challenge or captcha page within ``window_s`` (INC-001; challenge pages only,
+      INC-015).
+
+    How a 429 is handled depends on ``store_scoped``:
+
+    * ``store_scoped=True`` (the daily run, INC-015): a 429 is the answer of one store
+      for one request class (catalog: robots.txt and ``/products.json``; witness:
+      product ``.js`` and page). That store waits its own Retry-After; the rest of the
+      run goes on at the normal pace. Only when ``CLASS_WIDE_HOSTS`` different stores
+      answer 429 for the same class in a row (no success of that class in between) is
+      the class throttled for this runner: catalog requests then pause run-wide for
+      the Retry-After and the run-wide interval grows by ``backoff_factor`` (INC-004);
+      witness requests cool down for the Retry-After, catalogs going on. A 429 never
+      halts the run.
+    * ``store_scoped=False`` (recon and checks): every 429 pauses every store for its
+      Retry-After and slows the run-wide pace (INC-004), and ``max_consecutive_429``
+      429s in a row halt the run instead of knocking (INC-005).
     """
 
     interval_s: float = 2.0
@@ -191,13 +230,17 @@ class EdgeGuard:
     cooldown_s: float = 0.0
     _next_at: float = 0.0
     _streak: int = 0
-    # The daily run's witness pause (INC-014). Off for recon and checks, whose
-    # witness 429s keep counting towards the halt as before.
-    witness_pause: bool = False
+    # The daily run's store-scoped 429 rules (INC-015). Off for recon and checks.
+    store_scoped: bool = False
     _consecutive_429: int = 0
-    _witness_429: int = 0
-    witness_paused: bool = False
-    witness_pauses: int = 0
+    # Per request class: stores that answered 429 since the last success of the class.
+    _class_hosts: dict[str, set[str]] = field(
+        default_factory=lambda: {CATALOG: set(), WITNESS: set()}
+    )
+    # Witness requests cool down until this clock time after a class-wide throttle.
+    _witness_until: float = 0.0
+    # Class-wide throttles seen (store-scoped mode), by class.
+    class_throttles: dict[str, int] = field(default_factory=lambda: {CATALOG: 0, WITNESS: 0})
     _blocks: list[tuple[float, str]] = field(default_factory=list)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
@@ -207,8 +250,25 @@ class EdgeGuard:
 
     @property
     def consecutive_429(self) -> int:
-        """429s in a row with no success in between (the halt counts these)."""
+        """429s in a row with no success in between (recon and checks halt on these)."""
         return self._consecutive_429
+
+    @property
+    def witness_pauses(self) -> int:
+        """Times the witness class was throttled for this runner (run record field)."""
+        return self.class_throttles[WITNESS]
+
+    def class_wide(self, cls: str) -> bool:
+        """The class is refused by several stores in a row right now (INC-015)."""
+        return len(self._class_hosts[cls]) >= CLASS_WIDE_HOSTS
+
+    def witness_cooling(self) -> float:
+        """Seconds left of the witness cooldown (0 when witness requests may go)."""
+        return max(0.0, self._witness_until - self.clock())
+
+    def reset_class(self, cls: str) -> None:
+        """Forget the class's recent 429s: a retry pass after a cooldown looks afresh."""
+        self._class_hosts[cls].clear()
 
     @property
     def recent_blocks(self) -> int:
@@ -222,33 +282,15 @@ class EdgeGuard:
 
     async def wait_turn(self) -> None:
         async with self._lock:
-            wait = self._next_at - self.clock()
-            if wait > 0:
+            # A cooldown set while this request waited (a 429 answered meanwhile)
+            # still holds: wait again until the run-wide turn has really come (INC-015).
+            while (wait := self._next_at - self.clock()) > 0:
                 await self.sleep(wait)
             self._next_at = (
                 self.clock() + self.current_interval_s + self.rng.uniform(0.0, self.jitter_s)
             )
 
-    def throttled(self, retry_after_s: float, kind: str = "") -> None:
-        """A 429 anywhere: pause the whole run and slow the run-wide pace.
-
-        A 429 on a witness page counts towards the witness pause, never towards the
-        run halt: a throttled storefront page says nothing about the catalog (INC-014).
-        """
-        self.throttle_events += 1
-        self._streak = 0
-        if self.witness_pause and kind in WITNESS_KINDS:
-            self._witness_429 += 1
-            if self._witness_429 >= WITNESS_PAUSE_AFTER and not self.witness_paused:
-                self.witness_paused = True
-                self.witness_pauses += 1
-        else:
-            self._consecutive_429 += 1
-        if self._consecutive_429 >= self.max_consecutive_429 and self.halted_reason is None:
-            # The edge keeps refusing this IP: stop knocking (INC-005).
-            self.halted_reason = (
-                f"run halted: edge throttling persisted ({self._consecutive_429} 429s in a row)"
-            )
+    def _pause_run(self, retry_after_s: float) -> None:
         until = self.clock() + retry_after_s
         if until > self._next_at:
             self.cooldown_s += until - max(self._next_at, self.clock())
@@ -257,15 +299,35 @@ class EdgeGuard:
             self.max_interval_s, self.current_interval_s * self.backoff_factor
         )
 
-    def resume_witnesses(self) -> None:
-        """Allow witness requests again (the deferred pass, after its cooldown)."""
-        self.witness_paused = False
-        self._witness_429 = 0
+    def throttled(self, retry_after_s: float, kind: str = "", host: str = "") -> bool:
+        """Record a 429. Returns whether it is part of a class-wide throttle (always
+        True outside the store-scoped mode, where every 429 is run-wide)."""
+        self.throttle_events += 1
+        self._streak = 0
+        if not self.store_scoped:
+            # Recon and checks: every 429 pauses the run (INC-004); a long run of them
+            # halts it (INC-005).
+            self._consecutive_429 += 1
+            if self._consecutive_429 >= self.max_consecutive_429 and self.halted_reason is None:
+                self.halted_reason = (
+                    f"run halted: edge throttling persisted ({self._consecutive_429} 429s in a row)"
+                )
+            self._pause_run(retry_after_s)
+            return True
+        cls = request_class(kind)
+        self._class_hosts[cls].add(host)
+        if not self.class_wide(cls):
+            return False  # one store's answer: only that store waits (INC-015)
+        self.class_throttles[cls] += 1
+        if cls == WITNESS:
+            self._witness_until = max(self._witness_until, self.clock() + retry_after_s)
+        else:
+            self._pause_run(retry_after_s)
+        return True
 
     def succeeded(self, kind: str = "") -> None:
         self._consecutive_429 = 0
-        if kind in WITNESS_KINDS:
-            self._witness_429 = 0
+        self._class_hosts[request_class(kind)].clear()
         self._streak += 1
         if self._streak >= self.ease_after and self.current_interval_s > self.interval_s:
             self.current_interval_s = max(
@@ -274,14 +336,15 @@ class EdgeGuard:
             self._streak = 0
 
     def record_block(self, host: str) -> None:
+        """A store answered with a challenge or captcha page (the breaker's signal)."""
         now = self.clock()
         self._blocks = [(t, h) for t, h in self._blocks if now - t <= self.window_s]
         self._blocks.append((now, host))
         hosts = {h for _, h in self._blocks}
         if len(hosts) >= self.trip_after and self.halted_reason is None:
             self.halted_reason = (
-                f"run halted: {len(hosts)} stores blocked within {self.window_s:.0f}s "
-                "(edge throttling)"
+                f"run halted: {len(hosts)} stores answered challenge pages within "
+                f"{self.window_s:.0f}s"
             )
 
 
@@ -296,6 +359,10 @@ class StoreSession:
     clock: Callable[[], float] = time.monotonic
     rng: random.Random = field(default_factory=random.Random)
     edge: EdgeGuard | None = None
+    # Store-scoped mode (INC-015): a witness 429 defers this store's witness check to
+    # the end of the shard instead of retrying in place. The deferred pass and the late
+    # retry pass set it to False (they retry in place, bounded by their attempts).
+    defer_witness: bool = True
 
     robots: RobotsInfo = field(default_factory=RobotsInfo)
     stopped_reason: str | None = None
@@ -304,6 +371,9 @@ class StoreSession:
     retry_causes: list[str] = field(default_factory=list)
     retry_details: list[str] = field(default_factory=list)
     request_log: list[tuple[float, str, str]] = field(default_factory=list)
+    # 429s this store got while several stores were refused for the same class: the
+    # runner's limit, not this store's (pace and resting ignore them, INC-015).
+    class_wide_429s: int = 0
     _next_at: float = 0.0
 
     def __post_init__(self) -> None:
@@ -325,9 +395,12 @@ class StoreSession:
 
     def _stop(self, reason: str) -> StoreStopped:
         self.stopped_reason = reason
-        if self.edge is not None and reason.startswith("blocked"):
+        if self.edge is not None and reason.startswith("blocked") and is_challenge(reason):
             self.edge.record_block(self.host)
         return StoreStopped(reason)
+
+    def _scoped(self) -> bool:
+        return self.edge is not None and self.edge.store_scoped
 
     # -- low level ----------------------------------------------------------
     async def _send(
@@ -345,6 +418,7 @@ class StoreSession:
         """
         last_problem = "no attempt"
         kind = request_kind(url)
+        witness = kind in WITNESS_KINDS
         retry_after: float | None = None
         attempts = min(self.config.max_attempts, max_attempts or self.config.max_attempts)
         for attempt in range(1, attempts + 1):
@@ -352,10 +426,24 @@ class StoreSession:
                 self.edge.check_deadline()
                 if self.edge.halted_reason:
                     raise self._stop(self.edge.halted_reason)
-                if kind in WITNESS_KINDS and self.edge.witness_paused:
+                if (
+                    witness
+                    and self._scoped()
+                    and self.defer_witness
+                    and self.edge.witness_cooling()
+                ):
                     raise WitnessDeferred(kind)
             await self._wait_turn()
             if self.edge is not None:
+                if witness and self._scoped():
+                    if self.defer_witness and self.edge.witness_cooling():
+                        # The class cooled down while this store waited its turn.
+                        raise WitnessDeferred(kind)
+                    while (cool := self.edge.witness_cooling()) > 0:
+                        await self.sleep(cool)  # the deferred pass waits for the class
+                    self.edge.check_deadline()
+                    if self.edge.halted_reason:
+                        raise self._stop(self.edge.halted_reason)
                 await self.edge.wait_turn()
             self.requests_made += 1
             t = round(self.clock() - (self.edge.t0 if self.edge is not None else 0.0), 1)
@@ -385,22 +473,29 @@ class StoreSession:
                 backoff = self.config.backoff_base_s * 2 ** (attempt - 1)
                 wait = max(backoff, retry_after or 0.0)
                 if resp.status_code == 429 and self.edge is not None:
-                    self.edge.throttled(wait, kind)
+                    if self.edge.throttled(wait, kind, self.host) and self._scoped():
+                        self.class_wide_429s += 1
+                    if witness and self._scoped() and self.defer_witness:
+                        # One store's witness page refused us: that store waits for the
+                        # end of the shard, no retry in place (INC-015).
+                        self._next_at = self.clock() + wait
+                        self.retry_causes.append(last_problem)
+                        self.retry_details.append(
+                            f"{last_problem} on {kind}, retry-after "
+                            + ("-" if retry_after is None else f"{retry_after:g}s")
+                            + ", deferred"
+                        )
+                        raise WitnessDeferred(kind)
             if attempt < attempts:
                 self.retries_made += 1
                 self.retry_causes.append(last_problem)
                 ra = "-" if retry_after is None else f"{retry_after:g}s"
                 self.retry_details.append(f"{last_problem} on {kind}, retry-after {ra}")
                 self._next_at = self.clock() + wait + self.rng.uniform(0.0, self.config.jitter_s)
-        if (
-            kind in WITNESS_KINDS
-            and last_problem == "http 429"
-            and self.edge is not None
-            and self.edge.witness_pause
-        ):
-            # A throttled product page waits for the deferred witness pass (INC-014):
-            # the catalog read so far is kept, and no catalog is read twice.
-            raise WitnessDeferred(kind)
+        if witness and last_problem == "http 429" and self._scoped():
+            # A witness page still refused after its retries: the store's second source
+            # is rate-limited, which is not a catalog rate limit (INC-015).
+            raise WitnessThrottled(kind)
         raise self._stop(f"retries exhausted: {last_problem}")
 
     # -- public API ---------------------------------------------------------

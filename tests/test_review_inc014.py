@@ -1,6 +1,7 @@
-"""Regression tests for the review of INC-013/INC-014: robots in the deferred pass,
-no late catalog re-read while product pages are throttled, the resting streak after a
-witness give-up, recon keeps its own witness rules, and the dataset card's on-time."""
+"""Regression tests for the review of INC-013/INC-014, kept under the store-scoped rules
+of INC-015: robots in the deferred pass, no late catalog re-read while this runner's
+product pages are throttled, the resting streak after a witness give-up, recon keeps
+its own 429 rules, and the dataset card's on-time."""
 
 from __future__ import annotations
 
@@ -66,7 +67,7 @@ def test_robots_disallowing_a_later_candidate_in_the_deferred_pass_fails_one_sto
             )
         if path == "/products/camp-mug.js":
             js["n"] += 1
-            if js["n"] <= 4:
+            if js["n"] <= 1:
                 return httpx.Response(429, headers={"Retry-After": "60"})
             return httpx.Response(404)
         return base(request)
@@ -108,13 +109,13 @@ def test_a_witness_give_up_neither_counts_nor_breaks_the_resting_streak() -> Non
     assert state.stores["takeya"].rate_limited_runs == 1
 
 
-def test_without_the_witness_pause_witness_429s_keep_the_old_rules() -> None:
+def test_outside_the_daily_run_witness_429s_keep_the_old_rules() -> None:
     edge = EdgeGuard()
-    assert not edge.witness_pause  # recon and checks keep their rules
+    assert not edge.store_scoped  # recon and checks keep their rules
     for _ in range(edge.max_consecutive_429):
-        edge.throttled(1.0, kind="product .js")
+        edge.throttled(1.0, kind="product .js", host="a.example")
     assert edge.halted_reason is not None
-    assert not edge.witness_paused
+    assert edge.class_throttles == {"catalog": 0, "witness": 0}
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith(".js"):

@@ -3,10 +3,11 @@
     python -m pricemon.alert --data data --code 3 --out alert.md
 
 Alert when the run crashed (1) or was held (3), when the pipeline step produced
-no exit code (killed, timed out), or when an ok or partial run left more than
-``PARTIAL_ALERT_SHARE`` of stores not read (not updated or resting), or when
-``RESTS_STARTED_ALERT`` stores started a rest in one run (D-056). Writes ``--out``
-only when an alert is needed; the workflow opens or comments on the ``run-alert`` issue from it.
+no exit code (killed, timed out), or when an ok or partial run published fewer than
+``STORES_OK_SHARE`` (90 %) of the stores (D-061; a store not updated, held by a check or
+resting is not published), held a store by a check (D-062), or saw
+``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out`` only when an
+alert is needed; the workflow opens or comments on the ``run-alert`` issue from it.
 """
 
 from __future__ import annotations
@@ -15,10 +16,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from pricemon.outputs import read_runs
-
-PARTIAL_ALERT_SHARE = 0.20
-
+from pricemon.outputs import STORES_OK_SHARE, read_runs
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
 # one store's (D-056): the owner should look.
@@ -29,14 +27,26 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
     if code in (None, 1, 3) or record is None:
         return True
     if code in (0, 2):
-        total = record.get("stores_total") or 0
+        total = int(record.get("stores_total") or 0)
         resting = record.get("stores_resting") or []
-        # Resting stores are not read either: they count towards the share (D-056).
-        not_read = len(record.get("stores_not_updated") or []) + len(resting)
-        if total and not_read / total > PARTIAL_ALERT_SHARE:
+        # Resting stores are not read either: they are not published (D-056, D-061).
+        if total and int(record.get("stores_ok") or 0) < STORES_OK_SHARE * total:
+            return True
+        # A store held by a check (its currency, a rows drop, ...) is the owner's to see,
+        # as when such a hold held the whole run (D-062).
+        if (record.get("guard") or {}).get("held_stores"):
             return True
         return sum(1 for r in resting if r.get("new")) >= RESTS_STARTED_ALERT
     return False
+
+
+def _last_ok(entry: dict[str, Any]) -> str:
+    when = entry.get("last_ok_at")
+    return (
+        f"; last published {when}"
+        if when
+        else ("; never published" if "last_ok_at" in entry else "")
+    )
 
 
 def render(code: int | None, record: dict[str, Any] | None, run_url: str | None) -> str:
@@ -55,9 +65,14 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
         for hold in record.get("guard", {}).get("holds", []):
             lines.append(f"- hold `{hold['key']}`: {hold['message']}")
         for s in record.get("stores_not_updated") or []:
-            lines.append(f"- not updated `{s['store_id']}` ({s['status']}): {s['reason']}")
+            lines.append(
+                f"- not updated `{s['store_id']}` ({s['status']}): {s['reason']}{_last_ok(s)}"
+            )
         for r in record.get("stores_resting") or []:
-            lines.append(f"- resting `{r['store_id']}` until {r.get('until')}: {r.get('reason')}")
+            lines.append(
+                f"- resting `{r['store_id']}` until {r.get('until')}: {r.get('reason')}"
+                f"{_last_ok(r)}"
+            )
     lines += ["", "The last good data stays live until a run succeeds."]
     return "\n".join(lines) + "\n"
 

@@ -69,6 +69,7 @@ def test_three_rate_limited_runs_in_a_row_put_a_store_to_rest(tmp_path: Path) ->
             "since": "2026-12-03T06:17:00Z",
             "until": "2026-12-10T06:17:00Z",
             "new": True,
+            "last_ok_at": None,  # never read completely in these runs (D-061)
         }
     ]
     assert rec["stores_ok"] == 1

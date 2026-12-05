@@ -44,7 +44,8 @@ def test_the_dashboard_tags_a_store_not_updated_in_the_last_run(tmp_path: Path) 
     process(cfg, [ok("gir", day(0)), ok("takeya", day(0))], day(0), time.monotonic())
     process(cfg, [ok("gir", day(1)), limited("takeya", day(1))], day(1), time.monotonic())
     page = build(cfg.data, stores, tmp_path / "site", now=day(1) + timedelta(hours=1)).read_text()
-    assert 'aria-hidden="true"></span>failed</span>' in page
+    # Its shown prices are those of its last published read (D-061).
+    assert 'aria-hidden="true"></span>failed · prices of 1 Dec</span>' in page
     assert page.count('aria-hidden="true"></span>updated</span>') == 1
     status = json.loads((cfg.data / "status.json").read_text())
     assert [s["store_id"] for s in status["last_run"]["stores_not_updated"]] == ["takeya"]
@@ -127,10 +128,13 @@ def test_process_knows_a_run_wide_throttle(tmp_path: Path) -> None:
 
 def test_an_alert_when_many_stores_are_not_read_resting_included() -> None:
     resting = [{"store_id": f"s{i}", "until": "x", "new": False} for i in range(3)]
-    assert needs_alert(0, {"status": "ok", "stores_total": 10, "stores_resting": resting})
-    assert not needs_alert(0, {"status": "ok", "stores_total": 10, "stores_resting": resting[:1]})
+    run = {"status": "ok", "stores_total": 10}
+    assert needs_alert(0, {**run, "stores_ok": 7, "stores_resting": resting})
+    # 9 of 10 published: not under 90 % (D-061).
+    assert not needs_alert(0, {**run, "stores_ok": 9, "stores_resting": resting[:1]})
     started = [{**r, "new": True} for r in resting[:2]]
-    assert needs_alert(0, {"status": "ok", "stores_total": 100, "stores_resting": started})
+    run = {"status": "ok", "stores_total": 100, "stores_ok": 98}
+    assert needs_alert(0, {**run, "stores_resting": started})
 
 
 def _resting_data(tmp_path: Path) -> tuple[Path, Path]:

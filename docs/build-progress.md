@@ -1,5 +1,59 @@
 # Build progress
 
+## Continue here (f1-reliability-1205)
+
+Status: **READY FOR THE OWNER** (5 Dec 2026). Task F1-RELIABILITY: no more half-store
+runs. Branch `f1-reliability-1205`, cut from `main`. Cause and evidence: INC-015.
+Decisions: D-060 to D-063. Current rules: `docs/rules.md`.
+
+Done on the branch (tests on fixtures, full suite green):
+
+1. Root cause from `runs.jsonl` (INC-015): on one runner per run Shopify refused
+   product `.js` and pages (3 Dec) or four stores' catalogs (5 Dec), while every other
+   store answered 200; our code made every 429 the whole run's (12 s pace for all,
+   a halt after 8 in a row, a witness pause to the end of the shard).
+2. A 429 is one store's answer (D-063): no run-wide halt from 429s, the breaker counts
+   challenge pages only, `wait_turn` fix.
+3. The US-dollar proof is kept per store for 7 days in `data/currency.json` (seeded:
+   117 of 117), re-read on the store's weekday or a change signal (D-060).
+4. Stores not updated are said with `last_ok_at` in `runs.jsonl`, `status.json`,
+   `feed.json`, the `stores-updated` badge and the dashboard; alert under 90 % (D-061).
+5. Per-store holds, rows-drop re-acceptance per store (D-062); D-040 and D-041 were
+   already done.
+
+Siddharth's steps:
+
+1. Merge `f1-reliability-1205` into `main` (fast-forward or merge; no other branch).
+2. Run **one** `daily` workflow by hand on `main`: Actions → daily → Run workflow,
+   leave `slot` and `by` empty. Do it today (5 Dec, before 24:00 UTC); if it is
+   already 6 Dec, skip it and let the 06:17 UTC run of 6 Dec be the check, so no day
+   gets two runs.
+3. Do not merge `popo/magical-curie-bhb3f4` (157 stores) yet: it waits for 7 green
+   runs in a row on this code.
+
+Numbers to expect in the new last line of `data/runs.jsonl`:
+
+| field | expect | was (3 / 5 Dec) |
+|---|---|---|
+| `edge.halted_reason` | absent or `null` | 429 halt / time budget |
+| `stores_ok` of `stores_total` | 106 or more of 117 (90 %), most likely 113 to 116 | 59 / 64 |
+| `status` | `ok` or `partial` | `partial` |
+| `requests` | about 400 on 5 Dec, about 418 on 6 Dec (514 on a clean day before) | 316 / 427 |
+| product pages (`request_log` "product page") | 2 on 5 Dec, 20 on 6 Dec, then 9 to 25 a day | 71 / 64 (116 on a clean day) |
+| `currency.proven_today` | the stores due (2 or 20) plus any `signals` | - |
+| `currency.proof_reused` | the other stores read, about 110 | - |
+| `currency.not_proven` | 0 | - |
+| `witness_deferred` | `recovered` equal to `deferred`, or both 0 | 55 deferred, 6 recovered on 5 Dec |
+| each shard | about 13 to 17 minutes, under the 38-minute budget | 662 s / 2,304 s |
+| `status.json` `last_run.stores_ok_share` | 0.9 or more; badge `stores updated` green | - |
+
+If a store answers 429, only it is listed in `stores_not_updated` with its
+`last_ok_at`; `edge.class_throttles` stays 0 unless 3 stores in a row were refused.
+`darc-sport` (rate-limited in 2 runs in a row, delay 32 s) may start a 7-day rest; one
+new rest does not raise an alert. An alert issue (`run-alert`) means fewer than 90 %
+published or a store held: read its list, each line gives the reason and
+`last_ok_at`.
+
 ## Continue here (f1-expand)
 
 Status: **DONE** (28 Nov 2026). Task F1-SCALE PART 0: safety rules first, then

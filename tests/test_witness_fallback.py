@@ -39,7 +39,7 @@ def test_no_product_on_the_storefront_fails_honestly_within_the_try_limit() -> N
     out, seen = run(shop(status=_gone("camp-mug", "day-pack-20l", "trail-tee")))
     assert out.status == "failed"
     assert out.reason == (
-        "no currency proof: the sampled products are not on the storefront (http 404)"
+        "no second-source check: the sampled products are not on the storefront (http 404)"
     )
     js = [r for r in seen if r.url.path.endswith(".js")]
     assert len(js) == WITNESS_TRIES == 3

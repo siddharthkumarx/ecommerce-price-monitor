@@ -53,7 +53,11 @@ def test_status_and_last_run_badge_say_resting_in_green(
     status = json.loads((data / "status.json").read_text())
     assert status["last_run"]["stores_resting"] == 1
     assert status["last_run"]["resting"] == [
-        {"store_id": "takeya", "until": "2026-12-11T06:17:00Z"}
+        {
+            "store_id": "takeya",
+            "until": "2026-12-11T06:17:00Z",
+            "last_ok_at": "2026-12-01T06:17:00Z",
+        }
     ]
     badge = json.loads((data / "badges" / "last-run.json").read_text())
     assert badge["message"].endswith(" ok · 1 resting")
@@ -161,6 +165,7 @@ def test_an_alert_lists_resting_stores_and_resting_alone_raises_none() -> None:
     from pricemon.alert import needs_alert, render
 
     resting = [{"store_id": "takeya", "until": "2026-12-11T06:17:00Z", "reason": "x"}]
-    assert not needs_alert(0, {"status": "ok", "stores_total": 10, "stores_resting": resting})
+    record = {"status": "ok", "stores_total": 10, "stores_ok": 9, "stores_resting": resting}
+    assert not needs_alert(0, record)
     text = render(3, {"run_id": "r", "status": "held", "stores_resting": resting[:1]}, None)
     assert "- resting `takeya` until 2026-12-11T06:17:00Z: x" in text
