@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import csv
 import json
+import os
+import tempfile
 from collections import Counter
-from datetime import UTC, datetime
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +20,20 @@ from pricemon.schedule import COMPLETE_SHARE, accounting
 TEAL = "0E8A7D"  # SteadyData good (D-029)
 AMBER = "D98E14"  # SteadyData look here (D-029)
 GOOD_STATUSES = ("ok", "partial")
+# The run log (D-066): data/runs.jsonl holds one slim line per run, every field the
+# status, feed, badges, README, alert and the next run read; the per-store reports and
+# reject examples of each run are in its detail file, data/runs/YYYY/<run_id>.json.
+RUNS_DIR = "runs"
+DETAIL_KEYS = ("stores", "reject_examples")
+# Per-request detail (each store's request log and second-source results) stays in a
+# detail file for this many days; then the file keeps the per-store states and totals.
+REQUEST_DETAIL_DAYS = 60
+REQUEST_DETAIL_KEYS = ("request_log", "witnesses")
+# Detail files this many days past REQUEST_DETAIL_DAYS are looked at by each run (a
+# run never reads every old file); a gap of more days leaves older files as they are.
+PRUNE_WINDOW_DAYS = 14
+# runs.jsonl at or over this size raises the alert (D-066); the run still commits.
+RUN_LOG_ALERT_BYTES = 30 * 1024 * 1024
 CHANGE_COLUMNS = [
     "observed_at",
     "store_id",
@@ -58,17 +75,238 @@ def append_changes(data: Path, events: list[ChangeEvent], run_at: datetime) -> P
     return path
 
 
-def read_runs(data: Path) -> list[dict[str, Any]]:
+def _dump(value: Any) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def read_runs(data: Path, *, detail: bool = False) -> list[dict[str, Any]]:
+    """The run log, one record per run (slim lines, D-066). With ``detail`` each record
+    also carries its per-store reports and reject examples from its detail file."""
     path = data / "runs.jsonl"
     if not path.exists():
         return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    runs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
+    return [run_detail(data, r) for r in runs] if detail else runs
 
 
-def append_run(data: Path, record: dict[str, Any]) -> None:
+def detail_path(data: Path, run: dict[str, Any]) -> Path:
+    """Where the detail file of ``run`` is: data/runs/YYYY/<run_id>.json."""
+    run_id = str(run["run_id"])
+    year = str(run.get("started_at") or run_id)[:4]
+    return data / RUNS_DIR / year / f"{run_id}.json"
+
+
+def run_detail(data: Path, run: dict[str, Any]) -> dict[str, Any]:
+    """``run`` with its per-store reports and reject examples (a record written before
+    D-066 already holds them)."""
+    if any(k in run for k in DETAIL_KEYS) or not run.get("detail"):
+        return run
+    path = data / str(run["detail"])
+    if not path.exists():
+        return run
+    detail = json.loads(path.read_text(encoding="utf-8"))
+    return {**run, **{k: detail[k] for k in DETAIL_KEYS if k in detail}}
+
+
+def store_summary(run: dict[str, Any]) -> dict[str, int]:
+    """Counts over a run's per-store reports that the feed, README and status show
+    (second-source checks, US-dollar proofs, blocked stores, rows held back). Computed
+    from the reports when the record holds them, else read from its slim line."""
+    if "stores" not in run:
+        return {**dict.fromkeys(SUMMARY_KEYS, 0), **(run.get("summary") or {})}
+    stores = run.get("stores") or []
+    witnesses = [w for s in stores for w in s.get("witnesses") or []]
+    return {
+        "js_checked": sum(1 for w in witnesses if w.get("js") in ("match", "mismatch")),
+        "js_match": sum(1 for w in witnesses if w.get("js") == "match"),
+        "jsonld_checked": sum(1 for w in witnesses if w.get("jsonld") in ("match", "mismatch")),
+        "jsonld_match": sum(1 for w in witnesses if w.get("jsonld") == "match"),
+        "usd_stores": sum(1 for s in stores if s.get("currencies") == ["USD"]),
+        # Stores published on a USD proof from an earlier run of the last 7 days (D-060).
+        "usd_reused": sum(
+            1
+            for s in stores
+            if s.get("status") == "ok" and str(s.get("currency_check") or "").startswith("proven 2")
+        ),
+        "blocked": sum(1 for s in stores if str(s.get("reason") or "").startswith("blocked")),
+        # Rows read but held back by a check: .js disagreed or a store check held them.
+        "variants_held_back": sum(
+            int(s.get("variants") or 0) for s in stores if s.get("status") in ("mismatch", "held")
+        ),
+        "variants_held": sum(
+            int(s.get("variants") or 0) for s in stores if s.get("status") == "held"
+        ),
+    }
+
+
+SUMMARY_KEYS = (
+    "js_checked",
+    "js_match",
+    "jsonld_checked",
+    "jsonld_match",
+    "usd_stores",
+    "usd_reused",
+    "blocked",
+    "variants_held_back",
+    "variants_held",
+)
+
+
+def split_record(
+    data: Path, record: dict[str, Any]
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """A run record as its slim line and its detail file content (None without per-store
+    detail, as for a crashed run). The slim line carries what readers took from the
+    per-store reports: the stores published, the read and carried rows, and the counts
+    of ``store_summary``; so status, feed and badges are the same either way (D-066)."""
+    line = {k: v for k, v in record.items() if k not in DETAIL_KEYS}
+    if not any(k in record for k in DETAIL_KEYS):
+        return line, None
+    if "published" not in record:
+        ids = published_ids(record)
+        if ids is not None:
+            line["published"] = sorted(ids)
+    if "rows_published" not in record and record.get("rows_live") is not None:
+        line.update(rows_split(record))
+    line["summary"] = store_summary(record)
+    line["detail"] = detail_path(data, record).relative_to(data).as_posix()
+    detail = {
+        "run_id": record["run_id"],
+        "started_at": record.get("started_at"),
+        **{k: record[k] for k in DETAIL_KEYS if k in record},
+    }
+    return line, detail
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        Path(tmp).replace(path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def migrate_runs(data: Path) -> int:
+    """Split every full run record of runs.jsonl (written before D-066) into its slim
+    line and its detail file, at run time; the number of records split. Idempotent."""
+    path = data / "runs.jsonl"
+    if not path.exists():
+        return 0
+    lines = [x for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    out: list[str] = []
+    split = 0
+    for text in lines:
+        record = json.loads(text)
+        if not any(k in record for k in DETAIL_KEYS):
+            out.append(text)
+            continue
+        line, detail = split_record(data, record)
+        if detail is not None:
+            _write_atomic(detail_path(data, record), _dump(detail) + "\n")
+        out.append(_dump(line))
+        split += 1
+    if split:
+        _write_atomic(path, "\n".join(out) + "\n")
+    return split
+
+
+def prune_details(data: Path, today: datetime) -> list[Path]:
+    """Drop the per-request detail (REQUEST_DETAIL_KEYS of each store) from detail files
+    older than REQUEST_DETAIL_DAYS, looking only at the PRUNE_WINDOW_DAYS before that
+    cutoff; the files changed. Per-store states, counts and reasons stay."""
+    cutoff = (today - timedelta(days=REQUEST_DETAIL_DAYS)).strftime("%Y%m%d")
+    start = (today - timedelta(days=REQUEST_DETAIL_DAYS + PRUNE_WINDOW_DAYS)).strftime("%Y%m%d")
+    changed: list[Path] = []
+    root = data / RUNS_DIR
+    if not root.exists():
+        return changed
+    for path in sorted(root.glob("*/*.json")):
+        day = path.stem[:8]
+        if not (start <= day < cutoff):
+            continue
+        detail = json.loads(path.read_text(encoding="utf-8"))
+        hit = False
+        for s in detail.get("stores") or []:
+            for key in REQUEST_DETAIL_KEYS:
+                if key in s:
+                    del s[key]
+                    hit = True
+        if hit:
+            detail["request_detail_dropped"] = True
+            _write_atomic(path, _dump(detail) + "\n")
+            changed.append(path)
+    return changed
+
+
+def append_run(data: Path, record: dict[str, Any]) -> dict[str, Any]:
+    """Append ``record`` to the run log as a slim line, its per-store detail to its own
+    file (D-066); first split any line written before D-066, and drop old per-request
+    detail. Sets ``record["run_log"]``: the size of runs.jsonl with this line and of the
+    detail file, so the daily run itself sees the log grow (alert at 30 MB). Returns the
+    slim line."""
     data.mkdir(parents=True, exist_ok=True)
-    with (data / "runs.jsonl").open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+    migrate_runs(data)
+    started = record.get("started_at")
+    if started:
+        prune_details(data, parse_iso(str(started)))
+    line, detail = split_record(data, record)
+    detail_bytes = 0
+    if detail is not None:
+        text = _dump(detail) + "\n"
+        detail_bytes = len(text.encode("utf-8"))
+        _write_atomic(detail_path(data, record), text)
+    path = data / "runs.jsonl"
+    before = path.stat().st_size if path.exists() else 0
+    log = {"bytes": 0, "detail_bytes": detail_bytes, "alert_bytes": RUN_LOG_ALERT_BYTES}
+    text = ""
+    for _ in range(3):  # the size field counts itself: settle in a pass or two
+        line["run_log"] = log
+        text = _dump(line) + "\n"
+        size = before + len(text.encode("utf-8"))
+        if log["bytes"] == size:
+            break
+        log = {**log, "bytes": size}
+    record["run_log"] = line["run_log"]
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(text)
+    return line
+
+
+def rewrite_run_log(
+    data: Path, edit: Callable[[dict[str, Any], dict[str, Any] | None], None]
+) -> list[Path]:
+    """Apply ``edit(line, detail)`` to every run: its runs.jsonl line and the content of
+    its detail file (None when it has none); write back only what changed, and return
+    those paths, runs.jsonl first. How the retire tool rewrites the run log (D-066)."""
+    path = data / "runs.jsonl"
+    if not path.exists():
+        return []
+    out: list[str] = []
+    details: list[Path] = []
+    dirty = False
+    for text in path.read_text(encoding="utf-8").splitlines():
+        if not text.strip():
+            continue
+        record = json.loads(text)
+        dpath = data / str(record["detail"]) if record.get("detail") else None
+        detail = json.loads(dpath.read_text(encoding="utf-8")) if dpath and dpath.exists() else None
+        detail_before = _dump(detail) if detail is not None else ""
+        before = _dump(record)
+        edit(record, detail)
+        if dpath is not None and detail is not None and _dump(detail) != detail_before:
+            _write_atomic(dpath, _dump(detail) + "\n")
+            details.append(dpath)
+        if _dump(record) != before:
+            text = _dump(record)
+            dirty = True
+        out.append(text)
+    if dirty:
+        _write_atomic(path, "\n".join(out) + "\n")
+    return ([path] if dirty else []) + details
 
 
 def amend_last_run(data: Path, fields: dict[str, Any]) -> None:
@@ -126,11 +364,7 @@ def rows_split(run: dict[str, Any]) -> dict[str, int]:
     if run.get("rows_published") is not None:
         read = int(run["rows_published"])
     else:
-        held = sum(
-            int(s.get("variants") or 0)
-            for s in run.get("stores") or []
-            if s.get("status") == "held"
-        )
+        held = store_summary(run)["variants_held"]
         read = max(0, int(run.get("rows_observed") or 0) - held)
     if run.get("rows_live") is None:  # a record without the live count: nothing to split
         return {"rows_published": read, "rows_carried": 0}

@@ -22,6 +22,7 @@ from pricemon.outputs import (
     published_ids,
     read_runs,
     rows_split,
+    store_summary,
 )
 from pricemon.stores import CATEGORY_TITLES, RetiredStore, Store, category_title
 
@@ -246,18 +247,12 @@ def _changes(
 
 
 def _quality(run: dict[str, Any]) -> dict[str, Any]:
-    stores = run.get("stores") or []
-    witnesses = [w for s in stores for w in s.get("witnesses") or []]
-    js_checked = sum(1 for w in witnesses if w.get("js") in ("match", "mismatch"))
-    js_match = sum(1 for w in witnesses if w.get("js") == "match")
-    usd_stores = sum(1 for s in stores if s.get("currencies") == ["USD"])
-    # Stores published on a USD proof from an earlier run of the last 7 days (D-060).
-    usd_reused = sum(
-        1
-        for s in stores
-        if s.get("status") == "ok" and str(s.get("currency_check") or "").startswith("proven 2")
-    )
-    blocked = sum(1 for s in stores if (s.get("reason") or "").startswith("blocked"))
+    # From the per-store reports, or from the slim run log line (D-066).
+    summary = store_summary(run)
+    js_checked, js_match = summary["js_checked"], summary["js_match"]
+    # usd_reused: stores published on a USD proof from an earlier run (D-060).
+    usd_stores, usd_reused = summary["usd_stores"], summary["usd_reused"]
+    blocked = summary["blocked"]
     return {
         "stores_total": run.get("stores_total", 0),
         "stores_ok": run.get("stores_ok", 0),

@@ -36,6 +36,7 @@ from pricemon.outputs import (
     published_ids,
     read_runs,
     rows_split,
+    store_summary,
 )
 from pricemon.stores import category_title, load_stores
 
@@ -75,18 +76,14 @@ def checks(run: dict[str, Any]) -> dict[str, Any]:
       JSON-LD re-read per store; a page without offers is not a comparison).
     - ``second_source_matches``: those comparisons that agreed exactly.
     """
-    stores = run.get("stores") or []
-    witnesses = [w for s in stores for w in s.get("witnesses") or []]
-    js_checked = sum(1 for w in witnesses if w.get("js") in ("match", "mismatch"))
-    js_matches = sum(1 for w in witnesses if w.get("js") == "match")
-    ld_checked = sum(1 for w in witnesses if w.get("jsonld") in ("match", "mismatch"))
-    ld_matches = sum(1 for w in witnesses if w.get("jsonld") == "match")
+    # From the per-store reports, or from the slim run log line (D-066): the same counts.
+    summary = store_summary(run)
+    js_checked, js_matches = summary["js_checked"], summary["js_match"]
+    ld_checked, ld_matches = summary["jsonld_checked"], summary["jsonld_match"]
     if run.get("status") == "held":
         held_back = int(run.get("rows_observed") or 0)
     else:
-        held_back = sum(
-            int(s.get("variants") or 0) for s in stores if s.get("status") in ("mismatch", "held")
-        )
+        held_back = summary["variants_held_back"]
     guard = run.get("guard") or {}
     rows_observed = int(run.get("rows_observed") or 0)
     rows_rejected = int(run.get("rows_rejected") or 0)

@@ -22,6 +22,7 @@ import csv
 import io
 import json
 import re
+from collections.abc import Callable
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
@@ -202,6 +203,51 @@ def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[st
                 hold["message"] = new + scrub(hold["message"][len(old) :], pattern, "")
 
 
+def _rewrite_runs(
+    data: Path, edit: Callable[[dict[str, Any], dict[str, Any] | None], None]
+) -> list[Path]:
+    """Rewrite every run record, its runs.jsonl line and its detail file (D-066), and
+    status.json and the badges when the log changed; the files changed."""
+    from pricemon.outputs import rewrite_run_log
+
+    changed = rewrite_run_log(data, edit)
+    if changed:
+        status = refresh_status(data)
+        if status:
+            changed.append(status)
+    return changed
+
+
+def _withdraw_from(record: dict[str, Any], store_id: str) -> bool:
+    """Take ``store_id`` out of one run record (a slim line or a detail file)."""
+    hit = False
+    if store_id in ((record.get("pace") or {}).get("slower_next_run") or {}):
+        _rekey_pace(record, store_id, None)
+        hit = True
+    if store_id in ((record.get("guard") or {}).get("held_stores") or []):
+        _rekey_held(record, store_id, None)
+        hit = True
+    notes = record.get("notes") or []
+    kept_notes = [n for n in notes if not str(n).startswith(f"{store_id}:")]
+    if len(kept_notes) != len(notes):
+        record["notes"] = kept_notes
+        hit = True
+    for key in ("stores", "stores_not_updated", "stores_resting"):
+        entries = record.get(key) or []
+        kept = [s for s in entries if s.get("store_id") != store_id]
+        if len(kept) != len(entries):
+            record[key] = kept
+            hit = True
+    for key in ("stores_added", "published"):
+        if store_id in (record.get(key) or []):
+            record[key] = [x for x in record[key] if x != store_id]
+            hit = True
+    if store_id in (record.get("reject_examples") or {}):
+        del record["reject_examples"][store_id]
+        hit = True
+    return hit
+
+
 def hide_store(data: Path, old: str, new: str, words: set[str]) -> list[Path]:
     """Key every committed public data file by ``new`` instead of ``old``, without
     the store's name, host or product handles; the files changed."""
@@ -211,26 +257,13 @@ def hide_store(data: Path, old: str, new: str, words: set[str]) -> list[Path]:
     for path in csvs:
         if path.exists() and _rewrite_csv(path, old, new, pattern):
             changed.append(path)
-    runs = data / "runs.jsonl"
-    if runs.exists():
-        out: list[str] = []
-        dirty = False
-        for line in runs.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            record = json.loads(line)
-            before = json.dumps(record, sort_keys=True)
-            _hide_run(record, old, new, pattern)
-            if json.dumps(record, sort_keys=True) != before:
-                dirty = True
-                line = json.dumps(record, sort_keys=True, separators=(",", ":"))
-            out.append(line)
-        if dirty:
-            runs.write_text("\n".join(out) + "\n", encoding="utf-8")
-            changed.append(runs)
-            status = refresh_status(data)
-            if status:
-                changed.append(status)
+
+    def hide(line: dict[str, Any], detail: dict[str, Any] | None) -> None:
+        for record in (line, detail):
+            if record is not None:
+                _hide_run(record, old, new, pattern)
+
+    changed += _rewrite_runs(data, hide)
     for name in ("pace.json", "currency.json"):
         memory = _drop_pace(data, old, name)
         if memory:
@@ -294,50 +327,15 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
             writer.writerows(keep)
             path.write_text(buf.getvalue(), encoding="utf-8")
             changed.append(path)
-    runs = data / "runs.jsonl"
-    if runs.exists():
-        out: list[str] = []
-        dirty = False
-        for line in runs.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            record = json.loads(line)
-            hit = False
-            if store_id in ((record.get("pace") or {}).get("slower_next_run") or {}):
-                _rekey_pace(record, store_id, None)
-                hit = True
-            if store_id in ((record.get("guard") or {}).get("held_stores") or []):
-                _rekey_held(record, store_id, None)
-                hit = True
-            notes = record.get("notes") or []
-            kept_notes = [n for n in notes if not str(n).startswith(f"{store_id}:")]
-            if len(kept_notes) != len(notes):
-                record["notes"] = kept_notes
-                hit = True
-            for key in ("stores", "stores_not_updated", "stores_resting"):
-                entries = record.get(key) or []
-                kept = [s for s in entries if s.get("store_id") != store_id]
-                if len(kept) != len(entries):
-                    record[key] = kept
-                    hit = True
-            for key in ("stores_added", "published"):
-                if store_id in (record.get(key) or []):
-                    record[key] = [x for x in record[key] if x != store_id]
-                    hit = True
-            if store_id in (record.get("reject_examples") or {}):
-                del record["reject_examples"][store_id]
-                hit = True
-            if hit:
-                record["withdrawn_stores"] = int(record.get("withdrawn_stores") or 0) + 1
-                line = json.dumps(record, sort_keys=True, separators=(",", ":"))
-                dirty = True
-            out.append(line)
-        if dirty:
-            runs.write_text("\n".join(out) + "\n", encoding="utf-8")
-            changed.append(runs)
-            status = refresh_status(data)
-            if status:
-                changed.append(status)
+
+    def withdraw(line: dict[str, Any], detail: dict[str, Any] | None) -> None:
+        hit = _withdraw_from(line, store_id)
+        if detail is not None:
+            hit = _withdraw_from(detail, store_id) or hit
+        if hit:
+            line["withdrawn_stores"] = int(line.get("withdrawn_stores") or 0) + 1
+
+    changed += _rewrite_runs(data, withdraw)
     for name in ("pace.json", "currency.json"):
         memory = _drop_pace(data, store_id, name)
         if memory:
@@ -366,44 +364,36 @@ def restore_store(data: Path, hidden_id: str, store_id: str) -> list[Path]:
         writer.writerows(rows)
         path.write_text(buf.getvalue(), encoding="utf-8")
         changed.append(path)
-    runs = data / "runs.jsonl"
-    if runs.exists():
-        out: list[str] = []
-        dirty = False
-        for line in runs.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            if hidden_id not in line:
-                out.append(line)
-                continue
-            record = json.loads(line)
-            _rename_notes(record, hidden_id, store_id, None)
-            _rekey_pace(record, hidden_id, store_id)
-            _rekey_held(record, hidden_id, store_id)
-            for key in ("stores", "stores_not_updated", "stores_resting"):
-                for entry in record.get(key) or []:
-                    if entry.get("store_id") == hidden_id:
-                        entry["store_id"] = store_id
-            for key in ("stores_added", "published"):
-                if record.get(key):
-                    record[key] = sorted(store_id if x == hidden_id else x for x in record[key])
-            if hidden_id in (record.get("reject_examples") or {}):
-                record["reject_examples"][store_id] = record["reject_examples"].pop(hidden_id)
-            guard = record.get("guard") or {}
-            suffix = re.compile(rf":{re.escape(hidden_id)}$")
-            guard["keys"] = [suffix.sub(f":{store_id}", k) for k in guard.get("keys") or []]
-            for hold in guard.get("holds") or []:
-                if isinstance(hold, dict):
-                    hold["key"] = suffix.sub(f":{store_id}", str(hold.get("key", "")))
-            out.append(json.dumps(record, sort_keys=True, separators=(",", ":")))
-            dirty = True
-        if dirty:
-            runs.write_text("\n".join(out) + "\n", encoding="utf-8")
-            changed.append(runs)
-            status = refresh_status(data)
-            if status:
-                changed.append(status)
+
+    def restore(line: dict[str, Any], detail: dict[str, Any] | None) -> None:
+        for record in (line, detail):
+            if record is not None and hidden_id in json.dumps(record):
+                _restore_run(record, hidden_id, store_id)
+
+    changed += _rewrite_runs(data, restore)
     return changed
+
+
+def _restore_run(record: dict[str, Any], hidden_id: str, store_id: str) -> None:
+    _rename_notes(record, hidden_id, store_id, None)
+    _rekey_pace(record, hidden_id, store_id)
+    _rekey_held(record, hidden_id, store_id)
+    for key in ("stores", "stores_not_updated", "stores_resting"):
+        for entry in record.get(key) or []:
+            if entry.get("store_id") == hidden_id:
+                entry["store_id"] = store_id
+    for key in ("stores_added", "published"):
+        if record.get(key):
+            record[key] = sorted(store_id if x == hidden_id else x for x in record[key])
+    if hidden_id in (record.get("reject_examples") or {}):
+        record["reject_examples"][store_id] = record["reject_examples"].pop(hidden_id)
+    guard = record.get("guard")
+    if guard:
+        suffix = re.compile(rf":{re.escape(hidden_id)}$")
+        guard["keys"] = [suffix.sub(f":{store_id}", k) for k in guard.get("keys") or []]
+        for hold in guard.get("holds") or []:
+            if isinstance(hold, dict):
+                hold["key"] = suffix.sub(f":{store_id}", str(hold.get("key", "")))
 
 
 def drop_retired_entry(retired: Path, store_id: str) -> bool:

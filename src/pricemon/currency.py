@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     if not a.seed:
         p.error("nothing to do: pass --seed")
-    runs = read_runs(a.data)
+    runs = read_runs(a.data, detail=True)  # the per-store reports (D-066)
     state = seed_from_runs(runs)
     if a.stores.exists():
         keep_listed(state, {s.id for s in load_stores(a.stores)})

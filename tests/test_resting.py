@@ -15,6 +15,7 @@ import pytest
 
 import pricemon.run as run_mod
 from pricemon.fetch import StoreFetch
+from pricemon.outputs import read_runs
 from pricemon.pace import REST_DAYS, PaceState, load_pace, rate_limit_failure, update_pace
 from pricemon.polite import EdgeGuard
 from pricemon.run import EXIT_OK, EXIT_PARTIAL, RunConfig, process, run
@@ -151,7 +152,8 @@ def _shard(
     data = tmp_path / "data"
     assert run(RunConfig(stores_path, data, shard=(1, 1), fetch_out=out, run_at=at)) == 0
     assert run(RunConfig(stores_path, data, fetch_in=[out], run_at=at)) == 0
-    record = json.loads((data / "runs.jsonl").read_text().splitlines()[-1])
+    # The slim line with its per-store reports from its detail file (D-066).
+    record = read_runs(data, detail=True)[-1]
     return calls, record
 
 

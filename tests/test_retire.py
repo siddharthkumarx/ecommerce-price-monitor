@@ -5,6 +5,7 @@ import json
 import time
 from pathlib import Path
 
+from pricemon.outputs import read_runs
 from pricemon.retire import hide_store, leftovers, main, name_words
 from pricemon.run import RunConfig, process
 from pricemon.stores import load_retired
@@ -118,7 +119,10 @@ def test_withdraw_takes_a_store_out_and_leaves_the_run_totals(tmp_path: Path) ->
     after = json.loads((data / "runs.jsonl").read_text().splitlines()[0])
     assert after["stores_total"] == before["stores_total"]  # totals as measured (D-049)
     assert after["withdrawn_stores"] == 1
-    assert [s["store_id"] for s in after["stores"]] == ["beta"]
+    # The per-store reports are in the run's detail file (D-066): rewritten too.
+    detail = read_runs(data, detail=True)[0]
+    assert [s["store_id"] for s in detail["stores"]] == ["beta"]
+    assert data / after["detail"] in changed
     assert withdraw_store(data, "alphacorp") == []
 
 

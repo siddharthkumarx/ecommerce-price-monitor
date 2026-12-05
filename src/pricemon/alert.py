@@ -6,9 +6,10 @@ Alert when the run crashed (1) or was held (3), when the pipeline step produced
 no exit code (killed, timed out), or when an ok or partial run published fewer than
 ``STORES_OK_SHARE`` (90 %) of the stores (D-061; a store not updated, held by a check or
 resting is not published), held a store by a check (D-062), had a shard whose runner
-was refused (D-064), could not write the public feed (D-065), or saw
-``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out`` only when an
-alert is needed; the workflow opens or comments on the ``run-alert`` issue from it.
+was refused (D-064), could not write the public feed (D-065), left the run log at
+or over 30 MB (D-066), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056).
+Writes ``--out`` only when an alert is needed; the workflow opens or comments on the
+``run-alert`` issue from it.
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from pricemon.outputs import STORES_OK_SHARE, read_runs
+from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
 # one store's (D-056): the owner should look.
@@ -45,8 +46,16 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
             return True
         if (record.get("edge") or {}).get("runner_refused"):
             return True
+        # The run log grows by one slim line a day (D-066); at 30 MB the owner should
+        # look long before GitHub's 100 MB file limit stops the data commit.
+        if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
+            return True
         return sum(1 for r in resting if r.get("new")) >= RESTS_STARTED_ALERT
     return False
+
+
+def _log_bytes(record: dict[str, Any]) -> int:
+    return int((record.get("run_log") or {}).get("bytes") or 0)
 
 
 def _last_ok(entry: dict[str, Any]) -> str:
@@ -76,6 +85,12 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
             lines.append(
                 f"- public feed not written: `{feed['error']}`; data/public/feed.json still "
                 "holds the last feed written, and the dashboard reads it"
+            )
+        if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
+            lines.append(
+                f"- run log data/runs.jsonl is {_log_bytes(record) / 1024 / 1024:.1f} MB, at or "
+                f"over the {RUN_LOG_ALERT_BYTES // 1024 // 1024} MB alert (GitHub refuses a file "
+                "over 100 MB); this run was committed"
             )
         for shard in record.get("shards") or []:
             if shard.get("runner_refused"):
