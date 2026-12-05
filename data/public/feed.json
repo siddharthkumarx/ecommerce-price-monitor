@@ -1,6 +1,6 @@
 {
   "schema": "steadydata.feed/v1",
-  "generated_at": "2026-12-04T06:59:03Z",
+  "generated_at": "2026-12-05T07:14:38Z",
   "monitor": {
     "id": "ecommerce-price-monitor",
     "title": "Daily price monitor, 117 US online stores",
@@ -148,51 +148,51 @@
     ]
   },
   "last_run": {
-    "run_id": "20261204T061715Z",
-    "started_at": "2026-12-04T06:17:15Z",
-    "finished_at": "2026-12-04T06:59:03Z",
+    "run_id": "20261205T061711Z",
+    "started_at": "2026-12-05T06:17:11Z",
+    "finished_at": "2026-12-05T07:14:38Z",
     "status": "partial",
-    "stores_ok": 116,
+    "stores_ok": 64,
     "stores_total": 117,
-    "rows_live": 63618,
-    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/47280110615",
-    "requests": 514,
-    "duration_s": 2508.8,
-    "stores_added": 1,
+    "rows_live": 63613,
+    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/47488112919",
+    "requests": 427,
+    "duration_s": 3447.1,
+    "stores_added": 0,
     "baseline_rows": 0,
     "stores_resting": 0,
     "resting": []
   },
   "checks": {
-    "rows_validated": 57909,
+    "rows_validated": 31862,
     "rows_rejected": 0,
     "held_back": 0,
-    "second_source_checks": 219,
-    "second_source_matches": 216,
+    "second_source_checks": 123,
+    "second_source_matches": 121,
     "second_source": {
-      "js_checked": 116,
-      "js_matches": 116,
-      "jsonld_checked": 103,
-      "jsonld_matches": 100
+      "js_checked": 64,
+      "js_matches": 64,
+      "jsonld_checked": 59,
+      "jsonld_matches": 57
     },
-    "rows_compared_with_last_run": 57765,
+    "rows_compared_with_last_run": 31725,
     "suspicious_price_moves": 1,
     "guard_holds": 0
   },
   "totals": {
-    "days_running": 31,
-    "runs_total": 43,
-    "runs_good": 41,
+    "days_running": 32,
+    "runs_total": 44,
+    "runs_good": 42,
     "runs_held": 2
   },
   "schedule": {
-    "slots": 37,
-    "delivered": 36,
+    "slots": 38,
+    "delivered": 37,
     "missed": 0,
     "on_time_window_h": 2,
     "on_time_since": "2026-11-22T06:17:00Z",
-    "on_time_slots": 19,
-    "on_time": 19,
+    "on_time_slots": 20,
+    "on_time": 20,
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009)."
   },
@@ -225,6 +225,7 @@
     {"date":"2026-11-30","runs":1,"rows_live":60025,"price_down":280,"price_up":100,"discount_start":30,"discount_end":28,"out_of_stock":251,"back_in_stock":42,"new":51,"removed":68,"baseline_rows":0},
     {"date":"2026-12-02","runs":1,"rows_live":59398,"price_down":351,"price_up":6115,"discount_start":276,"discount_end":5824,"out_of_stock":585,"back_in_stock":620,"new":481,"removed":1108,"baseline_rows":0},
     {"date":"2026-12-03","runs":1,"rows_live":64080,"price_down":7,"price_up":387,"discount_start":2,"discount_end":368,"out_of_stock":90,"back_in_stock":541,"new":4868,"removed":186,"baseline_rows":0},
-    {"date":"2026-12-04","runs":1,"rows_live":63618,"price_down":206,"price_up":1508,"discount_start":111,"discount_end":836,"out_of_stock":208,"back_in_stock":255,"new":144,"removed":606,"baseline_rows":0}
+    {"date":"2026-12-04","runs":1,"rows_live":63618,"price_down":206,"price_up":1508,"discount_start":111,"discount_end":836,"out_of_stock":208,"back_in_stock":255,"new":144,"removed":606,"baseline_rows":0},
+    {"date":"2026-12-05","runs":1,"rows_live":63613,"price_down":401,"price_up":67,"discount_start":336,"discount_end":0,"out_of_stock":92,"back_in_stock":70,"new":137,"removed":142,"baseline_rows":0}
   ]
 }

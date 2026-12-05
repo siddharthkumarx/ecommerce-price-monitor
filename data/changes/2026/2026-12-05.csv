@@ -1,0 +1,1246 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-12-05T06:17:11Z,american-barbell,864523844,34725273895074,american-barbell-economy-black-bumper-plates-1,Black LB Sport Bumper Plates,15LB PAIR,out_of_stock,10000,10000,,,
+2026-12-05T06:17:11Z,american-barbell,6712140234928,39933838229680,eagle-conditioning-bike,American Barbell Eagle Bike,Default Title,out_of_stock,120000,120000,167500,167500,
+2026-12-05T06:17:11Z,baby-brezza,4390264078370,31387387265058,formula-pro-advanced-wifi-baby-formula-dispenser,Formula Pro® Advanced WiFi Baby Formula Dispenser,Black,removed,32999,,,,
+2026-12-05T06:17:11Z,bandolier,7250579652644,40604485943332,hailey-strap-only-black-gold,Hailey Strap Only - Black/Gold,_ / One Size,removed,7800,,,,
+2026-12-05T06:17:11Z,bandolier,8093821239332,43146735812644,donna-crossbody-phone-case-zebra-gold,Donna Crossbody Phone Case - Zebra/Gold,16 / iPhone Pro Max,out_of_stock,13800,13800,,,
+2026-12-05T06:17:11Z,bandolier,11152033546276,51285944401956,sarah-fringe-pouch-set-chocolate-suede-gold,Sarah Fringe Pouch Set - Chocolate Suede/Gold,Default Title,removed,23940,,26600,,
+2026-12-05T06:17:11Z,bandolier,11141120196644,51374076100644,hailey-side-slot-leather-crossbody-bandolier-navy-gold,Hailey Side Slot Leather Crossbody Bandolier - Navy/Gold,17 / iPhone Pro Max,out_of_stock,11800,11800,,,
+2026-12-05T06:17:11Z,barebones-living,1669462294618,16194157641818,cast-iron-skillet-griddle,Cast Iron Skillet Griddle,Default Title,price_down,7499,5999,,7499,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669462294618,16194157641818,cast-iron-skillet-griddle,Cast Iron Skillet Griddle,Default Title,discount_start,7499,5999,,7499,
+2026-12-05T06:17:11Z,barebones-living,1669472157786,16194216034394,no6-field-knife,No.6 Field Knife,Default Title,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472157786,16194216034394,no6-field-knife,No.6 Field Knife,Default Title,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,1669472256090,16194216099930,japanese-nata-tool,Japanese Nata Tool,Default Title,price_down,7999,6399,,7999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472256090,16194216099930,japanese-nata-tool,Japanese Nata Tool,Default Title,discount_start,7999,6399,,7999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16194216132698,beacon,Beacon Hanging Light,Red,price_down,5999,2099,,5999,-65.0
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16194216132698,beacon,Beacon Hanging Light,Red,discount_start,5999,2099,,5999,
+2026-12-05T06:17:11Z,barebones-living,1669472551002,16194216755290,forest-lantern,Forest Lantern,Red,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472551002,16194216755290,forest-lantern,Forest Lantern,Red,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,1669472551002,16194216788058,forest-lantern,Forest Lantern,Antique Bronze,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472551002,16194216788058,forest-lantern,Forest Lantern,Antique Bronze,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,1692737437786,16388493017178,fire-pit,Fire Pit,Default Title,price_down,24999,19999,,24999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1692737437786,16388493017178,fire-pit,Fire Pit,Default Title,discount_start,24999,19999,,24999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16400844292186,beacon,Beacon Hanging Light,Antique Bronze,price_down,5999,2099,,5999,-65.0
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16400844292186,beacon,Beacon Hanging Light,Antique Bronze,discount_start,5999,2099,,5999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16400856973402,beacon,Beacon Hanging Light,Copper,price_down,5999,2099,,5999,-65.0
+2026-12-05T06:17:11Z,barebones-living,1669472321626,16400856973402,beacon,Beacon Hanging Light,Copper,discount_start,5999,2099,,5999,
+2026-12-05T06:17:11Z,barebones-living,1701177589850,16447476465754,shovel,Folding Shovel,Default Title,price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1701177589850,16447476465754,shovel,Folding Shovel,Default Title,discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,3778542469210,29196435193946,pulaski-axe-handle,Pulaski Axe Handle,Default Title,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,3778542469210,29196435193946,pulaski-axe-handle,Pulaski Axe Handle,Default Title,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,4178038947930,30333351329882,field-hatchet-handle,Field Hatchet Handle,Default Title,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4178038947930,30333351329882,field-hatchet-handle,Field Hatchet Handle,Default Title,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4201480290394,30591459655770,wilderness-chef-knife,Wilderness Chef Knife,Default Title,price_down,10999,8799,,10999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4201480290394,30591459655770,wilderness-chef-knife,Wilderness Chef Knife,Default Title,discount_start,10999,8799,,10999,
+2026-12-05T06:17:11Z,barebones-living,4528053026906,31797868200026,open-fire-gloves,Open Fire Glove,SM/MD,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528053026906,31797868200026,open-fire-gloves,Open Fire Glove,SM/MD,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4528053026906,31797868232794,open-fire-gloves,Open Fire Glove,LG/XL,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528053026906,31797868232794,open-fire-gloves,Open Fire Glove,LG/XL,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,31798519496794,classic-work-glove,Classic Work Glove,Cognac / SM/MD,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,31798519496794,classic-work-glove,Classic Work Glove,Cognac / SM/MD,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,31798519529562,classic-work-glove,Classic Work Glove,Cognac / LG/XL,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,31798519529562,classic-work-glove,Classic Work Glove,Cognac / LG/XL,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669081178,edison-pendant-light,Edison Pendant Light,Antique Bronze,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669081178,edison-pendant-light,Edison Pendant Light,Antique Bronze,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669113946,edison-pendant-light,Edison Pendant Light,Red,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669113946,edison-pendant-light,Edison Pendant Light,Red,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669146714,edison-pendant-light,Edison Pendant Light,Copper,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1701154685018,31805669146714,edison-pendant-light,Edison Pendant Light,Copper,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772005466,edison-string-lights,Edison Pendant String Lights,Antique Bronze,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772005466,edison-string-lights,Edison Pendant String Lights,Antique Bronze,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772038234,edison-string-lights,Edison Pendant String Lights,Red,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772038234,edison-string-lights,Edison Pendant String Lights,Red,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772071002,edison-string-lights,Edison Pendant String Lights,Copper,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472518234,31805772071002,edison-string-lights,Edison Pendant String Lights,Copper,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072346202,mini-edison-lantern,Edison Mini Lantern,Antique Bronze / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072346202,mini-edison-lantern,Edison Mini Lantern,Antique Bronze / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072378970,mini-edison-lantern,Edison Mini Lantern,Red / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072378970,mini-edison-lantern,Edison Mini Lantern,Red / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072411738,mini-edison-lantern,Edison Mini Lantern,Copper / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,31855072411738,mini-edison-lantern,Edison Mini Lantern,Copper / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,4649426780250,32152342069338,felt-lantern-storage-bag,Felt Lantern Storage Bag,Default Title,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4649426780250,32152342069338,felt-lantern-storage-bag,Felt Lantern Storage Bag,Default Title,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,4669249486938,32226977841242,globe-light,Multi-Colored Globe Light,Default Title,price_up,2599,5199,6499,6499,100.0
+2026-12-05T06:17:11Z,barebones-living,1685555642458,32228285055066,flatware-set,Flatware Set,Polished,price_down,4799,3839,,4799,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685555642458,32228285055066,flatware-set,Flatware Set,Polished,discount_start,4799,3839,,4799,
+2026-12-05T06:17:11Z,barebones-living,1685555642458,32228285087834,flatware-set,Flatware Set,Metal,price_down,4799,3839,,4799,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685555642458,32228285087834,flatware-set,Flatware Set,Metal,discount_start,4799,3839,,4799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32865607581786,classic-work-glove,Classic Work Glove,Cognac / XS,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32865607581786,classic-work-glove,Classic Work Glove,Cognac / XS,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4804503404634,32891128512602,cowboy-fire-pit-grill-23,"Cowboy Fire Pit Grill - 23""",Default Title,price_down,39999,31999,,39999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4804503404634,32891128512602,cowboy-fire-pit-grill-23,"Cowboy Fire Pit Grill - 23""",Default Title,discount_start,39999,31999,,39999,
+2026-12-05T06:17:11Z,barebones-living,4805036736602,32892660187226,cowboy-grill-spatula,Cowboy Grill Spatula,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805036736602,32892660187226,cowboy-grill-spatula,Cowboy Grill Spatula,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,4805037031514,32892661104730,cowboy-grill-ladle,Cowboy Grill Ladle,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805037031514,32892661104730,cowboy-grill-ladle,Cowboy Grill Ladle,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,4805037359194,32892661891162,cowboy-grill-coal-shovel,Cowboy Grill Coal Shovel,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805037359194,32892661891162,cowboy-grill-coal-shovel,Cowboy Grill Coal Shovel,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,4805037523034,32892662120538,cowboy-grill-chef-spoon,Cowboy Grill Chef Spoon,Default Title,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805037523034,32892662120538,cowboy-grill-chef-spoon,Cowboy Grill Chef Spoon,Default Title,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4805037719642,32892663169114,cowboy-grill-fish-spatula,Cowboy Grill Fish Spatula,Default Title,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805037719642,32892663169114,cowboy-grill-fish-spatula,Cowboy Grill Fish Spatula,Default Title,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4805038375002,32892665823322,cowboy-grill-carving-fork,Cowboy Grill Carving Fork,Default Title,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805038375002,32892665823322,cowboy-grill-carving-fork,Cowboy Grill Carving Fork,Default Title,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4805056200794,32892750659674,cowboy-grill-roasting-sticks,Cowboy Grill Roasting Sticks,Default Title,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805056200794,32892750659674,cowboy-grill-roasting-sticks,Cowboy Grill Roasting Sticks,Default Title,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,4805056397402,32892751052890,cowboy-grill-steel-skewers,Cowboy Grill Steel Skewers,Default Title,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805056397402,32892751052890,cowboy-grill-steel-skewers,Cowboy Grill Steel Skewers,Default Title,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,4805074157658,32892814131290,2-18650-li-ion-battery,Replacement Li-ion Battery 2-18650,Default Title,price_down,1499,1199,,1499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805074157658,32892814131290,2-18650-li-ion-battery,Replacement Li-ion Battery 2-18650,Default Title,discount_start,1499,1199,,1499,
+2026-12-05T06:17:11Z,barebones-living,4805074387034,32892814622810,18650-li-ion-battery,Replacement Li-ion Battery 18650,Default Title,price_down,999,799,,999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4805074387034,32892814622810,18650-li-ion-battery,Replacement Li-ion Battery 18650,Default Title,discount_start,999,799,,999,
+2026-12-05T06:17:11Z,barebones-living,4547634954330,32900753817690,railroad-lantern,Railroad Lantern,Antique Bronze,price_down,9999,7999,,9999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547634954330,32900753817690,railroad-lantern,Railroad Lantern,Antique Bronze,discount_start,9999,7999,,9999,
+2026-12-05T06:17:11Z,barebones-living,4547634954330,32900753850458,railroad-lantern,Railroad Lantern,Olive Drab,price_down,9999,7999,,9999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547634954330,32900753850458,railroad-lantern,Railroad Lantern,Olive Drab,discount_start,9999,7999,,9999,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606748250,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Cup Set,price_down,1899,1519,,1899,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606748250,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Cup Set,discount_start,1899,1519,,1899,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606781018,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Bowl Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606781018,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Bowl Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606813786,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Deep Plate Set,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606813786,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Deep Plate Set,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606846554,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Salad Plate Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,32909606846554,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Salad Plate Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,4811215372378,32915190218842,zippered-lantern-storage-bag,Zippered Lantern Storage Bag,Default Title,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811215372378,32915190218842,zippered-lantern-storage-bag,Zippered Lantern Storage Bag,Default Title,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,32916491337818,mini-edison-lantern,Edison Mini Lantern,Antique Bronze / 3-Pack,price_down,11999,9599,11999,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,32916491337818,mini-edison-lantern,Edison Mini Lantern,Antique Bronze / 3-Pack,discount_start,11999,9599,11999,11999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,32916491763802,mini-edison-lantern,Edison Mini Lantern,Copper / 3-Pack,price_down,11999,9599,11999,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,32916491763802,mini-edison-lantern,Edison Mini Lantern,Copper / 3-Pack,discount_start,11999,9599,11999,11999,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070184538,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Bowl Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070184538,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Bowl Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070217306,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Deep Plate Set,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070217306,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Deep Plate Set,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070250074,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Cup Set,price_down,1899,1519,,1899,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070250074,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Cup Set,discount_start,1899,1519,,1899,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070282842,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Salad Plate Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,32917070282842,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Salad Plate Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959353454682,classic-work-glove,Classic Work Glove,Olive / XS,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959353454682,classic-work-glove,Classic Work Glove,Olive / XS,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959363776602,classic-work-glove,Classic Work Glove,Olive / LG/XL,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959363776602,classic-work-glove,Classic Work Glove,Olive / LG/XL,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959363809370,classic-work-glove,Classic Work Glove,Olive / SM/MD,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959363809370,classic-work-glove,Classic Work Glove,Olive / SM/MD,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364333658,classic-work-glove,Classic Work Glove,Natural Yellow / XS,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364333658,classic-work-glove,Classic Work Glove,Natural Yellow / XS,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364366426,classic-work-glove,Classic Work Glove,Natural Yellow / SM/MD,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364366426,classic-work-glove,Classic Work Glove,Natural Yellow / SM/MD,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364399194,classic-work-glove,Classic Work Glove,Natural Yellow / LG/XL,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,4528287252570,32959364399194,classic-work-glove,Classic Work Glove,Natural Yellow / LG/XL,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,1669469700186,32965747540058,garden-scissors-walnut,Garden Scissors,Large,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469700186,32965747540058,garden-scissors-walnut,Garden Scissors,Large,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,1669469700186,32965747572826,garden-scissors-walnut,Garden Scissors,Small,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469700186,32965747572826,garden-scissors-walnut,Garden Scissors,Small,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,4804510318682,32971816566874,cowboy-fire-pit-grill-grate,Cowboy Fire Pit Grill Grate,"23""",price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4804510318682,32971816566874,cowboy-fire-pit-grill-grate,Cowboy Fire Pit Grill Grate,"23""",discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,4804510318682,32971816599642,cowboy-fire-pit-grill-grate,Cowboy Fire Pit Grill Grate,"30""",price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4804510318682,32971816599642,cowboy-fire-pit-grill-grate,Cowboy Fire Pit Grill Grate,"30""",discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,4804509958234,32971849924698,cowboy-fire-pit-grill-side-table,Cowboy Fire Pit Grill Side Table,"23""",price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4804509958234,32971849924698,cowboy-fire-pit-grill-side-table,Cowboy Fire Pit Grill Side Table,"23""",discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,4804509958234,32971849957466,cowboy-fire-pit-grill-side-table,Cowboy Fire Pit Grill Side Table,"30""",price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4804509958234,32971849957466,cowboy-fire-pit-grill-side-table,Cowboy Fire Pit Grill Side Table,"30""",discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095717466,cast-iron-skillet-lid,Cast Iron Skillet Lid,"8""",price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095717466,cast-iron-skillet-lid,Cast Iron Skillet Lid,"8""",discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095750234,cast-iron-skillet-lid,Cast Iron Skillet Lid,"10""",price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095750234,cast-iron-skillet-lid,Cast Iron Skillet Lid,"10""",discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095783002,cast-iron-skillet-lid,Cast Iron Skillet Lid,"12""",price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,4828780265562,32972095783002,cast-iron-skillet-lid,Cast Iron Skillet Lid,"12""",discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,1685575106650,32985992790106,artisan-shears,Artisan Pruning & Trimming Shears,Trimming,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685575106650,32985992790106,artisan-shears,Artisan Pruning & Trimming Shears,Trimming,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,1685575106650,32985992822874,artisan-shears,Artisan Pruning & Trimming Shears,Pruning,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685575106650,32985992822874,artisan-shears,Artisan Pruning & Trimming Shears,Pruning,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,1669472485466,39246743765082,harvesting-and-gathering-bag,Harvesting & Gathering Bag,Slate Gray,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472485466,39246743765082,harvesting-and-gathering-bag,Harvesting & Gathering Bag,Slate Gray,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,1669472485466,39246743797850,harvesting-and-gathering-bag,Harvesting & Gathering Bag,Dark Khaki,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472485466,39246743797850,harvesting-and-gathering-bag,Harvesting & Gathering Bag,Dark Khaki,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,6536639643738,39249915674714,2-0-usb-extension-cable,2.0 USB Extension Cable,Default Title,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6536639643738,39249915674714,2-0-usb-extension-cable,2.0 USB Extension Cable,Default Title,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39250500845658,vintage-flashlight,Vintage Flashlight,Gunmetal,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39250500845658,vintage-flashlight,Vintage Flashlight,Gunmetal,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39250500878426,vintage-flashlight,Vintage Flashlight,Olive Drab,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39250500878426,vintage-flashlight,Vintage Flashlight,Olive Drab,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,6542270038106,39274755784794,cowboy-grill-s-hook-and-chain-kit,Cowboy Grill S-Hook and Chain Kit,Default Title,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6542270038106,39274755784794,cowboy-grill-s-hook-and-chain-kit,Cowboy Grill S-Hook and Chain Kit,Default Title,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39371247943770,pruner,Pruner,Pruner with Sheath,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39371247943770,pruner,Pruner,Pruner with Sheath,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39371247976538,pruner,Pruner,Pruner Only (w/o Sheath),price_down,3599,2879,,3599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39371247976538,pruner,Pruner,Pruner Only (w/o Sheath),discount_start,3599,2879,,3599,
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453205082,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,4 oz,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453205082,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,4 oz,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453237850,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,8 oz,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453237850,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,8 oz,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453270618,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,16 oz,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6556818112602,39402453270618,kuksa-wooden-drinking-cup,Kuksa Wooden Drinking Cup,16 oz,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6578161123418,39413366259802,suede-leather-hot-pad,Suede Leather Hot Pad,Black,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,6578161123418,39413366259802,suede-leather-hot-pad,Suede Leather Hot Pad,Black,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,6578161123418,39413366292570,suede-leather-hot-pad,Suede Leather Hot Pad,Terracotta,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,6578161123418,39413366292570,suede-leather-hot-pad,Suede Leather Hot Pad,Terracotta,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,1669469012058,39414489579610,stainless-steel-cleaning-mesh,Stainless Steel Cleaning Mesh,Coarse,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469012058,39414489579610,stainless-steel-cleaning-mesh,Stainless Steel Cleaning Mesh,Coarse,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,1669469012058,39414489612378,stainless-steel-cleaning-mesh,Stainless Steel Cleaning Mesh,Fine,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469012058,39414489612378,stainless-steel-cleaning-mesh,Stainless Steel Cleaning Mesh,Fine,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233722458,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"6""",price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233722458,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"6""",discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233755226,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"10""",price_down,10999,8799,,10999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233755226,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"10""",discount_start,10999,8799,,10999,
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233787994,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"12""",price_down,16999,13599,,16999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6586254032986,39435233787994,all-in-one-cast-iron-skillet,All-In-One Cast Iron Skillet,"12""",discount_start,16999,13599,,16999,
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39482625589338,enamel-teapot,Enamel Teapot,Eggshell,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39482625589338,enamel-teapot,Enamel Teapot,Eggshell,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39482625622106,enamel-teapot,Enamel Teapot,Slate Gray,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39482625622106,enamel-teapot,Enamel Teapot,Slate Gray,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,4755293536346,39482688700506,enamel-stock-pot,Enamel Stock Pot,Slate Gray,price_down,7999,6399,,7999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293536346,39482688700506,enamel-stock-pot,Enamel Stock Pot,Slate Gray,discount_start,7999,6399,,7999,
+2026-12-05T06:17:11Z,barebones-living,4755293536346,39482688733274,enamel-stock-pot,Enamel Stock Pot,Eggshell,price_down,7999,6399,,7999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293536346,39482688733274,enamel-stock-pot,Enamel Stock Pot,Eggshell,discount_start,7999,6399,,7999,
+2026-12-05T06:17:11Z,barebones-living,4755293601882,39482777567322,enamel-saucepan,Enamel Saucepan,Slate Gray,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293601882,39482777567322,enamel-saucepan,Enamel Saucepan,Slate Gray,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,4755293601882,39482777600090,enamel-saucepan,Enamel Saucepan,Eggshell,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293601882,39482777600090,enamel-saucepan,Enamel Saucepan,Eggshell,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,4755293438042,39482798309466,enamel-mixing-bowl-set,Enamel Mixing Bowl Set,Slate Gray,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293438042,39482798309466,enamel-mixing-bowl-set,Enamel Mixing Bowl Set,Slate Gray,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,4755293438042,39482798342234,enamel-mixing-bowl-set,Enamel Mixing Bowl Set,Eggshell,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293438042,39482798342234,enamel-mixing-bowl-set,Enamel Mixing Bowl Set,Eggshell,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39499800772698,beacon,Beacon Hanging Light,Slate Gray,price_down,2799,2099,5999,5999,-25.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39502947024986,mini-edison-lantern,Edison Mini Lantern,Slate Gray / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39502947024986,mini-edison-lantern,Edison Mini Lantern,Slate Gray / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39520680738906,beacon,Beacon Hanging Light,Olive Drab,price_down,2799,2099,5999,5999,-25.0
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39520771539034,vintage-flashlight,Vintage Flashlight,Slate Gray,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39520771539034,vintage-flashlight,Vintage Flashlight,Slate Gray,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39545106825306,mini-edison-lantern,Edison Mini Lantern,Olive Drab / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39545106825306,mini-edison-lantern,Edison Mini Lantern,Olive Drab / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,6639306571866,39563118837850,heavy-duty-grill-grate-carry-bag,Heavy Duty Grill Grate Carry Bag,Default Title,price_down,3299,2639,,3299,-20.0
+2026-12-05T06:17:11Z,barebones-living,6639306571866,39563118837850,heavy-duty-grill-grate-carry-bag,Heavy Duty Grill Grate Carry Bag,Default Title,discount_start,3299,2639,,3299,
+2026-12-05T06:17:11Z,barebones-living,1669462917210,39563130437722,extra-large-grill-grate,Heavy Duty Grill Grate - Rectangular,Default Title,price_down,7499,5999,,7499,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669462917210,39563130437722,extra-large-grill-grate,Heavy Duty Grill Grate - Rectangular,Default Title,discount_start,7499,5999,,7499,
+2026-12-05T06:17:11Z,barebones-living,6639313879130,39563159142490,fire-pit-grill-grate-carry-bag,Fire Pit Grill Grate Carry Bag,Default Title,price_down,2799,2239,,2799,-20.0
+2026-12-05T06:17:11Z,barebones-living,6639313879130,39563159142490,fire-pit-grill-grate-carry-bag,Fire Pit Grill Grate Carry Bag,Default Title,discount_start,2799,2239,,2799,
+2026-12-05T06:17:11Z,barebones-living,4811196989530,39563159732314,fire-pit-grill-grate-circular,Fire Pit Grill Grate - Circular,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811196989530,39563159732314,fire-pit-grill-grate-circular,Fire Pit Grill Grate - Circular,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,6639317319770,39563176837210,cowboy-grill-charcoal-tray-carry-bag,Cowboy Grill Charcoal Tray Carry Bag,Default Title,price_down,3299,2639,,3299,-20.0
+2026-12-05T06:17:11Z,barebones-living,6639317319770,39563176837210,cowboy-grill-charcoal-tray-carry-bag,Cowboy Grill Charcoal Tray Carry Bag,Default Title,discount_start,3299,2639,,3299,
+2026-12-05T06:17:11Z,barebones-living,6546970443866,39563191189594,cowboy-grill-charcoal-tray,Cowboy Grill Charcoal Tray,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6546970443866,39563191189594,cowboy-grill-charcoal-tray,Cowboy Grill Charcoal Tray,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,6640345448538,39567365898330,japanese-nata-handle-replacement-kit,Japanese Nata Handle Replacement Kit,Default Title,price_down,1799,1439,,1799,-20.0
+2026-12-05T06:17:11Z,barebones-living,6640345448538,39567365898330,japanese-nata-handle-replacement-kit,Japanese Nata Handle Replacement Kit,Default Title,discount_start,1799,1439,,1799,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927409242,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Bowl Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927409242,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Bowl Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927442010,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Deep Plate Set,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927442010,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Deep Plate Set,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927474778,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Salad Plate Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927474778,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Salad Plate Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927507546,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Cup Set,price_down,1899,1519,,1899,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,39574927507546,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Cup Set,discount_start,1899,1519,,1899,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957162586,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Bowl Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957162586,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Bowl Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957195354,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Deep Plate Set,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957195354,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Deep Plate Set,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957228122,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Salad Plate Set,price_down,1999,1599,,1999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957228122,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Salad Plate Set,discount_start,1999,1599,,1999,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957260890,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Cup Set,price_down,1899,1519,,1899,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,39574957260890,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Cup Set,discount_start,1899,1519,,1899,
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39671610835034,enamel-teapot,Enamel Teapot,Charcoal,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39671610835034,enamel-teapot,Enamel Teapot,Charcoal,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39671610867802,enamel-teapot,Enamel Teapot,Mint,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4755293241434,39671610867802,enamel-teapot,Enamel Teapot,Mint,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6665558622298,39676213887066,barebones-dad-hat,Barebones Dad Hat,Black Wash,price_up,1199,2399,2999,2999,100.1
+2026-12-05T06:17:11Z,barebones-living,6670596538458,39695123284058,padded-utility-storage-bag-7l,Padded Utility Storage Bag - 7L,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6670596538458,39695123284058,padded-utility-storage-bag-7l,Padded Utility Storage Bag - 7L,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,6683053654106,39739186741338,no-8-chef-knife,No. 8 Chef Knife,Default Title,price_down,10999,8799,,10999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683053654106,39739186741338,no-8-chef-knife,No. 8 Chef Knife,Default Title,discount_start,10999,8799,,10999,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253915738,enamel-pins,Enamel Pins,Mug - Eggshell,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253915738,enamel-pins,Enamel Pins,Mug - Eggshell,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253948506,enamel-pins,Enamel Pins,Railroad - Olive Drab,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253948506,enamel-pins,Enamel Pins,Railroad - Olive Drab,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253981274,enamel-pins,Enamel Pins,Railroad - Antique Bronze,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739253981274,enamel-pins,Enamel Pins,Railroad - Antique Bronze,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739254014042,enamel-pins,Enamel Pins,Hatchets & Target,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739254014042,enamel-pins,Enamel Pins,Hatchets & Target,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739254046810,enamel-pins,Enamel Pins,Scissors & Rose,price_down,699,559,,699,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,39739254046810,enamel-pins,Enamel Pins,Scissors & Rose,discount_start,699,559,,699,
+2026-12-05T06:17:11Z,barebones-living,6683576270938,39740007415898,wilderness-paring-knife,Wilderness Paring Knife,Default Title,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683576270938,39740007415898,wilderness-paring-knife,Wilderness Paring Knife,Default Title,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,4547634954330,39752445558874,railroad-lantern,Railroad Lantern,Vintage White,price_down,9999,7999,,9999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547634954330,39752445558874,railroad-lantern,Railroad Lantern,Vintage White,discount_start,9999,7999,,9999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39753021751386,mini-edison-lantern,Edison Mini Lantern,Vintage White / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39753021751386,mini-edison-lantern,Edison Mini Lantern,Vintage White / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39753142304858,vintage-flashlight,Vintage Flashlight,Vintage White,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4705704378458,39753142304858,vintage-flashlight,Vintage Flashlight,Vintage White,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39753150103642,beacon,Beacon Hanging Light,Vintage White,price_down,5999,2099,,5999,-65.0
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39753150103642,beacon,Beacon Hanging Light,Vintage White,discount_start,5999,2099,,5999,
+2026-12-05T06:17:11Z,barebones-living,1669472518234,39753259810906,edison-string-lights,Edison Pendant String Lights,Vintage White,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472518234,39753259810906,edison-string-lights,Edison Pendant String Lights,Vintage White,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,1701154685018,39753326854234,edison-pendant-light,Edison Pendant Light,Vintage White,price_down,4199,3359,,4199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1701154685018,39753326854234,edison-pendant-light,Edison Pendant Light,Vintage White,discount_start,4199,3359,,4199,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39754525376602,mini-edison-lantern,Edison Mini Lantern,Red / 3-Pack,price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39754525376602,mini-edison-lantern,Edison Mini Lantern,Red / 3-Pack,discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,6621535109210,39754565353562,fire-grill-mat,Fire & Grill Mat,Mini,price_down,2499,1999,,2499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6621535109210,39754565353562,fire-grill-mat,Fire & Grill Mat,Mini,discount_start,2499,1999,,2499,
+2026-12-05T06:17:11Z,barebones-living,6621535109210,39754565386330,fire-grill-mat,Fire & Grill Mat,Large,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6621535109210,39754565386330,fire-grill-mat,Fire & Grill Mat,Large,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,6689835155546,39756599427162,japanese-nata-hatchet,Japanese Nata Hatchet,Default Title,price_down,7999,6399,,7999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6689835155546,39756599427162,japanese-nata-hatchet,Japanese Nata Hatchet,Default Title,discount_start,7999,6399,,7999,
+2026-12-05T06:17:11Z,barebones-living,6694534709338,39770369491034,polished-cast-iron-dutch-oven,Polished Cast Iron Dutch Oven - 4qt,Default Title,price_down,16999,13599,,16999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6694534709338,39770369491034,polished-cast-iron-dutch-oven,Polished Cast Iron Dutch Oven - 4qt,Default Title,discount_start,16999,13599,,16999,
+2026-12-05T06:17:11Z,barebones-living,6700566446170,39790908702810,power-bank-5000-mah,Power Bank - 5000 mAh,Black,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6700566446170,39790908702810,power-bank-5000-mah,Power Bank - 5000 mAh,Black,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,6700566446170,39790908735578,power-bank-5000-mah,Power Bank - 5000 mAh,Vintage White,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6700566446170,39790908735578,power-bank-5000-mah,Power Bank - 5000 mAh,Vintage White,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,6700581617754,39791022669914,power-bank-10000-mah,Power Bank - 10000 mAh,Black,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,6700581617754,39791022669914,power-bank-10000-mah,Power Bank - 10000 mAh,Black,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,6700581617754,39791022702682,power-bank-10000-mah,Power Bank - 10000 mAh,Vintage White,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,6700581617754,39791022702682,power-bank-10000-mah,Power Bank - 10000 mAh,Vintage White,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,6712297521242,39842065088602,outpost-lantern,Outpost Lantern,Antique Bronze,price_up,3359,6719,8399,8399,100.0
+2026-12-05T06:17:11Z,barebones-living,6712297521242,39842065121370,outpost-lantern,Outpost Lantern,Vintage White,price_up,3359,6719,8399,8399,100.0
+2026-12-05T06:17:11Z,barebones-living,6721426522202,39877126684762,cowboy-wok,Cowboy Wok,Default Title,price_down,13999,11199,,13999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6721426522202,39877126684762,cowboy-wok,Cowboy Wok,Default Title,discount_start,13999,11199,,13999,
+2026-12-05T06:17:11Z,barebones-living,1669472551002,39879359168602,forest-lantern,Forest Lantern,Dusty Yellow,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472551002,39879359168602,forest-lantern,Forest Lantern,Dusty Yellow,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,1669472551002,39879359627354,forest-lantern,Forest Lantern,Teal,price_down,9599,7679,,9599,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669472551002,39879359627354,forest-lantern,Forest Lantern,Teal,discount_start,9599,7679,,9599,
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39879360675930,beacon,Beacon Hanging Light,Dusty Yellow,price_down,2799,2099,5999,5999,-25.0
+2026-12-05T06:17:11Z,barebones-living,1669472321626,39879360872538,beacon,Beacon Hanging Light,Teal,price_down,2799,2099,5999,5999,-25.0
+2026-12-05T06:17:11Z,barebones-living,6729212526682,39907812835418,no-7-nakiri-knife,No. 7 Nakiri Knife,Default Title,price_down,10999,8799,,10999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6729212526682,39907812835418,no-7-nakiri-knife,No. 7 Nakiri Knife,Default Title,discount_start,10999,8799,,10999,
+2026-12-05T06:17:11Z,barebones-living,6730277716058,39914466803802,edison-light-stick,Edison Light Stick,Brass,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6730277716058,39914466803802,edison-light-stick,Edison Light Stick,Brass,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,1669469241434,39916387696730,hori-hori-classic,Hori Hori Classic,Hori Hori Classic Knife Only (w/o Sheath),price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469241434,39916387696730,hori-hori-classic,Hori Hori Classic,Hori Hori Classic Knife Only (w/o Sheath),discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,1669469241434,39916387762266,hori-hori-classic,Hori Hori Classic,Hori Hori Classic Knife with Sheath,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469241434,39916387762266,hori-hori-classic,Hori Hori Classic,Hori Hori Classic Knife with Sheath,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39922298421338,pruner,Pruner,Pruner Sheath Only,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469798490,39922298421338,pruner,Pruner,Pruner Sheath Only,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39925434548314,mini-edison-lantern,Edison Mini Lantern,Ocean Blue / Single Pack,price_down,3999,3199,3999,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547944841306,39925434548314,mini-edison-lantern,Edison Mini Lantern,Ocean Blue / Single Pack,discount_start,3999,3199,3999,3999,
+2026-12-05T06:17:11Z,barebones-living,6750750015578,39982678442074,no-4-paring-knife,No. 4 Paring Knife,Default Title,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6750750015578,39982678442074,no-4-paring-knife,No. 4 Paring Knife,Default Title,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,6750750179418,39982679654490,no-9-bread-knife,No. 9 Bread Knife,Default Title,price_down,10999,8799,,10999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6750750179418,39982679654490,no-9-bread-knife,No. 9 Bread Knife,Default Title,discount_start,10999,8799,,10999,
+2026-12-05T06:17:11Z,barebones-living,6752357777498,39987933347930,wooden-spoon,Wooden Spoon,Default Title,price_down,2399,1919,,2399,-20.0
+2026-12-05T06:17:11Z,barebones-living,6752357777498,39987933347930,wooden-spoon,Wooden Spoon,Default Title,discount_start,2399,1919,,2399,
+2026-12-05T06:17:11Z,barebones-living,6752357810266,39987933446234,wooden-spatula,Wooden Spatula,Default Title,price_down,2399,1919,,2399,-20.0
+2026-12-05T06:17:11Z,barebones-living,6752357810266,39987933446234,wooden-spatula,Wooden Spatula,Default Title,discount_start,2399,1919,,2399,
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40005779521626,neelum-tote-bag,Neelum Totes - Khaki,16L Market Tote,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40005779521626,neelum-tote-bag,Neelum Totes - Khaki,16L Market Tote,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40005779554394,neelum-tote-bag,Neelum Totes - Khaki,26L Oversized Tote,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40005779554394,neelum-tote-bag,Neelum Totes - Khaki,26L Oversized Tote,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40005781553242,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40005781553242,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40005781586010,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Large,price_down,3299,2639,,3299,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40005781586010,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Large,discount_start,3299,2639,,3299,
+2026-12-05T06:17:11Z,barebones-living,6757386485850,40005781913690,neelum-dopp-kit,Neelum 3L Dopp Kit - Khaki,Default Title,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757386485850,40005781913690,neelum-dopp-kit,Neelum 3L Dopp Kit - Khaki,Default Title,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004483674,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004483674,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004516442,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004516442,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004549210,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004549210,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004581978,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004581978,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004614746,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Medium,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004614746,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Medium,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004647514,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Medium,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004647514,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Medium,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004680282,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Medium,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004680282,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Medium,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004713050,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Medium,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004713050,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Medium,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004745818,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Large,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004745818,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Black / Large,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004778586,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Large,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004778586,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Copper / Large,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004811354,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Large,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004811354,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gold / Large,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004844122,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Large,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6774490103898,40175004844122,wiregate-carabiner,Wiregate Carabiners - 3 Sizes,Gunmetal / Large,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,40192969310298,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Dining Set - 16pc,price_down,16199,12959,,16199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,40192969310298,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Dining Set - 16pc,discount_start,16199,12959,,16199,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,40192971964506,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Dining Set - 16pc,price_down,16199,12959,,16199,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,40192971964506,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Dining Set - 16pc,discount_start,16199,12959,,16199,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,40192980746330,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Dining Set - 16pc,price_down,16199,12959,,16199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,40192980746330,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Dining Set - 16pc,discount_start,16199,12959,,16199,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,40192983695450,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Dining Set - 16pc,price_down,16199,12959,,16199,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,40192983695450,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Dining Set - 16pc,discount_start,16199,12959,,16199,
+2026-12-05T06:17:11Z,barebones-living,6727532413018,40205324157018,miners-lantern,Miners Lantern,Brass,price_down,7999,6399,,7999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6727532413018,40205324157018,miners-lantern,Miners Lantern,Brass,discount_start,7999,6399,,7999,
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918465114,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Clear,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918465114,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Clear,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918497882,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Amber,price_down,3599,2879,,3599,-20.0
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918497882,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Amber,discount_start,3599,2879,,3599,
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918530650,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Smoke,price_down,3599,2879,,3599,-20.0
+2026-12-05T06:17:11Z,barebones-living,4836900569178,40207918530650,railroad-lantern-replacement-glass,Railroad Lantern Glass Lens,Smoke,discount_start,3599,2879,,3599,
+2026-12-05T06:17:11Z,barebones-living,6781081288794,40221348036698,cowboy-grill-cover,Cowboy Grill Cover,23 inch,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6781081288794,40221348036698,cowboy-grill-cover,Cowboy Grill Cover,23 inch,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,6781081288794,40221348069466,cowboy-grill-cover,Cowboy Grill Cover,30 inch,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6781081288794,40221348069466,cowboy-grill-cover,Cowboy Grill Cover,30 inch,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6841046302810,40222156128346,bundle-essential-grilling-tools-3-pc,Essential Grilling Tools,Default Title,price_down,10899,8719,,10899,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841046302810,40222156128346,bundle-essential-grilling-tools-3-pc,Essential Grilling Tools,Default Title,discount_start,10899,8719,,10899,
+2026-12-05T06:17:11Z,barebones-living,6841048825946,40222162223194,bundle-backyard-gardener-set-3-pc,Backyard Gardener Set,Default Title,price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841048825946,40222162223194,bundle-backyard-gardener-set-3-pc,Backyard Gardener Set,Default Title,discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922847834,leepa-garden-glove,Leepa Garden Glove,Stone / S,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922847834,leepa-garden-glove,Leepa Garden Glove,Stone / S,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922880602,leepa-garden-glove,Leepa Garden Glove,Stone / M,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922880602,leepa-garden-glove,Leepa Garden Glove,Stone / M,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922913370,leepa-garden-glove,Leepa Garden Glove,Stone / L,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922913370,leepa-garden-glove,Leepa Garden Glove,Stone / L,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922946138,leepa-garden-glove,Leepa Garden Glove,Stone / XL,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841868615770,40223922946138,leepa-garden-glove,Leepa Garden Glove,Stone / XL,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945228378,kunar-utility-glove,Kunar Utility Glove,Brown / S,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945228378,kunar-utility-glove,Kunar Utility Glove,Brown / S,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945261146,kunar-utility-glove,Kunar Utility Glove,Brown / M,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945261146,kunar-utility-glove,Kunar Utility Glove,Brown / M,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945293914,kunar-utility-glove,Kunar Utility Glove,Brown / L,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945293914,kunar-utility-glove,Kunar Utility Glove,Brown / L,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945326682,kunar-utility-glove,Kunar Utility Glove,Brown / XL,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945326682,kunar-utility-glove,Kunar Utility Glove,Brown / XL,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945359450,kunar-utility-glove,Kunar Utility Glove,Clay / S,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945359450,kunar-utility-glove,Kunar Utility Glove,Clay / S,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945392218,kunar-utility-glove,Kunar Utility Glove,Clay / M,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945392218,kunar-utility-glove,Kunar Utility Glove,Clay / M,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945424986,kunar-utility-glove,Kunar Utility Glove,Clay / L,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945424986,kunar-utility-glove,Kunar Utility Glove,Clay / L,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945457754,kunar-utility-glove,Kunar Utility Glove,Clay / XL,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945457754,kunar-utility-glove,Kunar Utility Glove,Clay / XL,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945490522,kunar-utility-glove,Kunar Utility Glove,Natural / S,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945490522,kunar-utility-glove,Kunar Utility Glove,Natural / S,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945523290,kunar-utility-glove,Kunar Utility Glove,Natural / M,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945523290,kunar-utility-glove,Kunar Utility Glove,Natural / M,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945556058,kunar-utility-glove,Kunar Utility Glove,Natural / L,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945556058,kunar-utility-glove,Kunar Utility Glove,Natural / L,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945588826,kunar-utility-glove,Kunar Utility Glove,Natural / XL,price_down,4499,3599,,4499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6841871925338,40223945588826,kunar-utility-glove,Kunar Utility Glove,Natural / XL,discount_start,4499,3599,,4499,
+2026-12-05T06:17:11Z,barebones-living,6842236010586,40225228390490,stirrup-hand-hoe,Stirrup Hand Hoe,Default Title,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6842236010586,40225228390490,stirrup-hand-hoe,Stirrup Hand Hoe,Default Title,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,6643636502618,40229303124058,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Tumbler Set,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643636502618,40229303124058,enamelware-dining-collection-charcoal,Enamelware Dining Collection - Charcoal,Enamel Tumbler Set,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,4811836981338,40229303255130,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Tumbler Set,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4811836981338,40229303255130,enamelware-dining-collection-eggshell,Enamelware Dining Collection - Eggshell,Enamel Tumbler Set,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,1685354905690,40229303976026,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Tumbler Set,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685354905690,40229303976026,enamelwarediningcollection-slategray,Enamelware Dining Collection - Slate Gray,Enamel Tumbler Set,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6643623624794,40229304467546,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Tumbler Set,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6643623624794,40229304467546,enamelware-dining-collection-mint,Enamelware Dining Collection - Mint,Enamel Tumbler Set,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6807465558106,40234944036954,herb-harvest-strip-tool,Herb Harvest and Strip Tool,Tumbled Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6807465558106,40234944036954,herb-harvest-strip-tool,Herb Harvest and Strip Tool,Tumbled Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6807465558106,40234944069722,herb-harvest-strip-tool,Herb Harvest and Strip Tool,Tumbled Steel,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6807465558106,40234944069722,herb-harvest-strip-tool,Herb Harvest and Strip Tool,Tumbled Steel,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6853544312922,40256558039130,telescoping-fire-blower,Telescoping Fire Blower,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6853544312922,40256558039130,telescoping-fire-blower,Telescoping Fire Blower,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,6538330341466,40257993277530,cultivator,Cultivator,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538330341466,40257993277530,cultivator,Cultivator,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538349543514,40258009858138,dandelion-weeding-fork,Dandelion Weeding Fork,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538349543514,40258009858138,dandelion-weeding-fork,Dandelion Weeding Fork,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538330341466,40258015494234,cultivator,Cultivator,Ash/Mint,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538330341466,40258015494234,cultivator,Cultivator,Ash/Mint,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538349543514,40258022998106,dandelion-weeding-fork,Dandelion Weeding Fork,Ash/Mint,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538349543514,40258022998106,dandelion-weeding-fork,Dandelion Weeding Fork,Ash/Mint,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538346037338,40258046099546,garden-scoop,Garden Scoop,Walnut/Black,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538346037338,40258046099546,garden-scoop,Garden Scoop,Walnut/Black,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,1669469372506,40258551447642,spade,Spade Hand Trowel,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469372506,40258551447642,spade,Spade Hand Trowel,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,1669469372506,40258551513178,spade,Spade Hand Trowel,Ash/Mint,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469372506,40258551513178,spade,Spade Hand Trowel,Ash/Mint,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538350723162,40258633039962,japanese-weeding-hoe,Japanese Weeding Hoe,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538350723162,40258633039962,japanese-weeding-hoe,Japanese Weeding Hoe,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538350723162,40258633072730,japanese-weeding-hoe,Japanese Weeding Hoe,Ash/Mint,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538350723162,40258633072730,japanese-weeding-hoe,Japanese Weeding Hoe,Ash/Mint,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538339876954,40258658205786,triangle-hoe,Triangle Hoe,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538339876954,40258658205786,triangle-hoe,Triangle Hoe,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538339876954,40258658238554,triangle-hoe,Triangle Hoe,Ash/Mint,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538339876954,40258658238554,triangle-hoe,Triangle Hoe,Ash/Mint,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,1669469438042,40258666922074,square-hoe,Square Hand Hoe,Walnut/Black,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,1669469438042,40258666922074,square-hoe,Square Hand Hoe,Walnut/Black,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6538346037338,40258670133338,garden-scoop,Garden Scoop,Ash/Mint,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6538346037338,40258670133338,garden-scoop,Garden Scoop,Ash/Mint,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,6856189935706,40262943342682,bundle-nata,Nata Bundle,Default Title,price_down,17999,14399,,17999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6856189935706,40262943342682,bundle-nata,Nata Bundle,Default Title,discount_start,17999,14399,,17999,
+2026-12-05T06:17:11Z,barebones-living,6856190132314,40262943834202,bundle-23-cowboy-grill,"Cowboy Fire Pit Grill - 23"" Bundle",Default Title,price_down,50499,40399,,50499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6856190132314,40262943834202,bundle-23-cowboy-grill,"Cowboy Fire Pit Grill - 23"" Bundle",Default Title,discount_start,50499,40399,,50499,
+2026-12-05T06:17:11Z,barebones-living,6860183502938,40272078897242,pivot-arc-lighter,Pivot Arc Lighter,Default Title,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6860183502938,40272078897242,pivot-arc-lighter,Pivot Arc Lighter,Default Title,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6730277716058,40296573960282,edison-light-stick,Edison Light Stick,Tumbled Steel,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6730277716058,40296573960282,edison-light-stick,Edison Light Stick,Tumbled Steel,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,6730277716058,40296574320730,edison-light-stick,Edison Light Stick,Aluminum,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6730277716058,40296574320730,edison-light-stick,Edison Light Stick,Aluminum,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324670042,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Bowl Set,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324670042,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Bowl Set,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324702810,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Mug Set,price_down,2519,2015,,2519,-20.0
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324702810,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Mug Set,discount_start,2519,2015,,2519,
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324735578,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Deep Plate Set,price_down,2879,2303,,2879,-20.0
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324735578,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Deep Plate Set,discount_start,2879,2303,,2879,
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324768346,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Salad Plate Set,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324768346,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Salad Plate Set,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324801114,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Tall Cup Set,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6852702863450,40299324801114,enamelware-2-tone-dining-collection-olive-drab,Enamelware 2-Tone Dining Collection - Olive Drab,Tall Cup Set,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6868939636826,40301178191962,mini-flashlight,Mini Flashlight,Aluminum,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6868939636826,40301178191962,mini-flashlight,Mini Flashlight,Aluminum,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6868939636826,40301178224730,mini-flashlight,Mini Flashlight,Brass,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6868939636826,40301178224730,mini-flashlight,Mini Flashlight,Brass,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6859955994714,40301269221466,flameless-candle,Flameless Candle,Antique Bronze / Single,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6859955994714,40301269221466,flameless-candle,Flameless Candle,Antique Bronze / Single,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6859955994714,40301269254234,flameless-candle,Flameless Candle,Vintage White / Single,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6859955994714,40301269254234,flameless-candle,Flameless Candle,Vintage White / Single,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,6880956973146,40322445770842,culinary-knife-4-piece-set,Culinary Knife 4-Piece Set,Default Title,price_down,39989,31991,,39989,-20.0
+2026-12-05T06:17:11Z,barebones-living,6880956973146,40322445770842,culinary-knife-4-piece-set,Culinary Knife 4-Piece Set,Default Title,discount_start,39989,31991,,39989,
+2026-12-05T06:17:11Z,barebones-living,6883752018010,40329912615002,wooden-utensil-set,Wooden Utensil Set,Default Title,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6883752018010,40329912615002,wooden-utensil-set,Wooden Utensil Set,Default Title,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,6892825444442,40347180826714,all-in-one-cast-iron-skillet-bundle,All-In-One Cast Iron Skillet Bundle,Default Title,price_down,22499,17999,,22499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6892825444442,40347180826714,all-in-one-cast-iron-skillet-bundle,All-In-One Cast Iron Skillet Bundle,Default Title,discount_start,22499,17999,,22499,
+2026-12-05T06:17:11Z,barebones-living,6918167920730,40411017707610,block-tower-speaker,Block Tower Speaker,Default Title,price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6918167920730,40411017707610,block-tower-speaker,Block Tower Speaker,Default Title,discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,6918170411098,40411034746970,block-tower-lantern,Block Tower Lantern,Default Title,price_down,9999,7999,,9999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6918170411098,40411034746970,block-tower-lantern,Block Tower Lantern,Default Title,discount_start,9999,7999,,9999,
+2026-12-05T06:17:11Z,barebones-living,6934097428570,40461062701146,enamel-2-tone-kettle,Enamel 2-Tone Kettle,Default Title,price_down,7199,5759,,7199,-20.0
+2026-12-05T06:17:11Z,barebones-living,6934097428570,40461062701146,enamel-2-tone-kettle,Enamel 2-Tone Kettle,Default Title,discount_start,7199,5759,,7199,
+2026-12-05T06:17:11Z,barebones-living,6958025670746,40564008091738,box-lantern,Box Candle Lantern,Default Title,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6958025670746,40564008091738,box-lantern,Box Candle Lantern,Default Title,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,6958042349658,40564090863706,hurricane-lantern,Hurricane Lantern,Default Title,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6958042349658,40564090863706,hurricane-lantern,Hurricane Lantern,Default Title,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40590652932186,neelum-tote-bag,Neelum Totes - Khaki,40L Giant Tote,price_down,6499,5199,,6499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40590652932186,neelum-tote-bag,Neelum Totes - Khaki,40L Giant Tote,discount_start,6499,5199,,6499,
+2026-12-05T06:17:11Z,barebones-living,1685555642458,40756109279322,flatware-set,Flatware Set,Copper,price_down,4799,3839,,4799,-20.0
+2026-12-05T06:17:11Z,barebones-living,1685555642458,40756109279322,flatware-set,Flatware Set,Copper,discount_start,4799,3839,,4799,
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40797480517722,neelum-tote-bag,Neelum Totes - Khaki,3-Piece Tote Bundle,price_down,17497,13997,,17497,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378719834,40797480517722,neelum-tote-bag,Neelum Totes - Khaki,3-Piece Tote Bundle,discount_start,17497,13997,,17497,
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40806330499162,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Large & Small Set,price_down,5498,4398,,5498,-20.0
+2026-12-05T06:17:11Z,barebones-living,6757378818138,40806330499162,neelum-zipper-pouch,Neelum Zipper Pouch - Khaki,Large & Small Set,discount_start,5498,4398,,5498,
+2026-12-05T06:17:11Z,barebones-living,6859955994714,41107196969050,flameless-candle,Flameless Candle,Antique Bronze / 2-Pack,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6859955994714,41107196969050,flameless-candle,Flameless Candle,Antique Bronze / 2-Pack,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,6859955994714,41107197001818,flameless-candle,Flameless Candle,Vintage White / 2-Pack,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6859955994714,41107197001818,flameless-candle,Flameless Candle,Vintage White / 2-Pack,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,7169813446746,41124778049626,40l-giant-tote-2-pack,Neelum 40L Giant Tote 2-Pack - Khaki,Default Title,price_down,12998,10398,12998,12998,-20.0
+2026-12-05T06:17:11Z,barebones-living,7169813446746,41124778049626,40l-giant-tote-2-pack,Neelum 40L Giant Tote 2-Pack - Khaki,Default Title,discount_start,12998,10398,12998,12998,
+2026-12-05T06:17:11Z,barebones-living,7233609793626,41253050843226,block-tower-system,Block Tower System,Default Title,price_down,41997,33597,,41997,-20.0
+2026-12-05T06:17:11Z,barebones-living,7233609793626,41253050843226,block-tower-system,Block Tower System,Default Title,discount_start,41997,33597,,41997,
+2026-12-05T06:17:11Z,barebones-living,7263744491610,41323164008538,li-ion-battery-26650,Replacement Li-ion Battery 26650,Default Title,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,7263744491610,41323164008538,li-ion-battery-26650,Replacement Li-ion Battery 26650,Default Title,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,6701407567962,41391585067098,neelum-duffel-bag,Neelum Duffel - Khaki,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,6701407567962,41391585067098,neelum-duffel-bag,Neelum Duffel - Khaki,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,6745149538394,41392233513050,outpost-pendant-light,Outpost Pendant Light,Antique Bronze,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,6745149538394,41392233513050,outpost-pendant-light,Outpost Pendant Light,Antique Bronze,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,6745149538394,41392233545818,outpost-pendant-light,Outpost Pendant Light,Vintage White,price_down,8399,6719,,8399,-20.0
+2026-12-05T06:17:11Z,barebones-living,6745149538394,41392233545818,outpost-pendant-light,Outpost Pendant Light,Vintage White,discount_start,8399,6719,,8399,
+2026-12-05T06:17:11Z,barebones-living,7005288824922,51877459624304,hoodoo-light,Hoodoo Light,Black,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,7005288824922,51877459624304,hoodoo-light,Hoodoo Light,Black,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,14747185316208,52110032470384,neelum-duffel-denim,Neelum Duffel - Denim,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747185316208,52110032470384,neelum-duffel-denim,Neelum Duffel - Denim,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057144688,neelum-totes-denim,Neelum Totes - Denim,16L Market Tote,price_down,4999,3999,,4999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057144688,neelum-totes-denim,Neelum Totes - Denim,16L Market Tote,discount_start,4999,3999,,4999,
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057177456,neelum-totes-denim,Neelum Totes - Denim,26L Oversized Tote,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057177456,neelum-totes-denim,Neelum Totes - Denim,26L Oversized Tote,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057210224,neelum-totes-denim,Neelum Totes - Denim,40L Giant Tote,price_down,6499,5199,,6499,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057210224,neelum-totes-denim,Neelum Totes - Denim,40L Giant Tote,discount_start,6499,5199,,6499,
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057242992,neelum-totes-denim,Neelum Totes - Denim,3-Piece Set,price_down,17497,13997,,17497,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186200944,52110057242992,neelum-totes-denim,Neelum Totes - Denim,3-Piece Set,discount_start,17497,13997,,17497,
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058553712,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,Small,price_down,2199,1759,,2199,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058553712,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,Small,discount_start,2199,1759,,2199,
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058586480,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,Large,price_down,3299,2639,,3299,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058586480,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,Large,discount_start,3299,2639,,3299,
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058619248,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,2-Piece Set,price_down,5498,4398,,5498,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186266480,52110058619248,neelum-zipper-pouch-denim,Neelum Zipper Pouch - Denim,2-Piece Set,discount_start,5498,4398,,5498,
+2026-12-05T06:17:11Z,barebones-living,14747186299248,52110058652016,neelum-3l-dopp-kit-denim,Neelum 3L Dopp Kit - Denim,Default Title,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,14747186299248,52110058652016,neelum-3l-dopp-kit-denim,Neelum 3L Dopp Kit - Denim,Default Title,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,14797309215088,52249659343216,40l-giant-tote-2-pack-denim,Neelum 40L Giant Tote 2-Pack - Denim,Default Title,price_down,12998,10398,12998,12998,-20.0
+2026-12-05T06:17:11Z,barebones-living,14797309215088,52249659343216,40l-giant-tote-2-pack-denim,Neelum 40L Giant Tote 2-Pack - Denim,Default Title,discount_start,12998,10398,12998,12998,
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160702320,hoodoo-light,Hoodoo Light,Rust Orange,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160702320,hoodoo-light,Hoodoo Light,Rust Orange,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160735088,hoodoo-light,Hoodoo Light,Dusty Blue,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160735088,hoodoo-light,Hoodoo Light,Dusty Blue,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160767856,hoodoo-light,Hoodoo Light,Red,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,7005288824922,52253160767856,hoodoo-light,Hoodoo Light,Red,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879684464,enamel-pins,Enamel Pins,Mug - Mint,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879684464,enamel-pins,Enamel Pins,Mug - Mint,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879717232,enamel-pins,Enamel Pins,Mug - Slate Gray,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879717232,enamel-pins,Enamel Pins,Mug - Slate Gray,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879750000,enamel-pins,Enamel Pins,Mug - Charcoal,price_down,499,399,,499,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879750000,enamel-pins,Enamel Pins,Mug - Charcoal,discount_start,499,399,,499,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879979376,enamel-pins,Enamel Pins,Badge - Small,price_down,699,559,,699,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399879979376,enamel-pins,Enamel Pins,Badge - Small,discount_start,699,559,,699,
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399880012144,enamel-pins,Enamel Pins,Badge - Large,price_down,699,559,,699,-20.0
+2026-12-05T06:17:11Z,barebones-living,6683057127514,52399880012144,enamel-pins,Enamel Pins,Badge - Large,discount_start,699,559,,699,
+2026-12-05T06:17:11Z,barebones-living,14864254271856,52462046314864,enamel-espresso-cup-set-charcoal,Enamel Espresso Cup Set,Default Title,price_down,1699,1359,,1699,-20.0
+2026-12-05T06:17:11Z,barebones-living,14864254271856,52462046314864,enamel-espresso-cup-set-charcoal,Enamel Espresso Cup Set,Default Title,discount_start,1699,1359,,1699,
+2026-12-05T06:17:11Z,barebones-living,14864254665072,52462047592816,enamel-espresso-cup-set-eggshell,Enamel Espresso Cup Set,Default Title,price_down,1699,1359,,1699,-20.0
+2026-12-05T06:17:11Z,barebones-living,14864254665072,52462047592816,enamel-espresso-cup-set-eggshell,Enamel Espresso Cup Set,Default Title,discount_start,1699,1359,,1699,
+2026-12-05T06:17:11Z,barebones-living,14864255451504,52462051000688,enamel-espresso-cup-set-slate-gray,Enamel Espresso Cup Set,Default Title,price_down,1699,1359,,1699,-20.0
+2026-12-05T06:17:11Z,barebones-living,14864255451504,52462051000688,enamel-espresso-cup-set-slate-gray,Enamel Espresso Cup Set,Default Title,discount_start,1699,1359,,1699,
+2026-12-05T06:17:11Z,barebones-living,14880809451888,52521511387504,modeer-roll-top-backpack,Mōdeer Rolltop Backpack - 25L,Default Title,price_down,12999,10399,,12999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14880809451888,52521511387504,modeer-roll-top-backpack,Mōdeer Rolltop Backpack - 25L,Default Title,discount_start,12999,10399,,12999,
+2026-12-05T06:17:11Z,barebones-living,14880811581808,52521513812336,modeer-organizer-crossbody-bag,Mōdeer Organizer & Crossbody Bag - 6L,Default Title,price_down,6999,5599,,6999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14880811581808,52521513812336,modeer-organizer-crossbody-bag,Mōdeer Organizer & Crossbody Bag - 6L,Default Title,discount_start,6999,5599,,6999,
+2026-12-05T06:17:11Z,barebones-living,14880813285744,52521515516272,modeer-work-tote-bag,Mōdeer Work Tote - 23L,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14880813285744,52521515516272,modeer-work-tote-bag,Mōdeer Work Tote - 23L,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,14887137247600,52546417230192,box-candle-lantern-bundle,Box Candle Lantern Bundle,Default Title,price_down,10198,8158,,10198,-20.0
+2026-12-05T06:17:11Z,barebones-living,14887137247600,52546417230192,box-candle-lantern-bundle,Box Candle Lantern Bundle,Default Title,discount_start,10198,8158,,10198,
+2026-12-05T06:17:11Z,barebones-living,14887137378672,52546417394032,brass-bundle,Brass Bundle,Default Title,price_down,23996,19196,,23996,-20.0
+2026-12-05T06:17:11Z,barebones-living,14887137378672,52546417394032,brass-bundle,Brass Bundle,Default Title,discount_start,23996,19196,,23996,
+2026-12-05T06:17:11Z,barebones-living,14887137706352,52546418016624,fire-blower-arc-lighter,Fire Blower & Arc Lighter,Default Title,price_down,9998,7998,,9998,-20.0
+2026-12-05T06:17:11Z,barebones-living,14887137706352,52546418016624,fire-blower-arc-lighter,Fire Blower & Arc Lighter,Default Title,discount_start,9998,7998,,9998,
+2026-12-05T06:17:11Z,barebones-living,14887137739120,52546418049392,hurricane-lantern-bundle,Hurricane Lantern Bundle,Default Title,price_down,7998,6398,,7998,-20.0
+2026-12-05T06:17:11Z,barebones-living,14887137739120,52546418049392,hurricane-lantern-bundle,Hurricane Lantern Bundle,Default Title,discount_start,7998,6398,,7998,
+2026-12-05T06:17:11Z,barebones-living,14888923758960,52552479375728,anniversary-hat,Barebones Anniversary Hat,Off White,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,14888923758960,52552479375728,anniversary-hat,Barebones Anniversary Hat,Off White,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,14888923758960,52552479408496,anniversary-hat,Barebones Anniversary Hat,Brown,price_down,3499,2799,,3499,-20.0
+2026-12-05T06:17:11Z,barebones-living,14888923758960,52552479408496,anniversary-hat,Barebones Anniversary Hat,Brown,discount_start,3499,2799,,3499,
+2026-12-05T06:17:11Z,barebones-living,14939766948208,52666298794352,workman-adz,Workman Adz,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14939766948208,52666298794352,workman-adz,Workman Adz,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,14939767079280,52666298990960,workman-hatchet,Workman Hatchet,Default Title,price_down,8999,7199,,8999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14939767079280,52666298990960,workman-hatchet,Workman Hatchet,Default Title,discount_start,8999,7199,,8999,
+2026-12-05T06:17:11Z,barebones-living,14952638447984,52702442946928,crossback-apron-dusty-pink,Classic Crossback Apron,Pink,price_down,5399,4319,,5399,-20.0
+2026-12-05T06:17:11Z,barebones-living,14952638447984,52702442946928,crossback-apron-dusty-pink,Classic Crossback Apron,Pink,discount_start,5399,4319,,5399,
+2026-12-05T06:17:11Z,barebones-living,14952640184688,52702447108464,crossback-apron-denim,Classic Crossback Apron,Denim,price_down,5399,4319,,5399,-20.0
+2026-12-05T06:17:11Z,barebones-living,14952640184688,52702447108464,crossback-apron-denim,Classic Crossback Apron,Denim,discount_start,5399,4319,,5399,
+2026-12-05T06:17:11Z,barebones-living,14963796246896,52740857954672,block-tower-power-station-88-8wh,Block Tower Power Station 88.8Wh,Default Title,price_down,19999,15999,,19999,-20.0
+2026-12-05T06:17:11Z,barebones-living,14963796246896,52740857954672,block-tower-power-station-88-8wh,Block Tower Power Station 88.8Wh,Default Title,discount_start,19999,15999,,19999,
+2026-12-05T06:17:11Z,barebones-living,14964868055408,52745918153072,block-tower-lantern-speaker,Block Tower Lantern & Speaker,Default Title,price_down,21998,17598,,21998,-20.0
+2026-12-05T06:17:11Z,barebones-living,14964868055408,52745918153072,block-tower-lantern-speaker,Block Tower Lantern & Speaker,Default Title,discount_start,21998,17598,,21998,
+2026-12-05T06:17:11Z,barebones-living,15015576699248,53231427551600,classic-crossback-apron-black,Classic Crossback Apron,Black,price_down,5399,4319,,5399,-20.0
+2026-12-05T06:17:11Z,barebones-living,15015576699248,53231427551600,classic-crossback-apron-black,Classic Crossback Apron,Black,discount_start,5399,4319,,5399,
+2026-12-05T06:17:11Z,barebones-living,15030447964528,53286532284784,enamel-2-tone-bowl-set-indigo-blue,Enamel 2-Tone Bowl Set Indigo Blue,Default Title,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030447964528,53286532284784,enamel-2-tone-bowl-set-indigo-blue,Enamel 2-Tone Bowl Set Indigo Blue,Default Title,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,15030448619888,53286534381936,enamel-2-tone-deep-plate-set-indigo-blue,Enamel 2-Tone Deep Plate Set Indigo Blue,Default Title,price_down,2879,2303,,2879,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030448619888,53286534381936,enamel-2-tone-deep-plate-set-indigo-blue,Enamel 2-Tone Deep Plate Set Indigo Blue,Default Title,discount_start,2879,2303,,2879,
+2026-12-05T06:17:11Z,barebones-living,15030448652656,53286534414704,enamel-2-tone-kettle-indigo-blue,Enamel 2-Tone Kettle Indigo Blue,Default Title,price_down,7199,5759,,7199,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030448652656,53286534414704,enamel-2-tone-kettle-indigo-blue,Enamel 2-Tone Kettle Indigo Blue,Default Title,discount_start,7199,5759,,7199,
+2026-12-05T06:17:11Z,barebones-living,15030448783728,53286534938992,enamel-2-tone-mug-set-indigo-blue,Enamel 2-Tone Mug Set Indigo Blue,Default Title,price_down,2519,2015,,2519,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030448783728,53286534938992,enamel-2-tone-mug-set-indigo-blue,Enamel 2-Tone Mug Set Indigo Blue,Default Title,discount_start,2519,2015,,2519,
+2026-12-05T06:17:11Z,barebones-living,15030448849264,53286535004528,enamel-2-tone-salad-plate-set-indigo-blue,Enamel 2-Tone Salad Plate Set Indigo Blue,Default Title,price_down,2639,2111,,2639,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030448849264,53286535004528,enamel-2-tone-salad-plate-set-indigo-blue,Enamel 2-Tone Salad Plate Set Indigo Blue,Default Title,discount_start,2639,2111,,2639,
+2026-12-05T06:17:11Z,barebones-living,15030448882032,53286535037296,enamel-2-tone-tall-cup-set-indigo-blue,Enamel 2-Tone Tall Cup Set Indigo Blue,Default Title,price_down,2999,2399,,2999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15030448882032,53286535037296,enamel-2-tone-tall-cup-set-indigo-blue,Enamel 2-Tone Tall Cup Set Indigo Blue,Default Title,discount_start,2999,2399,,2999,
+2026-12-05T06:17:11Z,barebones-living,15033919439216,53299093963120,rolled-enamelware-cups-soft-white,Rolled Enamelware Cup Set,Soft White,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15033919439216,53299093963120,rolled-enamelware-cups-soft-white,Rolled Enamelware Cup Set,Soft White,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15033919799664,53299095732592,rolled-enamelware-side-bowls-soft-white,Rolled Enamelware Side Bowl Set,Soft White,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15033919799664,53299095732592,rolled-enamelware-side-bowls-soft-white,Rolled Enamelware Side Bowl Set,Soft White,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15033920029040,53299096125808,rolled-enamelware-mugs-soft-white,Rolled Enamelware Mug Set,Soft White,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15033920029040,53299096125808,rolled-enamelware-mugs-soft-white,Rolled Enamelware Mug Set,Soft White,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15033920061808,53299096191344,rolled-enamelware-plates-soft-white,Rolled Enamelware Plate Set,Soft White,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15033920061808,53299096191344,rolled-enamelware-plates-soft-white,Rolled Enamelware Plate Set,Soft White,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15044555768176,53364225081712,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Black/Tan,price_down,4799,3839,,4799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15044555768176,53364225081712,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Black/Tan,discount_start,4799,3839,,4799,
+2026-12-05T06:17:11Z,barebones-living,15044555768176,53364226621808,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Terracotta/Tan,price_down,4799,3839,,4799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15044555768176,53364226621808,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Terracotta/Tan,discount_start,4799,3839,,4799,
+2026-12-05T06:17:11Z,barebones-living,15045492113776,53369376113008,rolled-enamelware-side-bowl-set,Rolled Enamelware Side Bowl Set,Smoky Blue,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15045492113776,53369376113008,rolled-enamelware-side-bowl-set,Rolled Enamelware Side Bowl Set,Smoky Blue,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15045492113776,53372549955952,rolled-enamelware-side-bowl-set,Rolled Enamelware Side Bowl Set,Dusty Rose,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15045492113776,53372549955952,rolled-enamelware-side-bowl-set,Rolled Enamelware Side Bowl Set,Dusty Rose,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53373231923568,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Dusty Rose,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53373231923568,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Dusty Rose,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53374763270512,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Smoky Blue,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53374763270512,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Smoky Blue,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53374832869744,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Soft White,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15045858656624,53374832869744,rolled-enamelware-bowl-set,Rolled Enamelware Bowl Set,Soft White,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15050333356400,53397265908080,rolled-enamelware-cup-set,Rolled Enamelware Cup Set,Smoky Blue,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050333356400,53397265908080,rolled-enamelware-cup-set,Rolled Enamelware Cup Set,Smoky Blue,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15050333356400,53397265940848,rolled-enamelware-cup-set,Rolled Enamelware Cup Set,Dusty Rose,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050333356400,53397265940848,rolled-enamelware-cup-set,Rolled Enamelware Cup Set,Dusty Rose,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15050337059184,53400577540464,rolled-enamelware-mug-set,Rolled Enamelware Mug Set,Dusty Rose,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050337059184,53400577540464,rolled-enamelware-mug-set,Rolled Enamelware Mug Set,Dusty Rose,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15050337059184,53401603801456,rolled-enamelware-mug-set,Rolled Enamelware Mug Set,Smoky Blue,price_down,6599,5279,,6599,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050337059184,53401603801456,rolled-enamelware-mug-set,Rolled Enamelware Mug Set,Smoky Blue,discount_start,6599,5279,,6599,
+2026-12-05T06:17:11Z,barebones-living,15050354950512,53401695519088,rolled-enamelware-plate-set,Rolled Enamelware Plate Set,Dusty Rose,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050354950512,53401695519088,rolled-enamelware-plate-set,Rolled Enamelware Plate Set,Dusty Rose,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15050354950512,53401696895344,rolled-enamelware-plate-set,Rolled Enamelware Plate Set,Smoky Blue,price_down,10799,8639,,10799,-20.0
+2026-12-05T06:17:11Z,barebones-living,15050354950512,53401696895344,rolled-enamelware-plate-set,Rolled Enamelware Plate Set,Smoky Blue,discount_start,10799,8639,,10799,
+2026-12-05T06:17:11Z,barebones-living,15118013694320,53827964797296,hori-hori-ultimate-ii,Hori Hori Ultimate II,Default Title,price_down,5999,4799,,5999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15118013694320,53827964797296,hori-hori-ultimate-ii,Hori Hori Ultimate II,Default Title,discount_start,5999,4799,,5999,
+2026-12-05T06:17:11Z,barebones-living,4547634954330,53866145186160,railroad-lantern,Railroad Lantern,Slate Gray,price_down,9999,7999,,9999,-20.0
+2026-12-05T06:17:11Z,barebones-living,4547634954330,53866145186160,railroad-lantern,Railroad Lantern,Slate Gray,discount_start,9999,7999,,9999,
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012800880,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Antique Bronze,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012800880,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Antique Bronze,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012833648,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Copper,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012833648,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Copper,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012866416,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Red,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68235012866416,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Red,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,barebones-living,15486875861360,68235037835632,block-tower-desk-lamp,Block Tower Desk Lamp,Default Title,price_down,11999,9599,,11999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15486875861360,68235037835632,block-tower-desk-lamp,Block Tower Desk Lamp,Default Title,discount_start,11999,9599,,11999,
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68477477126512,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Chrome,price_down,3999,3199,,3999,-20.0
+2026-12-05T06:17:11Z,barebones-living,15016157348208,68477477126512,edison-mini-lantern-ii-antique-bronze,Edison Mini Lantern II,Chrome,discount_start,3999,3199,,3999,
+2026-12-05T06:17:11Z,bodyguardz,8544037306547,45633095172275,red-light-converter-glass-for-iphone-duo,Red Light Converter for iPhone Duo,Default Title,out_of_stock,4495,4495,,,
+2026-12-05T06:17:11Z,bodyguardz,8544037339315,45633095205043,red-light-converter-iphone-duo-2026-replacement,"Red Light Converter, iPhone Duo, Replacement",Default Title,out_of_stock,1395,1395,,,
+2026-12-05T06:17:11Z,cabeau,9706927325487,48753979785519,evolution-kids-neck-pillow,Evolution Kids Neck Pillow,Puppy,out_of_stock,2999,2999,2999,2999,
+2026-12-05T06:17:11Z,clixo,9228333285666,48492724814114,wheel-creator-pack,Wheel Creator Pack,Default Title,price_down,9999,8999,11799,11799,-10.0
+2026-12-05T06:17:11Z,clixo,9419704795426,48971762762018,creator-pack,Creator Pack,Default Title,price_up,4499,4799,5999,5999,6.7
+2026-12-05T06:17:11Z,clixo,15404381274402,67727992652066,the-190-piece-set,The 190-Piece Set,Default Title,price_up,14900,17900,25998,25998,20.1
+2026-12-05T06:17:11Z,clixo,15441011769634,67868512551202,2-mega-packs-free-creator-pack,The Ultimate Set,Default Title,removed,24900,,45998,,
+2026-12-05T06:17:11Z,clixo,15479279059234,68052579582242,super-rainbow-creator-pack,Super Rainbow + Creator Pack,Default Title,new,,9999,,14998,
+2026-12-05T06:17:11Z,crosley,12562336219454,54067798901054,cr6236aft,Jasper Record Player,Walnut,out_of_stock,15900,15900,,,
+2026-12-05T06:17:11Z,crosley,12772505878846,55078165152062,cf1212,Maeve Medium Record Storage Stand,Ash,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,crosley,12772870881598,55079363281214,cf1192,Ingrid Small Record Player Stand With Vinyl Storage,Maple,back_in_stock,17900,17900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7933046030583,43861485256951,yummy-skin-serum-skin-tint,Yummy Skin Serum Skin Tint Foundation with Peptides + Ceramide,9,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7933046030583,43861485289719,yummy-skin-serum-skin-tint,Yummy Skin Serum Skin Tint Foundation with Peptides + Ceramide,10,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7933046030583,43861485388023,yummy-skin-serum-skin-tint,Yummy Skin Serum Skin Tint Foundation with Peptides + Ceramide,13,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7933046030583,43861485453559,yummy-skin-serum-skin-tint,Yummy Skin Serum Skin Tint Foundation with Peptides + Ceramide,15,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7962666598647,43961187008759,yummy-skin-blurring-balm-powder,Yummy Skin Blurring Balm Powder,11,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7966259347703,43973583339767,yummy-skin-blurring-balm-powder-flushed,Yummy Skin Blurring Balm Powder Flushed,Jubilee,out_of_stock,2700,2700,,,
+2026-12-05T06:17:11Z,danessa-myricks-beauty,7933046030583,49429404090615,yummy-skin-serum-skin-tint,Yummy Skin Serum Skin Tint Foundation with Peptides + Ceramide,6.5,out_of_stock,3900,3900,,,
+2026-12-05T06:17:11Z,exotic-nutrition,8346130055484,45230305804604,best-buy-bowl,Best Buy Bowl,Small,out_of_stock,199,199,499,499,
+2026-12-05T06:17:11Z,exotic-nutrition,8346130841916,45230307868988,brisbane-cage,Brisbane Cage,Green,back_in_stock,19599,19599,23799,23799,
+2026-12-05T06:17:11Z,exotic-nutrition,8346130841916,45230307901756,brisbane-cage,Brisbane Cage,Platinum White,back_in_stock,19599,19599,23799,23799,
+2026-12-05T06:17:11Z,exotic-nutrition,8346130841916,45230307967292,brisbane-cage,Brisbane Cage,Sandstone Brass,back_in_stock,19599,19599,23799,23799,
+2026-12-05T06:17:11Z,exotic-nutrition,8346135200060,45230323958076,colossal-castle-hamster-cage-set,Colossal Castle Hamster Cage Set,Default Title,out_of_stock,12499,12499,14499,14499,
+2026-12-05T06:17:11Z,exotic-nutrition,8346147029308,45230363869500,metal-corner-shelves,Metal Corner Shelves,Default Title,back_in_stock,2499,2499,3099,3099,
+2026-12-05T06:17:11Z,exotic-nutrition,8346151878972,45230376943932,replacement-bearings-for-treadmill-or-chin-sprint-wheel,Replacement Bearings for Treadmill or Chin-Sprint Wheel,Default Title,back_in_stock,499,499,549,549,
+2026-12-05T06:17:11Z,exotic-nutrition,8346152272188,45230377664828,replacement-cartridge-for-chin-sprint-wheels-2-1-2-inch,Replacement Cartridge for Chin-Sprint Wheels 2-1/2 inch,Default Title,back_in_stock,649,649,999,999,
+2026-12-05T06:17:11Z,exotic-nutrition,8346155450684,45230385004860,starter-package-for-gliders-brisbane-cage,Brisbane Cage & Starter Pack for Sugar Gliders,Green,back_in_stock,22999,22999,27899,27899,
+2026-12-05T06:17:11Z,exotic-nutrition,8346155450684,45230385070396,starter-package-for-gliders-brisbane-cage,Brisbane Cage & Starter Pack for Sugar Gliders,Sandstone Brass,back_in_stock,22999,22999,27899,27899,
+2026-12-05T06:17:11Z,exotic-nutrition,8346155450684,45230385103164,starter-package-for-gliders-brisbane-cage,Brisbane Cage & Starter Pack for Sugar Gliders,Platinum White,back_in_stock,22999,22999,27899,27899,
+2026-12-05T06:17:11Z,exotic-nutrition,8666583335228,46736864739644,new-borneo-cage,Borneo Cage,Cage + Add-On,back_in_stock,57699,57699,69899,69899,
+2026-12-05T06:17:11Z,exotic-nutrition,8666583335228,46736864772412,new-borneo-cage,Borneo Cage,Add-On,back_in_stock,19699,19699,23899,23899,
+2026-12-05T06:17:11Z,exotic-nutrition,8666583335228,46736864805180,new-borneo-cage,Borneo Cage,Cage + Add-On + Shelf & Ladder Set + Expander Set,back_in_stock,69099,69099,83699,83699,
+2026-12-05T06:17:11Z,exotic-nutrition,8346132349244,53953083572540,canned-waxworms,Canned Wax Worms,Single,out_of_stock,949,949,1099,1099,
+2026-12-05T06:17:11Z,exotic-nutrition,15406985249084,67641093587260,peel-and-stick-stickers,Peel-and-Stick Stickers,Sugar Glider,out_of_stock,199,199,249,249,
+2026-12-05T06:17:11Z,gir,3270058115136,26883431006272,spoonula,GIR Spoonula,Red / Skinny,out_of_stock,971,971,1295,1295,
+2026-12-05T06:17:11Z,gir,3269972820032,40509431382212,flip,GIR Flip,Navy / Ultimate,out_of_stock,1196,1196,1595,1595,
+2026-12-05T06:17:11Z,gir,6802796249284,40863106171076,ultimate-essentials-set,3-Piece Ultimate Tool Set,Navy,out_of_stock,3221,3221,4295,4295,
+2026-12-05T06:17:11Z,gir,4741463933017,42259162136772,gir-suction-lid-set,GIR Suction Lid Set,Slate / 10-Piece,out_of_stock,4397,4397,7995,7995,
+2026-12-05T06:17:11Z,gir,7510846701764,42624399081668,3-piece-spoonula-set,3-Piece Spoonula Set,Red,out_of_stock,2621,2621,3495,3495,
+2026-12-05T06:17:11Z,gir,6970013483204,44637170172100,ultimate-tool-bundle,4-Piece Ultimate Tool Set,Navy,out_of_stock,4346,4346,5795,5795,
+2026-12-05T06:17:11Z,haba-usa,6721290403938,39820920324194,rhino-hero,Rhino Hero Stacking Cards Game,Default Title,removed,1499,,,,
+2026-12-05T06:17:11Z,haba-usa,6721298399330,39820934742114,rhino-hero-super-battle,Rhino Hero - Super Battle Stacking Game,Default Title,removed,2999,,,,
+2026-12-05T06:17:11Z,haba-usa,6721310589026,39820969902178,rainbow-caterpillar-threading-game,Rainbow Caterpillar Counting Threading Game,Default Title,out_of_stock,2999,2999,,,
+2026-12-05T06:17:11Z,haba-usa,6721321205858,39820994445410,lion-crackly-lovey,Lion Crackly Lovey,Default Title,out_of_stock,799,799,,,
+2026-12-05T06:17:11Z,haba-usa,7613720494178,42829704036450,haba-sachenmacher-diy-craft-kit-foldable-stars,Sachenmacher DIY Craft Kit - Foldable Stars,Default Title,new,,999,,,
+2026-12-05T06:17:11Z,haba-usa,7732577861730,43052099207266,haba-truffle-snuffle-for-kids,Truffle Snuffle Collecting Game,Default Title,new,,1999,,,
+2026-12-05T06:17:11Z,haba-usa,7732578254946,43052099698786,haba-rhino-hero-super-battle-new-for-kids,Rhino Hero Super Battle,Default Title,new,,2499,,,
+2026-12-05T06:17:11Z,haba-usa,10426864566370,51176092172386,haba-rhino-hero-card-stacking-game,Rhino Hero Stacking Game,Default Title,new,,1499,,,
+2026-12-05T06:17:11Z,hyperlite-mountain-gear,8244488077357,44078475182125,topo-logo-hoodie,Topo Logo Hoodie,Alpine Green / XL,back_in_stock,4800,4800,,,
+2026-12-05T06:17:11Z,hyperwear,8099254075669,44265234301205,softbell-soft-adjustable-dumbbell,"SoftBell Adjustable Dumbbell | Versatile, Safe, Customizable Home Weights",Heavy Set,out_of_stock,25999,25999,25999,25999,
+2026-12-05T06:17:11Z,hyperwear,8099254337813,44265236103445,softbell-handles,SoftBell Handles,Single Short Bolt,out_of_stock,159,159,159,159,
+2026-12-05T06:17:11Z,joola,8316356821206,44994470314198,rapid-play-250-table-tennis-table,JOOLA Rapid Play 250 Table Tennis Table (25mm),Default Title,out_of_stock,79995,79995,79995,79995,
+2026-12-05T06:17:11Z,joola,8759119872214,46234459504854,womens-ribbed-joggers,Women's Ribbed Joggers,L / Black,out_of_stock,1995,1995,8995,8995,
+2026-12-05T06:17:11Z,joola,8761252708566,46241430962390,mens-warm-up-full-zip-jacket,Men's Warm Up Full Zip Jacket,XS / Black,out_of_stock,1995,1995,9995,9995,
+2026-12-05T06:17:11Z,joola,8951907156182,46778554024150,agassi-vision-ii-backpack,JOOLA Agassi Vision II Backpack,Default Title,out_of_stock,2998,2998,5995,5995,
+2026-12-05T06:17:11Z,joola,9238510338262,47784670658774,joola-scorpeus-pro-v-pickleball-paddle,JOOLA Scorpeus Pro V Pickleball Paddle,16mm / JOOLA Yellow (Anna Bright),out_of_stock,29995,29995,29995,29995,
+2026-12-05T06:17:11Z,joola,9380536910038,48351993102550,joola-team-crew-socks,JOOLA Team Crew Socks,L / Black,out_of_stock,795,795,795,795,
+2026-12-05T06:17:11Z,joola,15361690173654,67478443229398,joola-radius-pro-v-pickleball-paddle,JOOLA Radius Pro V Pickleball Paddle,Phantom Gray / 16MM,out_of_stock,19995,19995,29995,29995,
+2026-12-05T06:17:11Z,joola,8866562965718,68150612852950,womens-court-crop-tee,Women's Court Crop Tee,S / Poppy Red,out_of_stock,995,995,3995,3995,
+2026-12-05T06:17:11Z,juvia-s-place,11357404437,48426401749,juvias-9pcs-pro-red-set,9-Piece Pro Red Face & Eye Makeup Brush Set,Default Title,price_down,2000,1200,4000,4000,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,1401107054695,12402453446759,7-piece-royal-pro-brush-set,7-Piece Royal Brush Set,Default Title,price_up,2500,3000,5000,5000,20.0
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973197927,lip-gloss,Lip Gloss,It's Glass,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973230695,lip-gloss,Lip Gloss,It's Electric,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973263463,lip-gloss,Lip Gloss,So Glazed,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973296231,lip-gloss,Lip Gloss,Caramel Rose,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973328999,lip-gloss,Lip Gloss,Barely There,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973361767,lip-gloss,Lip Gloss,Kiss Me,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649662644327,32651973394535,lip-gloss,Lip Gloss,Sis!,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982438503,lip-liner,Luxe Lip Liner,Kola,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982471271,lip-liner,Luxe Lip Liner,Scorpio,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982504039,lip-liner,Luxe Lip Liner,So Rare,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982536807,lip-liner,Luxe Lip Liner,Lush,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982569575,lip-liner,Luxe Lip Liner,Love Me,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,32651982602343,lip-liner,Luxe Lip Liner,Sweet Nothing,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4651757764711,32660239974503,the-glass-gloss-bundle,The Glass Gloss Bundle,Default Title,price_down,2160,1800,3600,3600,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6544432267367,39284600176743,i-prep-i-prime-eyeshadow-primers,"i Prep, i Prime Eye Primer",Shade 1,price_down,1200,720,,1200,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6544432267367,39284600176743,i-prep-i-prime-eyeshadow-primers,"i Prep, i Prime Eye Primer",Shade 1,discount_start,1200,720,,1200,
+2026-12-05T06:17:11Z,juvia-s-place,6544432267367,39284600209511,i-prep-i-prime-eyeshadow-primers,"i Prep, i Prime Eye Primer",Shade 2,price_up,360,720,1200,1200,100.0
+2026-12-05T06:17:11Z,juvia-s-place,6544432267367,39284600242279,i-prep-i-prime-eyeshadow-primers,"i Prep, i Prime Eye Primer",Shade 3,price_up,360,720,1200,1200,100.0
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,39469516390503,lip-liner,Luxe Lip Liner,Brownie,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,39469517275239,lip-liner,Luxe Lip Liner,Ruby,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,4649665331303,39469517504615,lip-liner,Luxe Lip Liner,Wine,price_down,780,650,1300,1300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6598147899495,39503080816743,ilive-ilove-pro-brush-set,"12-Piece i Live, i Love Pro Essential Brush Set",Default Title,price_down,2500,1500,5000,5000,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6617366331495,39562339090535,i-am-magic-loose-setting-powder-1,I Am Magic Setting Powder,Gobi,out_of_stock,420,420,1400,1400,
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652382311,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Mochaccino,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652415079,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Salted Caramel,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652447847,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Brown Sugar,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652480615,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cream de Cacao,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652513383,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Butterscotch,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652546151,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Kenyan Koffee,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960652578919,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Chocolate Drip,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960655200359,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Macchiato,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960655233127,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Dulce Latte,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960655265895,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Honey Honey,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960655298663,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cookie Butter,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6725268340839,39960655331431,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Coffee Break,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6734300479591,39981425754215,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Strawberry n' Cream,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6734300479591,39981425786983,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Pineapple Pearl,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6734300479591,39981425819751,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Neopolitan,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6734300479591,39981425852519,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Choco Milo,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6734300479591,39981425885287,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Bubblegum,price_down,900,750,1500,1500,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6737832116327,39992054546535,i-am-magic-sponge,I Am Magic Duo Density Makeup Sponge,Sponge 1- Yellow and Pink,price_up,700,840,1400,1400,20.0
+2026-12-05T06:17:11Z,juvia-s-place,6737832116327,39992054579303,i-am-magic-sponge,I Am Magic Duo Density Makeup Sponge,Sponge 2- Orange and Pink,price_down,700,420,1400,1400,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6738711412839,39996148351079,i-am-magic-foundation-brush,JP102 I Am Magic Flat Top Foundation Brush,Blue and White,price_down,900,540,1800,1800,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6738711412839,39996148383847,i-am-magic-foundation-brush,JP102 I Am Magic Flat Top Foundation Brush,Peach and White,price_down,900,540,1800,1800,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6738714525799,39996155330663,i-am-magic-tapered-powder-brush,JP101 I Am Magic Tapered Foundation Brush,Default Title,price_down,900,540,1800,1800,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40154684031079,magic-lip-oils,Magic Lip Oil,Watermelon,price_down,1200,720,,1200,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40154684031079,magic-lip-oils,Magic Lip Oil,Watermelon,discount_start,1200,720,,1200,
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260476928103,volumizing-gloss-sticks,Volumizing Gloss Stick,Blackberry,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260476960871,volumizing-gloss-sticks,Volumizing Gloss Stick,Chocolate,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260476993639,volumizing-gloss-sticks,Volumizing Gloss Stick,Cocoa,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477026407,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Life,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477059175,volumizing-gloss-sticks,Volumizing Gloss Stick,True Nude,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477091943,volumizing-gloss-sticks,Volumizing Gloss Stick,Rich Honey,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477124711,volumizing-gloss-sticks,Volumizing Gloss Stick,Sugar Cookie,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477157479,volumizing-gloss-sticks,Volumizing Gloss Stick,Rose,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477190247,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Mauve,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477223015,volumizing-gloss-sticks,Volumizing Gloss Stick,So Peach,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477255783,volumizing-gloss-sticks,Volumizing Gloss Stick,Pink Velvet,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6843810283623,40260477288551,volumizing-gloss-sticks,Volumizing Gloss Stick,Stay Clear,price_up,450,750,1500,1500,66.7
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40497308368999,magic-lip-oils,Magic Lip Oil,White Peach,price_down,1200,720,,1200,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40497308368999,magic-lip-oils,Magic Lip Oil,White Peach,discount_start,1200,720,,1200,
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40497308401767,magic-lip-oils,Magic Lip Oil,Black Cherry,price_down,1200,720,,1200,-40.0
+2026-12-05T06:17:11Z,juvia-s-place,6772982055015,40497308401767,magic-lip-oils,Magic Lip Oil,Black Cherry,discount_start,1200,720,,1200,
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708857921639,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Guava Berry,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708857954407,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Strawberry Bliss,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708857987175,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Drink,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708858019943,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Tutti Frutti,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708858052711,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Melon,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,6985046327399,40708858085479,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Velvet,price_down,840,700,1400,1400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7113000648807,40998594740327,i-am-magic-pyramid-puff,I Am Magic Pyramid Puff,Puff 1- Large,price_up,500,600,1000,1000,20.0
+2026-12-05T06:17:11Z,juvia-s-place,7113000648807,40998594773095,i-am-magic-pyramid-puff,I Am Magic Pyramid Puff,Puff 2- Small,price_up,300,360,600,600,20.0
+2026-12-05T06:17:11Z,juvia-s-place,7155875643495,41079828938855,powder-bronzing-brush,J301 Powder Bronzing Brush,Default Title,price_up,900,1080,1800,1800,20.0
+2026-12-05T06:17:11Z,juvia-s-place,7155876495463,41079831036007,cream-foundation-and-bronzing-brush,J302 Cream Foundation Brush,Default Title,price_up,900,1080,1800,1800,20.0
+2026-12-05T06:17:11Z,juvia-s-place,7165974577255,41103589081191,lets-be-clear-bundle,Let's be Clear Bundle,Default Title,price_down,2040,1700,3400,3400,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7165976707175,41103597600871,barbielicious-lip-bundle,Barbielicious Lip Bundle,Default Title,price_down,1980,1650,3300,3300,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833074279,long-wear-lip-pencil,Longwear Lip Liner,Kola,price_down,1300,600,,1300,-53.8
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833074279,long-wear-lip-pencil,Longwear Lip Liner,Kola,discount_start,1300,600,,1300,
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833107047,long-wear-lip-pencil,Longwear Lip Liner,Coffee Bean,price_down,1300,600,,1300,-53.8
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833107047,long-wear-lip-pencil,Longwear Lip Liner,Coffee Bean,discount_start,1300,600,,1300,
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833139815,long-wear-lip-pencil,Longwear Lip Liner,Cocoa Latte,price_down,1300,600,,1300,-53.8
+2026-12-05T06:17:11Z,juvia-s-place,7257055232103,41326833139815,long-wear-lip-pencil,Longwear Lip Liner,Cocoa Latte,discount_start,1300,600,,1300,
+2026-12-05T06:17:11Z,juvia-s-place,7454671208551,41929197781095,dual-pencil-sharpener,Dual Pencil Sharpener,Default Title,price_up,500,600,1000,1000,20.0
+2026-12-05T06:17:11Z,juvia-s-place,7458319335527,41942332735591,pink-smoothie-mega-bundle,Pink Smoothie Mega Bundle,Default Title,price_down,4020,3350,6700,6700,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7458549301351,41943444881511,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Pink Drink + Wine,price_down,1320,1100,2200,2200,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7458549301351,41943444914279,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Pink Velvet + Kola,price_down,1320,1100,2200,2200,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7458549301351,41943444947047,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Guava Berry+ Scorpio,price_down,1320,1100,2200,2200,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,7458549301351,41943444979815,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Strawverry Bliss + Brown,price_down,1320,1100,2200,2200,-16.7
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001746535,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,True Self,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001779303,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Drawn To Me,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001812071,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Deeply Defined,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001844839,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Koko,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001877607,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Mwah,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001910375,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Treasure,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001943143,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Be You,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945001975911,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,So Tea,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945002008679,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Becoming,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945002041447,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Dear Self,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945002074215,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Crown,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10356775485543,51945002106983,nubian-lip-sculpt-wooden-pencils,Nubian Lip Sculpt Pencil,Queendom,new,,1300,,,
+2026-12-05T06:17:11Z,juvia-s-place,10376180301927,52020217872487,mega-holiday-bundle-1,Mega Holiday Bundle,Default Title,new,,12700,,28200,
+2026-12-05T06:17:11Z,kettl,9136483303674,48461650002170,natural-premium-incense-japanese-red-pine,Natural Premium Incense - Japanese Red Pine,Default Title,out_of_stock,4500,4500,,,
+2026-12-05T06:17:11Z,kettl,15452350152954,67928366678266,class-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,Class | The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha,12/04 Fri 4:00pm,removed,6500,,,,
+2026-12-05T06:17:11Z,kettl,9228053381370,68006418219258,class-crafting-the-perfect-matcha-latte,Class | Crafting the Perfect Matcha Latte,12/04 Fri 10:00am,removed,6000,,,,
+2026-12-05T06:17:11Z,kettl,9228053381370,68006898335994,class-crafting-the-perfect-matcha-latte,Class | Crafting the Perfect Matcha Latte,12/12 Sat 9:30am,out_of_stock,6000,6000,,,
+2026-12-05T06:17:11Z,kettl,8938592862458,68006989299962,class-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles,Class | Deconstructing The Matcha Latte: A Guided Tasting of Regions and Profiles,12/29 Tue 11:00am,out_of_stock,7000,7000,,,
+2026-12-05T06:17:11Z,kettl,9305019547898,68605465264378,class-los-angeles-the-matcha-latte-pouring-technique,"Class | Los Angeles: The Matcha Latte, Pouring & Technique",12/06 Sun @10:00am,new,,7000,,,
+2026-12-05T06:17:11Z,klean-kanteen,6189704446147,37914469040323,insulated-water-bottle-tkwide-32-oz-chug-cap,32oz TKWide with Chug Cap,Black,out_of_stock,4695,4695,,,
+2026-12-05T06:17:11Z,klean-kanteen,4521682829423,42533463687363,insulated-food-container-32oz,32oz TKCanister Food Container,Brushed,back_in_stock,4195,4195,,,
+2026-12-05T06:17:11Z,klean-kanteen,2206892359791,42597302042819,insulated-water-bottle-tkwide-64oz-loop-cap,64oz TKWide with Loop Cap,Brushed,out_of_stock,6795,6795,,,
+2026-12-05T06:17:11Z,klean-kanteen,573354307,43649576075459,kids-water-bottle-12-oz-sport-cap,12oz Kid's Classic with Flip Seal Sport Cap,Leaping Unicorns Purple,out_of_stock,1795,1795,,,
+2026-12-05T06:17:11Z,klean-kanteen,6189028081859,51721193357684,insulated-water-bottle-tkwide-20-oz-twist-cap,20oz TKWide with Twist Cap,Corsair,out_of_stock,2217,2217,3695,3695,
+2026-12-05T06:17:11Z,klean-kanteen,573261827,51838215258484,kids-water-bottle-12-oz-sippy-cap,12oz Kid's Classic Sippy,Cars,out_of_stock,1795,1795,,,
+2026-12-05T06:17:11Z,klean-kanteen,14710098624884,52031053627764,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Corsair / Black,out_of_stock,5095,5095,6685,6685,
+2026-12-05T06:17:11Z,klean-kanteen,14710098624884,52031053660532,insulated-water-bottle-bundle-20oz-three-caps,20oz TKWide - Made To Do More Bundle,Corsair / Taupe,out_of_stock,5095,5095,6685,6685,
+2026-12-05T06:17:11Z,klean-kanteen,14740264386932,52347138244980,insulated-tumbler-26oz-rise-straw-lid,26oz Rise Tumbler with Straw Lid,Turquoise Kaleidoscope,price_down,3495,2097,,3495,-40.0
+2026-12-05T06:17:11Z,klean-kanteen,14740264386932,52347138244980,insulated-tumbler-26oz-rise-straw-lid,26oz Rise Tumbler with Straw Lid,Turquoise Kaleidoscope,discount_start,3495,2097,,3495,
+2026-12-05T06:17:11Z,klean-kanteen,14740264386932,52347138277748,insulated-tumbler-26oz-rise-straw-lid,26oz Rise Tumbler with Straw Lid,Pink Lemonade Kaleidoscope,price_down,3495,2097,,3495,-40.0
+2026-12-05T06:17:11Z,klean-kanteen,14740264386932,52347138277748,insulated-tumbler-26oz-rise-straw-lid,26oz Rise Tumbler with Straw Lid,Pink Lemonade Kaleidoscope,discount_start,3495,2097,,3495,
+2026-12-05T06:17:11Z,klean-kanteen,14615590830452,52362545398132,20oz-tkwide-insulated-coffee-tumbler-with-cafe-cap-mossy-oak-camo,20oz TKWide with Café Cap - Mossy Oak,Terra Gila,out_of_stock,4195,4195,,,
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,52395166433652,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Turquoise Kaleidoscope,price_down,3995,2397,,3995,-40.0
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,52395166433652,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Turquoise Kaleidoscope,discount_start,3995,2397,,3995,
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,52395166466420,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Pink Lemonade Kaleidoscope,price_down,3995,2397,,3995,-40.0
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,52395166466420,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Pink Lemonade Kaleidoscope,discount_start,3995,2397,,3995,
+2026-12-05T06:17:11Z,klean-kanteen,14769677435252,52812640649588,classic-flip-seal-sport-cap-no-straw,Classic Flip Seal Sport Cap - No Straw,Black,out_of_stock,995,995,,,
+2026-12-05T06:17:11Z,klean-kanteen,15044413423988,54553296765300,bring-your-own-party-kit-lowball-tumblers-and-cocktail-shakers,Bring Your Own Party Kit - Tumblers and Cocktails,Iceberg,out_of_stock,12495,12495,15970,15970,
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,56117142356340,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Asphalt,price_down,3995,2397,,3995,-40.0
+2026-12-05T06:17:11Z,klean-kanteen,7893181333699,56117142356340,36oz-rise-tumbler-straw-lid-handle,36oz Rise Tumbler with Straw Lid,Asphalt,discount_start,3995,2397,,3995,
+2026-12-05T06:17:11Z,klean-kanteen,15331831120244,56226583708020,insulated-food-container-bundle-set,TKCanister Food Container Bundle,Default Title,back_in_stock,7095,7095,7890,7890,
+2026-12-05T06:17:11Z,klean-kanteen,15436896076148,56707156574580,20oz-tkwide-with-twist-cap-sale,20oz TKWide with Twist Cap - SALE,Corsair,out_of_stock,2217,2217,3695,3695,
+2026-12-05T06:17:11Z,lady-white-co,7325887758418,40983376003154,alessandra-sanguinetti-on-the-sixth-day,ALESSANDRA SANGUINETTI - ON THE SIXTH DAY,Default Title,out_of_stock,6500,6500,,,
+2026-12-05T06:17:11Z,lady-white-co,7399159562322,41243549958226,mini-hoodie-heather-grey,MINI HOODIE - HEATHER GREY,S,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7399159562322,41243549990994,mini-hoodie-heather-grey,MINI HOODIE - HEATHER GREY,M,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7399159562322,41243550023762,mini-hoodie-heather-grey,MINI HOODIE - HEATHER GREY,L,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7399159562322,41243550056530,mini-hoodie-heather-grey,MINI HOODIE - HEATHER GREY,XL,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7464246313042,42069980020818,wool-link-zip-cardigan-black,WOOL LINK ZIP CARDIGAN - BLACK,S,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7464246313042,42069980053586,wool-link-zip-cardigan-black,WOOL LINK ZIP CARDIGAN - BLACK,M,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7464246313042,42069980086354,wool-link-zip-cardigan-black,WOOL LINK ZIP CARDIGAN - BLACK,L,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7464246313042,42069980119122,wool-link-zip-cardigan-black,WOOL LINK ZIP CARDIGAN - BLACK,XL,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7503613853778,42205619322962,tokio-low-moonstar-black,TOKIO LOW - BLACK,8 (41),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503613853778,42205619355730,tokio-low-moonstar-black,TOKIO LOW - BLACK,9 (42),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503613853778,42205619388498,tokio-low-moonstar-black,TOKIO LOW - BLACK,10 (43),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503613853778,42205619421266,tokio-low-moonstar-black,TOKIO LOW - BLACK,11 (44),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503613853778,42205619454034,tokio-low-moonstar-black,TOKIO LOW - BLACK,12 (45),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503614017618,42205619880018,tokio-low-grey,TOKIO LOW - GREY,8 (41),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503614017618,42205619912786,tokio-low-grey,TOKIO LOW - GREY,9 (42),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503614017618,42205619945554,tokio-low-grey,TOKIO LOW - GREY,10 (43),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503614017618,42205619978322,tokio-low-grey,TOKIO LOW - GREY,11 (44),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7503614017618,42205620011090,tokio-low-grey,TOKIO LOW - GREY,12 (45),removed,22000,,,,
+2026-12-05T06:17:11Z,lady-white-co,7662179909714,42745941000274,municipal-t-shirt-pigment-cement,MUNICIPAL T-SHIRT - PIGMENT CEMENT,S,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662179909714,42745941033042,municipal-t-shirt-pigment-cement,MUNICIPAL T-SHIRT - PIGMENT CEMENT,M,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662179909714,42745941065810,municipal-t-shirt-pigment-cement,MUNICIPAL T-SHIRT - PIGMENT CEMENT,L,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662179909714,42745941098578,municipal-t-shirt-pigment-cement,MUNICIPAL T-SHIRT - PIGMENT CEMENT,XL,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662179909714,42745941131346,municipal-t-shirt-pigment-cement,MUNICIPAL T-SHIRT - PIGMENT CEMENT,XXL,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662180237394,42745941786706,municipal-t-shirt-rust,MUNICIPAL T-SHIRT - RUST,S,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662180237394,42745941819474,municipal-t-shirt-rust,MUNICIPAL T-SHIRT - RUST,M,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662180237394,42745941852242,municipal-t-shirt-rust,MUNICIPAL T-SHIRT - RUST,L,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662180237394,42745941885010,municipal-t-shirt-rust,MUNICIPAL T-SHIRT - RUST,XL,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662180237394,42745941917778,municipal-t-shirt-rust,MUNICIPAL T-SHIRT - RUST,XXL,new,,8000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662189772882,42745968001106,pima-lock-t-shirt-rust,PIMA LOCK T-SHIRT - RUST,S,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662189772882,42745968033874,pima-lock-t-shirt-rust,PIMA LOCK T-SHIRT - RUST,M,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662189772882,42745968066642,pima-lock-t-shirt-rust,PIMA LOCK T-SHIRT - RUST,L,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662189772882,42745968099410,pima-lock-t-shirt-rust,PIMA LOCK T-SHIRT - RUST,XL,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662192427090,42745978290258,s-s-cotton-wool-t-shirt-black,S/S COTTON WOOL T-SHIRT - BLACK,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662192427090,42745978323026,s-s-cotton-wool-t-shirt-black,S/S COTTON WOOL T-SHIRT - BLACK,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662192427090,42745978355794,s-s-cotton-wool-t-shirt-black,S/S COTTON WOOL T-SHIRT - BLACK,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662192427090,42745978388562,s-s-cotton-wool-t-shirt-black,S/S COTTON WOOL T-SHIRT - BLACK,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662193016914,42745981567058,s-s-cotton-wool-t-shirt-heather-grey,S/S COTTON WOOL T-SHIRT - HEATHER GREY,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662193016914,42745981599826,s-s-cotton-wool-t-shirt-heather-grey,S/S COTTON WOOL T-SHIRT - HEATHER GREY,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662193016914,42745981632594,s-s-cotton-wool-t-shirt-heather-grey,S/S COTTON WOOL T-SHIRT - HEATHER GREY,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662193016914,42745981665362,s-s-cotton-wool-t-shirt-heather-grey,S/S COTTON WOOL T-SHIRT - HEATHER GREY,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662199767122,42745994674258,rugby-t-shirt-pigment-cement,RUGBY T-SHIRT - PIGMENT CEMENT,S,new,,10000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662199767122,42745994707026,rugby-t-shirt-pigment-cement,RUGBY T-SHIRT - PIGMENT CEMENT,M,new,,10000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662199767122,42745994739794,rugby-t-shirt-pigment-cement,RUGBY T-SHIRT - PIGMENT CEMENT,L,new,,10000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662199767122,42745994772562,rugby-t-shirt-pigment-cement,RUGBY T-SHIRT - PIGMENT CEMENT,XL,new,,10000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202126418,42745999589458,pima-lock-l-s-t-shirt-off-white,PIMA LOCK L/S T-SHIRT - OFF WHITE,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202126418,42745999622226,pima-lock-l-s-t-shirt-off-white,PIMA LOCK L/S T-SHIRT - OFF WHITE,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202126418,42745999654994,pima-lock-l-s-t-shirt-off-white,PIMA LOCK L/S T-SHIRT - OFF WHITE,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202126418,42745999687762,pima-lock-l-s-t-shirt-off-white,PIMA LOCK L/S T-SHIRT - OFF WHITE,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202585170,42746000670802,pima-lock-l-s-t-shirt-rust,PIMA LOCK L/S T-SHIRT - RUST,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202585170,42746000703570,pima-lock-l-s-t-shirt-rust,PIMA LOCK L/S T-SHIRT - RUST,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202585170,42746000736338,pima-lock-l-s-t-shirt-rust,PIMA LOCK L/S T-SHIRT - RUST,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662202585170,42746000769106,pima-lock-l-s-t-shirt-rust,PIMA LOCK L/S T-SHIRT - RUST,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662205894738,42746007552082,tri-panel-l-s-t-shirt-heather-grey,TRI-PANEL L/S T-SHIRT - HEATHER GREY,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662205894738,42746007584850,tri-panel-l-s-t-shirt-heather-grey,TRI-PANEL L/S T-SHIRT - HEATHER GREY,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662205894738,42746007617618,tri-panel-l-s-t-shirt-heather-grey,TRI-PANEL L/S T-SHIRT - HEATHER GREY,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662205894738,42746007650386,tri-panel-l-s-t-shirt-heather-grey,TRI-PANEL L/S T-SHIRT - HEATHER GREY,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662206386258,42746008567890,tri-panel-l-s-t-shirt-pigment-cement,TRI-PANEL L/S T-SHIRT - PIGMENT CEMENT,S,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662206386258,42746008600658,tri-panel-l-s-t-shirt-pigment-cement,TRI-PANEL L/S T-SHIRT - PIGMENT CEMENT,M,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662206386258,42746008633426,tri-panel-l-s-t-shirt-pigment-cement,TRI-PANEL L/S T-SHIRT - PIGMENT CEMENT,L,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662206386258,42746008666194,tri-panel-l-s-t-shirt-pigment-cement,TRI-PANEL L/S T-SHIRT - PIGMENT CEMENT,XL,new,,16000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662210941010,42746019283026,euclid-thermal-kiln,EUCLID THERMAL - KILN,S,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662210941010,42746019315794,euclid-thermal-kiln,EUCLID THERMAL - KILN,M,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662210941010,42746019348562,euclid-thermal-kiln,EUCLID THERMAL - KILN,L,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662210941010,42746019381330,euclid-thermal-kiln,EUCLID THERMAL - KILN,XL,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662211399762,42746020266066,euclid-thermal-pigment-cement,EUCLID THERMAL - PIGMENT CEMENT,S,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662211399762,42746020298834,euclid-thermal-pigment-cement,EUCLID THERMAL - PIGMENT CEMENT,M,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662211399762,42746020331602,euclid-thermal-pigment-cement,EUCLID THERMAL - PIGMENT CEMENT,L,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7662211399762,42746020364370,euclid-thermal-pigment-cement,EUCLID THERMAL - PIGMENT CEMENT,XL,new,,19000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664353640530,42754556002386,relaxed-sweatshirt-heather-grey,RELAXED SWEATSHIRT - HEATHER GREY,S,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664353640530,42754556035154,relaxed-sweatshirt-heather-grey,RELAXED SWEATSHIRT - HEATHER GREY,M,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664353640530,42754556067922,relaxed-sweatshirt-heather-grey,RELAXED SWEATSHIRT - HEATHER GREY,L,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664353640530,42754556100690,relaxed-sweatshirt-heather-grey,RELAXED SWEATSHIRT - HEATHER GREY,XL,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664354033746,42754556690514,relaxed-sweatshirt-pigment-cement,RELAXED SWEATSHIRT - PIGMENT CEMENT,S,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664354033746,42754556723282,relaxed-sweatshirt-pigment-cement,RELAXED SWEATSHIRT - PIGMENT CEMENT,M,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664354033746,42754556756050,relaxed-sweatshirt-pigment-cement,RELAXED SWEATSHIRT - PIGMENT CEMENT,L,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7664354033746,42754556788818,relaxed-sweatshirt-pigment-cement,RELAXED SWEATSHIRT - PIGMENT CEMENT,XL,new,,22000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667297648722,42766833614930,pima-lock-t-shirt-kiln,PIMA LOCK T-SHIRT - KILN,S,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667297648722,42766833647698,pima-lock-t-shirt-kiln,PIMA LOCK T-SHIRT - KILN,M,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667297648722,42766833680466,pima-lock-t-shirt-kiln,PIMA LOCK T-SHIRT - KILN,L,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667297648722,42766833713234,pima-lock-t-shirt-kiln,PIMA LOCK T-SHIRT - KILN,XL,new,,13000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667937968210,42768635101266,wool-cashmere-sweater-true-grey,WOOL / CASHMERE SWEATER - TRUE GREY,S,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667937968210,42768635134034,wool-cashmere-sweater-true-grey,WOOL / CASHMERE SWEATER - TRUE GREY,M,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667937968210,42768635166802,wool-cashmere-sweater-true-grey,WOOL / CASHMERE SWEATER - TRUE GREY,L,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667937968210,42768635199570,wool-cashmere-sweater-true-grey,WOOL / CASHMERE SWEATER - TRUE GREY,XL,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667939311698,42768638410834,wool-cashmere-sweater-grey-melange,WOOL / CASHMERE SWEATER - GREY MELANGE,S,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667939311698,42768638443602,wool-cashmere-sweater-grey-melange,WOOL / CASHMERE SWEATER - GREY MELANGE,M,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667939311698,42768638476370,wool-cashmere-sweater-grey-melange,WOOL / CASHMERE SWEATER - GREY MELANGE,L,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667939311698,42768638509138,wool-cashmere-sweater-grey-melange,WOOL / CASHMERE SWEATER - GREY MELANGE,XL,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667940032594,42768640933970,wool-cashmere-sweater-brown-melange,WOOL / CASHMERE SWEATER - BROWN MELANGE,S,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667940032594,42768640966738,wool-cashmere-sweater-brown-melange,WOOL / CASHMERE SWEATER - BROWN MELANGE,M,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667940032594,42768640999506,wool-cashmere-sweater-brown-melange,WOOL / CASHMERE SWEATER - BROWN MELANGE,L,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667940032594,42768641032274,wool-cashmere-sweater-brown-melange,WOOL / CASHMERE SWEATER - BROWN MELANGE,XL,new,,60000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667988791378,42768725311570,cashmere-cardigan-true-grey,CASHMERE CARDIGAN - TRUE GREY,S,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667988791378,42768725344338,cashmere-cardigan-true-grey,CASHMERE CARDIGAN - TRUE GREY,M,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667988791378,42768725377106,cashmere-cardigan-true-grey,CASHMERE CARDIGAN - TRUE GREY,L,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667988791378,42768725409874,cashmere-cardigan-true-grey,CASHMERE CARDIGAN - TRUE GREY,XL,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991052370,42768727703634,cashmere-cardigan-grey-melange,CASHMERE CARDIGAN - GREY MELANGE,S,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991052370,42768727736402,cashmere-cardigan-grey-melange,CASHMERE CARDIGAN - GREY MELANGE,M,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991052370,42768727769170,cashmere-cardigan-grey-melange,CASHMERE CARDIGAN - GREY MELANGE,L,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991052370,42768727801938,cashmere-cardigan-grey-melange,CASHMERE CARDIGAN - GREY MELANGE,XL,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991281746,42768728031314,cashmere-cardigan-brown-melange,CASHMERE CARDIGAN - BROWN MELANGE,S,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991281746,42768728064082,cashmere-cardigan-brown-melange,CASHMERE CARDIGAN - BROWN MELANGE,M,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991281746,42768728096850,cashmere-cardigan-brown-melange,CASHMERE CARDIGAN - BROWN MELANGE,L,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7667991281746,42768728129618,cashmere-cardigan-brown-melange,CASHMERE CARDIGAN - BROWN MELANGE,XL,new,,68000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722171986,42770324750418,midweight-sweatpant-black,MIDWEIGHT SWEATPANT - BLACK,S,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722171986,42770324783186,midweight-sweatpant-black,MIDWEIGHT SWEATPANT - BLACK,M,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722171986,42770324815954,midweight-sweatpant-black,MIDWEIGHT SWEATPANT - BLACK,L,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722171986,42770324848722,midweight-sweatpant-black,MIDWEIGHT SWEATPANT - BLACK,XL,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722466898,42770325569618,midweight-sweatpant-heather-grey-1,MIDWEIGHT SWEATPANT - HEATHER GREY,S,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722466898,42770325602386,midweight-sweatpant-heather-grey-1,MIDWEIGHT SWEATPANT - HEATHER GREY,M,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722466898,42770325635154,midweight-sweatpant-heather-grey-1,MIDWEIGHT SWEATPANT - HEATHER GREY,L,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722466898,42770325667922,midweight-sweatpant-heather-grey-1,MIDWEIGHT SWEATPANT - HEATHER GREY,XL,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722597970,42770325995602,midweight-sweatpant-kiln,MIDWEIGHT SWEATPANT - KILN,S,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722597970,42770326028370,midweight-sweatpant-kiln,MIDWEIGHT SWEATPANT - KILN,M,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722597970,42770326061138,midweight-sweatpant-kiln,MIDWEIGHT SWEATPANT - KILN,L,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668722597970,42770326093906,midweight-sweatpant-kiln,MIDWEIGHT SWEATPANT - KILN,XL,new,,23000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668726693970,42770347819090,ambrosia-beanie-true-grey,AMBROSIA BEANIE - TRUE GREY,O/S,new,,17000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668726956114,42770348965970,ambrosia-beanie-grey-melange,AMBROSIA BEANIE - GREY MELANGE,O/S,new,,17000,,,
+2026-12-05T06:17:11Z,lady-white-co,7668727119954,42770349457490,ambrosia-beanie-brown-melange,AMBROSIA BEANIE - BROWN MELANGE,O/S,new,,17000,,,
+2026-12-05T06:17:11Z,linksoul,7290318323787,41269634793547,ls4156-pure-grey,All Day Performance 1/4 Zip,pure grey / l,back_in_stock,10800,10800,10800,10800,
+2026-12-05T06:17:11Z,linksoul,7290318553163,41269638463563,ls6222-beige,Heritage Twill 5-Pocket Pant - Felten Slim,beige / 35 / 32,out_of_stock,13000,13000,13000,13000,
+2026-12-05T06:17:11Z,linksoul,7290319011915,41269643247691,ls598-midnight,Cassidy Water-Resistant Full-Zip Jacket,midnight / xl,back_in_stock,7900,7900,15800,15800,
+2026-12-05T06:17:11Z,linksoul,7626843095115,42228520321099,ls1479-ice-blue,The Bloom Icon Tee,ice blue / xl,back_in_stock,3800,3800,3800,3800,
+2026-12-05T06:17:11Z,linksoul,7687552204875,42383375958091,ls4163-charcoal-heather,Coastal Terry Hoodie,charcoal heather / s,new,,11800,,11800,
+2026-12-05T06:17:11Z,linksoul,7687552204875,42383375990859,ls4163-charcoal-heather,Coastal Terry Hoodie,charcoal heather / m,new,,11800,,11800,
+2026-12-05T06:17:11Z,linksoul,7687552204875,42383376023627,ls4163-charcoal-heather,Coastal Terry Hoodie,charcoal heather / l,new,,11800,,11800,
+2026-12-05T06:17:11Z,linksoul,7687552204875,42383376056395,ls4163-charcoal-heather,Coastal Terry Hoodie,charcoal heather / xl,new,,11800,,11800,
+2026-12-05T06:17:11Z,linksoul,7687552204875,42383376089163,ls4163-charcoal-heather,Coastal Terry Hoodie,charcoal heather / xxl,new,,11800,,11800,
+2026-12-05T06:17:11Z,linksoul,7688467939403,42386381144139,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / l,out_of_stock,6400,6400,12800,12800,
+2026-12-05T06:17:11Z,linksoul,7688467939403,42386381176907,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / xl,out_of_stock,6400,6400,12800,12800,
+2026-12-05T06:17:11Z,linksoul,7725450723403,42444249268299,ls6249-true-black,Camino Utility Pant,true black / 36 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,linksoul,7725450723403,42444249301067,ls6249-true-black,Camino Utility Pant,true black / 38 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,linksoul,7725447774283,43017697329227,ls6249-cement,Camino Utility Pant,cement / 34 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,linksoul,7725447774283,43017697460299,ls6249-cement,Camino Utility Pant,cement / 38 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,linksoul,7725446594635,43017700704331,ls6249-beige,Camino Utility Pant,beige / 36 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,linksoul,7725446594635,43017700769867,ls6249-beige,Camino Utility Pant,beige / 38 / 34,back_in_stock,11800,11800,,,
+2026-12-05T06:17:11Z,modkat,8696134352,32700488941631,modkat-xl-litter-box,Modkat XL,White,back_in_stock,18999,18999,,,
+2026-12-05T06:17:11Z,modkat,10747668267201,49326980956353,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / Gray / Large - 24"" x 34.5""",out_of_stock,16049,16049,21398,21398,
+2026-12-05T06:17:11Z,modkat,10747668267201,49326981054657,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / White / Large - 24"" x 34.5""",out_of_stock,16049,16049,21398,21398,
+2026-12-05T06:17:11Z,modkat,10747668267201,49326981152961,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / Gray / Extra Large - 34.5"" x 46.5""",out_of_stock,16874,16874,22498,22498,
+2026-12-05T06:17:11Z,modkat,10747668267201,49326981251265,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / White / Extra Large - 34.5"" x 46.5""",out_of_stock,16874,16874,22498,22498,
+2026-12-05T06:17:11Z,newton-baby,8416637747397,45073091330245,essential-mattress-bassinet-bedside-sleeper,Bassinet & Bedside Sleeper + Essential Crib Mattress,Grey,out_of_stock,49998,49998,,,
+2026-12-05T06:17:11Z,newton-baby,8451971317957,45209065816261,bassinet-bedside-sleeper-original-crib-mattress-bundle,Bassinet & Bedside Sleeper + Original Crib Mattress,Grey / White,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,8451971317957,45209065849029,bassinet-bedside-sleeper-original-crib-mattress-bundle,Bassinet & Bedside Sleeper + Original Crib Mattress,Grey / Grey,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,8451971317957,45209065881797,bassinet-bedside-sleeper-original-crib-mattress-bundle,Bassinet & Bedside Sleeper + Original Crib Mattress,Grey / Pink,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,8451971317957,45209065914565,bassinet-bedside-sleeper-original-crib-mattress-bundle,Bassinet & Bedside Sleeper + Original Crib Mattress,Grey / Blue,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,8452118806725,45209593020613,bassinet-bedside-sleeper-waterproof-mattress-bundle,Bassinet & Bedside Sleeper + Waterproof Mattress,Grey / White,out_of_stock,63249,63249,,,
+2026-12-05T06:17:11Z,newton-baby,8452118806725,45209593053381,bassinet-bedside-sleeper-waterproof-mattress-bundle,Bassinet & Bedside Sleeper + Waterproof Mattress,Grey / Grey,out_of_stock,63249,63249,,,
+2026-12-05T06:17:11Z,newton-baby,8452829741253,45211785003205,bedside-sleeper-original-crib-mattress-pad-bundle,"Bedside Sleeper, Original Crib Mattress + Waterproof Pad",Grey / White,out_of_stock,67997,67997,,,
+2026-12-05T06:17:11Z,newton-baby,8452829741253,45211785035973,bedside-sleeper-original-crib-mattress-pad-bundle,"Bedside Sleeper, Original Crib Mattress + Waterproof Pad",Grey / Grey,out_of_stock,67997,67997,,,
+2026-12-05T06:17:11Z,newton-baby,8452829741253,45211785068741,bedside-sleeper-original-crib-mattress-pad-bundle,"Bedside Sleeper, Original Crib Mattress + Waterproof Pad",Grey / Pink,out_of_stock,67997,67997,,,
+2026-12-05T06:17:11Z,newton-baby,8452829741253,45211785101509,bedside-sleeper-original-crib-mattress-pad-bundle,"Bedside Sleeper, Original Crib Mattress + Waterproof Pad",Grey / Blue,out_of_stock,67997,67997,,,
+2026-12-05T06:17:11Z,newton-baby,8507949744325,45367531798725,bassinet-bedside-sleeper-deluxe-travel-crib,Bassinet & Bedside Sleeper + Deluxe Travel Crib,Grey,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,8451971317957,45632101482693,bassinet-bedside-sleeper-original-crib-mattress-bundle,Bassinet & Bedside Sleeper + Original Crib Mattress,Grey / Sand,out_of_stock,59998,59998,,,
+2026-12-05T06:17:11Z,newton-baby,7290882359493,46304319865029,bassinet-bedside-sleeper,Bassinet & Bedside Sleeper,Grey,out_of_stock,29999,29999,,,
+2026-12-05T06:17:11Z,newton-baby,8452829741253,50769381556421,bedside-sleeper-original-crib-mattress-pad-bundle,"Bedside Sleeper, Original Crib Mattress + Waterproof Pad",Grey / Sand,out_of_stock,67997,67997,,,
+2026-12-05T06:17:11Z,newton-baby,8452118806725,50769500569797,bassinet-bedside-sleeper-waterproof-mattress-bundle,Bassinet & Bedside Sleeper + Waterproof Mattress,Grey / Sand,out_of_stock,63249,63249,,,
+2026-12-05T06:17:11Z,onsen,9138342091,40494296531023,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Set of 4,out_of_stock,12980,12980,23600,23600,
+2026-12-05T06:17:11Z,onsen,12297445067,40494396670031,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Forest / Set of 4,out_of_stock,5900,5900,11800,11800,
+2026-12-05T06:17:11Z,onsen,7624965652559,42257467998287,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Forest,out_of_stock,10620,10620,17700,17700,
+2026-12-05T06:17:11Z,onsen,7624965652559,44297483190351,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Forest / Sage,out_of_stock,10620,10620,17700,17700,
+2026-12-05T06:17:11Z,onsen,7600108798031,44297537421391,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Forest / Sage,out_of_stock,11330,11330,20600,20600,
+2026-12-05T06:17:11Z,onsen,6974013833295,44297712697423,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Forest / Sage,out_of_stock,21693,21693,41200,41200,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777254964,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),S / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777287732,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),M / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777320500,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),L / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777353268,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),XL / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777386036,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),2XL / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777418804,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),3XL / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7630288748596,45044777451572,superfit-boxer-briefs-black-underwear-2-pack-102527-0001,SuperFit Mesh Boxer Briefs (2-Pack),4XL / BLACK,removed,2499,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7635337281588,45058788524084,4-way-stretch-every-day-kit-cotton-stretch-boxer-briefs-black-charcoal-underwear-3-pack,4-Way Stretch Every Day Kit Cotton Stretch Boxer Briefs (3-Pack),L / BLACK/CHARCOAL,back_in_stock,1499,1499,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7635342491700,45058799403060,bowo-cushion-no-show-white-black-socks-3-pack,BOWO Cushion No Show - Neutrals (3-Pack),6-12 / WHITE/BLACK,removed,1299,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7635343081524,45058800222260,bowo-cushion-low-cut-assorted-socks-3-pack-103418-9999,BOWO Cushion Low-Cut (3-Pack),6-12 / ASSORTED,removed,1299,,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7635344130100,45058804088884,quick-dry-action-blend-boxer-briefs-lavender-underwear-3-pack,Quick Dry Action Blend Boxer Briefs (3-Pack),M / LAVENDER,out_of_stock,2499,2499,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7743770820660,45890075852852,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),XL / BROWN,back_in_stock,2499,2499,,,
+2026-12-05T06:17:11Z,pair-of-thieves,7743771607092,45890079588404,superiair-boxer-briefs-brown-underwear-3-pack-107219-2750,Superiair Boxer Briefs (3-Pack),M / BROWN,back_in_stock,1999,1999,,,
+2026-12-05T06:17:11Z,pair-of-thieves,8896640876596,48096288931892,off-duty-relaxed-pants-black,Off Duty Relaxed Pants,XL / BLACK,back_in_stock,2999,2999,,,
+2026-12-05T06:17:11Z,pair-of-thieves,8897598881844,48099216982068,off-duty-relxed-pants-grey,Off Duty Relaxed Pants,M / DARK GREY,out_of_stock,2999,2999,,,
+2026-12-05T06:17:11Z,pair-of-thieves,8897598881844,48099217047604,off-duty-relxed-pants-grey,Off Duty Relaxed Pants,XL / DARK GREY,back_in_stock,2999,2999,,,
+2026-12-05T06:17:11Z,pebblebee,9172397359348,68033642397940,clip-5,Clip 5,Cranberry,new,,3499,,3499,
+2026-12-05T06:17:11Z,prodigal,9804174229743,51551011733743,gesha-harmony,Gesha Harmony,150 grams / November 16,out_of_stock,3800,3800,,,
+2026-12-05T06:17:11Z,prodigal,8422986318063,51629899350255,milk-blend-espresso,Milk Blend Espresso,250 grams / November 23,out_of_stock,1450,1450,,,
+2026-12-05T06:17:11Z,prodigal,9820342485231,51774437556463,las-perlitas-chiroso,Las Perlitas Chiroso,250 grams / Upcoming Roast,new,,2700,,,
+2026-12-05T06:17:11Z,prodigal,9820342485231,51774437621999,las-perlitas-chiroso,Las Perlitas Chiroso,1 kilogram / Upcoming Roast,new,,2700,,,
+2026-12-05T06:17:11Z,prodigal,9820342485231,51774437687535,las-perlitas-chiroso,Las Perlitas Chiroso,2.5 kilograms / Upcoming Roast,new,,2700,,,
+2026-12-05T06:17:11Z,schoolhouse,9077929345176,48885890187416,perkins-hook-rail,Perkins 5 Hook Rail,Alder Green Satin,removed,7100,,17900,,
+2026-12-05T06:17:11Z,schoolhouse,9412623368344,49922022080664,clare-v-georges-rug,Clare V Georges Rug,Butterscotch / 8' x 10',removed,77900,,129900,,
+2026-12-05T06:17:11Z,schoolhouse,9412839506072,49922317320344,woven-plaid-sham,Woven Plaid Sham,Woven Plaid Multicolor / Euro,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412839506072,49922317353112,woven-plaid-sham,Woven Plaid Sham,Woven Plaid Multicolor / King,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412839669912,49922317713560,velvet-piped-pillow-cover,Velvet Piped Pillow Cover,"Tawny / 20""x7"" / Cover Only",removed,3900,,9900,,
+2026-12-05T06:17:11Z,schoolhouse,9412839833752,49922318139544,fresh-stripe-pillowcases,Fresh Stripe Pillowcases,White / Standard,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412840390808,49922319548568,botanica-throw-pillow,Botanica Throw Pillow,"Cobalt / 12""x24"" / Cover Only",back_in_stock,9900,9900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412860149912,49922348056728,stillwater-quilt,Stillwater Quilt,Alder Green / King,out_of_stock,42900,42900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412860346520,49922348548248,gingham-pillowcase,Gingham Pillowcase,Navy / Standard,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861001880,49922349400216,woven-plaid-duvet,Woven Plaid Duvet,Woven Plaid Multicolor / King,back_in_stock,34900,34900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861001880,49922349432984,woven-plaid-duvet,Woven Plaid Duvet,Woven Plaid Multicolor / Twin,back_in_stock,24900,24900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350743704,gingham-sheet-set,Gingham Sheet Set,Russet / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350776472,gingham-sheet-set,Gingham Sheet Set,Juniper / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350809240,gingham-sheet-set,Gingham Sheet Set,Navy / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350842008,gingham-sheet-set,Gingham Sheet Set,Russet / King,back_in_stock,32900,32900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350874776,gingham-sheet-set,Gingham Sheet Set,Juniper / King,back_in_stock,32900,32900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350907544,gingham-sheet-set,Gingham Sheet Set,Navy / King,back_in_stock,32900,32900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350940312,gingham-sheet-set,Gingham Sheet Set,Russet / Queen,back_in_stock,28900,28900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922350973080,gingham-sheet-set,Gingham Sheet Set,Juniper / Queen,back_in_stock,28900,28900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922351005848,gingham-sheet-set,Gingham Sheet Set,Navy / Queen,back_in_stock,28900,28900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922351038616,gingham-sheet-set,Gingham Sheet Set,Russet / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922351071384,gingham-sheet-set,Gingham Sheet Set,Juniper / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861493400,49922351104152,gingham-sheet-set,Gingham Sheet Set,Navy / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861919384,49922352218264,fresh-stripe-sheet-set,Fresh Stripe Sheet Set,White / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,9412861919384,49922352316568,fresh-stripe-sheet-set,Fresh Stripe Sheet Set,White / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,schoolhouse,15415718674584,67664065462424,allegheny-sconce,Allegheny Sconce,Lichen Gloss,removed,39900,,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114294936,68121826754712,highland-flannel-pillowcases,Highland Flannel Pillowcases,Cobalt / King,back_in_stock,8900,8900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114294936,68121826787480,highland-flannel-pillowcases,Highland Flannel Pillowcases,Persimmon / King,back_in_stock,8900,8900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114294936,68121826820248,highland-flannel-pillowcases,Highland Flannel Pillowcases,Cobalt / Standard,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114294936,68121826853016,highland-flannel-pillowcases,Highland Flannel Pillowcases,Persimmon / Standard,back_in_stock,7900,7900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827115160,highland-flannel-sheet-set,Highland Flannel Sheet Set,Cobalt / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827147928,highland-flannel-sheet-set,Highland Flannel Sheet Set,Persimmon / Full,back_in_stock,25900,25900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827180696,highland-flannel-sheet-set,Highland Flannel Sheet Set,Cobalt / King,back_in_stock,32900,32900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827213464,highland-flannel-sheet-set,Highland Flannel Sheet Set,Persimmon / King,back_in_stock,32900,32900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827246232,highland-flannel-sheet-set,Highland Flannel Sheet Set,Cobalt / Queen,back_in_stock,28900,28900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827279000,highland-flannel-sheet-set,Highland Flannel Sheet Set,Persimmon / Queen,back_in_stock,28900,28900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827311768,highland-flannel-sheet-set,Highland Flannel Sheet Set,Cobalt / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,schoolhouse,15552114327704,68121827344536,highland-flannel-sheet-set,Highland Flannel Sheet Set,Persimmon / Twin,back_in_stock,23900,23900,,,
+2026-12-05T06:17:11Z,scosche,7747518595139,43514076954691,magicmount-pro-dash-window-2pack,2-Pack MagicMount™ Pro Window/Dash,Default Title,out_of_stock,1999,1999,,,
+2026-12-05T06:17:11Z,scosche,15446873833539,67841545568323,usbc-to-right-angle-usbc-power-delivery-braided-2-foot-charging-cable-3pack,StrikeLine®,Default Title,price_up,1299,1699,,2499,30.8
+2026-12-05T06:17:11Z,scosche,15446873833539,67841545568323,usbc-to-right-angle-usbc-power-delivery-braided-2-foot-charging-cable-3pack,StrikeLine®,Default Title,discount_start,1299,1699,,2499,
+2026-12-05T06:17:11Z,scosche,15446873833539,67841545568323,usbc-to-right-angle-usbc-power-delivery-braided-2-foot-charging-cable-3pack,StrikeLine®,Default Title,back_in_stock,1299,1699,,2499,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48652838011054,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,White / Queen,removed,16185,,24900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48652838043822,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Silver / Queen,removed,16185,,24900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48652838076590,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Denim / Queen,removed,16185,,24900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48652838109358,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Aloe / Queen,removed,16185,,24900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48652838142126,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Charcoal / Queen,removed,16185,,24900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340803246,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,White / King,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340836014,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Silver / King,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340868782,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Denim / King,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340901550,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Aloe / King,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340934318,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Charcoal / King,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340967086,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,White / California king,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653340999854,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Silver / California king,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653341032622,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Denim / California king,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653341065390,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Aloe / California king,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9198882259118,48653341098158,arctic-aire-max-100-tencel-lyocell-sheet-set,100% Tencel® Lyocell Sheet Set,Charcoal / California king,removed,18135,,27900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656477225134,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,Queen / Silver,removed,3835,,5900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656477257902,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,King / Silver,removed,4485,,6900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656479912110,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,Queen / White,removed,4485,,6900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656479944878,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,Queen / Charcoal,removed,3835,,5900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656479977646,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,Queen / Aloe,removed,4485,,6900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656480010414,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,Queen / Denim,removed,3835,,5900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656480043182,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,King / White,removed,3835,,5900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656480075950,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,King / Charcoal,removed,4485,,6900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656480108718,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,King / Aloe,removed,3835,,5900,,
+2026-12-05T06:17:11Z,sheets-giggles,9200609263790,48656480141486,eucalyptus-lyocell-pillowcase-set-copy,Arctic Aire Max Tencel® Lyocell Pillowcase Set,King / Denim,removed,4485,,6900,,
+2026-12-05T06:17:11Z,sunski,8883152785,32138308113,taraval,Taraval,Black Aqua,removed,3500,,5800,,
+2026-12-05T06:17:11Z,sunski,8883152785,36201110097,taraval,Taraval,Black Slate,removed,3500,,5800,,
+2026-12-05T06:17:11Z,sunski,4296623030338,30950889816130,gondola-sun-shield,Gondola Sun Shield,Tortoise Shield,removed,1800,,1800,,
+2026-12-05T06:17:11Z,sunski,4296623030338,30950889848898,gondola-sun-shield,Gondola Sun Shield,Slate Shield,removed,1800,,1800,,
+2026-12-05T06:17:11Z,sunski,4296636727362,30950924615746,volante-sun-shield,Volante Sun Shield,Tortoise Shield,removed,1800,,1800,,
+2026-12-05T06:17:11Z,sunski,4296636727362,30950924648514,volante-sun-shield,Volante Sun Shield,Slate Shield,removed,1800,,1800,,
+2026-12-05T06:17:11Z,sunski,8884773521,31680876511298,makani,Makani,Sienna Terra Fade,back_in_stock,5800,5800,5800,5800,
+2026-12-05T06:17:11Z,sunski,7317521629353,41678083096745,winter-sun-tote,Winter Sun Tote,Default Title,removed,1600,,1600,,
+2026-12-05T06:17:11Z,sunski,7454062608553,42097174184105,cactus-hat-green,Cactus Hat,Green,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7454057660585,42097174413481,cactus-hat-earth,Cactus Hat,Earth,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7464041152681,42123638964393,sunburst-hat-natural,Sunburst Hat,Natural,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7464042299561,42123645354153,sunburst-hat-navy,Sunburst Hat,Navy,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7470713929897,42151498514601,sun-up-sun-down-hat-natural,Sun Up Sun Down Hat,Natural,removed,2000,,3200,,
+2026-12-05T06:17:11Z,sunski,7470732935337,42151559299241,sun-up-sun-down-hat-navy,Sun Up Sun Down Hat,Navy,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7499128504489,42252494471337,rainbow-hat-sage,Rainbow Hat,Sage,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7499139219625,42252515901609,rainbow-hat,Rainbow Hat,Slate,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7925060403369,43710522622121,sun-worship-tee,Sun Worship Tee,Small,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7925060403369,43710522654889,sun-worship-tee,Sun Worship Tee,Medium,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7925060403369,43710522687657,sun-worship-tee,Sun Worship Tee,Large,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7925060403369,43710522720425,sun-worship-tee,Sun Worship Tee,X Large,removed,3200,,3200,,
+2026-12-05T06:17:11Z,sunski,7925799092393,43713851490473,vallarta,Vallarta,Black Slate,back_in_stock,5800,5800,5800,5800,
+2026-12-05T06:17:11Z,sunski,7925799092393,43713851588777,vallarta,Vallarta,Tortoise Amber,back_in_stock,5800,5800,5800,5800,
+2026-12-05T06:17:11Z,sunski,8297475211433,44784615653545,strada,Strada,Rust Amber,removed,17000,,17000,,
+2026-12-05T06:17:11Z,sunski,8297475211433,44784615686313,strada,Strada,Tortoise Flash Gold,removed,17000,,17000,,
+2026-12-05T06:17:11Z,tivoli-audio,5041626087555,33852805742723,model-one-classic-retro-am-fm-table-radio,Model One,Walnut / Beige,removed,9999,,14999,,
+2026-12-05T06:17:11Z,tivoli-audio,5041626087555,33852805939331,model-one-classic-retro-am-fm-table-radio,Model One,Cherry / Silver,removed,9999,,14999,,
+2026-12-05T06:17:11Z,tivoli-audio,7919773843587,43292560064643,model-two-digital,Model Two Digital,Walnut / Gold,back_in_stock,29699,29699,34999,34999,
+2026-12-05T06:17:11Z,tivoli-audio,15409369677955,67674400587907,model-one-bt-naturals-collection,Model One BT Naturals Collection,Oak / Sage,out_of_stock,19999,19999,,,
+2026-12-05T06:17:11Z,tivoli-audio,5041626316931,67821642350723,model-one-bluetooth-am-fm-radio,Model One BT,Oak / Sage,out_of_stock,19999,19999,,,
+2026-12-05T06:17:11Z,tortuga,6874947190855,40377084641351,expandable-backpack,Expandable Backpack,Default Title,price_down,25000,20000,25000,25000,-20.0
+2026-12-05T06:17:11Z,tortuga,6874947190855,40377084641351,expandable-backpack,Expandable Backpack,Default Title,discount_start,25000,20000,25000,25000,
+2026-12-05T06:17:11Z,tortuga,6779512225863,41568545734727,travel-backpack-lite-40l,Lite Backpack 40L,Default Title,price_down,25000,20000,25000,25000,-20.0
+2026-12-05T06:17:11Z,tortuga,6779512225863,41568545734727,travel-backpack-lite-40l,Lite Backpack 40L,Default Title,discount_start,25000,20000,25000,25000,
+2026-12-05T06:17:11Z,wildbird,7565779009602,42521706725442,damson-cloudblend-footless-pajamas,Damson - CloudBlend™ Footless Pajamas,12-18 Months,out_of_stock,1680,1680,2800,2800,
+2026-12-05T06:17:11Z,wildbird,8256937590850,43795446497346,cindy-cloudblend-long-sleeve-pajamas-set,Cindy - CloudBlend™ Long Sleeve Pajamas Set,2T,out_of_stock,2800,2800,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,452032183,1157743531,joining-kit,Joining Kit,Default Title,price_up,11600,14100,,,21.6
+2026-12-05T06:17:11Z,workrite-ergonomics,2597937795,7588513347,foot-glide,Sierra/Fundamentals Foot Glide,Default Title,price_down,1700,600,,,-64.7
+2026-12-05T06:17:11Z,workrite-ergonomics,3670550275,10618204483,sierra-hx-leg,Sierra HX+ Leg,Silver,price_up,49800,59200,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,3670550275,10618204611,sierra-hx-leg,Sierra HX+ Leg,Black,price_up,49800,59200,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,3670550275,10618204739,sierra-hx-leg,Sierra HX+ Leg,White,price_up,49800,59200,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,3671146435,10620314243,sierra-hx-hxl-2-leg-electric-control-box,Sierra HX Electric 2-Leg Control Box,Default Title,price_up,37000,44000,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,3671789379,10622203587,sierra-hx-hxl-electric-3-leg-control-box,Sierra HX Electric 3-Leg Control Box,Default Title,price_up,40700,54600,,,34.2
+2026-12-05T06:17:11Z,workrite-ergonomics,3698946947,10679986435,sierra-fundamentals-basic-switch,Sierra/Fundamentals Standard Switch,Default Title,price_up,4200,5000,,,19.0
+2026-12-05T06:17:11Z,workrite-ergonomics,3698956803,10680010947,programmable-switch-fundamentals-sierra,Sierra/Fundamentals Programmable Switch,Default Title,price_up,9600,11400,,,18.8
+2026-12-05T06:17:11Z,workrite-ergonomics,9079104963,31740654211,bench-foot-kit,Sierra/Fundamentals Bench Foot Kit,Silver,removed,28000,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9079104963,31740654339,bench-foot-kit,Sierra/Fundamentals Bench Foot Kit,Black,removed,28000,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9079104963,31740654403,bench-foot-kit,Sierra/Fundamentals Bench Foot Kit,White,removed,28000,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9079142531,31740731459,bench-foot-connector-kit,Sierra/Fundamentals Bench Foot Connector Kit,Silver,removed,12100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9079142531,31740731523,bench-foot-connector-kit,Sierra/Fundamentals Bench Foot Connector Kit,Black,removed,12100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9079142531,31740731587,bench-foot-connector-kit,Sierra/Fundamentals Bench Foot Connector Kit,White,removed,12100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,9399415363,33807752899,modesty-panel-cable-management,Modesty Screen & Cable Management,"30"" Width",price_up,15400,19100,,,24.0
+2026-12-05T06:17:11Z,workrite-ergonomics,9399415363,33807752963,modesty-panel-cable-management,Modesty Screen & Cable Management,"42"" Width",price_up,17100,21300,,,24.6
+2026-12-05T06:17:11Z,workrite-ergonomics,9399415363,33807753027,modesty-panel-cable-management,Modesty Screen & Cable Management,"54"" Width",price_up,19800,24600,,,24.2
+2026-12-05T06:17:11Z,workrite-ergonomics,768733937767,8256944799847,sierra-motor-cable,Sierra/Fundamentals Motor Cable,1 meter,price_up,2600,3100,,,19.2
+2026-12-05T06:17:11Z,workrite-ergonomics,768733937767,8257003028583,sierra-motor-cable,Sierra/Fundamentals Motor Cable,2 meters,price_up,3600,4300,,,19.4
+2026-12-05T06:17:11Z,workrite-ergonomics,768733937767,8257007648871,sierra-motor-cable,Sierra/Fundamentals Motor Cable,2.5 meters,price_up,4700,5600,,,19.1
+2026-12-05T06:17:11Z,workrite-ergonomics,768733937767,8257008762983,sierra-motor-cable,Sierra/Fundamentals Motor Cable,"Extension (adds 1000mm/39.3"")",price_up,2600,3400,,,30.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1397962506343,12362603921511,sierra-fundamentals-corner-foot-kit,Sierra/Fundamentals Corner Foot Glide,Silver,price_down,6500,700,,,-89.2
+2026-12-05T06:17:11Z,workrite-ergonomics,1397962506343,12362603954279,sierra-fundamentals-corner-foot-kit,Sierra/Fundamentals Corner Foot Kit,Black,removed,6500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397962506343,12362603987047,sierra-fundamentals-corner-foot-kit,Sierra/Fundamentals Corner Foot Kit,White,removed,6500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397967159399,12362674241639,sierra-fundamentals-power-cord,Sierra/Fundamentals Power Cord,2-Leg Fundametals,price_up,3300,4000,,,21.2
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,12362866491495,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Master Leg / Silver,removed,62500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,12362866524263,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Master Leg / Black,removed,62500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,12362866557031,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Master Leg / White,removed,62500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397967159399,12362982850663,sierra-fundamentals-power-cord,Sierra/Fundamentals Power Cord,3-Leg Sierra HX / Fundamentals,price_up,3300,4000,,,21.2
+2026-12-05T06:17:11Z,workrite-ergonomics,1398691528807,12371161317479,bench-foot-connector-kit-adaptor,Sierra/Fundamentals Bench Foot Connector Kit Adaptor,Silver,removed,12300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1398691528807,12371161350247,bench-foot-connector-kit-adaptor,Sierra/Fundamentals Bench Foot Connector Kit Adaptor,Black,removed,12300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1398691528807,12371161383015,bench-foot-connector-kit-adaptor,Sierra/Fundamentals Bench Foot Connector Kit Adaptor,White,removed,12300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994567783,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"24"" / Silver",price_down,9800,6000,,,-38.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994600551,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"24"" / Black",price_down,9800,6000,,,-38.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994633319,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"24"" / White",price_down,9800,6000,,,-38.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994666087,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"30"" / Silver",price_down,11100,6600,,,-40.5
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994698855,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"30"" / Black",price_down,11100,6600,,,-40.5
+2026-12-05T06:17:11Z,workrite-ergonomics,1405518741607,12425994731623,flat-foot-kit,Sierra/Fundamentals Flat Foot Kit,"30"" / White",price_down,11100,6600,,,-40.5
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426019831911,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"24"" / Silver",removed,24600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426019864679,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"24"" / Black",removed,24600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426019897447,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"24"" / White",removed,24600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426022518887,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"30"" / Silver",removed,27300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426022551655,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"30"" / Black",removed,27300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426022584423,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,"30"" / White",removed,27300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426023698535,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,Dual Depth / Silver,removed,26100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426023731303,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,Dual Depth / Black,removed,26100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405524934759,12426023764071,styled-foot-kit,Sierra/Fundamentals Styled Foot Kit,Dual Depth / White,removed,26100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405529161831,12426039951463,sierra-multi-parallel-cable,Sierra Multi Parallel Cable,Default Title,price_up,4200,5000,,,19.0
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426185048167,motor-brackets,Motor Brackets,Short / Silver,removed,1700,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426186686567,motor-brackets,Motor Brackets,Corner / Silver,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426186719335,motor-brackets,Motor Brackets,Left / Silver,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426186752103,motor-brackets,Motor Brackets,Right / Silver,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193207399,motor-brackets,Motor Brackets,Short / Black,removed,1700,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193240167,motor-brackets,Motor Brackets,Corner / Black,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193272935,motor-brackets,Motor Brackets,Left / Black,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193305703,motor-brackets,Motor Brackets,Right / Black,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193895527,motor-brackets,Motor Brackets,Short / White,removed,1700,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193928295,motor-brackets,Motor Brackets,Corner / White,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193961063,motor-brackets,Motor Brackets,Left / White,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405547413607,12426193993831,motor-brackets,Motor Brackets,Right / White,removed,2600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405556785255,12426223091815,fundamentals-2-leg-power-supply,Fundamentals 2-Leg Power Supply,Default Title,price_up,9700,11600,,,19.6
+2026-12-05T06:17:11Z,workrite-ergonomics,2122829201511,20117891514471,vertical-cable-sleeve,Vertical Cable Sleeve,Default Title,price_up,4900,6100,,,24.5
+2026-12-05T06:17:11Z,workrite-ergonomics,3983702491239,29770906402919,magnetic-cable-manager,Magnetic Cable Manager,Silver,price_up,15900,19800,,,24.5
+2026-12-05T06:17:11Z,workrite-ergonomics,3983702491239,29770906435687,magnetic-cable-manager,Magnetic Cable Manager,Black,price_up,15900,19800,,,24.5
+2026-12-05T06:17:11Z,workrite-ergonomics,3983702491239,29770906468455,magnetic-cable-manager,Magnetic Cable Manager,White,price_up,15900,19800,,,24.5
+2026-12-05T06:17:11Z,workrite-ergonomics,4001397571687,29851849621607,bluetooth-programmable-switch-sierra-fundamentals,Sierra/Fundamentals Bluetooth Programmable Switch,Default Title,removed,15300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4030330798183,30002443059303,mesh-cable-trough,Mesh Cable Trough,"34""",price_up,21000,26100,,,24.3
+2026-12-05T06:17:11Z,workrite-ergonomics,4030330798183,30002490966119,mesh-cable-trough,Mesh Cable Trough,"48""",price_up,22600,28100,,,24.3
+2026-12-05T06:17:11Z,workrite-ergonomics,4177712545895,30344150810727,sentinel-standard-switch,Sentinel Standard Switch,Default Title,removed,6800,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4177717231719,30344168177767,sentinel-programmable-switch,Sentinel Programmable Switch,Default Title,removed,10700,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4177718837351,30344173977703,sentinel-bluetooth-switch,Sentinel Bluetooth Switch,Default Title,removed,26000,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350636908647,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Companion Leg / Silver,removed,43300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350636941415,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Companion Leg / Black,removed,43300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350636974183,fundamentals-ex-lx-legs,Fundamentals EX/LX Legs,Fundamentals EX / Companion Leg / White,removed,43300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640382055,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Master Leg / Silver,price_up,52200,62000,,,18.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640447591,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Master Leg / Black,price_up,52200,62000,,,18.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640480359,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Master Leg / White,price_up,52200,62000,,,18.8
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640513127,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Companion Leg / Silver,price_up,37000,44000,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640644199,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Companion Leg / Black,price_up,37000,44000,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,1397982134375,30350640676967,fundamentals-ex-lx-legs,Fundamentals LX Legs,Fundamentals LX / Companion Leg / White,price_up,37000,44000,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,1405558128743,30350710898791,fundamentals-electric-3-leg-control-box,Fundamentals EX/LX Electric 3-Leg Control Box,Fundamentals EX,removed,43300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352363749479,sentinel-leg,Sentinel Leg,3-Stage / Silver,removed,41600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352363782247,sentinel-leg,Sentinel Leg,3-Stage / Black,removed,41600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352363815015,sentinel-leg,Sentinel Leg,3-Stage / White,removed,41600,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352367812711,sentinel-leg,Sentinel Leg,2-Stage / Silver,removed,32500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352367845479,sentinel-leg,Sentinel Leg,2-Stage / Black,removed,32500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179689308263,30352367878247,sentinel-leg,Sentinel Leg,2-Stage / White,removed,32500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179690782823,30352370761831,sentinel-power-supply,Sentinel Power Supply,2-Leg,removed,11100,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179690782823,30352375644263,sentinel-power-supply,Sentinel Power Supply,3-Leg,removed,14900,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179692879975,30352383279207,sentinel-power-cord,Sentinel Power Cord,2-Leg,removed,2500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179692879975,30352383344743,sentinel-power-cord,Sentinel Power Cord,3-Leg,removed,4000,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179695370343,30352397500519,sentinel-polished-foot,Sentinel Polished Foot,"24""",removed,10300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179695370343,30352397598823,sentinel-polished-foot,Sentinel Polished Foot,"30""",removed,11300,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,4179696713831,30352408838247,sentinel-corner-foot,Sentinel Corner Foot,Default Title,removed,4500,,,,
+2026-12-05T06:17:11Z,workrite-ergonomics,1405558128743,30390477258855,fundamentals-electric-3-leg-control-box,Fundamentals LX Electric 3-Leg Control Box,Fundamentals LX,price_up,43300,51500,,,18.9
+2026-12-05T06:17:11Z,workrite-ergonomics,7353152766055,41577792864359,sentinel-sit-stand-desk-3-stage-2-leg-frame-set,"Sentinel 3-Stage, 2-Leg Frame Set","24""",removed,23595,,157300,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7353152766055,41577792897127,sentinel-sit-stand-desk-3-stage-2-leg-frame-set,"Sentinel 3-Stage, 2-Leg Frame Set","30""",removed,24210,,161400,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7353153880167,41577795944551,sentinel-3-stage-3-leg-frame-set,"Sentinel Corner 3-Stage, 3-Leg Frame Base Set","24""",removed,34665,,231100,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7353153880167,41577795977319,sentinel-3-stage-3-leg-frame-set,"Sentinel Corner 3-Stage, 3-Leg Frame Base Set","30""",removed,34665,,231100,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7354200588391,41580351815783,preconfigured-conform-lt-single-articulating-monitor-arm,Preconfigured Conform LT Single Articulating Monitor Arm,Default Title,price_up,7470,11225,37400,44900,50.3
+2026-12-05T06:17:11Z,workrite-ergonomics,7354200719463,41580352012391,preconfigured-conform-lt-single-articulating-monitor-arm-copy,Preconfigured Conform LT Dual Articulating Monitor Arm,Default Title,price_up,14300,21450,71500,85800,50.0
+2026-12-05T06:17:11Z,workrite-ergonomics,7355057307751,41583628058727,metal-hanging-pedestal-drawer,Metal Hanging Pedestal Desk Drawer,Silver,removed,11150,,44600,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7355057307751,41583628091495,metal-hanging-pedestal-drawer,Metal Hanging Pedestal Desk Drawer,Black,removed,11150,,44600,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7355057307751,41583628124263,metal-hanging-pedestal-drawer,Metal Hanging Pedestal Desk Drawer,White,removed,11150,,44600,,
+2026-12-05T06:17:11Z,workrite-ergonomics,7355069464679,41583701262439,adjustable-corner-diagonal-for-keyboard-trays,Adjustable Corner Diagonal for Keyboard Trays,Default Title,price_up,2500,2675,10000,10700,7.0
+2026-12-05T06:17:11Z,workrite-ergonomics,7355103740007,41583891742823,high-capacity-cable-trough-1,"53.25"" High Capacity Cable Trough",Silver,price_up,5950,6850,23800,23800,15.1
+2026-12-05T06:17:11Z,workrite-ergonomics,7355103740007,41583891808359,high-capacity-cable-trough-1,"53.25"" High Capacity Cable Trough",Black,price_up,5950,6850,23800,23800,15.1
+2026-12-05T06:17:11Z,workrite-ergonomics,7355103740007,41583891873895,high-capacity-cable-trough-1,"53.25"" High Capacity Cable Trough",White,price_up,5950,6850,23800,23800,15.1
+2026-12-05T06:17:11Z,workrite-ergonomics,7355126120551,41583931424871,high-capacity-cable-trough-41-25,"41.25"" High Capacity Cable Trough",Default Title,price_up,4300,4950,11700,19800,15.1
