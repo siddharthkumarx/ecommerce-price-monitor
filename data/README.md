@@ -28,8 +28,8 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 5 December 2026, 06:17 UTC, status `partial`, 64 of 117 stores updated.
-- **Rows in the latest snapshot:** 63,613 product options.
+- **Latest run:** 5 December 2026, 19:50 UTC, status `partial`, 73 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
+- **Rows in the latest snapshot:** 63,637 product options.
 - **Stores by category:** apparel 8, audio 10, beauty 12, coffee_tea 12, fitness 15, home_kitchen 11, outdoor 10, pet 10, tech_accessories 13, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026).
 
@@ -87,9 +87,9 @@ Field definitions with real examples: the data dictionary in the [README](https:
 
 ## Quality checks (latest run)
 
-- Second-source check: 64 of 64 sampled products matched the product `.js` feed exactly.
-- Currency proof: 64 stores showed USD on a product page in this run; 0 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 260; stale compare-at prices below the price ignored: 1,695.
+- Second-source check: 73 of 73 sampled products matched the product `.js` feed exactly.
+- Currency proof: 3 stores showed USD on a product page in this run; 70 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,136; stale compare-at prices below the price ignored: 1,719.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
