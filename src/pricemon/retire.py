@@ -186,8 +186,9 @@ def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[st
         for entry in record.get(key) or []:
             if entry.get("store_id") == old:
                 _hide_entry(entry, new, pattern)
-    if record.get("stores_added"):
-        record["stores_added"] = [new if x == old else x for x in record["stores_added"]]
+    for key in ("stores_added", "published"):
+        if record.get(key):
+            record[key] = sorted(new if x == old else x for x in record[key])
     if old in (record.get("reject_examples") or {}):
         examples = record["reject_examples"].pop(old)
         record["reject_examples"][new] = [HIDDEN for _ in examples]
@@ -319,9 +320,10 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
                 if len(kept) != len(entries):
                     record[key] = kept
                     hit = True
-            if store_id in (record.get("stores_added") or []):
-                record["stores_added"] = [x for x in record["stores_added"] if x != store_id]
-                hit = True
+            for key in ("stores_added", "published"):
+                if store_id in (record.get(key) or []):
+                    record[key] = [x for x in record[key] if x != store_id]
+                    hit = True
             if store_id in (record.get("reject_examples") or {}):
                 del record["reject_examples"][store_id]
                 hit = True
@@ -382,10 +384,9 @@ def restore_store(data: Path, hidden_id: str, store_id: str) -> list[Path]:
                 for entry in record.get(key) or []:
                     if entry.get("store_id") == hidden_id:
                         entry["store_id"] = store_id
-            if record.get("stores_added"):
-                record["stores_added"] = [
-                    store_id if x == hidden_id else x for x in record["stores_added"]
-                ]
+            for key in ("stores_added", "published"):
+                if record.get(key):
+                    record[key] = sorted(store_id if x == hidden_id else x for x in record[key])
             if hidden_id in (record.get("reject_examples") or {}):
                 record["reject_examples"][store_id] = record["reject_examples"].pop(hidden_id)
             guard = record.get("guard") or {}

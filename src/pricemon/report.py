@@ -15,7 +15,14 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.display import Display, load_display
-from pricemon.outputs import build_status, parse_iso, read_runs
+from pricemon.outputs import (
+    build_status,
+    parse_iso,
+    published_counts,
+    published_ids,
+    read_runs,
+    rows_split,
+)
 from pricemon.stores import CATEGORY_TITLES, RetiredStore, Store, category_title
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,6 +94,32 @@ class Facts:
     change_counts: dict[str, int] = field(default_factory=dict)
     first_run: bool = False
     quality: dict[str, Any] = field(default_factory=dict)
+    # What the latest published run read itself (D-065): its stores and their live
+    # rows; the other live rows are kept from earlier runs.
+    stores_published: int = 0
+    stores_covered: int = 0
+    rows_published: int = 0
+    rows_carried: int = 0
+
+    @property
+    def complete_read(self) -> bool:
+        """The latest published run updated every store it covered."""
+        return bool(self.stores_covered) and self.stores_published >= self.stores_covered
+
+    @property
+    def live_text(self) -> str:
+        """The live prices and what the latest published run read of them (D-065), from
+        real fields only: never "the run recorded" the whole live table."""
+        live = f"{self.snapshot_rows:,} prices live"
+        if not self.run:
+            return live
+        if self.complete_read and not self.rows_carried:
+            return f"{live}, all read by the run of {self.run_date}"
+        return (
+            f"{live}; {self.rows_published:,} of them read by the run of {self.run_date} from "
+            f"{self.stores_published} of {self.stores_covered} stores, "
+            f"{self.rows_carried:,} kept from earlier runs"
+        )
 
     @property
     def retired(self) -> list[RetiredStore]:
@@ -283,8 +316,19 @@ def collect(
             bool(r["compare_at_cents"]) and int(r["compare_at_cents"]) > int(r["price_cents"])
             for r in rows
         ) / len(rows)
-    facts.sample = _pick_sample(rows, by_id, display)
+    # The sample shows rows "from the run of <date>": only rows of stores that run
+    # updated (D-065), never prices it kept from an earlier run.
+    fresh = published_ids(run) if run else None
+    facts.sample = _pick_sample(
+        [r for r in rows if fresh is None or r["store_id"] in fresh], by_id, display
+    )
     if run:
+        counts = published_counts(run)
+        facts.stores_published = int(counts["stores_published"])
+        facts.stores_covered = int(run.get("stores_total") or 0)
+        split = rows_split({**run, "rows_live": facts.snapshot_rows})
+        facts.rows_published = split["rows_published"]
+        facts.rows_carried = split["rows_carried"]
         facts.changes, facts.change_counts = _changes(data, run, display)
         events = run.get("events") or {}
         facts.first_run = bool(events) and {k for k, v in events.items() if v} <= {"new"}

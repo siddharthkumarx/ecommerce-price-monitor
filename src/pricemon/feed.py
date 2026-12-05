@@ -28,13 +28,25 @@ from typing import Any
 import yaml
 
 from pricemon.display import load_display
-from pricemon.outputs import build_status, iso, parse_iso, published_counts, read_runs
+from pricemon.outputs import (
+    build_status,
+    iso,
+    parse_iso,
+    published_counts,
+    published_ids,
+    read_runs,
+    rows_split,
+)
 from pricemon.stores import category_title, load_stores
 
 SCHEMA = "steadydata.feed/v1"
 MONITOR_ID = "ecommerce-price-monitor"
 DAILY_DAYS = 60
 MAX_BYTES = 30_000
+# The newest retired stores named in the feed; the rest are counted (D-065).
+RETIRED_SHOWN = 20
+# Daily rows kept when the feed must shrink to fit MAX_BYTES (D-065).
+DAILY_MIN = 7
 GOOD = ("ok", "partial")
 # The order of the contract's daily rows.
 DAILY_EVENTS = (
@@ -107,6 +119,7 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
     """
     good = [r for r in runs if r.get("status") in GOOD]
     by_date: dict[str, dict[str, Any]] = {}
+    published: dict[str, set[str]] = {}
     for r in good[1:]:
         date = str(r["started_at"])[:10]
         row = by_date.setdefault(
@@ -117,6 +130,8 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
                 "rows_live": 0,
                 **dict.fromkeys(DAILY_EVENTS, 0),
                 "baseline_rows": 0,
+                "stores_published": 0,
+                "stores_total": 0,
             },
         )
         row["runs"] += 1
@@ -125,6 +140,17 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
         for key in DAILY_EVENTS:
             row[key] += int(events.get(key) or 0)
         row["baseline_rows"] += int(r.get("baseline_rows") or 0)
+        # Added with D-065: the stores whose changes the day's counts hold (every good
+        # run of the day together), of the stores the day's runs covered.
+        ids = published_ids(r)
+        if ids is None:  # an old record without per-store states: its own count
+            row["stores_published"] = max(
+                row["stores_published"], published_counts(r)["stores_published"]
+            )
+        else:
+            published.setdefault(date, set()).update(ids)
+            row["stores_published"] = max(row["stores_published"], len(published[date]))
+        row["stores_total"] = max(row["stores_total"], int(r.get("stores_total") or 0))
     return [by_date[d] for d in sorted(by_date)][-days:]
 
 
@@ -138,6 +164,11 @@ def _schedule(sched: dict[str, Any]) -> dict[str, Any]:
     return {
         "slots": int(sched.get("slots") or 0),
         "delivered": int(sched.get("delivered") or 0),
+        # Added with D-065: delivered slots whose run published at least 90 % of the
+        # stores, and those delivered only in part.
+        "delivered_complete": int(sched.get("delivered_complete") or 0),
+        "partial": int(sched.get("partial") or 0),
+        "complete_share": sched.get("complete_share"),
         "missed": int(sched.get("missed") or 0),
         "on_time_window_h": int(sched.get("on_time_window_h") or 2),
         "on_time_since": sched.get("on_time_since"),
@@ -218,6 +249,16 @@ def stale(run: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def oldest_live_price_days(run: dict[str, Any]) -> int:
+    """Days between ``run`` and the oldest read among the prices it left live (D-065):
+    0 when it updated every store that has prices."""
+    oldest = stale(run)["oldest_last_ok_at"]
+    if not oldest:
+        return 0
+    started = parse_iso(str(run["started_at"])).date()
+    return max(0, (started - parse_iso(str(oldest)).date()).days)
+
+
 def _public(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
@@ -264,6 +305,8 @@ def build_feed(
             },
             # Every listed store is shown by name (D-046); kept at 0 for feed readers.
             "stores_shown_without_name": 0,
+            # The newest RETIRED_SHOWN retired stores, newest first (capped with
+            # D-065 so the feed cannot outgrow its limit), and how many there are.
             "stores_retired": [
                 {
                     "name": r.name,
@@ -272,8 +315,11 @@ def build_feed(
                     "retired_on": r.retired_on.isoformat(),
                     "label": r.label,
                 }
-                for r in display.retired
+                for r in sorted(
+                    display.retired, key=lambda r: (r.retired_on, r.name), reverse=True
+                )[:RETIRED_SHOWN]
             ],
+            "stores_retired_total": len(display.retired),
         },
         "last_run": {
             "run_id": last["run_id"],
@@ -297,6 +343,11 @@ def build_feed(
             # resting), by why and by when they were last published; never named.
             **published_counts(last),
             "stale": stale(last),
+            # Added with D-065: rows this run read, the live rows it read itself and
+            # those kept from earlier runs, and the age of the oldest live price.
+            "rows_observed": int(last.get("rows_observed") or 0),
+            **rows_split(last),
+            "oldest_live_price_days": oldest_live_price_days(last),
         },
         "checks": checks(last),
         "totals": {
@@ -307,6 +358,9 @@ def build_feed(
         },
         "schedule": _schedule(status.get("schedule") or {}),
         "daily": daily(runs),
+        # Added with D-065: the oldest daily rows left out to keep the feed within its
+        # size limit (0 unless the feed had to shrink).
+        "daily_rows_dropped": 0,
     }
 
 
@@ -320,11 +374,36 @@ def dumps(feed: dict[str, Any]) -> str:
     return head.replace('"daily": []', '"daily": [\n' + body + "\n  ]") + "\n"
 
 
+class FeedTooLarge(ValueError):
+    """The feed does not fit MAX_BYTES even with only DAILY_MIN daily rows."""
+
+
+def fit(feed: dict[str, Any]) -> tuple[str, int]:
+    """The feed's text within MAX_BYTES, and how many of the oldest daily rows were left
+    out to fit (D-065; normally 0). Raises FeedTooLarge when it cannot fit."""
+    rows = list(feed.get("daily") or [])
+    dropped = 0
+    while True:
+        text = dumps({**feed, "daily": rows, "daily_rows_dropped": dropped})
+        size = len(text.encode("utf-8"))
+        if size <= MAX_BYTES:
+            return text, dropped
+        if len(rows) <= DAILY_MIN:
+            raise FeedTooLarge(f"feed is {size} bytes, over {MAX_BYTES}")
+        rows = rows[1:]
+        dropped += 1
+
+
 def write_feed(data: Path, feed: dict[str, Any]) -> Path:
+    """Fit the feed to its size budget and write it (``write_text``)."""
+    text, _ = fit(feed)
+    return write_text(data, text)
+
+
+def write_text(data: Path, text: str) -> Path:
     """Write ``data/public/feed.json`` atomically (temp file in the same folder, rename)."""
-    text = dumps(feed)
     if len(text.encode("utf-8")) > MAX_BYTES:
-        raise ValueError(f"feed is {len(text.encode())} bytes, over {MAX_BYTES}")
+        raise FeedTooLarge(f"feed is {len(text.encode())} bytes, over {MAX_BYTES}")
     out = data / "public" / "feed.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".feed-", suffix=".json", dir=out.parent)

@@ -6,9 +6,9 @@ Alert when the run crashed (1) or was held (3), when the pipeline step produced
 no exit code (killed, timed out), or when an ok or partial run published fewer than
 ``STORES_OK_SHARE`` (90 %) of the stores (D-061; a store not updated, held by a check or
 resting is not published), held a store by a check (D-062), had a shard whose runner
-was refused (D-064), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056).
-Writes ``--out`` only when an alert is needed; the workflow opens or comments on the
-``run-alert`` issue from it.
+was refused (D-064), could not write the public feed (D-065), or saw
+``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out`` only when an
+alert is needed; the workflow opens or comments on the ``run-alert`` issue from it.
 """
 
 from __future__ import annotations
@@ -36,6 +36,9 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
         # A store held by a check (its currency, a rows drop, ...) is the owner's to see,
         # as when such a hold held the whole run (D-062).
         if (record.get("guard") or {}).get("held_stores"):
+            return True
+        # The public feed could not be built or written (D-065): never silent.
+        if (record.get("feed") or {}).get("error"):
             return True
         # A shard whose runner was refused left its stores unread (D-064).
         if any(s.get("runner_refused") for s in record.get("shards") or []):
@@ -68,6 +71,12 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
         ]
         if record.get("error"):
             lines.append(f"- error: `{record['error']}`")
+        feed = record.get("feed") or {}
+        if feed.get("error"):
+            lines.append(
+                f"- public feed not written: `{feed['error']}`; data/public/feed.json still "
+                "holds the last feed written, and the dashboard reads it"
+            )
         for shard in record.get("shards") or []:
             if shard.get("runner_refused"):
                 k, n = shard["shard"]

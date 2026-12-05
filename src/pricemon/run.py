@@ -55,7 +55,9 @@ from pricemon.currency import (
     save_currency,
     update_currency,
 )
-from pricemon.feed import publish as publish_feed
+from pricemon.feed import build_feed
+from pricemon.feed import fit as fit_feed
+from pricemon.feed import write_text as write_feed_text
 from pricemon.fetch import (
     RUNNER_REFUSED,
     WITNESS_THROTTLED,
@@ -82,6 +84,7 @@ from pricemon.history import (
 from pricemon.models import VariantRow
 from pricemon.normalize import normalize_products
 from pricemon.outputs import (
+    amend_last_run,
     append_changes,
     append_run,
     build_status,
@@ -556,6 +559,7 @@ def process(
 
     events_by_type: dict[str, int] = {}
     rows_live = sum(len(v) for v in prev.values())
+    rows_published = 0
     retired_closed = 0
     stores_added: list[str] = []
     baseline_rows = 0
@@ -575,6 +579,7 @@ def process(
             1 for e in result.events if e.event == "new" and e.store_id in stores_added
         )
         rows_live = len(result.open_versions)
+        rows_published = sum(len(v) for v in published.values())
 
     # Pace memory for the next run (D-056), updated for held runs too: it is about
     # how the stores answered, not about the data.
@@ -627,6 +632,13 @@ def process(
         ],
         "rows_observed": len(rows),
         "rows_live": rows_live,
+        # Live rows this run read itself, and live rows kept from earlier runs for
+        # the stores it did not update (D-065).
+        "rows_published": rows_published,
+        "rows_carried": max(0, rows_live - rows_published),
+        # The stores whose rows this run published (D-065): last_ok_at and the public
+        # counts come from it, so the slim run log needs no per-store reports.
+        "published": [] if held else sorted(published),
         "rows_rejected": sum(rejected.values()),
         "duplicate_variants": duplicate_variants,
         "reject_examples": reject_examples,
@@ -681,16 +693,41 @@ def process(
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
-    append_run(data, record)
-    write_status(data, build_status(read_runs(data), datetime.now(UTC)))
-    # The public feed: only a published (ok or partial) run rewrites it, so a held
-    # run leaves it as it was and its age shows the staleness. It is additive and
-    # must never fail the run.
-    if not held:
+    # The public feed: only a published (ok or partial) run rewrites it, so a held run
+    # leaves it as it was and its age shows the staleness. It never fails the run, and
+    # it never fails silently either: the record says whether it was written, and a
+    # feed that could not be built or written raises the alert (D-065).
+    now = datetime.now(UTC).replace(microsecond=0)
+    feed_text: str | None = None
+    if held:
+        record["feed"] = {"written": False, "why": "held run: the feed keeps the last one"}
+    else:
         try:
-            publish_feed(data, datetime.now(UTC).replace(microsecond=0), cfg.stores)
-        except Exception as exc:  # pragma: no cover - logged, never fatal
-            print(f"public feed not written: {type(exc).__name__}: {exc}", flush=True)
+            runs_now = [*history, record]
+            built = build_feed(runs_now, build_status(runs_now, now), now, cfg.stores)
+            if built is None:
+                record["feed"] = {"written": False, "why": "no published run yet"}
+            else:
+                feed_text, dropped = fit_feed(built)
+                record["feed"] = {
+                    "written": True,
+                    "bytes": len(feed_text.encode("utf-8")),
+                    "daily_rows_dropped": dropped,
+                }
+        except Exception as exc:
+            record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
+            print(f"public feed not written: {record['feed']['error']}", flush=True)
+    record["feed_written"] = bool(record["feed"].get("written"))
+    append_run(data, record)
+    write_status(data, build_status(read_runs(data), now))
+    if feed_text is not None:
+        try:
+            write_feed_text(data, feed_text)
+        except Exception as exc:
+            record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
+            print(f"public feed not written: {record['feed']['error']}", flush=True)
+            record["feed_written"] = False
+            amend_last_run(data, {"feed": record["feed"], "feed_written": False})
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
 

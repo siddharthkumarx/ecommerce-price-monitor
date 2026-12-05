@@ -155,6 +155,21 @@ def check_slot(
     }
 
 
+# A delivered slot is complete when one of its good runs published at least this share
+# of the stores it covered (D-061, D-065); below it the slot was delivered only in part.
+COMPLETE_SHARE = 0.90
+
+
+def published_share(run: dict[str, object]) -> float | None:
+    """The share of its stores a run published (a held run published none), D-061."""
+    total = int(str(run.get("stores_total") or 0))
+    if not total:
+        return None
+    if run.get("status") not in GOOD_STATUSES:
+        return 0.0
+    return int(str(run.get("stores_ok") or 0)) / total
+
+
 @dataclass(frozen=True)
 class SlotState:
     slot: datetime
@@ -163,6 +178,16 @@ class SlotState:
     started_at: str = ""
     # The slot's first run, good or held (D-057: on time is about the schedule only).
     first_at: datetime | None = None
+    # The highest share of stores published by a good run of the slot (D-065).
+    share: float | None = None
+
+    @property
+    def complete(self) -> bool:
+        """Delivered with at least COMPLETE_SHARE of the stores published (D-065); a run
+        record without store counts (the earliest runs) counts as complete."""
+        return self.state in ("on_time", "late") and (
+            self.share is None or self.share >= COMPLETE_SHARE
+        )
 
 
 def slot_states(
@@ -181,6 +206,7 @@ def slot_states(
         for r in runs
         if r.get("status") in GOOD_STATUSES
     )
+    shares = {str(r["run_id"]): published_share(r) for r in runs}
     held = sorted(
         (_parse(str(r["started_at"])), str(r["run_id"]), str(r["started_at"]))
         for r in runs
@@ -203,7 +229,9 @@ def slot_states(
         if filled:
             t, run_id, started = filled[0]
             state = "on_time" if t - slot <= ON_TIME else "late"
-            out.append(SlotState(slot, state, run_id, started, first_at))
+            known = [x for x in (shares.get(g[1]) for g in filled) if x is not None]
+            share = max(known) if known else None
+            out.append(SlotState(slot, state, run_id, started, first_at, share))
             continue
         if held_here:
             out.append(SlotState(slot, "held", held_here[0][1], held_here[0][2], first_at))
@@ -307,9 +335,19 @@ def accounting(
         return [s.slot.strftime("%Y-%m-%dT%H:%M:%SZ") for s in items[-10:]]
 
     judged = [s for s in states if s.state != "pending"]
+    delivered = sum(1 for s in judged if s.state in ("on_time", "late"))
+    complete = sum(1 for s in judged if s.complete)
     return {
         "on_time_window_h": int(ON_TIME.total_seconds() // 3600),
-        "delivered": sum(1 for s in judged if s.state in ("on_time", "late")),
+        "delivered": delivered,
+        # Delivered slots whose run published at least 90 % of the stores, and those
+        # delivered only in part (D-065). "delivered" stays for feed readers.
+        "complete_share": COMPLETE_SHARE,
+        "delivered_complete": complete,
+        "partial": delivered - complete,
+        "partial_slots": stamp(
+            [s for s in judged if s.state in ("on_time", "late") and not s.complete]
+        ),
         "on_time_since": since.strftime("%Y-%m-%dT%H:%M:%SZ") if since else None,
         "since": {
             "slots": len(after),

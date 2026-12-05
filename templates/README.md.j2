@@ -1,6 +1,6 @@
 {#- Source of README.md. Rendered by `python -m pricemon.readme` after every run.
     Jinja comments like this one never reach the rendered file. -#}
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads {{ stores|length }} US online stores and records every price: {{ "{:,}".format(f.snapshot_rows) }} prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read {{ stores|length }} US online stores and record every price. {{ f.live_text[:1]|upper }}{{ f.live_text[1:] }}."></picture></p>
 
 # Shopify price monitor
 
@@ -26,7 +26,7 @@ One row per product option (size, colour) per store, with today's price, the "wa
 {% for r in f.sample -%}
 | {{ r.store|md }} | {% if r.url %}[{{ r.product|md }}{% if r.variant %} ({{ r.variant|md }}){% endif %}]({{ r.url }}){% else %}{{ r.product|md }}{% if r.variant %} ({{ r.variant|md }}){% endif %}{% endif %} | {{ r.price }} | {{ r.compare_at or "-" }} | {{ "yes" if r.in_stock else "no" }} |
 {% endfor %}
-The full table has {{ "{:,}".format(f.snapshot_rows) }} rows: [CSV]({{ repo_url }}/blob/{{ pub.branch }}/data/latest/snapshot.csv) · [daily history]({{ repo_url }}/releases) · [dashboard]({{ pub.dashboard }}).
+The full table has {{ "{:,}".format(f.snapshot_rows) }} rows{% if f.run and f.rows_carried %} ({{ "{:,}".format(f.rows_published) }} read by the run of {{ f.run_date }}, {{ "{:,}".format(f.rows_carried) }} kept from earlier runs for the stores it did not update){% endif %}: [CSV]({{ repo_url }}/blob/{{ pub.branch }}/data/latest/snapshot.csv) · [daily history]({{ repo_url }}/releases) · [dashboard]({{ pub.dashboard }}).
 
 ### What changed today
 
@@ -49,11 +49,7 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 
 ## Stores in the monitor
 
-{% if q.resting -%}
-{{ stores|length }} US online stores in {{ f.store_table|length }} categories, read every day. Resting after repeated rate limits: {% for r in q.resting %}{{ r.name|md }} (not read until {{ r.until }}){% if not loop.last %}, {% endif %}{% endfor %}; {{ "its" if q.resting|length == 1 else "their" }} last good prices stay live.
-{%- else -%}
-{{ stores|length }} US online stores in {{ f.store_table|length }} categories, all read every day.
-{%- endif %}
+{{ stores|length }} US online stores in {{ f.store_table|length }} categories, each due to be read once a day. {% if not f.run %}No run has been published yet.{% elif f.complete_read %}The run of {{ f.run_date }} updated all {{ f.stores_covered }}.{% else %}The run of {{ f.run_date }} updated {{ f.stores_published }} of {{ f.stores_covered }}{% if q.not_updated %}; the others keep their last good prices, each marked with the day it was read{% endif %}.{% endif %}{% if q.resting %} Resting after repeated rate limits: {% for r in q.resting %}{{ r.name|md }} (not read until {{ r.until }}){% if not loop.last %}, {% endif %}{% endfor %}; {{ "its" if q.resting|length == 1 else "their" }} last good prices stay live.{% endif %}
 
 | Category | Stores | |
 |---|---:|---|
@@ -85,7 +81,7 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: {{ f.status.runs_good }}."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: {{ sched.delivered_complete }} of {{ sched.slots }}{% if sched.partial %}, {{ sched.partial }} more in part{% endif %}."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -115,7 +111,7 @@ Real problems from building this monitor, with the fix for each. The full write-
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge]({{ repo_url }}/actions/workflows/daily.yml) shows the time of the latest run. {{ sched.delivered }} of {{ sched.slots }} due runs so far were delivered. {% if sched.on_time_since %}Since the on-time trigger took over from GitHub's scheduler, {{ on_time.value }} started on time (within {{ sched.on_time_window_h }} hours).{% else %}From the next run on, each run is started on time by a direct trigger, with GitHub's schedule kept as the fallback.{% endif %} {{ sched.note }}
+Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge]({{ repo_url }}/actions/workflows/daily.yml) shows the time of the latest run. {{ sched.delivered_complete }} of {{ sched.slots }} due runs so far were delivered complete (at least 90 % of the stores updated){% if sched.partial %}, and {{ sched.partial }} more only in part (the stores not updated kept their last good prices){% endif %}. {% if sched.on_time_since %}Since the on-time trigger took over from GitHub's scheduler, {{ on_time.value }} started on time (within {{ sched.on_time_window_h }} hours).{% else %}From the next run on, each run is started on time by a direct trigger, with GitHub's schedule kept as the fallback.{% endif %} {{ sched.note }}
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.

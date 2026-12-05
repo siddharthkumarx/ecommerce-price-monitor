@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pricemon.outputs import parse_iso
 from pricemon.report import Facts, collect
 
 ASSETS = Path(__file__).parent / "site_assets"
@@ -185,6 +186,24 @@ HERO_FINAL = ".b1{opacity:0}.b2{opacity:0}.b3{opacity:1}.flow{stroke-dasharray:n
 
 
 # -- hero ---------------------------------------------------------------------------
+def _sentence(text: str) -> str:
+    return f"{text[:1].upper()}{text[1:]}."
+
+
+def _read_lines(f: Facts, stores: int) -> tuple[str, str]:
+    """Two short lines under the live-price number: what the latest published run read
+    itself (D-065). A partial day says how many stores it updated, never "every day"."""
+    if not f.run:
+        return "live", f"from {stores} US online stores"
+    day = f"{parse_iso(f.run['started_at']):%-d %b}"
+    if f.complete_read and not f.rows_carried:
+        return f"live from {f.stores_covered} US online stores,", f"all read on {day}"
+    return (
+        f"live; {f.rows_published:,} read on {day}",
+        f"from {f.stores_published} of {f.stores_covered} stores",
+    )
+
+
 def hero(f: Facts, width: int = 1000, height: int = 460) -> Visual:
     """Three beats: the problem, the run with real rows, the result as one number."""
     cx = width / 2
@@ -232,15 +251,16 @@ def hero(f: Facts, width: int = 1000, height: int = 460) -> Visual:
             "on sale: price below its “was” price</text>"
         )
     b2 = f'<g class="b2">{"".join(beat2)}</g>'
+    line1, line2 = _read_lines(f, stores)
     b3 = (
         f'<g class="b3"><text class="num acc" x="{cx:g}" y="248" font-size="110" '
         f'text-anchor="middle">{f.snapshot_rows:,} prices</text>'
         f'<text class="sans b" x="{cx:g}" y="318" font-size="36" text-anchor="middle">'
-        f"from {stores} US online stores, checked every day</text></g>"
+        f"{esc(line1)} {esc(line2)}</text></g>"
     )
     desc = (
-        f"Competitor prices change every day. Each day one run reads {stores} US online stores; "
-        f"the latest run recorded {f.snapshot_rows:,} prices."
+        f"Competitor prices change every day. Each day one run is due to read {stores} US "
+        f"online stores. {_sentence(f.live_text)}"
     )
     return Visual(
         width, height, "Shopify price monitor", desc, b1 + b2 + b3, HERO_ANIMATION, HERO_FINAL
@@ -292,16 +312,17 @@ def hero_square(f: Facts, size: int = 1080) -> Visual:
             f'<text class="sans q" x="{cx - 150}" y="{y}" font-size="40">on sale</text>'
         )
     b2 = f'<g class="b2">{"".join(parts)}</g>'
+    line1, line2 = _read_lines(f, stores)
     b3 = (
         f'<g class="b3"><text class="num acc" x="{cx}" y="470" font-size="150" '
         f'text-anchor="middle">{f.snapshot_rows:,}</text><text class="num acc" x="{cx}" '
         f'y="580" font-size="80" text-anchor="middle">prices</text><text class="sans b" '
-        f'x="{cx}" y="700" font-size="48" text-anchor="middle">from {stores} US online stores,'
+        f'x="{cx}" y="700" font-size="48" text-anchor="middle">{esc(line1)}'
         f'</text><text class="sans b" x="{cx}" y="770" font-size="48" text-anchor="middle">'
-        f'checked every day</text><text class="sans q" x="{cx}" y="{size - 80}" font-size="40" '
+        f'{esc(line2)}</text><text class="sans q" x="{cx}" y="{size - 80}" font-size="40" '
         f'text-anchor="middle">Siddharth Kumar · steadydata.co</text></g>'
     )
-    desc = f"{f.snapshot_rows:,} prices from {stores} US online stores, checked every day."
+    desc = _sentence(f.live_text)
     return Visual(
         size, size, "Shopify price monitor", desc, b1 + b2 + b3, HERO_ANIMATION, HERO_FINAL
     )
@@ -379,7 +400,12 @@ def pipeline(width: int = 1000, height: int = 340) -> Visual:
 # -- maintenance loop -----------------------------------------------------------------
 def maintenance(f: Facts, width: int = 1000, height: int = 390) -> Visual:
     """Daily runs, one real incident (INC-004), the fix, data keeps arriving."""
-    runs_good = f.status.get("runs_good", 0)
+    sched = f.status.get("schedule") or {}
+    # Due runs delivered complete (90 % or more of the stores updated) and in part
+    # (D-065): a half run is not counted as a delivered day.
+    complete = int(sched.get("delivered_complete") or 0)
+    partial = int(sched.get("partial") or 0)
+    slots = int(sched.get("slots") or 0)
     total = 14
     xs = [80 + i * (width - 160) / (total - 1) for i in range(total)]
     y = 226
@@ -400,7 +426,7 @@ def maintenance(f: Facts, width: int = 1000, height: int = 390) -> Visual:
         f'stroke-width="3"/><text class="sans t" x="40" y="{y + 94}" font-size="32">'
         "Fixed: every store pauses together, then a gentler pace.</text></g>",
         f'<g class="num"><text class="num acc" x="40" y="88" font-size="52">'
-        f"{runs_good:,} daily run{'s' if runs_good != 1 else ''} delivered</text></g>",
+        f"{complete:,} of {slots:,} daily runs complete</text></g>",
     ]
     animation = []
     for i in range(total):
@@ -412,7 +438,8 @@ def maintenance(f: Facts, width: int = 1000, height: int = 390) -> Visual:
     animation.append(keyframes("knum", 70, None, 4) + animate(".num", "knum"))
     desc = (
         "Example timeline of daily runs. One real incident: Shopify asked the whole run to slow "
-        f"down; the fix pauses every store together. Daily runs delivered so far: {runs_good}."
+        "down; the fix pauses every store together. Due daily runs delivered complete so far: "
+        f"{complete} of {slots}" + (f", {partial} more in part." if partial else ".")
     )
     final = ".dot{opacity:1}.inc{opacity:1}.fix{opacity:1}.num{opacity:1}"
     return Visual(

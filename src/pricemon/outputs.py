@@ -12,7 +12,7 @@ from typing import Any
 import duckdb
 
 from pricemon.changes import EVENT_TYPES, ChangeEvent
-from pricemon.schedule import accounting
+from pricemon.schedule import COMPLETE_SHARE, accounting
 
 TEAL = "0E8A7D"  # SteadyData good (D-029)
 AMBER = "D98E14"  # SteadyData look here (D-029)
@@ -71,22 +71,71 @@ def append_run(data: Path, record: dict[str, Any]) -> None:
         fh.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
 
 
+def amend_last_run(data: Path, fields: dict[str, Any]) -> None:
+    """Set ``fields`` on the last run record (a step after the record was written, such
+    as the public feed, failed: D-065)."""
+    path = data / "runs.jsonl"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    while lines and not lines[-1].strip():
+        lines.pop()
+    record = {**json.loads(lines[-1]), **fields}
+    lines[-1] = json.dumps(record, sort_keys=True, separators=(",", ":"))
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def published_ids(run: dict[str, Any]) -> set[str] | None:
+    """The stores whose rows ``run`` published (read completely and not held); none for
+    a held or crashed run. From the record's ``published`` list (D-065), else from its
+    per-store reports; None when the record has neither."""
+    if run.get("status") not in GOOD_STATUSES:
+        return set()
+    if isinstance(run.get("published"), list):
+        return {str(x) for x in run["published"]}
+    if "stores" not in run:
+        return None
+    return {
+        str(s["store_id"])
+        for s in run.get("stores") or []
+        if s.get("status") == "ok" and s.get("store_id")
+    }
+
+
 def last_ok_times(runs: list[dict[str, Any]]) -> dict[str, str]:
     """When each store's data was last published (D-061): the start (UTC ISO) of the
     latest ok or partial run in which it was read completely and not held."""
     out: dict[str, str] = {}
     for r in runs:
-        if r.get("status") not in GOOD_STATUSES:
-            continue
-        for s in r.get("stores") or []:
-            if s.get("status") == "ok" and s.get("store_id"):
-                out[str(s["store_id"])] = str(r["started_at"])
+        for sid in published_ids(r) or ():
+            out[sid] = str(r["started_at"])
     return out
 
 
-# The share of stores a run must publish for the stores badge to be teal and for no
-# alert to be raised (D-061).
-STORES_OK_SHARE = 0.90
+# The share of stores a run must publish for the stores badge to be teal, for no
+# alert to be raised (D-061) and for its slot to count as complete (D-065).
+STORES_OK_SHARE = COMPLETE_SHARE
+
+
+def rows_split(run: dict[str, Any]) -> dict[str, int]:
+    """The live rows that ``run`` read itself, and those kept from earlier runs for the
+    stores it did not update (D-065). A held run read none into the live data. Records
+    from before D-065 have no ``rows_published``: the rows observed less those of the
+    stores a check held."""
+    live = int(run.get("rows_live") or 0)
+    if run.get("status") not in GOOD_STATUSES:
+        return {"rows_published": 0, "rows_carried": live}
+    if run.get("rows_published") is not None:
+        read = int(run["rows_published"])
+    else:
+        held = sum(
+            int(s.get("variants") or 0)
+            for s in run.get("stores") or []
+            if s.get("status") == "held"
+        )
+        read = max(0, int(run.get("rows_observed") or 0) - held)
+    if run.get("rows_live") is None:  # a record without the live count: nothing to split
+        return {"rows_published": read, "rows_carried": 0}
+    read = min(read, live)
+    return {"rows_published": read, "rows_carried": max(0, live - read)}
 
 
 def published_counts(run: dict[str, Any]) -> dict[str, Any]:
@@ -141,6 +190,9 @@ def build_status(
                 # are older, each with when it was last published (D-061).
                 **published_counts(last),
                 "rows_live": last.get("rows_live"),
+                # Rows read by this run, and live rows kept from earlier runs (D-065).
+                "rows_observed": last.get("rows_observed"),
+                **rows_split(last),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
                 "stores_not_updated": last.get("stores_not_updated") or [],
                 # Resting stores (D-056): not read, counted apart from the stores updated.
@@ -157,7 +209,9 @@ def build_status(
             if last
             else None
         ),
-        "rows_today": todays[-1]["rows_observed"] if todays else 0,
+        # Live rows read by today's last good run itself (D-065): rows of stores a
+        # check held, and rows kept from earlier runs, are not "today's".
+        "rows_today": rows_split(todays[-1])["rows_published"] if todays else 0,
         # Stores published by today's last good run (0 before it, D-061).
         "stores_read_today": int(todays[-1].get("stores_ok") or 0) if todays else 0,
         "stores_listed": next(

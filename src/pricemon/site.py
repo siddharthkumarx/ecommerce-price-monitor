@@ -26,8 +26,10 @@ from pricemon.outputs import (
     build_status,
     on_time_text,
     parse_iso,
+    published_counts,
     read_runs,
     recent_events,
+    rows_split,
     snapshot_summary,
 )
 from pricemon.schedule import slot_states
@@ -224,18 +226,31 @@ def chart(
         f"{int(b_up[up[0]]):,} {esc(up[1].lower())} ({esc(day_label(b_up['date']))}), "
         f"{int(b_down[down[0]]):,} {esc(down[1].lower())} ({esc(day_label(b_down['date']))})."
     )
+    # A partial day is said, not hidden: its counts hold only the stores updated that
+    # day (D-065).
+    if int(last.get("stores_published") or 0) < int(last.get("stores_total") or 0):
+        takeaway += (
+            f" {esc(day_label(last['date']))} counts {int(last['stores_published'])} of "
+            f"{int(last['stores_total'])} stores, the ones updated that day."
+        )
     first, final = day_label(rows[0]["date"]), day_label(last["date"])
+
+    def coverage(r: dict[str, Any]) -> str:
+        total = int(r.get("stores_total") or 0)
+        return f"{int(r.get('stores_published') or 0)}/{total}" if total else "-"
+
     table_rows = [
         [
             td(day_label(r["date"])),
             td(f"{int(r[up[0]]):,}", num=True),
             td(f"{int(r[down[0]]):,}", num=True),
+            td(coverage(r), num=True),
         ]
         for r in reversed(rows)
     ]
     numbers = _table(
-        f"{title}, newest first.",
-        [("Day (UTC)", False), (up[1], True), (down[1], True)],
+        f"{title}, newest first. Stores updated: the stores whose changes the day counts.",
+        [("Day (UTC)", False), (up[1], True), (down[1], True), ("Stores updated", True)],
         table_rows,
         f"{title}: numbers by day",
     )
@@ -266,6 +281,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     last = status["last_run"]
     good_runs = [r for r in runs if r["status"] in ("ok", "partial")]
     last_good = good_runs[-1] if good_runs else None
+    # The latest run published nothing (held or crashed): the store tags are those of the
+    # last published run, and the table says so (D-065).
+    unpublished = runs[-1]["status"] if runs and last_good and runs[-1] is not last_good else ""
     per_day = daily(runs)
     states = {s.run_id: s.state for s in slot_states(runs, now) if s.run_id}
 
@@ -287,27 +305,44 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 
     first_run = status.get("first_run")
     slots_n = int(schedule.get("slots", 0))
+    partial_n = int(schedule.get("partial") or 0)
+    # Live prices: those the last published run read itself, and those kept from earlier
+    # runs for the stores it did not update (D-065).
+    split = rows_split({**last_good, "rows_live": variants}) if last_good else None
+    good_day = parse_iso(last_good["started_at"]).strftime("%-d %b") if last_good else ""
+    if split is None:
+        live_sub = f"product options in {len(stores)} stores"
+    elif split["rows_carried"]:
+        live_sub = (
+            f"{split['rows_published']:,} read {good_day} · "
+            f"{split['rows_carried']:,} kept from earlier runs"
+        )
+    else:
+        live_sub = f"product options in {len(stores)} stores, all read {good_day}"
     kpis = "".join(
         [
             _kpi(
                 "Latest run",
                 when_label(last["started_at"]) if last else "none yet",
                 (
-                    f"{last['status']} · {last.get('stores_ok', 0)} of "
-                    f"{last.get('stores_total', 0)} stores{resting_txt} · "
+                    # Stores this run published: 0 for a held run (D-061, D-065).
+                    f"{last['status']} · {int(last.get('stores_published') or 0)} of "
+                    f"{last.get('stores_total', 0)} stores published{resting_txt} · "
                     f"{(last.get('duration_s') or 0) / 60:.1f} min"
                 )
                 if last
                 else "",
                 small=True,
             ),
-            _kpi("Prices live", f"{variants:,}", f"product options in {len(stores)} stores"),
+            _kpi("Prices live", f"{variants:,}", live_sub),
             _kpi("In stock", pct(in_stock, variants), f"{in_stock:,} of {variants:,}"),
             _kpi("On sale", pct(discounted, variants), "below their “was” price"),
+            # Complete: 90 % or more of the stores updated; a half run is "in part" (D-065).
             _kpi(
-                "Daily runs delivered",
-                f"{schedule.get('delivered', 0)} of {slots_n}" if slots_n else "-",
-                "{}: {}".format(*on_time_text(schedule)),
+                "Daily runs complete",
+                f"{schedule.get('delivered_complete', 0)} of {slots_n}" if slots_n else "-",
+                (f"{partial_n} more in part · " if partial_n else "")
+                + "{}: {}".format(*on_time_text(schedule)),
             ),
             _kpi(
                 "Days running",
@@ -416,7 +451,13 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             ]
         )
     store_table = _table(
-        "Live snapshot per store. On sale: a “was” (compare-at) price above the price.",
+        "Live snapshot per store. On sale: a “was” (compare-at) price above the price. "
+        + (
+            f"Last published run: the run of {good_day}"
+            + (f" (the latest run, {unpublished}, published no store)." if unpublished else ".")
+            if last_good
+            else ""
+        ),
         [
             ("Store", False),
             ("Category", False),
@@ -425,7 +466,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             ("On sale", True),
             ("Avg discount", True),
             ("Median price", True),
-            ("Latest run", False),
+            ("Last published run", False),
         ],
         store_rows,
         "Stores table",
@@ -509,7 +550,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 td(state_words.get(states.get(r["run_id"], ""), "extra run")),
                 td(f"{(r.get('duration_s') or 0) / 60:.1f} min", num=True),
                 td(
-                    f"{r.get('stores_ok', '-')}/{r.get('stores_total', '-')}"
+                    # Stores the run published: 0 for a held run (D-065).
+                    f"{published_counts(r)['stores_published']}/{r.get('stores_total', '-')}"
                     + (f" + {len(r['stores_resting'])} resting" if r.get("stores_resting") else ""),
                     num=True,
                 ),
@@ -527,7 +569,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 ("Status", False),
                 ("Slot", False),
                 ("Duration", True),
-                ("Stores", True),
+                ("Stores published", True),
                 ("Prices live", True),
                 ("Changes", True),
                 ("Run ID", False),

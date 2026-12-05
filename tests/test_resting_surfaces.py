@@ -133,7 +133,9 @@ def test_readme_names_the_resting_store_and_counts_it_apart(
     text = render(
         ROOT / "templates" / "README.md.j2", context(data, stores, ROOT / "config" / "public.yml")
     )
-    assert ", read every day." in text
+    # Each store is due daily; the sentence stays true on a day a store is not read
+    # (D-065): the resting store is not counted as updated.
+    assert ", each due to be read once a day. The run of 4 December 2026 updated 1 of 2." in text
     assert (
         "Resting after repeated rate limits: Takeya (not read until 11 Dec 2026); "
         "its last good prices stay live." in text
@@ -157,7 +159,7 @@ def test_dashboard_shows_resting(resting_run: tuple[Path, Path, dict[str, Any]])
     page = build(data, stores, data.parent / "site", now=NOW).read_text()
     assert "Latest run 4 Dec 2026, 06:17 UTC: ok · 1 resting" in page
     assert 'class="dot look" aria-hidden="true"></span>resting until 11 Dec</span>' in page
-    assert "1 of 2 stores · 1 resting" in page
+    assert "1 of 2 stores published · 1 resting" in page
     assert ">1/2 + 1 resting<" in page
 
 
