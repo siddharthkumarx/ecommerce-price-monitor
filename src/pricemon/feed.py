@@ -197,6 +197,8 @@ def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, 
 _STALE_REASONS: tuple[tuple[str, str], ...] = (
     # The shard's runner was refused for the catalog: no store's fault (D-064).
     ("the runner was refused", "runner refused"),
+    # Served from a host outside the config: perhaps another shop (D-067).
+    ("host outside config", "host changed"),
     ("currency not proven", "currency not proven"),
     ("held by a check", "held by a check"),
     ("no second-source check", "second source not checked"),

@@ -2,14 +2,19 @@
 
 A held run keeps the last good data live (docs/architecture.md, "Validation and
 batch guard"; docs/decisions.md D-006, D-008). Every hold reason has a stable
-``key``. Only a rows-drop hold that repeats for the same reason, with the same lower
-count, in the next run is accepted as a real change (a store's catalog really
-shrank, D-056) and noted in the run record; every other hold repeats until the
-cause is fixed (D-041).
+``key``. Only a rows-drop or rows-rise hold that repeats for the same reason, with
+the same count, or an identity hold that repeats with the same new catalog, in the
+next run is accepted as a real change (a store's catalog really shrank, grew or was
+rebuilt, D-056, D-067) and noted in the run record; every other hold repeats until
+the cause is fixed (D-041).
 
 Per-store holds (D-062): a hold about one store (``currency:<id>``, ``rejects:<id>``,
-``rows_drop:<id>``, ``suspicious:<id>``) holds that store only; it keeps its last good
-rows and the other stores publish. The run-wide checks (``*:run``) look at the stores
+``rows_drop:<id>``, ``rows_rise:<id>``, ``identity:<id>``, ``suspicious:<id>``) holds
+that store only; it keeps its last good rows and the other stores publish. The same-shop
+and whole-catalog checks (D-067): a store's row count moving by more than 20 % either
+way, or its variant ids overlapping the last good ones by less than half (another shop
+on the same address, or a rebuilt catalog), holds it until the next run sees the same
+catalog again. The run-wide checks (``*:run``) look at the stores
 that would publish, and still hold the whole run: a price move or row drop across
 them, non-USD prices on ``CURRENCY_RUN_STORES`` stores or more (the runner's location,
 D-006), or store holds on more than ``STORE_HOLDS_RUN_SHARE`` of the stores read (a
@@ -25,8 +30,18 @@ from dataclasses import dataclass, field
 from pricemon.models import VariantRow
 
 RUN_ROWS_DROP = 0.20
-STORE_ROWS_DROP = 0.50
+# A store's row count moving by more than this share, down or up, holds that store
+# (D-067; a drop over 50 % before it). Repeated at the same count it is accepted.
+STORE_ROWS_DROP = 0.20
+STORE_ROWS_RISE = 0.20
 STORE_ROWS_MIN = 20
+# Same shop (D-067): the share of the smaller catalog's variant ids found in the other
+# (the last good one or this run's). Under this share the store is held: a store that
+# only shrank or grew keeps its old ids, another shop or a rebuilt catalog does not.
+IDENTITY_MIN_SHARE = 0.50
+# The lowest variant ids of the catalog read, kept in an identity hold: the next run
+# accepts the change only when it reads the same new catalog (the same lowest ids).
+IDENTITY_SAMPLE = 25
 SUSPICIOUS_LOW = 0.2
 SUSPICIOUS_HIGH = 5.0
 RUN_SUSPICIOUS_SHARE = 0.05
@@ -59,14 +74,18 @@ class PrevVersion:
 class Hold:
     key: str
     message: str
-    # Rows-drop holds: the row counts before and now (D-056).
+    # Rows-drop and rows-rise holds: the row counts before and now (D-056, D-067).
     rows_before: int | None = None
     rows_now: int | None = None
+    # Identity holds: the lowest variant ids of the catalog read (D-067).
+    ids_sample: tuple[int, ...] | None = None
 
     def to_json(self) -> dict[str, object]:
         out: dict[str, object] = {"key": self.key, "message": self.message}
         if self.rows_before is not None:
             out["rows_before"], out["rows_now"] = self.rows_before, self.rows_now
+        if self.ids_sample is not None:
+            out["ids_sample"] = list(self.ids_sample)
         return out
 
 
@@ -186,6 +205,20 @@ def check_batch(
                     stats.rows_now,
                 )
             )
+        if stats.rows_before >= STORE_ROWS_MIN and stats.rows_now > stats.rows_before * (
+            1 + STORE_ROWS_RISE
+        ):
+            result.holds.append(
+                Hold(
+                    f"rows_rise:{store_id}",
+                    f"{store_id}: rows rose from {stats.rows_before} to {stats.rows_now}",
+                    stats.rows_before,
+                    stats.rows_now,
+                )
+            )
+        identity = _identity_hold(store_id, set(prev), {r.variant_id for r in rows})
+        if identity is not None:
+            result.holds.append(identity)
 
         for row in rows:
             old = prev.get(row.variant_id)
@@ -229,6 +262,25 @@ def check_batch(
     return result
 
 
+def _identity_hold(store_id: str, before: set[int], now: set[int]) -> Hold | None:
+    """An identity hold when under half of the smaller catalog's variant ids are in the
+    other (D-067): a store that only shrank or grew keeps its ids."""
+    if len(before) < STORE_ROWS_MIN or not now:
+        return None
+    smaller = min(len(before), len(now))
+    kept = len(before & now)
+    if kept >= IDENTITY_MIN_SHARE * smaller:
+        return None
+    return Hold(
+        f"identity:{store_id}",
+        f"{store_id}: only {kept} of {smaller} variant ids match the last good catalog "
+        f"({kept / smaller:.0%}): another shop at this address, or a rebuilt catalog",
+        len(before),
+        len(now),
+        tuple(sorted(now)[:IDENTITY_SAMPLE]),
+    )
+
+
 def _check_run(result: GuardResult, stores: Mapping[str, StoreGuardStats]) -> None:
     """The run-wide checks, over the stores that would publish (D-062)."""
     before = sum(s.rows_before for s in stores.values())
@@ -261,6 +313,9 @@ def _check_run(result: GuardResult, stores: Mapping[str, StoreGuardStats]) -> No
 # currency, suspicious-price, reject or mass-change hold is never accepted by
 # repeating: CAD prices on two days in a row are still not US dollars.
 REPEATABLE_PREFIX = "rows_drop:"
+# Store holds a repeat may accept (D-056, D-067): the store's catalog really shrank,
+# grew, or was rebuilt, and the next run read the same catalog again.
+STORE_REPEATABLE = ("rows_drop:", "rows_rise:", "identity:")
 
 
 def accept_repeat(
@@ -291,16 +346,27 @@ def _rows_now(hold: Mapping[str, object]) -> int | None:
 
 
 def same_shrink(current: list[Hold], previous_holds: Sequence[Mapping[str, object]]) -> bool:
-    """Every rows-drop hold of this run repeats one of the previous run with the same
-    lower count. A one-off drop, or a drop to another count, is not a shrink."""
-    before = {str(h.get("key")): _rows_now(h) for h in previous_holds}
+    """Every hold of this run repeats one of the previous run: a rows drop or rise with
+    the same count, an identity hold with the same new catalog (at least half of the
+    same lowest variant ids, D-067). A one-off change, or a move to another count or
+    catalog, is not accepted."""
+    before = {str(h.get("key")): h for h in previous_holds}
     for hold in current:
-        if hold.rows_now is None:
-            return False
         prev = before.get(hold.key)
-        if prev is None:
+        if prev is None or hold.rows_now is None:
             return False
-        if abs(hold.rows_now - prev) > max(1.0, SAME_COUNT_SHARE * prev):
+        if hold.ids_sample is not None:
+            sample = prev.get("ids_sample")
+            if not isinstance(sample, list) or not hold.ids_sample:
+                return False
+            shared = len(set(hold.ids_sample) & {int(x) for x in sample})
+            if shared < IDENTITY_MIN_SHARE * len(hold.ids_sample):
+                return False
+            continue
+        prev_now = _rows_now(prev)
+        if prev_now is None:
+            return False
+        if abs(hold.rows_now - prev_now) > max(1.0, SAME_COUNT_SHARE * prev_now):
             return False
     return bool(current)
 
@@ -319,7 +385,7 @@ def accepted_shrinks(
             by_store.setdefault(store, []).append(h)
     out: list[Hold] = []
     for store_holds in by_store.values():
-        if all(h.key.startswith(REPEATABLE_PREFIX) for h in store_holds) and same_shrink(
+        if all(h.key.startswith(STORE_REPEATABLE) for h in store_holds) and same_shrink(
             store_holds, previous_holds
         ):
             out += store_holds
@@ -327,8 +393,16 @@ def accepted_shrinks(
 
 
 def shrink_note(hold: Hold) -> str:
-    """The plain note an accepted shrink leaves in the run record."""
-    name = hold.key.removeprefix(REPEATABLE_PREFIX)
+    """The plain note an accepted shrink, growth or new catalog leaves in the run
+    record."""
+    kind, name = hold.key.split(":", 1)
     if name == "run":
         return f"run: catalogs shrank from {hold.rows_before} to {hold.rows_now} rows"
+    if kind == "rows_rise":
+        return f"{name}: catalog grew from {hold.rows_before} to {hold.rows_now}"
+    if kind == "identity":
+        return (
+            f"{name}: a new catalog of {hold.rows_now} rows (variant ids changed), the "
+            "same two runs in a row"
+        )
     return f"{name}: catalog shrank from {hold.rows_before} to {hold.rows_now}"

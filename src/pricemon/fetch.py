@@ -384,6 +384,10 @@ WITNESS_THROTTLED = "no second-source check: product pages rate-limited"
 # A store not read because the shard's runner was refused for the catalog (R-01,
 # D-064): the runner's limit, not the store's. Its pace and rest count never change.
 RUNNER_REFUSED = "not read: the runner was refused"
+# A store served from a host other than its configured one (robots.txt redirected to
+# another domain): perhaps another shop. Not read; its last good prices stay, and the
+# owner sets the new host in config/stores.yml after checking it (D-067).
+HOST_OUTSIDE_CONFIG = "not read: host outside config"
 
 
 def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:
@@ -442,6 +446,10 @@ async def _fetch(
     await session.load_robots()
     if session.stopped_reason:
         out.status, out.reason = "failed", session.stopped_reason
+        return
+    if session.host.lower() != store.host.lower():
+        out.status = "failed"
+        out.reason = f"{HOST_OUTSIDE_CONFIG} (served from {session.host}, configured {store.host})"
         return
     if plan is not None and plan.proof and plan.proof_host and session.host != plan.proof_host:
         out.currency_signal = f"host changed from {plan.proof_host} to {session.host}"

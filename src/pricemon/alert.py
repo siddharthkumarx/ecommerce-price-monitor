@@ -5,11 +5,12 @@
 Alert when the run crashed (1) or was held (3), when the pipeline step produced
 no exit code (killed, timed out), or when an ok or partial run published fewer than
 ``STORES_OK_SHARE`` (90 %) of the stores (D-061; a store not updated, held by a check or
-resting is not published), held a store by a check (D-062), had a shard whose runner
-was refused (D-064), could not write the public feed (D-065), left the run log at
-or over 30 MB (D-066), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056).
-Writes ``--out`` only when an alert is needed; the workflow opens or comments on the
-``run-alert`` issue from it.
+resting is not published), held a store by a check (D-062, D-067), had a shard
+whose runner was refused (D-064), could not write the public feed (D-065), left the
+run log at or over 30 MB (D-066), had a store served from a host outside the config
+(D-067), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out``
+only when an alert is needed; the workflow opens or comments on the ``run-alert``
+issue from it.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
+from pricemon.fetch import HOST_OUTSIDE_CONFIG
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
@@ -37,6 +39,12 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
         # A store held by a check (its currency, a rows drop, ...) is the owner's to see,
         # as when such a hold held the whole run (D-062).
         if (record.get("guard") or {}).get("held_stores"):
+            return True
+        # A store answered from a host outside the config: perhaps another shop (D-067).
+        if any(
+            str(s.get("reason") or "").startswith(HOST_OUTSIDE_CONFIG)
+            for s in record.get("stores_not_updated") or []
+        ):
             return True
         # The public feed could not be built or written (D-065): never silent.
         if (record.get("feed") or {}).get("error"):
