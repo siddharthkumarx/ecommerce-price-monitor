@@ -4,7 +4,8 @@ in a row; on 5 Dec the witness pause of INC-014 lasted to the end of the shard a
 deferred checks ran out of time. Now a witness 429 defers only that store's check:
 catalogs keep being read at the normal pace, the deferred checks are retried in place
 at the end of the shard, a store still refused fails alone, and no 429 halts the
-daily run (catalog or witness)."""
+daily run (catalog or witness), except a runner refused for the catalog by 5 stores
+in a row (D-064), which stops only its shard."""
 
 from __future__ import annotations
 
@@ -14,8 +15,16 @@ from pathlib import Path
 
 import httpx
 
-from pricemon.fetch import WITNESS_THROTTLED, StoreFetch
-from pricemon.polite import CATALOG, CLASS_WIDE_HOSTS, WITNESS, EdgeGuard, PoliteConfig
+from pricemon.fetch import RUNNER_REFUSED, WITNESS_THROTTLED, StoreFetch
+from pricemon.polite import (
+    CATALOG,
+    CLASS_WIDE_HOSTS,
+    RUNNER_REFUSED_HALT,
+    RUNNER_REFUSED_HOSTS,
+    WITNESS,
+    EdgeGuard,
+    PoliteConfig,
+)
 from pricemon.run import (
     WITNESS_ATTEMPTS,
     WITNESS_COOLDOWN_S,
@@ -126,19 +135,23 @@ def test_one_store_refusing_its_product_page_fails_alone() -> None:
     assert all(f.status == "ok" for k, f in out.items() if k != "s3")
 
 
-def test_persistent_catalog_throttling_no_longer_halts_the_daily_run() -> None:
-    handler, _ = witness_throttled(first=0, catalog_429=True)
+def test_persistent_catalog_throttling_stops_the_shard_as_a_refused_runner() -> None:
+    """INC-015 took the 429 halt away; D-064 (review R-01) brings one back for the
+    catalog only: 5 stores in a row refused on their catalog are the runner's limit.
+    The shard stops knocking, and no store is blamed."""
+    handler, seen = witness_throttled(first=0, catalog_429=True)
     out, edge, _ = read(handler)
-    assert edge.halted_reason is None  # INC-015: no run-wide halt from 429s
+    assert edge.runner_refused
+    assert edge.halted_reason is not None
+    assert edge.halted_reason.startswith(RUNNER_REFUSED_HALT)
     assert all(f.status == "failed" for f in out.values())
-    # Several stores refused in a row: the class is throttled for this runner, the
-    # run-wide pace slows down (INC-004) and the late pass stops knocking.
+    assert all((f.reason or "").startswith(RUNNER_REFUSED) for f in out.values())
+    # Several stores refused in a row: the class was throttled for this runner first,
+    # and the run-wide pace slowed down (INC-004).
     assert edge.class_throttles[CATALOG] >= 1
     assert edge.current_interval_s > edge.interval_s
-    assert {f.late_retry for f in out.values()} <= {
-        None,
-        "skipped: the edge is still answering 429 to several stores",
-    } | {f"failed again: {f.reason}" for f in out.values()}
+    assert seen["catalog_429"] <= RUNNER_REFUSED_HOSTS * PoliteConfig().max_attempts
+    assert {f.late_retry for f in out.values()} <= {None, "skipped: the run halted"}
 
 
 def test_store_scoped_429s_are_one_store_s_answer_until_several_stores_refuse() -> None:

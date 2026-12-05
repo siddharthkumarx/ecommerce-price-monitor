@@ -10,7 +10,8 @@ this only ever makes a store slower.
 A store that fails with rate limits in ``REST_AFTER`` runs in a row (runs in which
 it was read and answered 429 or 503 until its retries ran out; a halt, a block, a
 store not read, or 429s answered while several stores were refused for the same
-request class, the runner's limit (INC-015), never count) rests for ``REST_DAYS``
+request class, the runner's limit (INC-015), never count; a store not read because
+its runner was refused changes nothing, D-064) rests for ``REST_DAYS``
 days: it is not read, keeps its last good prices, and every surface shows it as
 "resting (rate-limited)". After the
 rest it is read again; a clean read ends the count, another rate-limited failure
@@ -30,7 +31,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import WITNESS_THROTTLED, StoreFetch
+from pricemon.fetch import RUNNER_REFUSED, WITNESS_THROTTLED, StoreFetch
 
 STATE_FILE = "pace.json"
 # The daily per-store delay (RunConfig.polite, D-005).
@@ -161,6 +162,8 @@ def update_pace(
     for f in fetches:
         if f.status == "resting":
             continue  # not read: nothing new about it
+        if (f.reason or "").startswith(RUNNER_REFUSED):
+            continue  # the runner was refused, not this store (R-01, D-064)
         entry = state.stores.get(f.store_id) or StorePace()
         if rate_limit_failure(f) and (run_wide_throttle or f.class_wide_429s):
             # The shared edge throttled the whole run, or several stores in a row for

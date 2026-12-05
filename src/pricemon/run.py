@@ -32,11 +32,12 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 import time
 import traceback
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -56,6 +57,7 @@ from pricemon.currency import (
 )
 from pricemon.feed import publish as publish_feed
 from pricemon.fetch import (
+    RUNNER_REFUSED,
     WITNESS_THROTTLED,
     CurrencyPlan,
     StoreFetch,
@@ -102,6 +104,7 @@ from pricemon.pace import (
 )
 from pricemon.polite import (
     CATALOG,
+    RUNNER_REFUSED_HALT,
     WITNESS,
     EdgeGuard,
     PoliteConfig,
@@ -212,6 +215,8 @@ async def fetch_all(
                 sleep=guard.sleep,
                 clock=guard.clock,
                 defer_witness=defer,
+                # Its catalog 429s are its own: never a refused runner (D-064).
+                known_slow=store.id in cfg.store_delays,
             )
 
         sessions: dict[str, StoreSession] = {}
@@ -229,7 +234,36 @@ async def fetch_all(
         results = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
         await _witness_pass(order, results, sessions, plans, day, guard)
         await _late_pass(order, results, cfg, plans, day, guard, session_for)
+        if guard.runner_refused:
+            blame_runner(results.values(), guard.halted_reason or RUNNER_REFUSED_HALT)
         return [results[s.id] for s in stores]
+
+
+_RATE_LIMITED = re.compile(r"\bhttp (429|503)\b")
+
+
+def blame_runner(results: Iterable[StoreFetch], halted_reason: str) -> int:
+    """A refused runner (R-01, D-064): every store of the shard left unread because of
+    it is "not read: the runner was refused", so no store is blamed (pace and rest skip
+    it). A store read, held, mismatched, excluded or blocked keeps its own outcome.
+    Returns the number of stores relabelled."""
+    why = halted_reason.removeprefix(RUNNER_REFUSED_HALT).strip(" ()") or "catalog refused"
+    n = 0
+    for f in results:
+        reason = f.reason or ""
+        if f.status != "failed" or reason.startswith(("blocked", "robots.txt disallows")):
+            continue
+        if (
+            "run halted" in reason
+            or _RATE_LIMITED.search(reason)
+            or reason.startswith(WITNESS_THROTTLED)
+            or f.witness_pending
+        ):
+            f.reason = f"{RUNNER_REFUSED} ({why})"
+            f.witness_pending = False
+            f.products = []
+            n += 1
+    return n
 
 
 def _log(result: StoreFetch, prefix: str = "") -> None:
@@ -698,6 +732,8 @@ def split_resting(
 
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
     return {
+        # The runner was refused for the catalog: the shard stopped knocking (D-064).
+        "runner_refused": edge.runner_refused,
         "throttle_events": edge.throttle_events,
         "witness_pauses": edge.witness_pauses,
         # Class-wide throttles (several stores refused one request class, INC-015).
@@ -711,8 +747,10 @@ def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
 def carried_edge(paths: list[Path], run_at: datetime) -> tuple[float, str | None]:
     """The slowest run-wide interval and the first halt of earlier shards of this run.
 
-    A halt for the time budget is the shard's own; any other halt (the edge refusing
-    this IP, the circuit breaker) holds for the rest of the run (INC-005, D-033).
+    A halt for the time budget is the shard's own. So is a refused runner (D-064): the
+    next shard is a new runner with a new IP, so neither its halt nor the interval it
+    slowed to while refused carries over. Any other halt (the circuit breaker) holds for
+    the rest of the run (INC-005, D-033).
     """
     interval, halt = 0.0, None
     for path in paths:
@@ -722,6 +760,8 @@ def carried_edge(paths: list[Path], run_at: datetime) -> tuple[float, str | None
         if payload.get("run_at") != iso(run_at):
             continue
         e = payload.get("edge") or {}
+        if e.get("runner_refused") or RUNNER_REFUSED_HALT in str(e.get("halted_reason") or ""):
+            continue
         interval = max(interval, float(e.get("final_interval_s") or 0.0))
         reason = e.get("halted_reason")
         if reason and "time budget" not in reason and halt is None:
@@ -808,12 +848,17 @@ def read_shards(
         edge.current_interval_s = max(edge.current_interval_s, float(e["final_interval_s"]))
         if e.get("halted_reason"):
             halted.append(f"shard {payload['shard'][0]}: {e['halted_reason']}")
+        refused = bool(e.get("runner_refused"))
+        edge.runner_refused = edge.runner_refused or refused
         shards.append(
             {
                 "shard": payload["shard"],
                 "stores": len(payload["stores"]),
                 "duration_s": payload["duration_s"],
                 "requests": sum(int(f.get("requests") or 0) for f in payload["fetches"]),
+                # The runner was refused for the catalog; its unread stores are not
+                # blamed (D-064). Counted per day for the 157-store gate.
+                "runner_refused": refused,
             }
         )
     if not shards:

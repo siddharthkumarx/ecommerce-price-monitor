@@ -74,6 +74,14 @@ WITNESS_KINDS = frozenset({"product .js", "product page"})
 # in a row, with no success of that class in between.
 CATALOG, WITNESS = "catalog", "witness"
 CLASS_WIDE_HOSTS = 3
+# A refused runner (R-01, D-064): this many different stores in a row answer 429 to
+# their catalog (/products.json; robots.txt answering 200 is no catalog success, the
+# INC-005 pattern) with no catalog success in between. The runner's IP is refused, not
+# the stores: the shard stops knocking, its unread stores are "not read: the runner was
+# refused", and no store's pace or rest count changes. Stores slowed by the pace memory
+# (D-056) are known to refuse on their own and never count towards it.
+RUNNER_REFUSED_HOSTS = 5
+RUNNER_REFUSED_HALT = "run halted: the runner was refused"
 # Block reasons that are challenge or captcha pages: only these count towards the
 # circuit breaker (INC-015). A plain 401/403 or a password page stops one store.
 _CHALLENGES = frozenset(
@@ -241,6 +249,10 @@ class EdgeGuard:
     _witness_until: float = 0.0
     # Class-wide throttles seen (store-scoped mode), by class.
     class_throttles: dict[str, int] = field(default_factory=lambda: {CATALOG: 0, WITNESS: 0})
+    # Stores (not slowed by the pace memory) refused on their catalog since the last
+    # catalog success: RUNNER_REFUSED_HOSTS of them stop the shard (R-01, D-064).
+    _refused_hosts: set[str] = field(default_factory=set)
+    runner_refused: bool = False
     _blocks: list[tuple[float, str]] = field(default_factory=list)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
@@ -269,6 +281,8 @@ class EdgeGuard:
     def reset_class(self, cls: str) -> None:
         """Forget the class's recent 429s: a retry pass after a cooldown looks afresh."""
         self._class_hosts[cls].clear()
+        if cls == CATALOG:
+            self._refused_hosts.clear()
 
     @property
     def recent_blocks(self) -> int:
@@ -299,9 +313,14 @@ class EdgeGuard:
             self.max_interval_s, self.current_interval_s * self.backoff_factor
         )
 
-    def throttled(self, retry_after_s: float, kind: str = "", host: str = "") -> bool:
+    def throttled(
+        self, retry_after_s: float, kind: str = "", host: str = "", *, own_limit: bool = False
+    ) -> bool:
         """Record a 429. Returns whether it is part of a class-wide throttle (always
-        True outside the store-scoped mode, where every 429 is run-wide)."""
+        True outside the store-scoped mode, where every 429 is run-wide).
+
+        ``own_limit``: the store is known to refuse on its own (slowed by the pace
+        memory, D-056); its 429 never counts towards a refused runner."""
         self.throttle_events += 1
         self._streak = 0
         if not self.store_scoped:
@@ -316,6 +335,17 @@ class EdgeGuard:
             return True
         cls = request_class(kind)
         self._class_hosts[cls].add(host)
+        if cls == CATALOG and not own_limit:
+            self._refused_hosts.add(host)
+            if len(self._refused_hosts) >= RUNNER_REFUSED_HOSTS and self.halted_reason is None:
+                # The INC-005 pattern: robots.txt answers, every catalog is refused. The
+                # runner's IP is refused; knocking for the rest of the budget would only
+                # blame every store (R-01, D-064).
+                self.runner_refused = True
+                self.halted_reason = (
+                    f"{RUNNER_REFUSED_HALT} ({len(self._refused_hosts)} stores in a row "
+                    "answered 429 to their catalog)"
+                )
         if not self.class_wide(cls):
             return False  # one store's answer: only that store waits (INC-015)
         self.class_throttles[cls] += 1
@@ -327,7 +357,13 @@ class EdgeGuard:
 
     def succeeded(self, kind: str = "") -> None:
         self._consecutive_429 = 0
-        self._class_hosts[request_class(kind)].clear()
+        # robots.txt answering is no catalog success: a runner refused for the catalog
+        # only still gets robots.txt (INC-005, R-01), so it never clears the streak.
+        if kind != "robots.txt":
+            cls = request_class(kind)
+            self._class_hosts[cls].clear()
+            if cls == CATALOG:
+                self._refused_hosts.clear()
         self._streak += 1
         if self._streak >= self.ease_after and self.current_interval_s > self.interval_s:
             self.current_interval_s = max(
@@ -374,6 +410,9 @@ class StoreSession:
     # 429s this store got while several stores were refused for the same class: the
     # runner's limit, not this store's (pace and resting ignore them, INC-015).
     class_wide_429s: int = 0
+    # The store is slowed by the pace memory (D-056): its catalog 429s are its own and
+    # never count towards a refused runner (D-064).
+    known_slow: bool = False
     _next_at: float = 0.0
 
     def __post_init__(self) -> None:
@@ -445,6 +484,11 @@ class StoreSession:
                     if self.edge.halted_reason:
                         raise self._stop(self.edge.halted_reason)
                 await self.edge.wait_turn()
+                # A halt (a refused runner, the breaker, the budget) set while this
+                # request waited its run-wide turn stops it too (D-064).
+                self.edge.check_deadline()
+                if self.edge.halted_reason:
+                    raise self._stop(self.edge.halted_reason)
             self.requests_made += 1
             t = round(self.clock() - (self.edge.t0 if self.edge is not None else 0.0), 1)
             try:
@@ -473,7 +517,10 @@ class StoreSession:
                 backoff = self.config.backoff_base_s * 2 ** (attempt - 1)
                 wait = max(backoff, retry_after or 0.0)
                 if resp.status_code == 429 and self.edge is not None:
-                    if self.edge.throttled(wait, kind, self.host) and self._scoped():
+                    if (
+                        self.edge.throttled(wait, kind, self.host, own_limit=self.known_slow)
+                        and self._scoped()
+                    ):
                         self.class_wide_429s += 1
                     if witness and self._scoped() and self.defer_witness:
                         # One store's witness page refused us: that store waits for the

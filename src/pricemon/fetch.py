@@ -381,6 +381,9 @@ def _account(session: StoreSession, out: StoreFetch, started: float) -> None:
 # A store whose second source (product .js or page) stayed rate-limited: not proven
 # this run, its last good rows stay (INC-014, INC-015). Never counts towards a rest.
 WITNESS_THROTTLED = "no second-source check: product pages rate-limited"
+# A store not read because the shard's runner was refused for the catalog (R-01,
+# D-064): the runner's limit, not the store's. Its pace and rest count never change.
+RUNNER_REFUSED = "not read: the runner was refused"
 
 
 def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:

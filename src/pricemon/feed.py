@@ -167,6 +167,8 @@ def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, 
 
 # Why a store's live prices are older than the run, in plain words (no store names).
 _STALE_REASONS: tuple[tuple[str, str], ...] = (
+    # The shard's runner was refused for the catalog: no store's fault (D-064).
+    ("the runner was refused", "runner refused"),
     ("currency not proven", "currency not proven"),
     ("held by a check", "held by a check"),
     ("no second-source check", "second source not checked"),
