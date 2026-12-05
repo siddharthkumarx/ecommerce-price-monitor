@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 63,613 prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 63,637 prices in the latest run."></picture></p>
 
 # Shopify price monitor
 
@@ -23,32 +23,32 @@ One row per product option (size, colour) per store, with today's price, the "wa
 |---|---|---:|---:|:---:|
 | Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | $24.99 | $49.99 | yes |
 | Big Agnes | [Fly Creek HV 1 Carbon Footprint](https://www.bigagnes.com/products/fly-creek-hv-1-carbon-footprint) | $35.00 | $70.00 | yes |
-| Dagne Dover | [Rhys Backpack in Washed Lilac](https://www.dagnedover.com/products/rhys-drawstring-pack-washed-lilac) | $100.00 | $200.00 | yes |
+| Dagne Dover | [Axel Lunch Box in Dark Moss](https://www.dagnedover.com/products/axel-lunch-box-large-dark-moss-reset) | $40.00 | $80.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 | Gamma Sports | [Ergonomic Micro-Shear Cutter (Right Hand)](https://gammasports.com/products/mxehc) | $14.88 | $29.99 | yes |
 
-The full table has 63,613 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 63,637 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 5 December 2026: 401 price drops, 67 price rises, 336 sales started, 92 items sold out, 70 items back in stock, 137 new product options, 142 product options removed. The biggest moves:
+In the run of 5 December 2026: 311 price drops, 50 price rises, 287 sales started, 2 sales ended, 132 items sold out, 91 items back in stock, 151 new product options, 127 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Barebones Living | [Barebones Dad Hat (Black Wash)](https://barebonesliving.com/products/barebones-dad-hat) | Price up (+100.1%) | $11.99 | $23.99 |
-| Barebones Living | [Multi-Colored Globe Light](https://barebonesliving.com/products/globe-light) | Price up (+100.0%) | $25.99 | $51.99 |
-| Barebones Living | [Outpost Lantern (Antique Bronze)](https://barebonesliving.com/products/outpost-lantern) | Price up (+100.0%) | $33.59 | $67.19 |
-| Barebones Living | [Outpost Lantern (Vintage White)](https://barebonesliving.com/products/outpost-lantern) | Price up (+100.0%) | $33.59 | $67.19 |
-| Juvia's Place | [i Prep, i Prime Eye Primer (Shade 2)](https://www.juviasplace.com/products/i-prep-i-prime-eyeshadow-primers) | Price up (+100.0%) | $3.60 | $7.20 |
-| Juvia's Place | [i Prep, i Prime Eye Primer (Shade 3)](https://www.juviasplace.com/products/i-prep-i-prime-eyeshadow-primers) | Price up (+100.0%) | $3.60 | $7.20 |
-| Workrite Ergonomics | [Sierra/Fundamentals Corner Foot Glide (Silver)](https://shop.workriteergo.com/products/sierra-fundamentals-corner-foot-kit) | Price down (-89.2%) | $65.00 | $7.00 |
-| Juvia's Place | [Volumizing Gloss Stick (Blackberry)](https://www.juviasplace.com/products/volumizing-gloss-sticks) | Price up (+66.7%) | $4.50 | $7.50 |
+| Stamina Products | [Stamina X Fortress](https://staminaproducts.com/products/stamina-x-fortress) | Price up, Sale ended (+66.7%) | $539.99 | $899.99 |
+| HyperX | [HyperX OMEN 35L Gaming Desktop GT18-0712t PC, Windows 11 Home, Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, Stealth black (Stealth black metal)](https://hyperx.com/products/hyperx-omen-35l-gaming-desktop-gt18-0712t) | Price up, Back in stock (+55.6%) | $2,699.99 | $4,199.99 |
+| Dagne Dover | [Station Patch in Cherry](https://www.dagnedover.com/products/station-patch-cherry) | Price down, Sale started (-50.0%) | $10.00 | $5.00 |
+| HyperX | [HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal (Shadow black glass)](https://hyperx.com/products/hyperx-omen-35l-gaming-desktop-gt18-0732t) | Price up (+50.0%) | $3,399.99 | $5,099.99 |
+| NEST New York | [Chai Candle Duo](https://www.nestnewyork.com/products/chai-candle-duo) | Price down, Sale started (-42.3%) | $104.00 | $60.00 |
+| Dagne Dover | [Mara Phone Sling in Camel](https://www.dagnedover.com/products/mara-phone-sling-camel) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
+| Dagne Dover | [Mara Phone Sling in Dark Moss](https://www.dagnedover.com/products/mara-phone-sling-dark-moss-reset) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
+| Dagne Dover | [Mara Phone Sling in Dune](https://www.dagnedover.com/products/mara-phone-sling-dune-reset) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-117 US online stores in 10 categories, all read every day.
+117 US online stores in 10 categories, read every day. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
 
 | Category | Stores | |
 |---|---:|---|
@@ -67,11 +67,11 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 64 of 64 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 64 stores showed US dollars on their page, 0 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 260 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 64 of 117 stores updated; 53 kept their previous prices.
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 427 page requests in 57.5 minutes, and no store blocked us.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 73 of 73 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 3 stores showed US dollars on their page, 70 more used a proof from the last 7 days.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,136 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 73 of 117 stores updated; 43 kept their previous prices; 1 resting (rate-limited).
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 399 page requests in 49.7 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 42."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 43."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
