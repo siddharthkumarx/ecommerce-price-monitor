@@ -54,7 +54,9 @@ For each store in `config/stores.yml`, sequentially within the store and paced
 run-wide by `EdgeGuard`:
 
 1. `GET /robots.txt` (plain). Paths used: `/products.json`, `/products/<handle>.js`,
-   `/products/<handle>`. A disallowed path stops that store for the run.
+   `/products/<handle>`. A disallowed path stops that store for the run. A store
+   served from a host other than its configured `host` (a redirect) is not read
+   ("not read: host outside config", D-067).
 2. `GET /products.json?limit=250&page=N&country=US` for N = 1, 2, ... until a page
    returns fewer than 250 products. This witness gives **all rows**.
 3. Sample cross-check: `SAMPLE_PER_STORE` products (1, D-010) chosen by a stable
@@ -69,7 +71,11 @@ run-wide by `EdgeGuard`:
    the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
    request; INC-014, D-063); the store's catalog is kept meanwhile. A 429 waits for
    that store only; 3 stores in a row refusing the same request class slow that
-   class for the runner (`EdgeGuard.class_wide`); no 429 halts the daily run.
+   class for the runner (`EdgeGuard.class_wide`). Only 5 different stores in a row
+   refusing their catalog (robots.txt answering does not count as a catalog success;
+   stores slowed by the pace memory do not count) stop the shard: the runner was
+   refused (`EdgeGuard.runner_refused`, D-064); its unread stores are not blamed and
+   the next shard reads as normal.
 4. **Content screen:** the catalog is screened for excluded categories; a hit not
    reviewed in `config/screen-review.yml` stops the store (`excluded`) and alerts.
 5. **Currency proof (D-060):** a product page must show USD (JSON-LD
@@ -102,8 +108,11 @@ Only parsed fields are kept in memory; raw bodies are never written to disk.
 Rows failing validation are rejected and counted per store. The **batch guard**
 compares the run with the last good run and **holds** it when:
 
-- the run-wide row count falls by more than 20 %, or one store's rows fall by
-  more than 50 % (minimum 20 rows before);
+- the run-wide row count falls by more than 20 %, or one store's rows fall or rise
+  by more than 20 % (minimum 20 rows before; D-067, a fall over 50 % before);
+- under half of the smaller catalog's variant ids match between the store's last
+  good catalog and this run's (`identity:<id>`, D-067): another shop at the address
+  or a rebuilt catalog; a store that only shrank or grew keeps its ids;
 - more than 5 % of matched variants run-wide (at least 200), or more than 20 % in
   one store (at least 10), move by a suspicious factor (new price below 0.2x or above 5x
   the old price), which points at a unit or parsing error rather than a sale;
@@ -112,7 +121,8 @@ compares the run with the last good run and **holds** it when:
 - the currency proof fails (above) or validation rejects more than 2 % of rows.
 
 **Per-store holds (D-062).** A hold about one store (`currency:<id>`,
-`rejects:<id>`, `rows_drop:<id>`, `suspicious:<id>`) holds that store only: it
+`rejects:<id>`, `rows_drop:<id>`, `rows_rise:<id>`, `identity:<id>`,
+`suspicious:<id>`) holds that store only: it
 gets status `held`, keeps its last good rows and is listed in `guard.held_stores`;
 the other stores publish and the run is `partial`. The run-wide checks look at the
 stores that would publish. The run is held by a run-wide check (`rows_drop:run`,
@@ -127,8 +137,11 @@ next run with the same lower count (within 10 %, D-056) the condition is treated
 real and accepted (recorded as `accepted_after_repeat` and a plain note such as
 "pebblebee: catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog
 cut does not hold the monitor forever, while a one-off drop is held every time.
-Only rows-drop holds are accepted this way (D-041): a currency, suspicious-price,
-reject or mass-change hold repeats until its cause is fixed.
+A store's rows rise is accepted the same way ("catalog grew from 30 to 150"), and an
+identity hold when the next run reads the same new catalog: at least half of the 25
+lowest variant ids kept in the hold (`ids_sample`, D-067). Only these holds are
+accepted this way (D-041): a currency, suspicious-price, reject or mass-change hold
+repeats until its cause is fixed.
 
 ## History (SCD2 in DuckDB)
 
@@ -191,13 +204,21 @@ One observation can raise several events (a sale is usually `price_down` +
 |---|---|---|
 | latest snapshot | `data/latest/snapshot.csv` (+ `snapshot.json` summary for the site) | only open versions |
 | daily change log | `data/changes/YYYY/YYYY-MM-DD.csv` (runs of a day append) | events only |
-| run log | `data/runs.jsonl`, one JSON line per run | small |
+| run log | `data/runs.jsonl`, one slim JSON line per run (status, counts, stores not updated, published store ids, holds, `summary`, `run_log` size); each run's per-store reports and reject examples in `data/runs/YYYY/<run_id>.json` (D-066) | lines about 2 to 20 KB at 300 stores; request detail dropped from detail files after 60 days; alert at 30 MB |
+| public feed | `data/public/feed.json` (`steadydata.feed/v1`, fields only added) | under 30,000 bytes: oldest daily rows dropped to fit (`daily_rows_dropped`), newest 20 retired stores; `feed_written` in the run record, alert when not written (D-065) |
 | status | `data/status.json` and `data/badges/*.json` (shields.io endpoint schema: days running, last run, on time, missed runs, rows today, stores updated; D-061) | small |
 | full history | the change log in git; release `history-YYYY-MM`: `events-YYYY-MM-DD.parquet`, `snapshot-YYYY-MM.parquet` | written once, from `main` only (D-047) |
 | Google Sheet | tabs `changes_30d`, `runs` (no `latest` tab, D-048) | only if `GOOGLE_SA_JSON` and `GOOGLE_SHEET_ID` are set |
 | dashboard | `site/` (static, Pages after publish) | built from `data/` |
 
-A CI test fails if any tracked file is 50 MB or larger.
+A CI test fails if any tracked file is 50 MB or larger; the daily run itself records
+the size of `runs.jsonl` and alerts at 30 MB (D-066). A run log line written before
+D-066 is split into its slim line and detail file by the next run (`migrate_runs`).
+
+Public numbers (D-065) come from the run record: `rows_published` (live rows the run
+read itself) and `rows_carried` (live rows kept for the stores it did not update), the
+`published` store ids, and per slot `delivered_complete` (a good run published at
+least 90 % of the stores) and `partial`.
 
 "Missed runs": scheduled slots (from the cron expressions) since the first run
 with no `runs.jsonl` entry of status `ok`/`partial` within 3 hours after the slot.

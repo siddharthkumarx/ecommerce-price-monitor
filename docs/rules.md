@@ -63,6 +63,15 @@ and D-036.
   (catalog or product pages) slow that class for the runner (INC-004). No 429 halts
   the run: it halts only on its time budget or the breaker, which counts challenge
   pages only. Recon and checks keep the run-wide 429 rules (INC-004, INC-005, D-058).
+- **A refused runner stops its shard (D-064).** 5 different stores in a row
+  answering 429 to their catalog (robots.txt answering is not a catalog success;
+  stores slowed by the pace memory do not count) mean the runner was refused: the
+  shard stops at once, its unread stores are "not read: the runner was refused", no
+  store is blamed (no slower pace, no rest), and the next shard (a new runner)
+  reads as normal. The alert names the shard.
+- **The configured host only (D-067).** A store served from any other host (a
+  robots.txt redirect, even to `www.`) is not read: "not read: host outside config";
+  the alert names it and the owner changes `host` in `config/stores.yml` after a look.
 - **Pace memory (D-056).** A store that answered 429/503 starts the next run at twice
   its delay (at most 32 s) and late in its shard; 3 clean runs restore the normal
   pace. One late retry pass per shard reads a store that failed only with 429/503
@@ -82,8 +91,12 @@ and D-036.
 ## What is published
 
 - Git: `data/latest/snapshot.csv` (open versions), `data/changes/` (every change
-  event: the full history), `data/runs.jsonl`, `data/status.json`, badges and
-  `data/public/feed.json` (fields only added, never removed or renamed).
+  event: the full history), `data/runs.jsonl` (one slim line per run) with each run's
+  per-store reports in `data/runs/YYYY/<run_id>.json` (D-066; request detail dropped
+  after 60 days; the run alerts when `runs.jsonl` reaches 30 MB), `data/status.json`,
+  badges and `data/public/feed.json` (fields only added, never removed or renamed;
+  never over 30,000 bytes: the oldest daily rows leave first, the retired list shows
+  the newest 20; a feed not written raises the alert, D-065).
 - GitHub Releases (D-047): release `history-YYYY-MM` with `events-YYYY-MM-DD.parquet`
   and `snapshot-YYYY-MM.parquet`, built from committed data, uploaded from `main`
   only, once, never replaced or deleted.
@@ -95,17 +108,25 @@ and D-036.
 - Google Sheet (optional): tabs `changes_30d` and `runs` (D-048).
 - The dashboard on Pages, deployed from `main` only (INC-011); the README and its
   visuals, re-rendered by every run.
-- **Holds (D-062).** A check about one store holds that store only: it keeps its last
-  good rows and the others publish. A held run publishes nothing (D-006): run-wide
-  checks, non-USD pages on 2 or more stores, or store holds on more than 20 % of the
-  stores read. Only a rows-drop hold, of a store or the run, is accepted by
-  repeating, and only with the same lower count (within 10 %): the catalog really
-  shrank, noted in the run record (D-056). Any other hold repeats until its cause is
-  fixed (D-041).
+- **Holds (D-062, D-067).** A check about one store holds that store only: it keeps
+  its last good rows and the others publish. A store is held when its row count
+  moves by more than 20 % either way (from 20 rows) or when under half of the smaller
+  catalog's variant ids match the last good ones (another shop at the address, or a
+  rebuilt catalog). A held run publishes nothing (D-006): run-wide checks, non-USD
+  pages on 2 or more stores, or store holds on more than 20 % of the stores read.
+  Only these are accepted by repeating in the next run: a rows drop of a store or
+  the run, or a store's rows rise, with the same count (within 10 %), and an
+  identity hold with the same new catalog; noted in the run record (D-056, D-067).
+  Any other hold repeats until its cause is fixed (D-041).
 - **Stores not updated are said (D-061).** `runs.jsonl`, `status.json`, `feed.json`,
   the `stores-updated` badge and the dashboard say which stores were not published
   today and when their live prices were read (`last_ok_at`); an alert is raised when
   fewer than 90 % of the stores were published.
+- **Public numbers from real fields (D-065).** No surface says a run "recorded" the
+  whole live table: it says how many prices are live, how many the run read itself
+  and from how many stores, and how many were kept from earlier runs. The README
+  sample comes only from stores the run published. A due run is "complete" when its
+  run published at least 90 % of the stores, else "in part"; both are shown apart.
 
 ## Live checks
 

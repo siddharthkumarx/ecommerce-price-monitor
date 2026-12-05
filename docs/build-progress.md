@@ -1,8 +1,79 @@
 # Build progress
 
-## Continue here (f1-reliability-1205)
+## Continue here (f1-scale-1205)
 
-Status: **READY FOR THE OWNER** (5 Dec 2026). Task F1-RELIABILITY: no more half-store
+Status: **READY FOR THE OWNER** (5 Dec 2026). Task F1-SCALE from the lifetime review
+(`docs/reviews/2026-12-05-lifetime.md`, plan v2). Branch `f1-scale-1205`, cut from
+`f1-review-1205` (= `f1-reliability-1205` + the review). Decisions: D-064 to D-067.
+Incidents: INC-015 follow-up, INC-016. Current rules: `docs/rules.md`.
+
+Done on the branch (tests on fixtures for every change; full suite green, 495 tests;
+ruff and mypy clean):
+
+1. **S-1, refused runner (R-01, D-064).** 5 stores in a row refused on their catalog
+   stop that shard as "the runner was refused"; no store is blamed (no slower pace,
+   no rest); the next shard reads; the alert names the shard.
+2. **S-2, honest numbers (R-02, R-04, D-065).** README, dataset card, hero,
+   maintenance loop and dashboard say "N prices live; M read by the run of <date>
+   from S of T stores, the rest kept from earlier runs"; the sample comes only from
+   stores the run updated; slots are "complete" (90 % or more published) or "in part";
+   a held run shows 0 stores published. Feed: new additive fields, retired list
+   capped to 20, size fitted to 30,000 bytes; a feed not written is recorded
+   (`feed_written: false`) and raises the alert.
+3. **S-3, run log (R-03, D-066).** One slim line per run in `data/runs.jsonl`, the
+   per-store reports in `data/runs/YYYY/<run_id>.json`; old lines are split by the next
+   run, in code; request detail dropped after 60 days; `run_log.bytes` in each record,
+   alert at 30 MB.
+4. **S-6, same shop and whole catalog (R-05, D-067).** A host outside the config
+   fails the store; an id overlap under 50 % or a count move over 20 % holds it, named
+   in the alert; the same count or catalog in the next run is accepted.
+
+Siddharth's steps:
+
+1. `f1-reliability-1205` is already on `main` (PR #10). Its manual run has not
+   happened yet (no `data: run` commit after the merge): do not run it separately.
+2. Merge `f1-scale-1205` into `main` (it holds the review commit too; no other
+   branch).
+3. Run **one** `daily` workflow by hand on `main`: Actions → daily → Run workflow,
+   leave `slot` and `by` empty. Do it on 5 Dec before 24:00 UTC; if it is already
+   6 Dec, skip it and let the 06:17 UTC run of 6 Dec be the check, so no day gets two
+   runs beyond today's.
+4. Do not merge `popo/magical-curie-bhb3f4` (157 stores) yet: it waits for 7 green
+   runs in a row (review, S-4 gate). When it is rebased, its own "D-060" becomes D-068.
+
+Numbers to expect after that run (the new last line of `data/runs.jsonl`, and the
+data commit):
+
+| what | expect | was |
+|---|---|---|
+| `data/runs.jsonl` | every line slim (no `stores` key), about 100 KB in all | 1,295,731 bytes |
+| `data/runs/2026/` | 45 files: the 44 earlier runs split, plus this run | absent |
+| `run_log.bytes`, `detail_bytes` | about 100,000 and 80,000 to 95,000; `alert_bytes` 31457280 | - |
+| `feed_written`, `feed.written` | `true`; `feed.bytes` about 13,000; `daily_rows_dropped` 0 | feed 11,044 bytes |
+| `rows_published` + `rows_carried` | equal to `rows_live` (about 63,600) | - |
+| `published` | the store ids of `stores_ok` (106 or more of 117 expected, from F1-RELIABILITY) | 64 on 5 Dec |
+| `shards[].runner_refused` | `false` on both shards | - |
+| `stores_not_updated` with "host outside config" | none (all 117 were served from their configured host on 5 Dec) | - |
+| `guard.held_stores` | 0 to 3 stores held by `rows_drop`, `rows_rise` or `identity` (the committed history gives 0 to 3 a day at 20 %); each is named in the `run-alert` issue and accepted the next day at the same count or catalog | - |
+| `status.json` `schedule` | run on 5 Dec at 90 % or more: `delivered_complete` 30 and `partial` 7 of 38 slots (the 5 Dec slot becomes complete); run of 6 Dec instead: 30 and 8 of 39 | `delivered` 37 of 38 |
+| feed `monitor.stores_retired_total` | 14 (all 14 listed, newest first) | - |
+| README hero alt text | "... N prices live, all read by the run of ..." or "...; M of them read by the run of <date> from S of 117 stores, ... kept from earlier runs" | "recorded 63,613 prices" |
+
+An alert issue after this run means one of: under 90 % published, a store held by a
+check (now also a 20 % count move or an id overlap under 50 %), a refused shard, a
+host outside the config, the feed not written, or the run log at 30 MB. Each line of
+the issue names the store or the shard and why.
+
+Not built here (plan v2, later parts): S-4 (rebase and admit the 157 stores), S-5
+(health states, quarantine), S-7 (Terms upkeep), S-8 (owner signals); from S-6 the
+7-day shrink check, the zero-row flag and the repeat rules for 0 rows. The review's
+questions 1 to 5 are still open for Siddharth (retry a refused shard's stores on the
+next runner; a `.js` match memory; 90 or 95 %; darc-sport; the `none_found` stores).
+
+## F1-RELIABILITY (merged into `main`, PR #10)
+
+Status: **MERGED** (5 Dec 2026); its manual run is folded into the steps of
+f1-scale-1205 above. Was: **READY FOR THE OWNER** (5 Dec 2026). Task F1-RELIABILITY: no more half-store
 runs. Branch `f1-reliability-1205`, cut from `main`. Cause and evidence: INC-015.
 Decisions: D-060 to D-063. Current rules: `docs/rules.md`.
 

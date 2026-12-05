@@ -403,3 +403,35 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   (rewritten for the store-scoped rules), `tests/test_currency_memory.py`,
   `tests/test_review_inc014.py`, `tests/test_models_normalize_guard.py`,
   `tests/test_catalog_shrink.py`, `tests/test_outputs.py`.
+- **Follow-up (lifetime review of 5 Dec 2026, R-01; D-064).** The fix above has one
+  gap: a runner refused for every store's catalog (the INC-005 pattern: robots.txt
+  200, `/products.json` 429) was never seen as the runner's limit, because each
+  store's robots.txt success reset the catalog count. The shard would knock until
+  its time budget and every store it tried would get a slower pace and a step
+  towards a rest. Now 5 different stores in a row refused on their catalog stop the
+  shard as "the runner was refused", its unread stores are not blamed, and the next
+  shard reads. Tests: `tests/test_runner_refused.py`.
+
+## INC-016 - Public numbers overstated the half run of 5 Dec (2026-12-05)
+
+- **What the public saw.** After the run of 5 Dec (64 of 117 stores, 31,862 rows
+  read) the hero said "the latest run recorded 63,613 prices": 63,613 was the whole
+  live table, half of it last read on 4 Dec or earlier. The README sample "from the
+  run of 5 December 2026" showed 4 rows of 5 from stores that run did not update;
+  the README said "all read every day"; `status.json` and the feed counted the slot
+  as delivered and on time like a full day (37 of 38), and the feed's daily rows had
+  no store count, so 401 price drops from 64 stores looked like a quiet day. On a
+  held run the dashboard showed "held · 116 of 117 stores" though a held run
+  publishes none.
+- **Cause.** The wording used the size of the live table and the run's status, not
+  what the run itself read. Found by the lifetime review (R-02); the data itself was
+  right and each store's row date was shown.
+- **Fix (D-065).** The run record says how many live rows it read itself and how many
+  were kept from earlier runs, and which stores it published; every surface says
+  "N prices live; M read by the run of <date> from S of T stores, the rest kept from
+  earlier runs"; the sample comes only from stores the run published; a slot is
+  complete only when its run published at least 90 % of the stores, else "in part",
+  shown apart; a held run shows 0 stores published; the feed's daily rows say how
+  many stores they count. Also from the review (R-04): a feed that cannot be written
+  now raises the alert instead of a printed line.
+- **Regression tests:** `tests/test_partial_day.py`.

@@ -1160,3 +1160,132 @@ recon and checks keep those rules.
   counted pauses that never happened (1,492.8 s on 3 Dec, 1,258.8 s on 5 Dec).
 - No proxy, no faster pace, no extra daily run, no new store (the 157-store branch
   waits for 7 green runs).
+
+## D-064 - A runner refused for the catalog stops its shard (2026-12-05, owner request, F1-SCALE, review R-01)
+
+From the lifetime review of 5 Dec 2026 (`docs/reviews/2026-12-05-lifetime.md`, R-01).
+D-063 made a 429 one store's answer; the INC-005 pattern (robots.txt answers 200,
+`/products.json` answers 429 for every store, from one runner IP) was then never seen
+as the runner's limit: each store's robots.txt success reset the catalog streak, the
+shard knocked until its time budget, and every store it tried got a slower pace and
+a rate-limited run towards a rest. Amends D-063 and INC-015 for that case only.
+
+- **What counts.** A robots.txt answer is no longer a catalog success. 5 different
+  stores in a row answering 429 to their catalog (no catalog success in between)
+  mean the runner was refused (`RUNNER_REFUSED_HOSTS`). A store already slowed by the
+  pace memory (D-056) refuses on its own and does not count.
+- **What happens.** The shard halts at once ("run halted: the runner was refused"):
+  no further catalog request; a request already waiting its run-wide turn is not
+  sent. Its unread stores fail as "not read: the runner was refused": no store is
+  blamed (pace and rest skip them), their last good prices stay and are shown with
+  when they were read (D-061).
+- **The next shard reads.** It is a new runner with a new IP (D-033): neither the
+  refused shard's halt nor the interval it slowed to carries over. The breaker
+  (challenge pages, D-063) still holds for the rest of the run.
+- **Said.** The run record marks the shard (`shards[].runner_refused`,
+  `edge.runner_refused`), the alert names it, and the feed counts its stores under
+  "runner refused".
+- Not built: trying the refused shard's stores on another runner of the same run
+  (question 1 of the review, open for the owner). No proxy, no faster pace, no extra
+  run.
+
+## D-065 - Honest numbers on a partial day; the feed never stops silently (2026-12-05, owner request, F1-SCALE, review R-02, R-04)
+
+On 5 Dec one run updated 64 of 117 stores and read 31,862 rows, yet the hero said
+"the latest run recorded 63,613 prices" (the whole live table), the README sample
+showed rows of stores that run did not read, "all read every day" stood on the
+README, and the slot counted as delivered like a full day. A feed that failed was
+printed and dropped. Public wording comes only from real fields.
+
+- **The run record** adds `rows_published` (live rows this run read itself),
+  `rows_carried` (live rows kept from earlier runs), `published` (the store ids it
+  published; `[]` for a held run), `feed` and `feed_written`.
+- **Complete or partial.** A delivered slot is complete when one of its good runs
+  published at least 90 % of the stores it covered (`COMPLETE_SHARE`, the same floor
+  as the alert, D-061); below it the slot was delivered only in part.
+  `schedule.delivered` stays as it was (any good run); `delivered_complete` and
+  `partial` are counted apart. On time stays about the schedule only (D-057).
+- **Wording.** README, dataset card, hero, maintenance loop and dashboard say
+  "N prices live; M of them read by the run of <date> from S of T stores, the rest
+  kept from earlier runs" (or "all read by the run of <date>"), "each due to be read
+  once a day", and "X of Y due runs delivered complete, Z more in part". The README
+  sample comes only from stores that run published. A held run shows 0 stores
+  published everywhere; the dashboard's store tags say they are from the last
+  published run. The `rows today` badge counts rows published today.
+- **Feed (additive, `steadydata.feed/v1`).** `daily[].stores_published` and
+  `stores_total`; `last_run.rows_observed`, `rows_published`, `rows_carried`,
+  `oldest_live_price_days`; `schedule.delivered_complete`, `partial`,
+  `complete_share`; `monitor.stores_retired` capped to the newest 20 (newest first)
+  plus `stores_retired_total`; `daily_rows_dropped`.
+- **Never silent.** The feed is fitted to its 30,000 bytes by leaving out the oldest
+  daily rows (at least 7 stay), counted in `daily_rows_dropped`. A feed that cannot
+  be built, fitted or written sets `feed_written: false` and `feed.error` in the run
+  record (amended in place when the write fails) and raises the alert; the run
+  itself is not failed, and `data/public/feed.json` keeps the last feed written.
+- The 30,000 byte limit is unchanged; the feed is made smaller instead.
+
+## D-066 - A slim run log line per run, per-run detail files (2026-12-05, owner request, F1-SCALE, review R-03)
+
+`data/runs.jsonl` held one full record per run, 75 to 91 KB at 117 stores, of which
+the per-store reports were about 80 KB: 32 MB a year at 117 stores, 84 MB at 300,
+GitHub's 100 MB file limit in about 14 months at 300. The 50 MB check ran in CI only.
+
+- **Slim line.** Each run appends one line with every field the status, feed,
+  badges, README, alert, schedule gate, watchdog and the next run read, plus what
+  they took from the per-store reports: `published`, `rows_published`,
+  `rows_carried` and `summary` (second-source checks and matches, US-dollar proofs,
+  blocked stores, rows held back). `detail` names the run's detail file.
+- **Detail file.** The per-store reports (`stores`) and reject examples of each run
+  are in `data/runs/YYYY/<run_id>.json` (`read_runs(data, detail=True)` merges them
+  back). After 60 days the per-request detail (each store's `request_log` and
+  `witnesses`) is dropped from a detail file; states, counts and reasons stay. Each
+  run looks only at the 14 days before that cutoff.
+- **Migration in code, at run time.** The first run after the merge splits every
+  full line into its slim line and its detail file (`migrate_runs`, idempotent);
+  nobody edits `data/` by hand. Status, feed and badges are the same before and
+  after (tested on the committed log: 1,295,731 bytes became 95,635).
+- **Size check in the daily run.** Each record carries `run_log.bytes` (runs.jsonl
+  with its line) and `detail_bytes`; at 30 MB the alert says so and the run still
+  commits. A simulated year at 300 stores, with a half run every tenth day, adds
+  about 2.4 MB to `runs.jsonl` (the largest line 20 KB). A detail file is about
+  270 KB at 300 stores, about 120 KB once its request detail is dropped: the checkout
+  grows by about 45 to 50 MB a year at 300 stores, and no single file comes near a
+  limit.
+- The retire tool (hide, withdraw, restore) rewrites a run's line and its detail
+  file together (`rewrite_run_log`).
+- Differs from the review's plan (monthly files, `data/state.json`): one log file
+  stays, so the schedule gate, watchdog and workflow steps that read
+  `data/runs.jsonl` are unchanged.
+
+## D-067 - The same shop, the whole catalog (2026-12-05, owner request, F1-SCALE, review R-05)
+
+A store could change shop, lose half its catalog or grow five times unnoticed: a
+robots.txt redirect rewrote the store's host and only asked for a new US-dollar
+proof (D-060); no check compared variant ids; only a drop over 50 % held a store
+(lady-white-co: 1,501 to 766 rows in three days, 752 "removed" published), and growth
+was never checked (darc-sport: 247 to 1,225 products in one run, 4,500 "new"
+events). Amends D-062 and D-056.
+
+- **A host outside the config fails.** A store served from any host other than its
+  configured `host` (a robots.txt redirect, even to `www.`) is not read: "not read:
+  host outside config (served from X, configured Y)". Its last good prices stay; the
+  alert names it; it is not a rate limit (no slower pace, no rest). The owner checks
+  the new host and changes `host` in `config/stores.yml`. All 117 stores were served
+  from their configured host on 5 Dec.
+- **Identity hold.** When under half of the smaller catalog's variant ids are in the
+  other (last good against this run), the store is held (`identity:<id>`): another
+  shop at the address, or a rebuilt catalog. A store that only shrank or grew keeps
+  its ids and is not held for identity.
+- **Count moves.** A store's row count moving by more than 20 % either way holds it
+  (`rows_drop:<id>` from 20 % instead of 50 %; new `rows_rise:<id>`), from 20 rows
+  before. On the committed history this holds 0 to 3 stores a day.
+- **Repeat acceptance.** The next run accepts the change, with a note, when it reads
+  the same thing again: the same count (within 10 %) for a drop or a rise, the same
+  new catalog for an identity hold (at least half of the 25 lowest variant ids kept
+  in the hold). Another count or another catalog is held again. The run-wide checks
+  and `store_holds:run` (D-062) are unchanged.
+- Not built from the review's S-6: the 7-day shrink check, the zero-row flag, "no
+  repeat at 0 rows" and "repeat on different days only".
+
+Note for the 157-store branch (`popo/magical-curie-bhb3f4`): its own "D-060" takes
+the next free number when it is rebased, D-068.
