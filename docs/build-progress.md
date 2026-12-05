@@ -4,8 +4,9 @@
 
 Status: **READY FOR THE OWNER** (5 Dec 2026). Task F1-SCALE from the lifetime review
 (`docs/reviews/2026-12-05-lifetime.md`, plan v2). Branch `f1-scale-1205`, cut from
-`f1-review-1205` (= `f1-reliability-1205` + the review). Decisions: D-064 to D-067.
-Incidents: INC-015 follow-up, INC-016. Current rules: `docs/rules.md`.
+`f1-review-1205` (= `f1-reliability-1205` + the review), with `main` merged in up to
+`e1796c4` (the data of daily #67), so `main` reaches it as a fast-forward. Decisions:
+D-064 to D-067. Incidents: INC-015 follow-ups, INC-016. Current rules: `docs/rules.md`.
 
 Done on the branch (tests on fixtures for every change; full suite green, 495 tests;
 ruff and mypy clean):
@@ -27,37 +28,55 @@ ruff and mypy clean):
 4. **S-6, same shop and whole catalog (R-05, D-067).** A host outside the config
    fails the store; an id overlap under 50 % or a count move over 20 % holds it, named
    in the alert; the same count or catalog in the next run is accepted.
+5. **CI.** `filelock` 4.3.3 in `uv.lock` (dev only, via pip-audit): 4.2.7 failed
+   pip-audit on 30 new CVEs.
 
 Siddharth's steps:
 
-1. `f1-reliability-1205` is already on `main` (PR #10). Its manual run has not
-   happened yet (no `data: run` commit after the merge): do not run it separately.
-2. Merge `f1-scale-1205` into `main` (it holds the review commit too; no other
-   branch).
-3. Run **one** `daily` workflow by hand on `main`: Actions → daily → Run workflow,
-   leave `slot` and `by` empty. Do it on 5 Dec before 24:00 UTC; if it is already
-   6 Dec, skip it and let the 06:17 UTC run of 6 Dec be the check, so no day gets two
-   runs beyond today's.
-4. Do not merge `popo/magical-curie-bhb3f4` (157 stores) yet: it waits for 7 green
+1. `f1-reliability-1205` is on `main` (PR #10). Its check run was daily #67 (5 Dec,
+   19:50 UTC, by hand, `20261205T195043Z`): 73 of 117 stores published, `partial`,
+   alert raised; 42 stores waited on a product `.js` re-read that stayed refused with
+   429 (INC-015, last follow-up). 5 Dec has had two runs: run nothing more by hand.
+2. Bring `f1-scale-1205` to `main` as a fast-forward, not with the pull-request merge
+   button: a merge commit's body line such as "F1-RELIABILITY: ..." reads as a
+   trailer and fails the commit-message check, as `e12d6ea` (PR #10) does.
+
+   ```bash
+   git fetch origin
+   git checkout main
+   git merge --ff-only origin/f1-scale-1205
+   git push origin main
+   ```
+
+   If `main` has a newer data commit by then, the fast-forward stops: merge
+   `origin/main` into `f1-scale-1205` (no rebase), push it, then repeat.
+3. No run by hand: the scheduled run of 6 Dec, 06:17 UTC, is this branch's check.
+4. Decide how the CI job `commit-messages` treats `e12d6ea`: it checks every commit
+   reachable from HEAD, so it is red on `main` and on every branch that holds `main`,
+   this one too (every commit new to `main` passes: `scripts/check-commit-messages.sh
+   origin/main..HEAD`). `main` is never rewritten; the choice (for example a list of
+   exempt commits by full id, or checking only the commits new to `main`) is the
+   owner's, because it changes a policy check.
+5. Do not merge `popo/magical-curie-bhb3f4` (157 stores) yet: it waits for 7 green
    runs in a row (review, S-4 gate). When it is rebased, its own "D-060" becomes D-068.
 
-Numbers to expect after that run (the new last line of `data/runs.jsonl`, and the
-data commit):
+Numbers to expect after the run of 6 Dec (the new last line of `data/runs.jsonl`, and
+the data commit; "was" is `main` after daily #67):
 
 | what | expect | was |
 |---|---|---|
-| `data/runs.jsonl` | every line slim (no `stores` key), about 100 KB in all | 1,295,731 bytes |
-| `data/runs/2026/` | 45 files: the 44 earlier runs split, plus this run | absent |
-| `run_log.bytes`, `detail_bytes` | about 100,000 and 80,000 to 95,000; `alert_bytes` 31457280 | - |
-| `feed_written`, `feed.written` | `true`; `feed.bytes` about 13,000; `daily_rows_dropped` 0 | feed 11,044 bytes |
+| `data/runs.jsonl` | every line slim (no `stores` key), about 110 KB in all (the 45 runs so far split to 107,382 bytes) | 1,399,135 bytes |
+| `data/runs/2026/` | 46 files: the 45 earlier runs split (largest 93,012 bytes), plus this run | absent |
+| `run_log.bytes`, `detail_bytes` | about 110,000 and 80,000 to 95,000; `alert_bytes` 31457280 | - |
+| `feed_written`, `feed.written` | `true`; `feed.bytes` about 13,000; `daily_rows_dropped` 0 | feed 11,708 bytes |
 | `rows_published` + `rows_carried` | equal to `rows_live` (about 63,600) | - |
-| `published` | the store ids of `stores_ok` (106 or more of 117 expected, from F1-RELIABILITY) | 64 on 5 Dec |
+| `published` | the store ids of `stores_ok`: about 73 of 117 while product `.js` re-reads answer 429 as in #67, 106 or more once they do not | 64 and 73 on 5 Dec |
 | `shards[].runner_refused` | `false` on both shards | - |
-| `stores_not_updated` with "host outside config" | none (all 117 were served from their configured host on 5 Dec) | - |
+| `stores_not_updated` with "host outside config" | none (all 117 were served from their configured host in both runs of 5 Dec) | - |
 | `guard.held_stores` | 0 to 3 stores held by `rows_drop`, `rows_rise` or `identity` (the committed history gives 0 to 3 a day at 20 %); each is named in the `run-alert` issue and accepted the next day at the same count or catalog | - |
-| `status.json` `schedule` | run on 5 Dec at 90 % or more: `delivered_complete` 30 and `partial` 7 of 38 slots (the 5 Dec slot becomes complete); run of 6 Dec instead: 30 and 8 of 39 | `delivered` 37 of 38 |
+| `status.json` `schedule` | the 5 Dec slot stays partial (64 and 73 of 117): 6 Dec at 90 % or more gives `delivered_complete` 30 and `partial` 8 of 39 slots; under 90 %, 29 and 9 | `delivered` 37 of 38 (split now: 29 complete, 8 partial) |
 | feed `monitor.stores_retired_total` | 14 (all 14 listed, newest first) | - |
-| README hero alt text | "... N prices live, all read by the run of ..." or "...; M of them read by the run of <date> from S of 117 stores, ... kept from earlier runs" | "recorded 63,613 prices" |
+| README hero alt text | "... N prices live, all read by the run of ..." or "...; M of them read by the run of <date> from S of 117 stores, ... kept from earlier runs" (for #67 it would read "63,637 prices live; 38,668 of them read by the run of 5 December 2026 from 73 of 117 stores, 24,969 kept from earlier runs") | "63,637 prices in the latest run" |
 
 An alert issue after this run means one of: under 90 % published, a store held by a
 check (now also a 20 % count move or an id overlap under 50 %), a refused shard, a

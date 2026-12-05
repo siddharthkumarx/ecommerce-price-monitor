@@ -411,6 +411,20 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   towards a rest. Now 5 different stores in a row refused on their catalog stop the
   shard as "the runner was refused", its unread stores are not blamed, and the next
   shard reads. Tests: `tests/test_runner_refused.py`.
+- **The fix's check run (daily #67, `20261205T195043Z`, 5 Dec, 19:50 UTC, by hand).**
+  Published 73 of 117 (62 %), `partial`; the alert was raised (issue #3). Both shards
+  ran to the end (1,374 s and 1,556 s; 219 and 180 requests) and no store's catalog
+  was throttled (`edge.class_throttles`: catalog 0, witness 10): the catalog side of
+  INC-015 held. 42 stores were not updated because the product `.js` re-read, their
+  second source, answered 429 and stayed refused: 42 checks deferred, 0 recovered
+  (39 "still rate-limited after the deferred passes", 3 "product .js, http 429").
+  takeya ran out of retries on a 429; darc-sport rests until 12 Dec (429 in 3 runs in
+  a row). As D-063 says, a store whose deferred check is still refused fails alone and
+  is not published, so those 42 kept their prices of the morning run. Open, and not changed on
+  `f1-scale-1205` (no faster pace, no extra run): these `.js` 429s now decide how many
+  stores a run updates; it is the review's question 2 (a `.js` match memory), for the
+  owner. F1-SCALE makes it visible: the public numbers say 73 of 117, and the alert
+  names each store.
 
 ## INC-016 - Public numbers overstated the half run of 5 Dec (2026-12-05)
 
