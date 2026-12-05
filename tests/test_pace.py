@@ -136,7 +136,9 @@ def test_a_slowed_store_is_read_last_in_its_shard_at_its_slower_pace(
 ) -> None:
     seen: list[tuple[str, float, float]] = []
 
-    async def fake_fetch_store(session: StoreSession, store: Store, d: date) -> StoreFetch:
+    async def fake_fetch_store(
+        session: StoreSession, store: Store, d: date, plan: object = None
+    ) -> StoreFetch:
         seen.append((store.id, session.config.delay_s, session.config.backoff_base_s))
         return fetched(store.id, catalog(1), DAY1)
 

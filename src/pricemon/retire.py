@@ -112,6 +112,10 @@ def _hide_entry(entry: dict[str, Any], new: str, pattern: re.Pattern[str]) -> No
         )
     for w in entry.get("witnesses") or []:
         w["handle"] = ""
+    if entry.get("currency_signal"):
+        # "host changed from <host> to <host>" (D-060): no host of the store stays.
+        text = re.sub(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b", "a host", str(entry["currency_signal"]))
+        entry["currency_signal"] = scrub(text, pattern, "")
     if entry.get("content_flags"):
         entry["content_flags"] = {k: [HIDDEN] * len(v) for k, v in entry["content_flags"].items()}
     if entry.get("jsonld_disagrees"):
@@ -149,9 +153,11 @@ def refresh_status(data: Path) -> Path | None:
     return path
 
 
-def _drop_pace(data: Path, store_id: str) -> Path | None:
-    """Take a store out of the pace memory (D-056); the path if it changed."""
-    path = data / "pace.json"
+def _drop_pace(data: Path, store_id: str, name: str = "pace.json") -> Path | None:
+    """Take a store out of the pace memory (D-056) or, with ``name="currency.json"``,
+    out of the US-dollar proof memory (D-060; it is proven again from its next page
+    read); the path if it changed."""
+    path = data / name
     if not path.exists():
         return None
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -162,9 +168,20 @@ def _drop_pace(data: Path, store_id: str) -> Path | None:
     return path
 
 
+def _rekey_held(record: dict[str, Any], old: str, new: str | None) -> None:
+    """The run record's stores held by a check (D-062): renamed, or dropped."""
+    guard = record.get("guard") or {}
+    held = guard.get("held_stores") or []
+    if old in held:
+        guard["held_stores"] = sorted(
+            ([new] if new is not None else []) + [x for x in held if x != old]
+        )
+
+
 def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[str]) -> None:
     _rename_notes(record, old, new, pattern)
     _rekey_pace(record, old, new)
+    _rekey_held(record, old, new)
     for key in ("stores", "stores_not_updated", "stores_resting"):
         for entry in record.get(key) or []:
             if entry.get("store_id") == old:
@@ -213,9 +230,10 @@ def hide_store(data: Path, old: str, new: str, words: set[str]) -> list[Path]:
             status = refresh_status(data)
             if status:
                 changed.append(status)
-    pace = _drop_pace(data, old)
-    if pace:
-        changed.append(pace)
+    for name in ("pace.json", "currency.json"):
+        memory = _drop_pace(data, old, name)
+        if memory:
+            changed.append(memory)
     return changed
 
 
@@ -287,6 +305,9 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
             if store_id in ((record.get("pace") or {}).get("slower_next_run") or {}):
                 _rekey_pace(record, store_id, None)
                 hit = True
+            if store_id in ((record.get("guard") or {}).get("held_stores") or []):
+                _rekey_held(record, store_id, None)
+                hit = True
             notes = record.get("notes") or []
             kept_notes = [n for n in notes if not str(n).startswith(f"{store_id}:")]
             if len(kept_notes) != len(notes):
@@ -315,9 +336,10 @@ def withdraw_store(data: Path, store_id: str) -> list[Path]:
             status = refresh_status(data)
             if status:
                 changed.append(status)
-    pace = _drop_pace(data, store_id)
-    if pace:
-        changed.append(pace)
+    for name in ("pace.json", "currency.json"):
+        memory = _drop_pace(data, store_id, name)
+        if memory:
+            changed.append(memory)
     return changed
 
 
@@ -355,6 +377,7 @@ def restore_store(data: Path, hidden_id: str, store_id: str) -> list[Path]:
             record = json.loads(line)
             _rename_notes(record, hidden_id, store_id, None)
             _rekey_pace(record, hidden_id, store_id)
+            _rekey_held(record, hidden_id, store_id)
             for key in ("stores", "stores_not_updated", "stores_resting"):
                 for entry in record.get(key) or []:
                     if entry.get("store_id") == hidden_id:

@@ -11,6 +11,13 @@ Witnesses (docs/architecture.md, "Fetch and witnesses"):
 
 Raw bodies are parsed and dropped; only slim product dicts survive
 (:func:`pricemon.normalize.slim_product`).
+
+The daily run passes a :class:`CurrencyPlan` per store (INC-015, D-060): the ``.js``
+cross-check runs every day, the product page only when the store's US-dollar proof is
+due (never proven, weekly, expired) or a change signal says the stored proof cannot be
+used (the store moved to another host, or most of its prices moved at once). Without a
+plan (recon-style callers, live checks) every sampled product page is read and must
+show the currency, as before.
 """
 
 from __future__ import annotations
@@ -18,6 +25,7 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any, Literal
@@ -25,7 +33,13 @@ from typing import Any, Literal
 import httpx
 
 from pricemon.normalize import slim_product
-from pricemon.polite import RobotsDisallowed, StoreSession, StoreStopped, WitnessDeferred
+from pricemon.polite import (
+    RobotsDisallowed,
+    StoreSession,
+    StoreStopped,
+    WitnessDeferred,
+    WitnessThrottled,
+)
 from pricemon.screen import screen_content
 from pricemon.stores import Store
 from pricemon.witness import (
@@ -47,7 +61,44 @@ WITNESS_TRIES = 3
 _NOT_ON_STOREFRONT = (404, 410)
 
 # "resting": not read this run, the store rests after repeated rate limits (D-056).
-FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting"]
+# "held": read, but a check stops its rows this run (its currency is not proven, or a
+# per-store guard hold); it keeps its last good rows (INC-015, D-060).
+FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting", "held"]
+
+# A change signal (D-060): this share of a store's matched variants (at least
+# SHIFT_MIN) changed price since the live snapshot, the way a currency switch would
+# look. A sitewide sale can trip it too; the cost is one product-page read.
+SHIFT_SHARE = 0.5
+SHIFT_MIN = 10
+
+
+@dataclass(frozen=True)
+class CurrencyPlan:
+    """How this run proves a store's US-dollar prices (D-060)."""
+
+    # Why the product page is read this run; None: the stored proof is used.
+    due: str | None = None
+    # The date (YYYY-MM-DD) of a stored USD proof that is still valid for this run.
+    proof: str | None = None
+    # The host the stored proof was read on: another host today is a change signal.
+    proof_host: str | None = None
+    # The live snapshot's prices of this store (variant id -> cents), for the
+    # price-level change signal.
+    prev_prices: Mapping[int, int] | None = None
+
+
+def price_moves(products: list[dict[str, Any]], prev: Mapping[int, int]) -> tuple[int, int]:
+    """(variants whose price changed, variants matched) against the live snapshot."""
+    moved = matched = 0
+    for p in products:
+        for v in p.get("variants") or []:
+            old = prev.get(v.get("id")) if isinstance(v.get("id"), int) else None
+            if old is None:
+                continue
+            matched += 1
+            if price_to_cents(v.get("price")) != old:
+                moved += 1
+    return moved, matched
 
 
 @dataclass
@@ -65,6 +116,9 @@ class WitnessResult:
     first_diff: str | None = None
     currencies: list[str] = field(default_factory=list)
     theme_currency: str | None = None
+    # The product page this run: "read", "http <code>", "rate-limited" or "not due"
+    # (the store's currency proof is not due, D-060).
+    page: str = "not read"
 
 
 @dataclass
@@ -96,6 +150,16 @@ class StoreFetch:
     # The deferred witness check (INC-014): None (not deferred), "recovered" or
     # "failed: ...".
     witness_deferred: str | None = None
+    # The host the store answered on (after the robots.txt redirect).
+    served_host: str = ""
+    # How the store's US-dollar prices are proven this run (D-060): "proven today",
+    # "proven YYYY-MM-DD", or with why a due re-proof did not happen.
+    currency_check: str | None = None
+    # A change signal that makes the stored proof unusable this run (D-060).
+    currency_signal: str | None = None
+    # 429s this store got while several stores were refused for the same request
+    # class: the runner's limit, not the store's (INC-015).
+    class_wide_429s: int = 0
 
     @property
     def complete(self) -> bool:
@@ -149,6 +213,9 @@ class StoreFetch:
             "late_retry": self.late_retry,
             "witness_skipped": self.witness_skipped,
             "witness_deferred": self.witness_deferred,
+            "currency_check": self.currency_check,
+            "currency_signal": self.currency_signal,
+            "class_wide_429s": self.class_wide_429s,
         }
 
 
@@ -219,7 +286,9 @@ async def _witness_page(session: StoreSession, product: dict[str, Any], w: Witne
     resp = await session.get(f"/products/{w.handle}", expect="html")
     if resp.status_code != 200:
         w.jsonld = "missing"
+        w.page = f"http {resp.status_code}"
         return
+    w.page = "read"
     html = resp.text
     w.currencies = sorted(jsonld_currencies(html))
     w.theme_currency = shopify_active_currency(html)
@@ -265,14 +334,18 @@ async def _witness_page(session: StoreSession, product: dict[str, Any], w: Witne
         w.jsonld = "match"
 
 
-async def fetch_store(session: StoreSession, store: Store, day: date) -> StoreFetch:
+async def fetch_store(
+    session: StoreSession, store: Store, day: date, plan: CurrencyPlan | None = None
+) -> StoreFetch:
     """Fetch one store completely or report why not. Never raises for store problems."""
     started = time.monotonic()
     out = StoreFetch(store_id=store.id, host=store.host, observed_at=datetime.now(UTC))
     try:
-        await _fetch(session, store, day, out)
+        await _fetch(session, store, day, out, plan)
     except WitnessDeferred:
         _defer(out)
+    except WitnessThrottled as exc:
+        out.status, out.reason = "failed", f"{WITNESS_THROTTLED} ({exc.kind}, http 429)"
     except StoreStopped as exc:
         out.status, out.reason = "failed", exc.reason
     except RobotsDisallowed as exc:
@@ -284,10 +357,12 @@ async def fetch_store(session: StoreSession, store: Store, day: date) -> StoreFe
 
 
 def _defer(out: StoreFetch) -> None:
-    """The witness check waits for the end of the shard; the catalog is kept for it."""
+    """The witness check waits for the end of the shard; the catalog is kept for it,
+    and so is a ``.js`` cross-check already done (only the page is left then)."""
     out.status, out.reason = "failed", "witness deferred: product pages rate-limited"
     out.witness_pending = True
-    out.witnesses, out.witness_skipped = [], []
+    if not any(w.js == "match" for w in out.witnesses):
+        out.witnesses = []
 
 
 def _account(session: StoreSession, out: StoreFetch, started: float) -> None:
@@ -296,12 +371,16 @@ def _account(session: StoreSession, out: StoreFetch, started: float) -> None:
     out.retry_causes = list(session.retry_causes)
     out.retry_details = list(session.retry_details)
     out.request_log = list(session.request_log)
+    out.class_wide_429s = session.class_wide_429s
+    out.served_host = session.host
     out.elapsed_s = round(out.elapsed_s + time.monotonic() - started, 1)
-    if out.status == "failed" and not out.witness_pending:
+    if out.status in ("failed", "held") and not out.witness_pending:
         out.products = []
 
 
-WITNESS_THROTTLED = "no currency proof: product pages rate-limited for this run"
+# A store whose second source (product .js or page) stayed rate-limited: not proven
+# this run, its last good rows stay (INC-014, INC-015). Never counts towards a rest.
+WITNESS_THROTTLED = "no second-source check: product pages rate-limited"
 
 
 def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:
@@ -313,15 +392,31 @@ def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:
     out.products, out.witnesses = [], []
 
 
-async def resume_witness(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
-    """Run a deferred witness check on the store's own session (INC-014)."""
+async def resume_witness(
+    session: StoreSession,
+    store: Store,
+    day: date,
+    out: StoreFetch,
+    plan: CurrencyPlan | None = None,
+    *,
+    final: bool = True,
+) -> None:
+    """Run a deferred witness check on the store's own session (INC-014): retried in
+    place now; a 429 that persists fails only this store (INC-015). Unless ``final``,
+    a store still refused stays deferred for a later round, its catalog kept."""
     started = time.monotonic()
     out.witness_pending = False
     out.status, out.reason = "failed", None
+    session.defer_witness = False
     try:
-        await _witness_phase(session, store, day, out)
+        await _witness_phase(session, store, day, out, plan)
     except WitnessDeferred:
         _defer(out)
+    except WitnessThrottled as exc:
+        if final:
+            give_up_witness(out, f"{WITNESS_THROTTLED} ({exc.kind}, http 429)")
+        else:
+            _defer(out)
     except StoreStopped as exc:
         out.status, out.reason = "failed", exc.reason
     except RobotsDisallowed as exc:
@@ -329,7 +424,8 @@ async def resume_witness(session: StoreSession, store: Store, day: date, out: St
     except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
         out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
     if out.witness_pending:
-        give_up_witness(out)
+        if final:
+            give_up_witness(out)
     elif out.complete:
         out.witness_deferred = "recovered"
     else:
@@ -337,11 +433,15 @@ async def resume_witness(session: StoreSession, store: Store, day: date, out: St
     _account(session, out, started)
 
 
-async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
+async def _fetch(
+    session: StoreSession, store: Store, day: date, out: StoreFetch, plan: CurrencyPlan | None
+) -> None:
     await session.load_robots()
     if session.stopped_reason:
         out.status, out.reason = "failed", session.stopped_reason
         return
+    if plan is not None and plan.proof and plan.proof_host and session.host != plan.proof_host:
+        out.currency_signal = f"host changed from {plan.proof_host} to {session.host}"
     if not await _catalog(session, out):
         out.status = "failed"
         return
@@ -350,42 +450,120 @@ async def _fetch(session: StoreSession, store: Store, day: date, out: StoreFetch
         out.status = "excluded"
         out.reason = "excluded category: " + ", ".join(sorted(out.content_flags))
         return
-    await _witness_phase(session, store, day, out)
+    if plan is not None and plan.prev_prices and out.currency_signal is None:
+        moved, matched = price_moves(out.products, plan.prev_prices)
+        if matched >= SHIFT_MIN and moved >= SHIFT_SHARE * matched:
+            out.currency_signal = f"prices moved on {moved} of {matched} variants"
+    await _witness_phase(session, store, day, out, plan)
 
 
-async def _witness_phase(session: StoreSession, store: Store, day: date, out: StoreFetch) -> None:
+def _skipped_handles(out: StoreFetch) -> set[str]:
+    return {entry.split(":", 1)[0] for entry in out.witness_skipped}
+
+
+async def _witness_js_phase(
+    session: StoreSession, store: Store, day: date, out: StoreFetch
+) -> bool:
+    """The ``.js`` cross-check of the day's sample. False when no sampled product is on
+    the storefront (the store fails)."""
     # The day's sample, then the next products of the same order when a sampled
     # product is listed in /products.json but not on the storefront (INC-013).
-    gone: set[int] = set()
     candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)
+    skipped = _skipped_handles(out)
     for product in candidates:
         if len(out.witnesses) >= SAMPLE_PER_STORE:
             break
+        if str(product["handle"]) in skipped:
+            continue  # tried before a deferral: not on the storefront
         w = WitnessResult(product_id=int(product["id"]), handle=str(product["handle"]))
         code = await _witness_js(session, product, w)
         if code in _NOT_ON_STOREFRONT:
-            gone.add(code)
             out.witness_skipped.append(f"{w.handle}: not on the storefront (http {code})")
             continue
         out.witnesses.append(w)
-        await _witness_page(session, product, w)
     if not out.witnesses and out.witness_skipped:
+        codes = sorted({e.rsplit("(http ", 1)[-1].rstrip(")") for e in out.witness_skipped})
         out.status = "failed"
-        codes = "/".join(str(c) for c in sorted(gone))
         out.reason = (
-            f"no currency proof: the sampled products are not on the storefront (http {codes})"
+            "no second-source check: the sampled products are not on the storefront "
+            f"(http {'/'.join(codes)})"
         )
-        return
-    if not out.currencies:
-        out.status, out.reason = "failed", "no currency proof on sampled product pages"
-        return
-    # products.json and .js come from the same backend: if they agree, a JSON-LD
-    # price difference is a theme fault, recorded but not blocking (D-019).
+        return False
+    return True
+
+
+async def _witness_phase(
+    session: StoreSession,
+    store: Store,
+    day: date,
+    out: StoreFetch,
+    plan: CurrencyPlan | None = None,
+) -> None:
+    if not any(w.js == "match" for w in out.witnesses):
+        out.witnesses = []
+        if not await _witness_js_phase(session, store, day, out):
+            return
+    products = {int(p["id"]): p for p in out.products if p.get("id")}
+    # products.json and .js come from the same backend: a .js that disagrees blocks the
+    # store (D-019); its page is not needed then.
     bad = [f"{w.handle}: .js {w.js}" for w in out.witnesses if w.js != "match"]
     if bad:
         out.status, out.reason = "mismatch", "; ".join(bad)
+        return
+    # The stored proof can stand in for today's page only without a change signal.
+    usable = plan.proof if plan is not None and out.currency_signal is None else None
+    due = None if plan is None else (out.currency_signal or plan.due)
+    page_refused = False
+    if plan is None or due:
+        for w in out.witnesses:
+            if w.page != "not read":
+                continue  # read before a deferral
+            try:
+                await _witness_page(session, products[w.product_id], w)
+            except (WitnessDeferred, WitnessThrottled):
+                if usable is None:
+                    raise  # nothing proven to fall back on: the store waits or fails
+                # The stored proof is still valid: the re-proof waits for a later run.
+                w.page = "rate-limited"
+                page_refused = True
+    else:
+        for w in out.witnesses:
+            w.page = "not due"
+    if not _currency_decided(out, plan, usable, due, page_refused):
         return
     out.jsonld_disagrees = [
         f"{w.handle}: {w.first_diff}" for w in out.witnesses if w.jsonld == "mismatch"
     ]
     out.status = "ok"
+
+
+def _currency_decided(
+    out: StoreFetch,
+    plan: CurrencyPlan | None,
+    usable: str | None,
+    due: str | None,
+    page_refused: bool,
+) -> bool:
+    """Whether the store's US-dollar prices are proven for this run (D-006, D-060). A
+    non-USD page still holds the store in the batch guard; this only decides whether
+    there is a proof at all."""
+    if out.currencies:
+        out.currency_check = "proven today"
+        return True
+    if plan is None:
+        out.status, out.reason = "failed", "no currency proof on sampled product pages"
+        return False
+    if usable is not None:
+        if not due:
+            out.currency_check = f"proven {usable}"
+        else:
+            why = "product page rate-limited" if page_refused else "no currency on the page"
+            out.currency_check = f"proven {usable}; re-proof due ({due}) not done: {why}"
+        return True
+    page = next((w.page for w in out.witnesses), "not read")
+    shown = "product page rate-limited" if page == "rate-limited" else f"product page {page}"
+    if page == "read":
+        shown = "the product page shows no currency"
+    out.status, out.reason = "held", f"currency not proven: {due or 'no proof'}; {shown}"
+    out.currency_check = "not proven"
+    return False

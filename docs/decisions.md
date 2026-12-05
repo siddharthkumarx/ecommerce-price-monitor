@@ -1054,3 +1054,109 @@ https://steadydata.co/insights/ and this repository.
   first Kaggle dataset are created private; the owner makes them public after a look.
 - **Why monthly.** The repository stays the daily source; a monthly release keeps the
   mirrors small in commits and versions, and the files of past months never change.
+
+## D-060 - The US-dollar proof is kept for a week (2026-12-05, owner request, F1-RELIABILITY)
+
+Until INC-015 every run read one product page per store to prove US dollars (D-006),
+and product pages are the requests Shopify refuses first (INC-014, INC-015). The proof
+is now remembered per store in `data/currency.json` (`currency.py`), written by every
+run and committed with `data/`:
+
+- **When a page is read.** A store's sampled product page is read when its proof is
+  due: never proven, its weekly slot (a stable hash of the store id, so about a
+  seventh of the stores each day), a last page that showed another currency, or a
+  proof older than 7 days. Otherwise the `.js` cross-check runs as every day (D-010,
+  D-019) and the store is published on the stored proof (`currency_check: "proven
+  YYYY-MM-DD"` in the run record).
+- **Change signals, from requests made anyway.** The store answered robots.txt on
+  another host than its proof was read on, or 50 % or more of at least 10 variants
+  matched with the live snapshot changed price at once (`fetch.SHIFT_SHARE`,
+  `SHIFT_MIN`), as a currency switch would look: the stored proof is not used and the
+  page is read in that run. A sitewide sale can trip the second; the cost is one page.
+- **Never weaker than before.** A page that shows another currency holds the store
+  (D-062) and keeps its page due every run until it shows USD. A store with no valid
+  proof whose page shows no currency is `held` ("currency not proven: ..."); one whose
+  page is refused fails ("no second-source check: product pages rate-limited") and
+  publishes nothing. A due re-proof that is refused while the stored proof is still
+  within 7 days leaves the store published on it, says so in `currency_check`, and is
+  tried again the next run. `/meta.json` is not a proof: it gives the shop's base
+  currency, and one listed store with a EUR base presents USD.
+- **Seed.** `python -m pricemon.currency --seed` wrote the memory once from
+  `runs.jsonl`: for each listed store the latest published run in which it was read
+  completely and its page showed exactly USD (117 of 117, proofs of 3 to 5 Dec 2026).
+- **Cost.** About 17 product pages a day instead of 117 (9 to 25 by weekday), so a
+  run sends about 410 requests instead of about 510; the pace is unchanged.
+
+## D-061 - Stores not updated are said, with when their prices were read (2026-12-05, owner request, F1-RELIABILITY)
+
+The website says 117 stores are read daily; a run that publishes half of them must
+say so everywhere, not only in `runs.jsonl`.
+
+- `runs.jsonl`: every `stores_not_updated` and `stores_resting` entry carries
+  `last_ok_at`, the start of the last published run that read the store completely
+  (`outputs.last_ok_times`); `null` if none.
+- `status.json`: `last_run.stores_published`, `stores_stale`, `stores_ok_share`
+  (a held run published none), `last_ok_at` on resting entries, and
+  `stores_read_today` beside `rows_today`. A new badge `stores-updated.json` ("64 of
+  117") is amber under 90 %.
+- `feed.json` (fields added only): `last_run.stores_published`, `stores_stale`,
+  `stores_ok_share` and `stale` (counts by plain reason and by how long ago the live
+  prices were read, the oldest `last_ok_at`); no store is named.
+- The dashboard tags such a store "failed · prices of 3 Dec".
+- **Alert (amends D-056).** An ok or partial run raises an alert when it published
+  fewer than 90 % of the stores (resting, failed and held stores are not published),
+  instead of when more than 20 % were not read; the alert text gives each store's
+  `last_ok_at`.
+
+## D-062 - Per-store holds (2026-12-05, owner request, F1-RELIABILITY)
+
+From the F1 deep review of 28 Nov 2026: a hold about one store held every store.
+Checked first in this file: the list-style Terms ban fix (D-040) and "only a rows
+drop is accepted by repeating" (D-041) were already done; this adds the rest.
+
+- **A store hold holds that store.** `currency:<id>`, `rejects:<id>`,
+  `rows_drop:<id>` and `suspicious:<id>` keep that store's last good rows (status
+  `held`, "held by a check: ..."); the other stores publish and the run is `partial`.
+  The run record lists them in `guard.held_stores`, and any store hold raises an
+  alert (as a held run did).
+- **Run-wide holds stay.** The run-wide checks (rows drop over 20 %, suspicious moves
+  over 5 %, mass change over 90 %) look at the stores that would publish. Non-USD
+  pages on 2 or more stores hold the run (`currency:run`: the runner's location or a
+  shared setting, the reason of D-006), and so do store holds on more than 20 % of the
+  stores read, at least 3 (`store_holds:run`).
+- **Re-acceptance (D-041, D-056) per store.** A store whose only holds are rows drops
+  that repeat a hold of the previous run record with the same lower count is
+  accepted and published with its note; that store was not published in between. A
+  run-wide rows drop is accepted as before. No other hold is ever accepted by
+  repeating.
+
+## D-063 - A 429 is one store's answer (2026-12-05, owner request, F1-RELIABILITY)
+
+INC-015: on GitHub's shared runner IPs Shopify refused product pages for some
+stores, and two stores' catalogs, while other stores answered 200 at the same moment.
+The daily run (`EdgeGuard.store_scoped`) now treats a 429 as the answer of the store
+that sent it, for one request class (catalog: robots.txt and `/products.json`;
+witness: product `.js` and page). Amends INC-004, INC-005 and D-058 for the daily run;
+recon and checks keep those rules.
+
+- **One store.** That store waits its own `Retry-After`; nobody else waits and the
+  run-wide pace stays. A witness 429 defers that store's check to the end of the shard
+  (its catalog kept); the deferred checks are retried in place, at most 2 tries a
+  request, in up to 2 rounds after 180 s and 360 s, while the 38-minute budget lasts.
+  A store still refused fails alone.
+- **Several stores.** Only when 3 different stores in a row refuse the same class (no
+  success of that class in between) is the class throttled for this runner: catalog
+  requests pause for the `Retry-After` and the run-wide interval grows (INC-004);
+  witness requests cool down while catalogs go on. A deferred round or the late pass
+  stops knocking at that point.
+- **No halt from 429s.** The daily run halts only on its time budget or the breaker,
+  which counts challenge and captcha pages only (a plain 401/403 or a password page
+  stops one store). A shard after a halted one still sends nothing (D-033).
+- **Pace memory.** 429s answered while their class was throttled for the runner never
+  count towards a rest (D-056); a store's own 429s still slow it down. The late pass
+  still stops at the first block.
+- **`wait_turn` fix.** A request waiting its run-wide turn now waits again when a
+  cooldown was set meanwhile; before, it overwrote the cooldown, and `cooldown_s`
+  counted pauses that never happened (1,492.8 s on 3 Dec, 1,258.8 s on 5 Dec).
+- No proxy, no faster pace, no extra daily run, no new store (the 157-store branch
+  waits for 7 green runs).

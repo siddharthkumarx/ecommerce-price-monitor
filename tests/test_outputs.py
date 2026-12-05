@@ -94,8 +94,20 @@ def test_two_runs_end_to_end(tmp_path: Path) -> None:
         "missed-runs.json",
         "on-time-runs.json",
         "rows-today.json",
+        "stores-updated.json",
     }
     assert all(b["schemaVersion"] == 1 for b in badges.values())
+    # 1 of 2 stores published on day 2: under 90 %, said in amber (D-061).
+    assert badges["stores-updated.json"]["message"] == "1 of 2"
+    assert badges["stores-updated.json"]["color"] == "D98E14"
+    assert rec["stores_not_updated"] == [
+        {
+            "store_id": "b",
+            "status": "failed",
+            "reason": "blocked: http 403",
+            "last_ok_at": "2026-11-04T06:17:00Z",
+        }
+    ]
 
 
 def test_unit_error_holds_and_keeps_last_good_data(tmp_path: Path) -> None:
@@ -103,30 +115,64 @@ def test_unit_error_holds_and_keeps_last_good_data(tmp_path: Path) -> None:
     process(cfg, [fetched("a", catalog(30), DAY1)], DAY1, time.monotonic())
     before = (cfg.data / "latest" / "snapshot.csv").read_text()
     code, rec = process(cfg, [fetched("a", catalog(30, "0.50"), DAY2)], DAY2, time.monotonic())
-    assert code == EXIT_HELD
-    assert rec["status"] == "held"
+    # A store's unit error holds that store (D-062): nothing of it is published.
+    assert code == EXIT_PARTIAL
+    assert rec["status"] == "partial"
+    assert rec["stores"][0]["status"] == "held"
+    assert rec["stores_ok"] == 0
     assert "suspicious:a" in rec["guard"]["keys"]
     assert (cfg.data / "latest" / "snapshot.csv").read_text() == before
     assert not (cfg.data / "changes" / "2026" / "2026-11-05.csv").exists()
     status = json.loads((cfg.data / "status.json").read_text())
-    assert status["last_run"]["status"] == "held"
+    assert status["last_run"]["status"] == "partial"
     assert status["last_run"]["hold_reasons"]
+    assert status["last_run"]["stores_published"] == 0
 
     # The same hold in the next run is not accepted: only a rows drop is (D-041).
     day3 = DAY2.replace(day=6)
     code, rec = process(cfg, [fetched("a", catalog(30, "0.50"), day3)], day3, time.monotonic())
-    assert code == EXIT_HELD
+    assert code == EXIT_PARTIAL
     assert rec["guard"]["accepted_after_repeat"] is False
     assert (cfg.data / "latest" / "snapshot.csv").read_text() == before
+
+
+def test_unit_errors_in_many_stores_hold_the_run(tmp_path: Path) -> None:
+    cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
+    ids = ["a", "b", "c", "d"]
+    process(cfg, [fetched(i, catalog(30), DAY1) for i in ids], DAY1, time.monotonic())
+    bad = [fetched(i, catalog(30, "0.50"), DAY2) for i in ids[:3]] + [
+        fetched("d", catalog(30), DAY2)
+    ]
+    code, rec = process(cfg, bad, DAY2, time.monotonic())
+    # 3 of 4 stores held by a check: a cause unlikely to be one store's (D-062).
+    assert code == EXIT_HELD
+    assert "store_holds:run" in rec["guard"]["keys"]
 
 
 def test_non_usd_currency_holds(tmp_path: Path) -> None:
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     code, rec = process(
-        cfg, [fetched("a", catalog(3), DAY1, currency="CAD")], DAY1, time.monotonic()
+        cfg,
+        [fetched("a", catalog(3), DAY1, currency="CAD"), fetched("b", catalog(3), DAY1)],
+        DAY1,
+        time.monotonic(),
+    )
+    # One store showing CAD holds that store (D-062); b publishes.
+    assert code == EXIT_PARTIAL
+    assert rec["guard"]["keys"] == ["currency:a"]
+    assert [s["status"] for s in rec["stores"]] == ["held", "ok"]
+    # Two stores showing another currency hold the run: the runner's location (D-006).
+    code, rec = process(
+        cfg,
+        [
+            fetched("a", catalog(3), DAY2, currency="CAD"),
+            fetched("b", catalog(3), DAY2, currency="EUR"),
+        ],
+        DAY2,
+        time.monotonic(),
     )
     assert code == EXIT_HELD
-    assert rec["guard"]["keys"] == ["currency:a"]
+    assert rec["guard"]["keys"] == ["currency:a", "currency:b", "currency:run"]
 
 
 def test_two_cad_runs_in_a_row_publish_nothing_for_that_store(tmp_path: Path) -> None:
@@ -141,8 +187,9 @@ def test_two_cad_runs_in_a_row_publish_nothing_for_that_store(tmp_path: Path) ->
             day,
             time.monotonic(),
         )
-        assert code == EXIT_HELD
+        assert code == EXIT_PARTIAL  # the store is held, not published (D-062)
         assert rec["guard"]["keys"] == ["currency:a"]
+        assert rec["guard"]["held_stores"] == ["a"]
         assert rec["guard"]["accepted_after_repeat"] is False
         assert snapshot.read_text() == before  # the USD prices of day 1 stay
         assert not (cfg.data / "changes" / "2026" / f"{day:%Y-%m-%d}.csv").exists()
@@ -206,11 +253,13 @@ def test_read_runs_empty(tmp_path: Path) -> None:
 def test_alert_rules() -> None:
     from pricemon.alert import needs_alert, render
 
-    partial_small = {"stores_total": 10, "stores_not_updated": [{}]}
-    partial_big = {"stores_total": 10, "stores_not_updated": [{}, {}, {}]}
+    partial_small = {"stores_total": 10, "stores_ok": 9, "stores_not_updated": [{}]}
+    partial_big = {"stores_total": 10, "stores_ok": 8, "stores_not_updated": [{}, {}]}
     assert not needs_alert(0, {"status": "ok"})
-    assert not needs_alert(2, partial_small)
-    assert needs_alert(2, partial_big)
+    assert not needs_alert(2, partial_small)  # 90 % published: no alert (D-061)
+    assert needs_alert(2, partial_big)  # under 90 %
+    # A store held by a check is always the owner's to see (D-062).
+    assert needs_alert(2, {**partial_small, "guard": {"held_stores": ["a"]}})
     assert needs_alert(3, {"status": "held"})
     assert needs_alert(1, {"status": "crashed"})
     assert needs_alert(None, None)  # step killed or timed out

@@ -61,12 +61,14 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
 | `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
+| `last_run.stores_published`, `stores_stale`, `stores_ok_share` | Added with F1-RELIABILITY (D-061): stores whose prices that run published (as `stores_ok`), stores whose live prices come from an earlier run (not updated, held by a check, resting), and the published share (0 to 1) |
+| `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url` | The GitHub Actions run |
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
 | `checks.rows_rejected` | Rows that broke a validation rule and were set aside |
-| `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json`, plus every row of a held run (so 0 or the mismatch stores' rows in a published feed) |
-| `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` and one product-page JSON-LD re-read per store (a page without offers is not counted); split in `checks.second_source` |
+| `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json` or that a store check held (D-062), plus every row of a held run (so 0 or those stores' rows in a published feed) |
+| `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source` |
 | `checks.second_source_matches` | Those comparisons that agreed exactly |
 | `checks.rows_compared_with_last_run`, `suspicious_price_moves`, `guard_holds` | The batch guard: rows matched with the last good data, prices that moved below 0.2x or above 5x, hold reasons raised |
 | `totals.days_running` | Days from the first good run to today, inclusive |
@@ -80,20 +82,20 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 ## Collection
 
 - Public catalog endpoints only (`/products.json`, `/products/<handle>.js`, product pages), requested with `country=US`.
-- robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; any `429` pauses the whole run; a challenge page stops a store; no proxies, no anti-bot bypass.
+- robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; a `429` makes the store that sent it wait, and the whole run slows down when 3 stores in a row send one; a challenge page stops a store; no proxies, no anti-bot bypass.
 - Honest user agent: `ecommerce-price-monitor/0.1 (+{{ pub.site }})`.
 
 ## Quality checks (latest run)
 
 - Second-source check: {{ q.js_match }} of {{ q.js_checked }} sampled products matched the product `.js` feed exactly.
-- Currency proof: {{ q.usd_stores }} stores proved USD on a product page.
+- Currency proof: {{ q.usd_stores }} stores showed USD on a product page in this run; {{ q.usd_reused }} more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
 - Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, samples) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
 
 - Prices are list prices shown to a US visitor; cart-level promotions, codes and shipping are not included.
-- A store that could not be read keeps its last good rows (see `stores_not_updated` in `runs.jsonl`).
+- A store that could not be read, or that a check held, keeps its last good rows (see `stores_not_updated` in `runs.jsonl`, with `last_ok_at`: when its live rows were read).
 - Some themes publish wrong JSON-LD prices; those differences are recorded, not used (decision D-019).
 
 ## Personal data and opt-out

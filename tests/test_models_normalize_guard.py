@@ -144,9 +144,41 @@ def test_unit_error_holds() -> None:
     prev = {"s": _prev(dict.fromkeys(range(1, 251), 5000))}
     cur = {"s": [_row(i, 50) for i in range(1, 251)]}  # dollars read as cents
     result = check_batch(cur, prev, {}, {})
-    assert "suspicious:s" in result.keys
-    assert "suspicious:run" in result.keys
-    assert "mass_change:run" in result.keys
+    # Held by its own check, the store is left out of the run-wide checks (D-062).
+    assert result.keys == ["suspicious:s"]
+    assert result.held_stores == {"s": [result.holds[0].message]}
+    assert result.run_holds == []
+
+
+def test_run_wide_checks_look_at_the_stores_that_would_publish() -> None:
+    """Small moves in many stores, none over its own threshold, still hold the run."""
+    prev = {f"s{k}": _prev(dict.fromkeys(range(1, 61), 5000)) for k in range(5)}
+    # 10 of 60 rows per store at 0.01x: under the store's 20 %, over the run's 5 %.
+    cur = {
+        f"s{k}": [_row(i, 50 if i <= 10 else 5000, store=f"s{k}") for i in range(1, 61)]
+        for k in range(5)
+    }
+    result = check_batch(cur, prev, {}, {})
+    assert result.held_stores == {}
+    assert [h.key for h in result.run_holds] == ["suspicious:run"]
+
+
+def test_store_holds_on_many_stores_hold_the_run() -> None:
+    prev = {f"s{k}": _prev(dict.fromkeys(range(1, 21), 5000)) for k in range(4)}
+    cur = {f"s{k}": [_row(i, 50, store=f"s{k}") for i in range(1, 21)] for k in range(3)}
+    cur["s3"] = [_row(i, 5000, store="s3") for i in range(1, 21)]
+    result = check_batch(cur, prev, {}, {})
+    assert sorted(result.held_stores) == ["s0", "s1", "s2"]
+    assert "store_holds:run" in [h.key for h in result.run_holds]
+
+
+def test_a_repeated_store_shrink_is_accepted_for_that_store_only() -> None:
+    prev = {"a": _prev(dict.fromkeys(range(1, 41), 1000)), "b": _prev({1: 1000})}
+    cur = {"a": [_row(i, 1000, store="a") for i in range(1, 11)], "b": [_row(1, 1000, store="b")]}
+    before = [{"key": "rows_drop:a", "message": "a: rows fell from 40 to 10", "rows_now": 10}]
+    result = check_batch(cur, prev, {}, {"b": ["CAD"]}, before)
+    assert [h.key for h in result.accepted] == ["rows_drop:a"]
+    assert list(result.held_stores) == ["b"]  # a currency hold is never accepted (D-041)
 
 
 def test_sitewide_sale_with_compare_at_is_not_a_mass_change() -> None:
@@ -168,7 +200,9 @@ def test_row_drop_currency_and_rejects_hold() -> None:
     prev = {"a": _prev(dict.fromkeys(range(1, 41), 1000)), "b": _prev({1: 1000})}
     cur = {"a": [_row(i, 1000, store="a") for i in range(1, 11)], "b": [_row(1, 1000, store="b")]}
     result = check_batch(cur, prev, {"b": 1}, {"b": ["CAD"]})
-    assert result.keys == ["currency:b", "rejects:b", "rows_drop:a", "rows_drop:run"]
+    # Store holds only: both stores are held, the run-wide checks see no store (D-062).
+    assert result.keys == ["currency:b", "rejects:b", "rows_drop:a"]
+    assert sorted(result.held_stores) == ["a", "b"]
 
 
 def test_small_store_drop_is_not_a_hold() -> None:

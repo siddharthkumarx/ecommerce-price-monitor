@@ -345,3 +345,61 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   their old witness rules. The run record counts `witness_deferred` and the edge
   `witness_pauses`. Regression tests: `tests/test_witness_throttle.py`,
   `tests/test_review_inc014.py`.
+
+## INC-015 - Half-store runs after the INC-013/014 fixes (2026-12-05)
+
+- **Runs:** `20261203T061709Z` published 59 of 117 stores (50 "run halted: edge
+  throttling persisted (8 429s in a row) (robots.txt)", 3 more halted, 4 "retries
+  exhausted: http 429", 1 no currency proof); `20261205T061711Z`, after the INC-013
+  and INC-014 fixes, published 64 of 117 (48 "no currency proof: product pages
+  rate-limited for this run (the run halted)", 4 "retries exhausted: http 429", 1
+  "time budget reached"). The website says 117 stores are read daily.
+- **Which requests, which hosts (run log, `request_log`).** In both runs one shard was
+  clean and the other was refused; each shard is a fresh GitHub-hosted runner with
+  its own shared IP (D-033).
+  - 3 Dec, shard 1: 261 requests, no 429. Shard 2: from its first witness request
+    (38 s) product `.js` and pages answered 429 (`Retry-After: 60`): 31 of 36 witness
+    requests, from 7 stores, while all 19 robots.txt and `/products.json` requests
+    answered 200. At a median 10 to 13 s between requests (0.08 to 0.1 requests/s,
+    the pace already slowed by the 429s) the 8th 429 in a row halted the run at 662 s.
+  - 5 Dec, shard 2: 247 requests, no 429. Shard 1: product `.js` 429s at 36, 40, 45
+    and 52 s (64-audio, scotch-porter, kettl, nanit), which set the run-wide interval
+    to its maximum; 8 witness 429s in all (scotch-porter once more, sundown-audio 3
+    times in the deferred pass at the end). Then `/products.json` 429s from four
+    stores only (dagne-dover, darc-sport, get-rx-d, maple-landmark; 4 each, 16 in all)
+    between 242 and 1,856 s, while 52 other hosts answered 73 `/products.json`
+    requests with 200 in that window.
+  - The same stores' catalogs were refused on earlier days from other runners
+    (darc-sport in 5 runs, takeya in 3): some limits are per store, some per runner
+    IP and request type; none was run-wide.
+- **What made it a half run (our code).** (1) Every 429 was treated as the whole
+  run's: the run-wide interval went to its 12 s maximum within the first minute and
+  stayed there (5 Dec shard 1: median gap 11.8 to 12.8 s for 20 minutes, against
+  3.7 to 4.4 s on the clean shards), so the shard took 2,304 s instead of about
+  1,000 s and hit the time budget. (2) 8 witness 429s in a row halted the run (3 Dec; INC-014
+  then made witness 429s pause witness requests instead). (3) The INC-014 witness
+  pause lasted to the end of the shard: 55 checks deferred, 6 recovered, 48 given up
+  because the budget ran out. (4) Every store needed a product page every day for its
+  currency proof (D-006), the request type refused first. (5) Each deferred or
+  refused witness was retried in place with the store's slot held (3 Dec). (6)
+  `EdgeGuard.wait_turn` overwrote a cooldown set while a request waited, so the run
+  record counted pauses that did not happen (`cooldown_s` 1,492.8 s and 1,258.8 s).
+  Also, a plain 403 counted towards the breaker as much as a challenge page.
+- **Not the cause.** The pace (0.27 requests/s run-wide, D-005) and the store count
+  were the same on the clean shards. The data was right where it was read: since 28 Nov
+  the `.js` cross-check matched `/products.json` for 1,300 products (5,439 variants, no
+  price difference; 12 more products were no longer on the storefront).
+- **Fix (D-060 to D-063).** A 429 is one store's answer: only that store waits, a
+  witness 429 defers only that store's check, and only 3 stores in a row refusing
+  the same request class slow the run; no 429 halts the daily run, and the breaker
+  counts challenge pages only. The US-dollar proof is kept per store for 7 days
+  (`data/currency.json`): a page is read weekly per store or on a change signal
+  (another host, most prices moved), about 17 pages a day instead of 117, never
+  weaker (no valid proof, no publish). A check that fails for one store holds that
+  store only. Every surface says which stores were not updated, with `last_ok_at`,
+  and an alert is raised under 90 %. Same pace, same robots rules, no proxy, no extra
+  run, no new store.
+- **Regression tests:** `tests/test_inc015.py`, `tests/test_witness_throttle.py`
+  (rewritten for the store-scoped rules), `tests/test_currency_memory.py`,
+  `tests/test_review_inc014.py`, `tests/test_models_normalize_guard.py`,
+  `tests/test_catalog_shrink.py`, `tests/test_outputs.py`.

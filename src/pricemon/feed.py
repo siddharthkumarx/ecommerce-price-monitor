@@ -28,7 +28,7 @@ from typing import Any
 import yaml
 
 from pricemon.display import load_display
-from pricemon.outputs import build_status, iso, read_runs
+from pricemon.outputs import build_status, iso, parse_iso, published_counts, read_runs
 from pricemon.stores import category_title, load_stores
 
 SCHEMA = "steadydata.feed/v1"
@@ -56,8 +56,8 @@ def checks(run: dict[str, Any]) -> dict[str, Any]:
     - ``rows_validated``: catalog rows checked by row validation (accepted + rejected).
     - ``rows_rejected``: rows that broke a validation rule and were set aside.
     - ``held_back``: rows read but not published because a check stopped them: the
-      rows of stores whose ``.js`` re-read disagreed with ``/products.json``, plus
-      every row of a run the batch guard held.
+      rows of stores whose ``.js`` re-read disagreed with ``/products.json`` or that a
+      store check held (D-062), plus every row of a run the batch guard held.
     - ``second_source_checks``: re-reads of the daily sample product that were
       compared with ``/products.json`` (one ``.js`` re-read and one product-page
       JSON-LD re-read per store; a page without offers is not a comparison).
@@ -69,9 +69,12 @@ def checks(run: dict[str, Any]) -> dict[str, Any]:
     js_matches = sum(1 for w in witnesses if w.get("js") == "match")
     ld_checked = sum(1 for w in witnesses if w.get("jsonld") in ("match", "mismatch"))
     ld_matches = sum(1 for w in witnesses if w.get("jsonld") == "match")
-    held_back = sum(int(s.get("variants") or 0) for s in stores if s.get("status") == "mismatch")
     if run.get("status") == "held":
-        held_back += int(run.get("rows_observed") or 0)
+        held_back = int(run.get("rows_observed") or 0)
+    else:
+        held_back = sum(
+            int(s.get("variants") or 0) for s in stores if s.get("status") in ("mismatch", "held")
+        )
     guard = run.get("guard") or {}
     rows_observed = int(run.get("rows_observed") or 0)
     rows_rejected = int(run.get("rows_rejected") or 0)
@@ -162,6 +165,57 @@ def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, 
     return out
 
 
+# Why a store's live prices are older than the run, in plain words (no store names).
+_STALE_REASONS: tuple[tuple[str, str], ...] = (
+    ("currency not proven", "currency not proven"),
+    ("held by a check", "held by a check"),
+    ("no second-source check", "second source not checked"),
+    ("time budget", "not reached in the time budget"),
+    ("http 429", "rate-limited"),
+    ("http 503", "rate-limited"),
+    ("blocked", "blocked"),
+    ("not read", "not read"),
+)
+
+
+def _stale_reason(entry: dict[str, Any]) -> str:
+    if entry.get("status") == "resting":
+        return "resting (rate-limited)"
+    if entry.get("status") == "mismatch":
+        return "second source disagreed"
+    reason = str(entry.get("reason") or "")
+    return next((label for marker, label in _STALE_REASONS if marker in reason), "other")
+
+
+def stale(run: dict[str, Any]) -> dict[str, Any]:
+    """Stores whose live prices come from an earlier run than ``run`` (D-061), counted
+    by why and by when they were last published; never named."""
+    entries = [
+        *(run.get("stores_not_updated") or []),
+        *({**r, "status": "resting"} for r in run.get("stores_resting") or []),
+    ]
+    started = parse_iso(str(run["started_at"]))
+    ages = {"1 day": 0, "2 to 7 days": 0, "over 7 days": 0, "never": 0}
+    oldest: str | None = None
+    reasons: dict[str, int] = {}
+    for e in entries:
+        label = _stale_reason(e)
+        reasons[label] = reasons.get(label, 0) + 1
+        when = e.get("last_ok_at")
+        if not when:
+            ages["never"] += 1
+            continue
+        oldest = min(oldest, str(when)) if oldest else str(when)
+        days = (started.date() - parse_iso(str(when)).date()).days
+        ages["1 day" if days <= 1 else "2 to 7 days" if days <= 7 else "over 7 days"] += 1
+    return {
+        "stores": len(entries),
+        "by_reason": dict(sorted(reasons.items())),
+        "last_published": ages,
+        "oldest_last_ok_at": oldest,
+    }
+
+
 def _public(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
@@ -236,6 +290,11 @@ def build_feed(
             # read until "until"; counted apart from stores_ok, never named here.
             "stores_resting": len(last.get("stores_resting") or []),
             "resting": _resting(last, {s.id: s.category for s in stores}),
+            # Added with F1-RELIABILITY (D-061): stores whose prices this run published,
+            # and stores whose live prices are older (not updated, held by a check,
+            # resting), by why and by when they were last published; never named.
+            **published_counts(last),
+            "stale": stale(last),
         },
         "checks": checks(last),
         "totals": {

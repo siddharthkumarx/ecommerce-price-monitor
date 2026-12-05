@@ -71,6 +71,36 @@ def append_run(data: Path, record: dict[str, Any]) -> None:
         fh.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
 
 
+def last_ok_times(runs: list[dict[str, Any]]) -> dict[str, str]:
+    """When each store's data was last published (D-061): the start (UTC ISO) of the
+    latest ok or partial run in which it was read completely and not held."""
+    out: dict[str, str] = {}
+    for r in runs:
+        if r.get("status") not in GOOD_STATUSES:
+            continue
+        for s in r.get("stores") or []:
+            if s.get("status") == "ok" and s.get("store_id"):
+                out[str(s["store_id"])] = str(r["started_at"])
+    return out
+
+
+# The share of stores a run must publish for the stores badge to be teal and for no
+# alert to be raised (D-061).
+STORES_OK_SHARE = 0.90
+
+
+def published_counts(run: dict[str, Any]) -> dict[str, Any]:
+    """Stores whose data this run published, and stores whose live data is older
+    (not updated, held by a check or resting; every store of a held run), D-061."""
+    total = int(run.get("stores_total") or 0)
+    published = int(run.get("stores_ok") or 0) if run.get("status") in GOOD_STATUSES else 0
+    return {
+        "stores_published": published,
+        "stores_stale": max(0, total - published),
+        "stores_ok_share": round(published / total, 3) if total else None,
+    }
+
+
 def _badge(label: str, message: str, color: str) -> dict[str, Any]:
     return {"schemaVersion": 1, "label": label, "message": message, "color": color}
 
@@ -88,6 +118,7 @@ def build_status(
     schedule = accounting(runs, now, crons)
     today = now.date().isoformat()
     todays = [r for r in good if r["started_at"].startswith(today)]
+    last_ok = last_ok_times(runs)
     return {
         "generated_at": iso(now),
         "first_run": iso(first_good) if first_good else None,
@@ -106,13 +137,20 @@ def build_status(
                 "duration_s": last.get("duration_s"),
                 "stores_ok": last.get("stores_ok"),
                 "stores_total": last.get("stores_total"),
+                # Stores whose prices this run published, and stores whose live prices
+                # are older, each with when it was last published (D-061).
+                **published_counts(last),
                 "rows_live": last.get("rows_live"),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
                 "stores_not_updated": last.get("stores_not_updated") or [],
                 # Resting stores (D-056): not read, counted apart from the stores updated.
                 "stores_resting": len(last.get("stores_resting") or []),
                 "resting": [
-                    {"store_id": r["store_id"], "until": r.get("until")}
+                    {
+                        "store_id": r["store_id"],
+                        "until": r.get("until"),
+                        "last_ok_at": r.get("last_ok_at") or last_ok.get(r["store_id"]),
+                    }
                     for r in last.get("stores_resting") or []
                 ],
             }
@@ -120,6 +158,11 @@ def build_status(
             else None
         ),
         "rows_today": todays[-1]["rows_observed"] if todays else 0,
+        # Stores published by today's last good run (0 before it, D-061).
+        "stores_read_today": int(todays[-1].get("stores_ok") or 0) if todays else 0,
+        "stores_listed": next(
+            (int(r["stores_total"]) for r in reversed(runs) if r.get("stores_total")), 0
+        ),
     }
 
 
@@ -146,6 +189,18 @@ def _on_time_badge(schedule: dict[str, Any]) -> dict[str, Any]:
     if value == "from next run":
         return _badge(label, value, ACCENT)
     return _badge(label, value, TEAL if counts["on_time"] == counts["slots"] else AMBER)
+
+
+def _stores_badge(status: dict[str, Any]) -> dict[str, Any]:
+    """Stores the last run published, of the stores it covered (D-061): amber under
+    90 %, and for a held run (it published none)."""
+    last = status.get("last_run") or {}
+    total = int(last.get("stores_total") or 0)
+    if not total:
+        return _badge("stores updated", "none yet", AMBER)
+    published = int(last.get("stores_published") or 0)
+    good = published >= STORES_OK_SHARE * total
+    return _badge("stores updated", f"{published} of {total}", TEAL if good else AMBER)
 
 
 def write_status(data: Path, status: dict[str, Any]) -> None:
@@ -176,6 +231,7 @@ def write_status(data: Path, status: dict[str, Any]) -> None:
         "rows-today.json": _badge(
             "rows today", f"{status['rows_today']:,}", TEAL if status["rows_today"] else AMBER
         ),
+        "stores-updated.json": _stores_badge(status),
     }
     for name, body in files.items():
         (badges / name).write_text(json.dumps(body) + "\n", encoding="utf-8")

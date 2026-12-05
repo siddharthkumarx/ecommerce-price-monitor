@@ -9,7 +9,7 @@ dashboard.
 ```
 config/stores.yml ──► fetch ──► validate ──► batch guard ──► normalize ──► history (SCD2)
                         │                        │                            │
-                 witnesses + currency       hold the run?                changes
+                 witnesses + currency     hold a store or run?           changes
                                                  │                            │
                                            keep last good          outputs: snapshot CSV,
                                                                   change log, runs.jsonl,
@@ -21,13 +21,14 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 
 | module | role |
 |---|---|
-| `polite.py` | `StoreSession` (robots, per-store pacing, retry rules, block detection) and `EdgeGuard` (run-wide pacing, circuit breaker). Every request to a shop goes through it. |
+| `polite.py` | `StoreSession` (robots, per-store pacing, retry rules, block detection) and `EdgeGuard` (run-wide pacing, 429s per store and request class in the daily run, circuit breaker on challenge pages). Every request to a shop goes through it. |
 | `witness.py` | Parsers for the three witnesses: `/products.json`, `/products/<handle>.js`, JSON-LD offers; `price_to_cents`. |
 | `screen.py` | Excluded-category content screen. |
 | `recon.py`, `terms.py`, `sources.py`, `checks.py` | Recon (with the Terms of Service field), the site register and `config/stores.yml`, the live-checks runner. |
 | `stores.py` | Loads `config/stores.yml` into `Store` objects (with `terms`) and its `retired` list; category titles. |
 | `display.py` | How a store is named and linked on public surfaces: listed stores by name, retired stores labelled (D-046). |
-| `fetch.py` | Per store: robots, all `/products.json` pages, a daily sample of `.js` and product pages, currency proof. Returns raw catalog rows plus a `StoreFetch` report. |
+| `fetch.py` | Per store: robots, all `/products.json` pages, a daily `.js` sample, the product page when the currency proof is due. Returns raw catalog rows plus a `StoreFetch` report. |
+| `currency.py` | The US-dollar proof memory `data/currency.json`: when each store's proof is due (weekly slot, 7-day validity, change signals) and its update after a run (D-060). |
 | `models.py` | Pydantic `VariantRow` (the validation rules). `StoreFetch` lives in `fetch.py`, `ChangeEvent` in `changes.py`. |
 | `guard.py` | The batch guard (row validation itself is the Pydantic model). |
 | `normalize.py` | Raw Shopify JSON to `VariantRow` (integer cents, UTC, fixed availability values). |
@@ -60,19 +61,27 @@ run-wide by `EdgeGuard`:
    hash of `(run date, store id, product id)`, so the sample rotates daily and is
    reproducible. For each: `GET /products/<handle>.js?country=US` (integer cents;
    price and availability must match `/products.json` for every shared variant)
-   and `GET /products/<handle>?country=US` (JSON-LD offers: `priceCurrency`,
-   `price`, `availability`; `Shopify.currency.active`). A sampled product whose
-   `.js` answers 404/410 is not on the storefront: the next product of the same
-   order is tried, at most `WITNESS_TRIES` (INC-013). Witness 429s pause witness
-   requests (never the run); paused checks are deferred to the end of the shard
-   (`run._witness_pass`, INC-014).
+   and, when the store's currency proof is due (step 5), `GET /products/<handle>?country=US`
+   (JSON-LD offers: `priceCurrency`, `price`, `availability`;
+   `Shopify.currency.active`). A sampled product whose `.js` answers 404/410 is not
+   on the storefront: the next product of the same order is tried, at most
+   `WITNESS_TRIES` (INC-013). A witness 429 defers that store's check to the end of
+   the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
+   request; INC-014, D-063); the store's catalog is kept meanwhile. A 429 waits for
+   that store only; 3 stores in a row refusing the same request class slow that
+   class for the runner (`EdgeGuard.class_wide`); no 429 halts the daily run.
 4. **Content screen:** the catalog is screened for excluded categories; a hit not
    reviewed in `config/screen-review.yml` stops the store (`excluded`) and alerts.
-5. **Currency proof:** every sampled product page must show USD (JSON-LD
+5. **Currency proof (D-060):** a product page must show USD (JSON-LD
    `priceCurrency`, or `Shopify.currency` when the theme has no JSON-LD offer).
+   The proof is kept per store in `data/currency.json` for 7 days; the page is read
+   on the store's weekly slot, when the proof is missing or older than 7 days, after
+   a page in another currency, or on a change signal (robots.txt answered from
+   another host; 50 % or more of at least 10 matched variants changed price at once).
    Any other currency observed means the presentment changed (geo, Markets
-   config): the **run is held**. A store whose proof could not be obtained
-   (block, network) is a failed store, not a held run.
+   config): **that store is held**, and 2 or more such stores hold the run. A store
+   with no valid proof publishes nothing: `held` when the page shows no currency,
+   failed when the page could not be read.
 6. A witness mismatch (`.js` or JSON-LD price differs from `/products.json`) marks
    the store `mismatch`; mismatched stores do not update history in that run.
 
@@ -102,15 +111,24 @@ compares the run with the last good run and **holds** it when:
   compare-at price on either side (a sale explains itself, D-017);
 - the currency proof fails (above) or validation rejects more than 2 % of rows.
 
+**Per-store holds (D-062).** A hold about one store (`currency:<id>`,
+`rejects:<id>`, `rows_drop:<id>`, `suspicious:<id>`) holds that store only: it
+gets status `held`, keeps its last good rows and is listed in `guard.held_stores`;
+the other stores publish and the run is `partial`. The run-wide checks look at the
+stores that would publish. The run is held by a run-wide check (`rows_drop:run`,
+`suspicious:run`, `mass_change:run`), by non-USD pages on 2 or more stores
+(`currency:run`), or by store holds on more than 20 % of the stores read, at least 3
+(`store_holds:run`).
+
 A held run writes `runs.jsonl` and `status.json` (status `held`, reasons) but
 does not touch the snapshot, change log, history or Sheet: the last good data
-stays live. If the same hold reason for the same stores repeats in the next run
-with the same lower count (within 10 %, D-056) the condition is treated as real and
-accepted (recorded as `accepted_after_repeat` and a plain note such as "pebblebee:
-catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog cut does not
-hold the monitor forever, while a one-off drop is held every time. Only rows-drop
-holds are accepted this way (D-041): a currency, suspicious-price, reject or
-mass-change hold repeats until its cause is fixed.
+stays live. If the same rows-drop hold, of a store or of the run, repeats in the
+next run with the same lower count (within 10 %, D-056) the condition is treated as
+real and accepted (recorded as `accepted_after_repeat` and a plain note such as
+"pebblebee: catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog
+cut does not hold the monitor forever, while a one-off drop is held every time.
+Only rows-drop holds are accepted this way (D-041): a currency, suspicious-price,
+reject or mass-change hold repeats until its cause is fixed.
 
 ## History (SCD2 in DuckDB)
 
@@ -174,7 +192,7 @@ One observation can raise several events (a sale is usually `price_down` +
 | latest snapshot | `data/latest/snapshot.csv` (+ `snapshot.json` summary for the site) | only open versions |
 | daily change log | `data/changes/YYYY/YYYY-MM-DD.csv` (runs of a day append) | events only |
 | run log | `data/runs.jsonl`, one JSON line per run | small |
-| status | `data/status.json` and `data/badges/*.json` (shields.io endpoint schema: days running, last run, on time, missed runs, rows today) | small |
+| status | `data/status.json` and `data/badges/*.json` (shields.io endpoint schema: days running, last run, on time, missed runs, rows today, stores updated; D-061) | small |
 | full history | the change log in git; release `history-YYYY-MM`: `events-YYYY-MM-DD.parquet`, `snapshot-YYYY-MM.parquet` | written once, from `main` only (D-047) |
 | Google Sheet | tabs `changes_30d`, `runs` (no `latest` tab, D-048) | only if `GOOGLE_SA_JSON` and `GOOGLE_SHEET_ID` are set |
 | dashboard | `site/` (static, Pages after publish) | built from `data/` |
@@ -199,5 +217,7 @@ hours late or drop it (INC-006, INC-007); the watchdog covers both.
 ## Exit codes of `python -m pricemon.run`
 
 `0` ok, `2` partial (some stores failed, history updated for the rest), `3` held,
-`1` crashed. The workflow commits outputs for every code and alerts on 2 only
-when more than 20 % of stores failed, and always on 1 and 3.
+`1` crashed. The workflow commits outputs for every code and alerts on 0 and 2
+when fewer than 90 % of the stores were published, a store was held or 2 or more
+stores started a rest (D-061, D-062), and always on 1 and 3. Every store not
+published is listed with `last_ok_at`, when its live prices were read.

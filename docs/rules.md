@@ -56,7 +56,13 @@ and D-036.
 - Every job stays under 45 minutes; no new store request after 38 minutes (D-020).
 - Per shop: robots.txt respected, a delay with jitter between requests, retries only
   on 429, 5xx and network errors with `Retry-After` honoured. Run-wide: one shared
-  pace and a 429 cooldown (INC-004) across all shards of a run.
+  pace across all shards of a run.
+- **A 429 is one store's answer (D-063, INC-015).** In the daily run a 429 makes only
+  that store wait; a product-page 429 defers only that store's check to the end of
+  the shard. Only 3 different stores in a row refusing the same request class
+  (catalog or product pages) slow that class for the runner (INC-004). No 429 halts
+  the run: it halts only on its time budget or the breaker, which counts challenge
+  pages only. Recon and checks keep the run-wide 429 rules (INC-004, INC-005, D-058).
 - **Pace memory (D-056).** A store that answered 429/503 starts the next run at twice
   its delay (at most 32 s) and late in its shard; 3 clean runs restore the normal
   pace. One late retry pass per shard reads a store that failed only with 429/503
@@ -64,12 +70,14 @@ and D-036.
 - **Resting (D-056).** Rate-limited failures in 3 runs in a row rest a store for 7
   days: not read, last good prices kept, shown and counted as resting everywhere. A
   run is partial only when a non-resting store fails.
-- Every store's US-dollar prices are proven each run, and one product per store is
-  checked against a second source (`.js` and the product page, D-010).
+- One product per store is checked against a second source every run (`.js`, D-010).
   A sampled product missing from the storefront (404) moves the check to the next
-  product of the day's order, at most 3 (INC-013). Witness 429s pause only the
-  witness checks, which run once more at the end of the shard; only robots.txt and
-  catalog 429s can halt a run (INC-014). No proof, no publish (D-006).
+  product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
+  to 2 rounds at the end of the shard (INC-014, D-063).
+- **US-dollar proof (D-060).** Each store's product page proves US dollars once a
+  week (its own weekday), and at once on a change signal (another host, most matched
+  prices moved together) or a page that showed another currency; the proof is kept
+  in `data/currency.json` for 7 days. No valid proof, no publish (D-006).
 
 ## What is published
 
@@ -87,10 +95,17 @@ and D-036.
 - Google Sheet (optional): tabs `changes_30d` and `runs` (D-048).
 - The dashboard on Pages, deployed from `main` only (INC-011); the README and its
   visuals, re-rendered by every run.
-- A held run publishes nothing (D-006). Only a rows-drop hold is accepted by
+- **Holds (D-062).** A check about one store holds that store only: it keeps its last
+  good rows and the others publish. A held run publishes nothing (D-006): run-wide
+  checks, non-USD pages on 2 or more stores, or store holds on more than 20 % of the
+  stores read. Only a rows-drop hold, of a store or the run, is accepted by
   repeating, and only with the same lower count (within 10 %): the catalog really
   shrank, noted in the run record (D-056). Any other hold repeats until its cause is
   fixed (D-041).
+- **Stores not updated are said (D-061).** `runs.jsonl`, `status.json`, `feed.json`,
+  the `stores-updated` badge and the dashboard say which stores were not published
+  today and when their live prices were read (`last_ok_at`); an alert is raised when
+  fewer than 90 % of the stores were published.
 
 ## Live checks
 

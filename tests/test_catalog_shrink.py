@@ -1,6 +1,7 @@
 """A store's catalog really shrank (the pebblebee case, D-056): a rows-drop hold that
 repeats on the next run with the same lower count becomes the new baseline, with a
-plain note in the run record; a one-off drop keeps being held."""
+plain note in the run record; a one-off drop keeps being held. Since D-062 the hold
+holds that store only: the other stores publish and the run is partial."""
 
 from __future__ import annotations
 
@@ -10,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.guard import Hold, same_shrink, shrink_note
-from pricemon.run import EXIT_HELD, EXIT_OK, RunConfig, process
+from pricemon.run import EXIT_OK, EXIT_PARTIAL, RunConfig, process
 from tests.test_outputs import catalog, fetched
 
 DAY0 = datetime(2026, 11, 30, 6, 17, tzinfo=UTC)
@@ -22,11 +23,23 @@ def go(cfg: RunConfig, n: int, pebblebee_rows: int) -> tuple[int, dict[str, Any]
     return process(cfg, fetches, at, time.monotonic())
 
 
+def held_alone(code: int, rec: dict[str, Any]) -> bool:
+    """pebblebee is held by its rows drop; the other store published (D-062)."""
+    return (
+        code == EXIT_PARTIAL
+        and rec["status"] == "partial"
+        and rec["guard"]["held_stores"] == ["pebblebee"]
+        and [s["status"] for s in rec["stores"]] == ["held", "ok"]
+    )
+
+
 def test_the_pebblebee_case_61_then_12_then_11_becomes_the_new_baseline(tmp_path: Path) -> None:
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     go(cfg, 0, 61)
     code, rec = go(cfg, 1, 12)
-    assert (code, rec["status"]) == (EXIT_HELD, "held")
+    assert held_alone(code, rec)
+    assert rec["rows_live"] == 361  # pebblebee keeps its 61 rows, x publishes
+    assert rec["stores_not_updated"][0]["last_ok_at"] == "2026-11-30T06:17:00Z"
     assert rec["guard"]["holds"] == [
         {
             "key": "rows_drop:pebblebee",
@@ -49,18 +62,19 @@ def test_the_pebblebee_case_61_then_12_then_11_becomes_the_new_baseline(tmp_path
 def test_a_one_off_drop_is_held_every_time(tmp_path: Path) -> None:
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     go(cfg, 0, 61)
-    assert go(cfg, 1, 12)[0] == EXIT_HELD
+    assert held_alone(*go(cfg, 1, 12))
     code, rec = go(cfg, 2, 61)  # back to normal: the drop was a glitch
     assert (code, rec["notes"]) == (EXIT_OK, [])
-    assert go(cfg, 3, 12)[0] == EXIT_HELD  # a new one-off drop is held again
+    assert held_alone(*go(cfg, 3, 12))  # a new one-off drop is held again
 
 
 def test_a_repeat_with_a_different_lower_count_is_held_again(tmp_path: Path) -> None:
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     go(cfg, 0, 61)
-    assert go(cfg, 1, 12)[0] == EXIT_HELD
+    assert held_alone(*go(cfg, 1, 12))
     code, rec = go(cfg, 2, 25)  # still a drop, but not the same count
-    assert (code, rec["guard"]["accepted_after_repeat"]) == (EXIT_HELD, False)
+    assert held_alone(code, rec)
+    assert rec["guard"]["accepted_after_repeat"] is False
     code, rec = go(cfg, 3, 25)  # now it repeats with the same count
     assert code == EXIT_OK
     assert rec["notes"] == ["pebblebee: catalog shrank from 61 to 25"]

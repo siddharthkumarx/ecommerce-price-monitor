@@ -8,9 +8,11 @@ normal pace. The run-wide pace (``EdgeGuard``) and robots.txt rules are unchange
 this only ever makes a store slower.
 
 A store that fails with rate limits in ``REST_AFTER`` runs in a row (runs in which
-it was read and answered 429 or 503 until its retries ran out; a halt, a block or a
-store not read never counts) rests for ``REST_DAYS`` days: it is not read, keeps its
-last good prices, and every surface shows it as "resting (rate-limited)". After the
+it was read and answered 429 or 503 until its retries ran out; a halt, a block, a
+store not read, or 429s answered while several stores were refused for the same
+request class, the runner's limit (INC-015), never count) rests for ``REST_DAYS``
+days: it is not read, keeps its last good prices, and every surface shows it as
+"resting (rate-limited)". After the
 rest it is read again; a clean read ends the count, another rate-limited failure
 sends it back to rest at once.
 
@@ -135,8 +137,13 @@ def rate_limit_failure(f: StoreFetch) -> bool:
     )
 
 
+def _read(f: StoreFetch) -> bool:
+    """Read completely: published, or held by a check (the store answered, D-062)."""
+    return f.complete or f.status == "held"
+
+
 def _clean(f: StoreFetch) -> bool:
-    return f.complete and not hit_rate_limit(f)
+    return _read(f) and not hit_rate_limit(f)
 
 
 def update_pace(
@@ -155,17 +162,19 @@ def update_pace(
         if f.status == "resting":
             continue  # not read: nothing new about it
         entry = state.stores.get(f.store_id) or StorePace()
-        if rate_limit_failure(f) and run_wide_throttle:
-            pass  # the shared edge throttled the whole run: no evidence about this store
+        if rate_limit_failure(f) and (run_wide_throttle or f.class_wide_429s):
+            # The shared edge throttled the whole run, or several stores in a row for
+            # this request class (INC-015): no evidence about this store.
+            pass
         elif (f.reason or "").startswith(WITNESS_THROTTLED):
-            pass  # product pages throttled for the shard (INC-014): no evidence either way
+            pass  # its product pages were refused (INC-014, INC-015): no evidence either way
         elif rate_limit_failure(f):
             entry.rate_limited_runs += 1
             if entry.rate_limited_runs >= REST_AFTER:
                 entry.resting_since = stamp
                 entry.resting_until = _iso(run_at + timedelta(days=REST_DAYS))
                 started_rest.append(f.store_id)
-        elif f.complete:
+        elif _read(f):
             entry.rate_limited_runs = 0
             entry.resting_since = entry.resting_until = None
         elif not _is_halt(f.reason or ""):

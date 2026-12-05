@@ -209,7 +209,12 @@ def test_pipeline_writes_the_feed_and_a_held_run_leaves_it_alone(tmp_path: Path)
     assert second["daily"][0]["price_down"] == 30
     before = feed_file.read_bytes()
     day3 = DAY2.replace(day=6)
-    code, rec3 = process(cfg, [fetched("a", catalog(30, "0.50"), day3)], day3, time.monotonic())
+    # Two stores showing CAD: a run-wide hold (D-006, D-062).
+    held_run = [
+        fetched("a", catalog(30, "45.00"), day3, currency="CAD"),
+        fetched("b", catalog(3), day3, currency="CAD"),
+    ]
+    code, rec3 = process(cfg, held_run, day3, time.monotonic())
     assert code == EXIT_HELD
     assert feed_file.read_bytes() == before  # a held run never writes the feed
     assert read_runs(cfg.data)[-1]["run_id"] == rec3["run_id"]
@@ -233,8 +238,10 @@ def test_feed_counts_on_time_only_from_the_trigger_in_the_committed_run_log() ->
     since = trigger_since(runs)
     sched = feed["schedule"]
     # A held slot (1 Dec 2026, a rows drop) is due but not delivered; none is missed.
+    # Its run started on time, and on time is about the schedule only (D-057): it is
+    # counted in on_time, not in delivered.
     status = json.loads((ROOT / "data" / "status.json").read_text())["schedule"]
-    assert sched["delivered"] == status["on_time"] + status["late"]
+    assert sched["delivered"] + status["held"] == status["on_time"] + status["late"]
     assert sched["delivered"] + status["held"] + sched["missed"] == sched["slots"]
     if since is None:
         assert (sched["on_time_since"], sched["on_time_pct"]) == (None, None)

@@ -5,6 +5,12 @@
 Exit codes: 0 ok, 2 partial (some stores not updated), 3 held (nothing published,
 last good data stays live), 1 crashed. Outputs are written for every code.
 
+Store-scoped (INC-015, D-060 to D-063): a 429 slows only the store that answered it,
+unless several stores answer 429 for the same request class in a row; no 429 halts
+the daily run. A store whose US-dollar proof is due reads one product page (weekly or
+on a change signal, ``currency.py``); a check that fails for one store holds that
+store only, which keeps its last good rows (shown with ``last_ok_at``).
+
 Sharded run (D-031): the daily workflow reads the stores in ``n`` shards, **one
 after another** (never in parallel, so the run-wide request rate stays that of one
 runner, D-020), then processes them once:
@@ -40,15 +46,30 @@ from typing import Any
 import httpx
 
 from pricemon import __version__
+from pricemon.currency import (
+    CurrencyState,
+    keep_listed,
+    load_currency,
+    load_prev_prices,
+    save_currency,
+    update_currency,
+)
 from pricemon.feed import publish as publish_feed
 from pricemon.fetch import (
     WITNESS_THROTTLED,
+    CurrencyPlan,
     StoreFetch,
     fetch_store,
     give_up_witness,
     resume_witness,
 )
-from pricemon.guard import PrevVersion, accept_repeat, check_batch, same_shrink, shrink_note
+from pricemon.guard import (
+    PrevVersion,
+    accept_repeat,
+    check_batch,
+    same_shrink,
+    shrink_note,
+)
 from pricemon.history import (
     connect,
     load_snapshot,
@@ -64,6 +85,7 @@ from pricemon.outputs import (
     build_status,
     event_counts,
     iso,
+    last_ok_times,
     parse_iso,
     read_runs,
     write_status,
@@ -78,7 +100,14 @@ from pricemon.pace import (
     save_pace,
     update_pace,
 )
-from pricemon.polite import EdgeGuard, PoliteConfig, StoreSession, make_client
+from pricemon.polite import (
+    CATALOG,
+    WITNESS,
+    EdgeGuard,
+    PoliteConfig,
+    StoreSession,
+    make_client,
+)
 from pricemon.schedule import dispatch_slot
 from pricemon.stores import Store, load_retired, load_stores, unlisted_ids
 
@@ -108,6 +137,25 @@ class RunConfig:
     run_at: datetime | None = None
     # Per-store delays from the pace memory (D-056): store id -> seconds.
     store_delays: dict[str, float] = field(default_factory=dict)
+    # The US-dollar proof memory (D-060); None: every sampled product page is read
+    # and must show the currency (callers without the memory, as before D-060).
+    currency: CurrencyState | None = None
+    # The live snapshot's prices per store, for the price-level change signal (D-060).
+    prev_prices: dict[str, dict[int, int]] = field(default_factory=dict)
+
+
+def currency_plans(cfg: RunConfig, stores: list[Store], day: Any) -> dict[str, CurrencyPlan]:
+    """Each store's currency plan for the day (D-060); empty without the memory."""
+    if cfg.currency is None:
+        return {}
+    return {s.id: cfg.currency.plan(s.id, day, cfg.prev_prices.get(s.id)) for s in stores}
+
+
+def load_memories(cfg: RunConfig) -> None:
+    """The committed per-store memories a fetching step reads (D-056, D-060)."""
+    cfg.store_delays = load_pace(cfg.data).delays()
+    cfg.currency = load_currency(cfg.data)
+    cfg.prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
 
 
 def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:
@@ -148,11 +196,13 @@ async def fetch_all(
         deadline=time.monotonic() + cfg.budget_s,
     )
     guard = edge
-    guard.witness_pause = True  # the daily run defers throttled witness checks (INC-014)
+    # The daily run: a 429 is one store's answer, never a reason to halt (INC-015).
+    guard.store_scoped = True
     gate = asyncio.Semaphore(cfg.concurrency)
+    plans = currency_plans(cfg, stores, day)
     async with nullcontext(client) if client is not None else make_client() as http:
 
-        def session_for(store: Store, config: PoliteConfig) -> StoreSession:
+        def session_for(store: Store, config: PoliteConfig, defer: bool = True) -> StoreSession:
             # One time source for the run: the edge guard's clock and sleep.
             return StoreSession(
                 client=http,
@@ -161,6 +211,7 @@ async def fetch_all(
                 edge=guard,
                 sleep=guard.sleep,
                 clock=guard.clock,
+                defer_witness=defer,
             )
 
         sessions: dict[str, StoreSession] = {}
@@ -168,7 +219,7 @@ async def fetch_all(
         async def one(store: Store) -> StoreFetch:
             async with gate:
                 session = sessions[store.id] = session_for(store, polite_for(cfg, store.id))
-                result = await fetch_store(session, store, day)
+                result = await fetch_store(session, store, day, plans.get(store.id))
                 _log(result)
                 return result
 
@@ -176,8 +227,8 @@ async def fetch_all(
         # A store slowed by the pace memory goes last in its shard (D-056).
         order = sorted(daily_order(stores, day), key=lambda s: s.id in cfg.store_delays)
         results = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
-        await _witness_pass(order, results, sessions, day, guard)
-        await _late_pass(order, results, cfg, day, guard, session_for)
+        await _witness_pass(order, results, sessions, plans, day, guard)
+        await _late_pass(order, results, cfg, plans, day, guard, session_for)
         return [results[s.id] for s in stores]
 
 
@@ -189,19 +240,25 @@ def _log(result: StoreFetch, prefix: str = "") -> None:
     )
 
 
-# The deferred witness pass (INC-014): product pages answered 429 so often that
-# witness requests were paused while the catalogs kept being read. After the shard and
-# a cooldown, the deferred witness checks run one store at a time on each store's own
-# session; if product pages are still throttled (the pause trips again), the rest fail
-# honestly ("no currency proof"), and nothing unproven is published.
+# The deferred witness pass (INC-014, INC-015): a store whose own witness request
+# (product .js or page) answered 429 keeps its catalog and waits for the end of the
+# shard. After a cooldown the deferred checks run one store at a time on each store's
+# own session, retried in place (at most WITNESS_ATTEMPTS tries per request). A store
+# still refused fails alone ("no second-source check"); nothing unproven is published.
+# Only when CLASS_WIDE_HOSTS stores in a row are refused again (this runner's product
+# pages are throttled) does the round stop knocking; one more round follows after a
+# longer cooldown while the time budget allows.
 WITNESS_COOLDOWN_S = 180.0
 WITNESS_STORE_S = 90.0
+WITNESS_ATTEMPTS = 2
+WITNESS_ROUNDS = 2
 
 
 async def _witness_pass(
     order: list[Store],
     results: dict[str, StoreFetch],
     sessions: dict[str, StoreSession],
+    plans: dict[str, CurrencyPlan],
     day: Any,
     edge: EdgeGuard,
 ) -> None:
@@ -219,29 +276,47 @@ async def _witness_pass(
             )
             _log(results[s.id], prefix="witness ")
 
-    if edge.halted_reason:
-        give_up(todo, "the run halted")
-        return
-    if left() < WITNESS_COOLDOWN_S + WITNESS_STORE_S:
-        give_up(todo, "not enough time left in the run budget")
-        return
-    print(
-        f"deferred witness pass for {len(todo)} stores after {WITNESS_COOLDOWN_S:.0f}s", flush=True
-    )
-    await edge.sleep(WITNESS_COOLDOWN_S)
-    edge.resume_witnesses()
-    for i, store in enumerate(todo):
+    for round_no in range(1, WITNESS_ROUNDS + 1):
+        final = round_no == WITNESS_ROUNDS
+        cooldown = max(WITNESS_COOLDOWN_S * round_no, edge.witness_cooling())
         if edge.halted_reason:
-            give_up(todo[i:], "the run halted")
+            give_up(todo, "the run halted")
             return
-        if edge.witness_paused:
-            give_up(todo[i:], "")
+        if left() < cooldown + WITNESS_STORE_S:
+            give_up(todo, "not enough time left in the run budget")
             return
-        if left() < WITNESS_STORE_S:
-            give_up(todo[i:], "not enough time left in the run budget")
+        print(
+            f"deferred witness pass, round {round_no}, for {len(todo)} stores "
+            f"after {cooldown:.0f}s",
+            flush=True,
+        )
+        await edge.sleep(cooldown)
+        edge.reset_class(WITNESS)  # a fresh look after the cooldown
+        later: list[Store] = []  # still refused: the next round
+        for i, store in enumerate(todo):
+            if edge.halted_reason:
+                give_up(later + todo[i:], "the run halted")
+                return
+            if edge.class_wide(WITNESS):
+                later += todo[i:]  # this runner's product pages are still throttled
+                break
+            if left() < WITNESS_STORE_S + edge.witness_cooling():
+                give_up(later + todo[i:], "not enough time left in the run budget")
+                return
+            session = sessions[store.id]
+            session.config = replace(
+                session.config, max_attempts=min(session.config.max_attempts, WITNESS_ATTEMPTS)
+            )
+            result = results[store.id]
+            await resume_witness(session, store, day, result, plans.get(store.id), final=final)
+            if result.witness_pending:
+                later.append(store)
+            else:
+                _log(result, prefix="witness ")
+        todo = later
+        if not todo:
             return
-        await resume_witness(sessions[store.id], store, day, results[store.id])
-        _log(results[store.id], prefix="witness ")
+    give_up(todo, "still rate-limited after the deferred passes")
 
 
 # The late retry pass (D-056): after the shard, a store that failed only with 429 or
@@ -269,12 +344,17 @@ def _combine(first: StoreFetch, second: StoreFetch) -> StoreFetch:
     the first failure; the requests and retries of both passes stay counted."""
     # The latest answer wins when it is a read or a block: a store that blocked the
     # late try is blocked, not rate-limited.
-    kept = second if second.complete or (second.reason or "").startswith("blocked") else first
+    kept = (
+        second
+        if second.complete or second.status == "held" or (second.reason or "").startswith("blocked")
+        else first
+    )
     kept.requests = first.requests + second.requests
     kept.retries = first.retries + second.retries
     kept.retry_causes = first.retry_causes + second.retry_causes
     kept.retry_details = first.retry_details + second.retry_details
     kept.request_log = first.request_log + second.request_log
+    kept.class_wide_429s = first.class_wide_429s + second.class_wide_429s
     kept.elapsed_s = round(first.elapsed_s + second.elapsed_s, 1)
     kept.late_retry = "recovered" if second.complete else f"failed again: {second.reason}"
     kept.witness_deferred = second.witness_deferred or first.witness_deferred
@@ -285,9 +365,10 @@ async def _late_pass(
     order: list[Store],
     results: dict[str, StoreFetch],
     cfg: RunConfig,
+    plans: dict[str, CurrencyPlan],
     day: Any,
     edge: EdgeGuard,
-    session_for: Callable[[Store, PoliteConfig], StoreSession],
+    session_for: Callable[[Store, PoliteConfig, bool], StoreSession],
 ) -> None:
     todo = [s for s in order if late_retry_eligible(results[s.id])]
     if not todo:
@@ -308,6 +389,7 @@ async def _late_pass(
         return
     print(f"late retry pass for {len(todo)} stores after {LATE_COOLDOWN_S:.0f}s", flush=True)
     await edge.sleep(LATE_COOLDOWN_S)
+    edge.reset_class(CATALOG)  # a fresh look after the cooldown
     for i, store in enumerate(todo):
         if edge.halted_reason:
             skip(todo[i:], "the run halted")
@@ -315,23 +397,31 @@ async def _late_pass(
         if left() < LATE_STORE_S:
             skip(todo[i:], "not enough time left in the run budget")
             return
-        if edge.witness_paused:
-            # Product pages are still throttled: a late read could never be proven, so
-            # it would only re-read the catalog for nothing (INC-014).
-            skip(todo[i:], "product pages still rate-limited")
-            return
         if edge.recent_blocks:
-            # A block could trip the run-wide breaker and stop later shards: stop here.
+            # A challenge page could trip the run-wide breaker and stop later shards.
             skip(todo[i:], "a store blocked the late pass")
             return
-        if edge.consecutive_429 + LATE_ATTEMPTS >= edge.max_consecutive_429:
-            # One more refusal could halt the whole run: stop knocking (INC-005).
-            skip(todo[i:], "the edge is still answering 429")
+        if edge.class_wide(CATALOG):
+            # Several stores in a row still refuse their catalog: this runner is
+            # throttled, so stop knocking (INC-005, INC-015).
+            skip(todo[i:], "the edge is still answering 429 to several stores")
+            return
+        if edge.class_wide(WITNESS) or edge.witness_cooling():
+            # This runner's product pages are refused: a late read could not be
+            # checked, so it would re-read the catalog for nothing (INC-014).
+            skip(todo[i:], "product pages still rate-limited")
             return
         config = _slower(polite_for(cfg, store.id))
-        second = await fetch_store(session_for(store, config), store, day)
+        # Retried in place, never deferred: the pass ends with a finished result.
+        second = await fetch_store(
+            session_for(store, config, False), store, day, plans.get(store.id)
+        )
         results[store.id] = _combine(results[store.id], second)
         _log(results[store.id], prefix="late ")
+        if (second.reason or "").startswith("blocked"):
+            # A store blocked the late try: stop knocking for this shard (D-056).
+            skip(todo[i + 1 :], "a store blocked the late pass")
+            return
 
 
 def _env_run_meta() -> dict[str, Any]:
@@ -404,18 +494,31 @@ def process(
         for f in fetches
         if f.status in ("ok", "mismatch") and f.currencies and f.currencies != {"USD"}
     }
-    guard = check_batch(per_store, prev, rejected, non_usd)
     history = read_runs(data)
     last = history[-1] if history else None
     last_guard = (last or {}).get("guard") or {}
-    # A rows drop repeated with the same lower count is a real shrink (D-056).
-    accepted = (
-        guard.held
-        and accept_repeat(guard.keys, last["status"] if last else None, last_guard.get("keys", []))
-        and same_shrink(guard.holds, last_guard.get("holds") or [])
+    guard = check_batch(per_store, prev, rejected, non_usd, last_guard.get("holds") or [])
+    # A store hold holds that store only (D-062); a run-wide hold holds the run. A
+    # rows drop repeated with the same lower count is a real shrink (D-056).
+    run_holds = guard.run_holds
+    run_accepted = bool(run_holds) and (
+        accept_repeat(
+            [h.key for h in run_holds],
+            last["status"] if last else None,
+            last_guard.get("keys", []),
+        )
+        and same_shrink(run_holds, last_guard.get("holds") or [])
     )
-    notes = [shrink_note(h) for h in guard.holds] if accepted else []
-    held = guard.held and not accepted
+    notes = [shrink_note(h) for h in guard.accepted]
+    notes += [shrink_note(h) for h in run_holds] if run_accepted else []
+    held = bool(run_holds) and not run_accepted
+    held_stores = guard.held_stores
+    for f in fetches:
+        if f.store_id in held_stores and f.complete:
+            # Read and checked, not published: its last good rows stay live (D-062).
+            f.status = "held"
+            f.reason = "held by a check: " + "; ".join(held_stores[f.store_id])
+    published = {sid: r for sid, r in per_store.items() if sid not in held_stores}
 
     events_by_type: dict[str, int] = {}
     rows_live = sum(len(v) for v in prev.values())
@@ -424,14 +527,16 @@ def process(
     baseline_rows = 0
     if not held:
         retired = {r.id for r in load_retired(cfg.stores)}
-        result = merge(con, rows, set(per_store), run_at, retired)
+        result = merge(
+            con, [r for rs in published.values() for r in rs], set(published), run_at, retired
+        )
         retired_closed = result.retired_closed
         write_snapshot(con, result.open_versions, snapshot)
         append_changes(data, result.events, run_at)
         events_by_type = event_counts(result.events)
         # Stores read for the first time (added to the list): every option is "new",
         # a starting point, not a change (D-031).
-        stores_added = sorted(set(per_store) - set(prev))
+        stores_added = sorted(set(published) - set(prev))
         baseline_rows = sum(
             1 for e in result.events if e.event == "new" and e.store_id in stores_added
         )
@@ -446,9 +551,16 @@ def process(
     started_rest = set(
         update_pace(pace, fetches, run_at, cfg.polite.delay_s, run_wide_throttle=run_wide)
     )
+    # The US-dollar proof memory (D-060): every product page read in this run, held or
+    # not (a non-USD page keeps its store's page due until it shows USD again).
+    proofs = load_currency(data)
+    update_currency(proofs, fetches, run_at)
     if cfg.stores.exists():
         listed = {s.id for s in load_stores(cfg.stores)}
         pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
+        keep_listed(proofs, listed)
+    # When each store's data was last published (shown for stores not updated, D-061).
+    last_ok = last_ok_times(history)
     # A resting store is counted apart and never makes the run partial (D-056).
     resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
     resting_ids = {f.store_id for f in resting}
@@ -464,9 +576,21 @@ def process(
         "stores_total": len(fetches),
         "stores_ok": sum(1 for f in fetches if f.complete),
         "stores_not_updated": [
-            {"store_id": f.store_id, "status": f.status, "reason": f.reason} for f in failed
+            {
+                "store_id": f.store_id,
+                "status": f.status,
+                "reason": f.reason,
+                "last_ok_at": last_ok.get(f.store_id),
+            }
+            for f in failed
         ],
-        "stores_resting": [_resting_json(f, pace, f.store_id in started_rest) for f in resting],
+        "stores_resting": [
+            {
+                **_resting_json(f, pace, f.store_id in started_rest),
+                "last_ok_at": last_ok.get(f.store_id),
+            }
+            for f in resting
+        ],
         "rows_observed": len(rows),
         "rows_live": rows_live,
         "rows_rejected": sum(rejected.values()),
@@ -493,13 +617,24 @@ def process(
             "deferred": sum(1 for f in fetches if f.witness_deferred),
             "recovered": sum(1 for f in fetches if f.witness_deferred == "recovered"),
         },
+        # How each store's US-dollar prices were proven (D-060).
+        "currency": {
+            "proven_today": sum(1 for f in fetches if f.currency_check == "proven today"),
+            "proof_reused": sum(
+                1 for f in fetches if (f.currency_check or "").startswith("proven 2")
+            ),
+            "not_proven": sum(1 for f in fetches if f.currency_check == "not proven"),
+            "signals": sum(1 for f in fetches if f.currency_signal),
+        },
         "edge": _edge_json(edge) if edge is not None else None,
         # Sequential shards of a sharded run (D-031); [] for a single-job run.
         "shards": shards or [],
         "guard": {
             "keys": guard.keys,
             "holds": [h.to_json() for h in guard.holds],
-            "accepted_after_repeat": accepted,
+            "accepted_after_repeat": run_accepted or bool(guard.accepted),
+            # Stores held by a check this run, published by none (D-062).
+            "held_stores": sorted(held_stores),
             "matched": guard.matched,
             "price_changed": guard.price_changed,
             "unexplained": guard.unexplained,
@@ -510,6 +645,7 @@ def process(
         "notes": notes,
     }
     save_pace(data, pace, run_at)
+    save_currency(data, proofs, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     append_run(data, record)
     write_status(data, build_status(read_runs(data), datetime.now(UTC)))
@@ -564,6 +700,8 @@ def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
     return {
         "throttle_events": edge.throttle_events,
         "witness_pauses": edge.witness_pauses,
+        # Class-wide throttles (several stores refused one request class, INC-015).
+        "class_throttles": dict(edge.class_throttles),
         "cooldown_s": round(edge.cooldown_s, 1),
         "final_interval_s": round(edge.current_interval_s, 2),
         "halted_reason": edge.halted_reason,
@@ -599,7 +737,7 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     started = time.monotonic()
     stores = shard_stores(load_stores(cfg.stores), run_at.date(), k, n)
     pace = load_pace(cfg.data)
-    cfg.store_delays = pace.delays()
+    load_memories(cfg)
     to_read, resting = split_resting(stores, pace, run_at)
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(
@@ -663,7 +801,9 @@ def read_shards(
             by_id[fetch.store_id] = fetch
         e = payload["edge"]
         edge.throttle_events += int(e["throttle_events"])
-        edge.witness_pauses += int(e.get("witness_pauses") or 0)
+        throttles = e.get("class_throttles") or {WITNESS: int(e.get("witness_pauses") or 0)}
+        for cls, n in throttles.items():
+            edge.class_throttles[cls] = edge.class_throttles.get(cls, 0) + int(n or 0)
         edge.cooldown_s += float(e["cooldown_s"])
         edge.current_interval_s = max(edge.current_interval_s, float(e["final_interval_s"]))
         if e.get("halted_reason"):
@@ -719,7 +859,7 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
             fetches, edge, shards = read_shards(cfg, stores, run_at)
         else:
             pace = load_pace(cfg.data)
-            cfg.store_delays = pace.delays()
+            load_memories(cfg)
             to_read, resting = split_resting(stores, pace, run_at)
             read = {
                 f.store_id: f for f in asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
