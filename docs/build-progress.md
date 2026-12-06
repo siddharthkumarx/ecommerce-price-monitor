@@ -26,6 +26,10 @@ was not needed (INC-015, last follow-up). The run of 7 Dec is the first with D-0
 D-077: expect `health` in its record (takeya `stale` before it if it fails again,
 darc-sport `resting`), and on Sunday 13 Dec the first weekly owner check.
 
+Not merged, by the owner's choice of 6 Dec: branch `f1-answers-1206` (another session
+of the same day: a retry runner, the `.js` memory only after it, darc-sport retired,
+its own D-073 to D-077). The answers on `main` stand (D-070 to D-072); do not merge it.
+
 At the S-4 gate: on `f1-157-ready`, move the two dates in `config/store-start.yml`
 if the merge day is later than 14 Dec (group 1 the merge day, group 2 seven days
 later), rebase on `main`, fast-forward.
