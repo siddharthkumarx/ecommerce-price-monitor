@@ -3,16 +3,24 @@
 # 90 days after its date (weekly owner check, D-074).
 read_on:
   64-audio: 2026-11-28  # terms-001: no_ban
+  advanced-elements: 2026-12-03  # recon-011: no_ban
   aer: 2026-11-28  # terms-001: no_ban
   aeropress: 2026-11-28  # terms-001: no_ban
+  alaffia: 2026-12-03  # recon-012: no_ban
   albany-park: 2026-11-28  # terms-001: no_ban
   altec-lansing: 2026-11-28  # terms-001: no_ban
   american-barbell: 2026-11-28  # terms-001: no_ban
+  american-bass: 2026-12-03  # recon-011: no_ban
   angel-dear: 2026-11-28  # terms-001: no_ban
+  aperion-audio: 2026-12-03  # recon-011: no_ban
   assault-fitness: 2026-11-28  # terms-001: none_found
+  astral: 2026-12-03  # recon-011: no_ban
   audeze: 2026-11-28  # terms-001: no_ban
+  autodromo: 2026-12-03  # recon-011: no_ban
   azio: 2026-11-28  # terms-001: no_ban
+  baboon-to-the-moon: 2026-12-03  # recon-011: no_ban
   baby-brezza: 2026-11-28  # terms-001: no_ban
+  bad-birdie: 2026-12-03  # recon-011: no_ban
   bandolier: 2026-11-28  # terms-001: no_ban
   barebones-living: 2026-11-28  # terms-001: no_ban
   beauty-bakerie: 2026-11-28  # terms-001: no_ban
@@ -20,8 +28,11 @@ read_on:
   big-agnes: 2026-11-28  # terms-001: no_ban
   bodyguardz: 2026-11-28  # recon-010: no_ban
   boxiecat: 2026-11-28  # terms-001: no_ban
+  broadsheet-coffee: 2026-12-03  # recon-012: none_found
   cabeau: 2026-11-28  # terms-001: no_ban
   camille-rose: 2026-11-28  # terms-001: no_ban
+  cat-cloud: 2026-12-03  # recon-012: no_ban
+  clckr: 2026-12-03  # recon-012: no_ban
   cleer-audio: 2026-11-28  # terms-001: none_found
   clixo: 2026-11-28  # terms-001: no_ban
   crosley: 2026-11-28  # terms-001: no_ban
@@ -29,46 +40,65 @@ read_on:
   danessa-myricks-beauty: 2026-11-28  # terms-001: no_ban
   darc-sport: 2026-11-28  # terms-001: no_ban
   dogwood-coffee: 2026-11-28  # terms-001: none_found
+  dustin-s-fishtanks: 2026-12-03  # recon-012: no_ban
+  earpeace: 2026-12-03  # recon-011: no_ban
   earthbath: 2026-11-28  # terms-001: no_ban
   elevate-jump-ropes: 2026-11-28  # terms-001: none_found
   elixr-coffee: 2026-11-28  # terms-001: none_found
   exotic-nutrition: 2026-11-28  # terms-001: no_ban
   field-company: 2026-11-28  # terms-001: no_ban
+  fireside-outdoor: 2026-12-03  # recon-011: no_ban
+  flair-espresso: 2026-12-03  # recon-012: no_ban
+  floating-leaves-tea: 2026-12-03  # recon-012: no_ban
   foamnasium: 2026-11-28  # terms-001: none_found
   four-barrel-coffee: 2026-11-28  # terms-001: no_ban
+  fringe-studio: 2026-12-03  # recon-012: no_ban
   gamma-sports: 2026-11-28  # terms-001: no_ban
   get-rx-d: 2026-11-28  # terms-001: no_ban
   gir: 2026-11-28  # terms-001: no_ban
+  gordini: 2026-12-03  # recon-011: no_ban
   grado-labs: 2026-11-28  # terms-001: no_ban
   gravity-blanket: 2026-11-28  # terms-001: none_found
   grovia: 2026-11-28  # terms-001: no_ban
   haba-usa: 2026-11-28  # terms-001: no_ban
   half-magic: 2026-11-28  # terms-001: no_ban
   heine-brothers-coffee: 2026-11-28  # terms-001: no_ban
+  honest-amish: 2026-12-03  # recon-012: no_ban
+  hsu-research: 2026-12-03  # recon-011: no_ban
   hyperlite-mountain-gear: 2026-11-28  # terms-001: none_found
   hyperwear: 2026-11-28  # terms-001: no_ban
   hyperx: 2026-11-28  # terms-001: no_ban
+  in-pursuit-of-tea: 2026-12-03  # recon-012: no_ban
   incipio: 2026-11-28  # terms-001: no_ban
   innersense-organic-beauty: 2026-11-28  # terms-001: no_ban
+  jack-black: 2026-12-03  # recon-012: no_ban
   jambys: 2026-11-28  # terms-001: no_ban
   jeffree-star-cosmetics: 2026-11-28  # terms-001: no_ban
   jones-natural-chews: 2026-11-28  # terms-001: none_found
   joola: 2026-11-28  # terms-002: no_ban
   juuk-design: 2026-11-28  # terms-001: no_ban
   juvia-s-place: 2026-11-28  # terms-001: no_ban
+  k-h-pet-products: 2026-12-03  # recon-012: no_ban
   keap: 2026-11-28  # terms-001: no_ban
   kettl: 2026-11-28  # terms-001: no_ban
   klean-kanteen: 2026-11-28  # terms-001: no_ban
+  krewe: 2026-12-03  # recon-011: no_ban
   lady-white-co: 2026-11-28  # terms-001: no_ban
   linksoul: 2026-11-28  # terms-001: no_ban
+  linsoul: 2026-12-03  # recon-011: no_ban
   little-partners: 2026-11-28  # terms-001: none_found
   madcap-coffee: 2026-11-28  # terms-001: no_ban
+  magnepan: 2026-12-03  # recon-011: none_found
   maple-landmark: 2026-11-28  # terms-001: no_ban
   mighty-paw: 2026-11-28  # terms-001: no_ban
   milani-cosmetics: 2026-11-28  # terms-001: no_ban
   mockingbird: 2026-11-28  # terms-001: no_ban
   modkat: 2026-11-28  # terms-001: no_ban
+  moshi: 2026-12-03  # recon-012: no_ban
+  mother-tongue-coffee: 2026-12-03  # recon-012: none_found
+  myles-apparel: 2026-12-03  # recon-011: no_ban
   nanit: 2026-11-28  # terms-001: no_ban
+  natural-farm: 2026-12-03  # recon-012: none_found
   nest-new-york: 2026-11-28  # terms-001: no_ban
   newton-baby: 2026-11-28  # terms-001: no_ban
   nugget: 2026-11-28  # terms-001: no_ban
@@ -77,9 +107,11 @@ read_on:
   oofos: 2026-11-28  # terms-001: no_ban
   p-l-a-y-pet-lifestyle-and-you: 2026-11-28  # terms-001: no_ban
   pa-lante-packs: 2026-11-28  # terms-001: none_found
+  pactimo: 2026-12-03  # recon-011: no_ban
   paddletek: 2026-11-28  # terms-001: ban
   pair-of-thieves: 2026-11-28  # terms-001: no_ban
   paravel: 2026-11-28  # terms-001: no_ban
+  parker-clay: 2026-12-03  # recon-011: no_ban
   pawstruck: 2026-11-28  # terms-001: no_ban
   peak-pilates: 2026-11-28  # terms-001: none_found
   pebblebee: 2026-11-28  # terms-001: no_ban
@@ -88,9 +120,12 @@ read_on:
   prodigal: 2026-11-28  # terms-001: no_ban
   pupford: 2026-11-28  # terms-001: ban
   puro-sound-labs: 2026-11-28  # terms-001: no_ban
+  railcar-fine-goods: 2026-12-03  # recon-011: no_ban
   rain-design: 2026-11-28  # terms-001: no_ban
+  renogy: 2026-12-03  # recon-011: no_ban
   richer-poorer: 2026-11-28  # terms-001: none_found
   sabrent: 2026-11-28  # terms-001: no_ban
+  saint-frank-coffee: 2026-12-03  # recon-012: no_ban
   saris: 2026-11-28  # terms-001: no_ban
   schoolhouse: 2026-11-28  # terms-001: no_ban
   scosche: 2026-11-28  # terms-001: none_found
@@ -98,6 +133,7 @@ read_on:
   sheets-giggles: 2026-11-28  # terms-001: no_ban
   sigma-beauty: 2026-11-28  # terms-001: no_ban
   snuggle-me-organic: 2026-11-28  # terms-001: none_found
+  sparrow-coffee: 2026-12-03  # recon-012: none_found
   sphero: 2026-11-28  # terms-001: none_found
   spibelt: 2026-11-28  # terms-001: no_ban
   stamina-products: 2026-11-28  # terms-001: no_ban
@@ -105,17 +141,21 @@ read_on:
   sunski: 2026-11-28  # terms-001: no_ban
   sweet-bloom-coffee: 2026-11-28  # terms-001: no_ban
   takeya: 2026-11-28  # terms-001: no_ban
+  tenkara-usa: 2026-12-03  # recon-011: no_ban
   the-honest-kitchen: 2026-11-28  # terms-001: no_ban
   thinx: 2026-11-28  # terms-001: none_found
   timbuk2: 2026-11-28  # terms-001: no_ban
   tivoli-audio: 2026-11-28  # terms-001: no_ban
+  toaks: 2026-12-03  # recon-011: no_ban
   tom-bihn: 2026-11-28  # terms-001: no_ban
   tortuga: 2026-11-28  # terms-001: no_ban
   tower-paddle-boards: 2026-11-28  # terms-001: no_ban
+  true-botanicals: 2026-12-03  # recon-012: no_ban
   tula-skincare: 2026-11-28  # terms-001: no_ban
   ubbi: 2026-11-28  # terms-001: no_ban
   vatic-pro: 2026-11-28  # terms-001: no_ban
   verve-coffee-roasters: 2026-11-28  # terms-001: no_ban
+  vigilante-coffee: 2026-12-03  # recon-012: no_ban
   vivo: 2026-11-28  # terms-001: no_ban
   wildbird: 2026-11-28  # terms-001: no_ban
   workrite-ergonomics: 2026-11-28  # terms-001: no_ban
