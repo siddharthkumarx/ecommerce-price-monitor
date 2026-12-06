@@ -37,6 +37,9 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `dataset.py` | The monthly dataset release for Hugging Face and Kaggle: every month's change events, the month-end snapshot, the stores, a data dictionary and both cards, built from committed data (D-059). |
 | `retire.py` | Retire a store (with `--hide-name` for a Terms ban), or withdraw one by hand (D-044, D-049). |
 | `changes.py` | Change events between the previous and new open versions. |
+| `health.py` | Store health states after each run (healthy, slow, stale, resting, quarantined) from the run log; quarantined stores are read on their weekday only (D-073). |
+| `owner.py` | Owner signals: the weekly owner check, the on-time token warning, the trigger-missed rule (D-074). |
+| `termsread.py` | Terms reading dates (`config/terms-read.yml`), the 90-day due list and its check request, changed readings after a check (D-075). |
 | `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). |
 | `schedule.py` | The cron slots of `daily.yml` and `watchdog.yml` as data (tests keep them equal), the gate that decides every daily trigger (on-time dispatch with `slot`, late schedule events, the watchdog; INC-007, INC-009), and the on-time / late / missed slot accounting. |
 | `feed.py` | The public feed `data/public/feed.json` (`steadydata.feed/v1`), rewritten atomically after every ok or partial run. |

@@ -42,9 +42,16 @@ and D-036.
 - A run whose snapshot holds a store that is neither listed nor retired stops with
   an error. `--withdraw` takes a store out of the committed data by hand; past run
   totals are never rewritten.
-- A store quarantined 14 days in a row is retired with the reason; a replacement is
-  proposed in a GitHub issue and goes live only with the owner's approval (D-053; no
-  quarantine exists yet, it comes with F1-SCALE).
+- **Health and quarantine (D-053, D-073).** Every listed store has a state after each
+  run: healthy, slow, stale (not published in the last 3 runs), resting, or
+  quarantined (not published for 14 days). A quarantined store is read once a week on
+  its own weekday, is still listed as not updated, and never makes a run partial; a
+  clean read makes it healthy again. Entering stale or quarantine is named once in
+  the alert; entering quarantine opens one `quarantine` issue that proposes
+  retirement and a replacement. The owner decides; nothing is retired automatically.
+- **New stores in groups (D-076).** `config/store-start.yml` can give listed stores a
+  first-read date; a store is not listed before it. A large addition enters in groups
+  of about 20, a week apart.
 
 ## How the stores are read
 
@@ -128,6 +135,14 @@ and D-036.
   the `stores-updated` badge and the dashboard say which stores were not published
   today and when their live prices were read (`last_ok_at`); an alert is raised when
   fewer than 90 % of the stores were published.
+- **Owner signals (D-074).** The Sunday run comments the weekly owner check on the
+  `weekly-check` issue. The alert names the on-time trigger missing 2 slots in a row
+  and history-mirror files missing after 3 days. From 14 days before the on-time
+  token expires (`config/trigger.yml`), one `token-expiry` issue is open.
+- **Terms upkeep (D-075).** `config/terms-read.yml` dates each listed store's latest
+  Terms reading; a store is due again after 90 days (counted in the weekly check).
+  The re-read is a terms check started by hand (D-051); a store read differently
+  opens one `terms-change` issue for the owner (as D-055).
 - **Public numbers from real fields (D-065).** No surface says a run "recorded" the
   whole live table: it says how many prices are live, how many the run read itself
   and from how many stores, and how many were kept from earlier runs. The README

@@ -1,5 +1,30 @@
 # Build progress
 
+## Continue here (F1-FINISH, on `main`)
+
+Status: **ON `main`** (6 Dec 2026, same day as F1-JSMEM). The owner asked for all the
+review's remaining work today. Decisions D-073 to D-077. Full suite green; ruff and
+mypy clean.
+
+1. **S-5, health and quarantine (D-073).** Five states from the run log; quarantine
+   after 14 days unpublished, read weekly, never partial, one `quarantine` issue.
+2. **S-8, owner signals (D-074).** Sunday weekly check on the `weekly-check` issue;
+   `config/trigger.yml` token expiry with a `token-expiry` issue from 14 days before;
+   trigger-missed and mirror-missing in the alert; Sheet step main-only.
+3. **S-7, Terms upkeep (D-075).** Five new ban phrasings; `config/terms-read.yml`;
+   90-day due list and its request; `terms-change` issue after a check.
+4. **S-4, prepared (D-076).** `config/store-start.yml` start dates; the gate defined.
+   Branch `f1-157-ready` (rebased `popo/magical-curie-bhb3f4`, its D-060 is D-068,
+   `config/store-start.yml` with two groups whose dates are set at merge). Not merged.
+5. **Lows (D-077).** R-15 (no repeat at 0 rows), R-17. Open: R-12, R-13, R-14, R-16,
+   R-18.
+
+Manual run of 6 Dec (07:38 UTC, owner's exception to one run a day): the first live
+run of D-070, on the F1-JSMEM code. Its result is in INC-015's last follow-up.
+
+At the S-4 gate: set the two dates in `config/store-start.yml` on `f1-157-ready`
+(group 1 the merge day, group 2 seven days later), rebase on `main`, fast-forward.
+
 ## Continue here (F1-JSMEM, on `main`)
 
 Status: **ON `main`** (6 Dec 2026). The owner's answers to the lifetime review's

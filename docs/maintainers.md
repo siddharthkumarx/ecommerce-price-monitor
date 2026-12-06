@@ -134,8 +134,8 @@ run per slot, and the run records `dispatch.by` "trigger" (on-time accounting).
 - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`.
   The token is fine-grained, this repository only, Actions read and write, 90-day
   expiry; it lives only on the machine that runs the cron, never in the repository.
-  Renew it before
-  it expires.
+  Renew it before it expires, then set `token_expires` in `config/trigger.yml`: from
+  14 days before that date the daily run opens a `token-expiry` issue (D-074).
 - Body: `{"ref":"main","inputs":{"slot":"auto"}}`
 - Schedule, time zone UTC: one line, `17 6 * * *` (every day). The Black Friday slots
   are gone since D-031: a call at 00:17, 12:17 or 18:17 now skips with a one-line
@@ -143,6 +143,23 @@ run per slot, and the run records `dispatch.by` "trigger" (on-time accounting).
 - Success is HTTP 204. Test the token with the body
   `{"ref":"main","inputs":{"slot":"check"}}` (runs nothing). A call at any other
   time skips, so an extra or mistimed call is harmless.
+
+### The weekly owner check (D-074)
+
+Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 minutes:
+
+1. Runs of the week: complete (90 % or more published), partial, held, late slots.
+2. Stores stale, resting or quarantined, with days since their last publish.
+3. Shards refused by their runner.
+4. `data/runs.jsonl` size and when it would reach the 30 MB alert.
+5. History mirror (every daily run checks it; a missing file is in the alert).
+6. Public feed written by every published run.
+7. Days until the on-time token expires.
+8. Terms re-reads due (`uv run python -m pricemon.termsread --due --today <date>
+   --request checks/request.yml`, then start the checks workflow by hand).
+
+Issues the runs open, each once: `run-alert` (comments), `quarantine` (one per store,
+retire or keep), `token-expiry`, `terms-change` (after a terms check), `weekly-check`.
 
 ### Dashboard look
 
@@ -201,6 +218,9 @@ uv run python -m pricemon.site --data data --out site # build the dashboard (off
 uv run python -m pricemon.visuals                     # README visuals from data/ (offline)
 uv run python -m pricemon.readme                      # README.md + data/README.md from templates/
 uv run python -m pricemon.feed                        # data/public/feed.json from runs.jsonl + status.json
+uv run python -m pricemon.termsread --seed            # config/terms-read.yml from checks/results (D-075)
+uv run python -m pricemon.termsread --due --today YYYY-MM-DD [--request checks/request.yml]
+uv run python -m pricemon.owner --data data --today YYYY-MM-DD --weekly-out weekly.md
 uv run python dataset/export.py [--month YYYY-MM]     # monthly HF/Kaggle release into work/dataset/ (D-059)
 scripts/make_media.sh                                # dashboard PNG, social preview, LinkedIn video
 ```
