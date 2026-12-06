@@ -216,6 +216,8 @@ _STALE_REASONS: tuple[tuple[str, str], ...] = (
 def _stale_reason(entry: dict[str, Any]) -> str:
     if entry.get("status") == "resting":
         return "resting (rate-limited)"
+    if entry.get("status") == "quarantined" or entry.get("health") == "quarantined":
+        return "quarantined"  # D-073
     if entry.get("status") == "mismatch":
         return "second source disagreed"
     reason = str(entry.get("reason") or "")
@@ -350,6 +352,9 @@ def build_feed(
             "rows_observed": int(last.get("rows_observed") or 0),
             **rows_split(last),
             "oldest_live_price_days": oldest_live_price_days(last),
+            # Added with D-073: listed stores per health state (healthy, slow, stale,
+            # resting, quarantined) after this run; never named. Empty before D-073.
+            "health": dict((last.get("health") or {}).get("counts") or {}),
         },
         "checks": checks(last),
         "totals": {

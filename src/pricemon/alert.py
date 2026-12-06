@@ -8,9 +8,12 @@ no exit code (killed, timed out), or when an ok or partial run published fewer t
 resting is not published), held a store by a check (D-062, D-067), had a shard
 whose runner was refused (D-064), could not write the public feed (D-065), left the
 run log at or over 30 MB (D-066), had a store served from a host outside the config
-(D-067), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out``
-only when an alert is needed; the workflow opens or comments on the ``run-alert``
-issue from it.
+(D-067), saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056), or saw a store become
+stale or quarantined (D-073). Writes ``--out`` only when an alert is needed; the
+workflow opens or comments on the ``run-alert`` issue from it. For each store that
+entered quarantine with the run, ``--proposals`` gets one file: the workflow opens one
+``quarantine`` issue from it, proposing retirement and a replacement (D-053); nothing
+is retired or replaced without the owner.
 """
 
 from __future__ import annotations
@@ -20,7 +23,9 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.fetch import HOST_OUTSIDE_CONFIG
+from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
+from pricemon.stores import category_title, load_stores
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
 # one store's (D-056): the owner should look.
@@ -57,6 +62,10 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
         # The run log grows by one slim line a day (D-066); at 30 MB the owner should
         # look long before GitHub's 100 MB file limit stops the data commit.
         if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
+            return True
+        # A store became stale or quarantined with this run (D-073): once, on entry.
+        health = record.get("health") or {}
+        if health.get("entered_stale") or health.get("entered_quarantine"):
             return True
         return sum(1 for r in resting if r.get("new")) >= RESTS_STARTED_ALERT
     return False
@@ -118,8 +127,86 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
                 f"- resting `{r['store_id']}` until {r.get('until')}: {r.get('reason')}"
                 f"{_last_ok(r)}"
             )
+        health = record.get("health") or {}
+        for sid in health.get("entered_stale") or []:
+            lines.append(
+                f"- stale `{sid}`: not published in the last {STALE_RUNS} runs or more"
+                f"{_health_last_ok(health, 'stale', sid)}"
+            )
+        for sid in health.get("entered_quarantine") or []:
+            lines.append(
+                f"- quarantined `{sid}`: not published for {QUARANTINE_DAYS} days or more; read "
+                "once a week from now on, and a `quarantine` issue proposes retirement and a "
+                "replacement (D-053)"
+            )
     lines += ["", "The last good data stays live until a run succeeds."]
     return "\n".join(lines) + "\n"
+
+
+def _health_last_ok(health: dict[str, Any], state: str, sid: str) -> str:
+    entry = next((e for e in health.get(state) or [] if e.get("store_id") == sid), None)
+    return _last_ok(entry) if entry is not None else ""
+
+
+def proposal(record: dict[str, Any], sid: str, category: str | None) -> str:
+    """The body of a ``quarantine`` issue (D-053): the evidence, retirement as a
+    proposal with its command, and how a replacement is chosen. The owner decides."""
+    entry: dict[str, Any] = next(
+        (e for e in (record.get("health") or {}).get("quarantined") or [] if e["store_id"] == sid),
+        {},
+    )
+    reasons = [
+        f"- {s.get('status')}: {s.get('reason')}"
+        for s in record.get("stores_not_updated") or []
+        if s.get("store_id") == sid
+    ]
+    cat = category_title(category) if category else "its category"
+    when = entry.get("last_ok_at") or "never"
+    return (
+        "\n".join(
+            [
+                f"`{sid}` has not been published for {entry.get('days_unpublished', '?')} days "
+                f"(last published: {when}; {entry.get('missed_runs', '?')} runs in a row).",
+                "",
+                f"Run `{record.get('run_id')}`:",
+                *(reasons or ["- not read this run"]),
+                "",
+                "It is quarantined: its last good prices stay live and every surface says so; "
+                "it is read once a week, and a clean read makes it healthy again with no step "
+                "from you.",
+                "",
+                "**Proposal (D-053), for the owner:**",
+                "",
+                f"1. Retire it: `uv run python -m pricemon.retire --id {sid} --reason "
+                f'"quarantined {QUARANTINE_DAYS} days: not published"` (or keep it in quarantine).',
+                f"2. Replace it with a store of {cat}: a recon of the candidate first (recon "
+                "evidence older than 30 days is re-checked), then the store list as usual. "
+                "Nothing goes live without your approval.",
+            ]
+        )
+        + "\n"
+    )
+
+
+def write_proposals(
+    record: dict[str, Any] | None, out_dir: Path, stores_path: Path | None = None
+) -> list[Path]:
+    """One file per store that entered quarantine with this run (D-073)."""
+    if not record:
+        return []
+    ids = (record.get("health") or {}).get("entered_quarantine") or []
+    if not ids:
+        return []
+    categories: dict[str, str] = {}
+    if stores_path is not None and stores_path.exists():
+        categories = {s.id: s.category for s in load_stores(stores_path)}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for sid in ids:
+        path = out_dir / f"{sid}.md"
+        path.write_text(proposal(record, sid, categories.get(sid)), encoding="utf-8")
+        paths.append(path)
+    return paths
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -128,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--code", default="")
     p.add_argument("--run-url")
     p.add_argument("--out", type=Path, default=Path("alert.md"))
+    p.add_argument("--proposals", type=Path, help="write quarantine proposals here (D-073)")
+    p.add_argument("--stores", type=Path, default=Path("config/stores.yml"))
     a = p.parse_args(argv)
     code = int(a.code) if a.code.strip().isdigit() else None
     runs = read_runs(a.data)
@@ -137,6 +226,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"alert written to {a.out}")
     else:
         print("no alert")
+    if a.proposals is not None:
+        for path in write_proposals(record, a.proposals, a.stores):
+            print(f"quarantine proposal written to {path}")
     return 0
 
 

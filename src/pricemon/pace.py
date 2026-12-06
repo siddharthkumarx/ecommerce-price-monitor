@@ -160,8 +160,8 @@ def update_pace(
     stamp = _iso(run_at)
     started_rest: list[str] = []
     for f in fetches:
-        if f.status == "resting":
-            continue  # not read: nothing new about it
+        if f.status in ("resting", "quarantined"):
+            continue  # not read: nothing new about it (D-056, D-073)
         if (f.reason or "").startswith(RUNNER_REFUSED):
             continue  # the runner was refused, not this store (R-01, D-064)
         entry = state.stores.get(f.store_id) or StorePace()

@@ -63,7 +63,8 @@ _NOT_ON_STOREFRONT = (404, 410)
 # "resting": not read this run, the store rests after repeated rate limits (D-056).
 # "held": read, but a check stops its rows this run (its currency is not proven, or a
 # per-store guard hold); it keeps its last good rows (INC-015, D-060).
-FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting", "held"]
+# "quarantined": not read this run, the store is read once a week (D-073).
+FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting", "held", "quarantined"]
 
 # A change signal (D-060): this share of a store's matched variants (at least
 # SHIFT_MIN) changed price since the live snapshot, the way a currency switch would

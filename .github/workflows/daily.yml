@@ -300,7 +300,17 @@ jobs:
         run: |
           uv run --no-dev python -m pricemon.alert --data data --code "${{ steps.run.outputs.code }}" \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            --out alert.md || printf 'Alert script failed; see the workflow run.\n' > alert.md
+            --out alert.md --proposals quarantine-proposals \
+            || printf 'Alert script failed; see the workflow run.\n' > alert.md
+          # One quarantine issue per store that entered quarantine with this run (D-073):
+          # a proposal for the owner, opened once.
+          if ls quarantine-proposals/*.md > /dev/null 2>&1; then
+            gh label create quarantine --color B60205 --description "Store quarantined: retire or keep (D-053)" --force
+            for f in quarantine-proposals/*.md; do
+              sid="$(basename "$f" .md)"
+              gh issue create --title "Quarantined: $sid (retire or keep?)" --label quarantine --body-file "$f"
+            done
+          fi
           for step in "commit:${{ steps.commit.outcome }}"; do
             case "$step" in
               *:failure|commit:skipped)

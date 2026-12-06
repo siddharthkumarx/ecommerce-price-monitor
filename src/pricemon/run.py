@@ -74,6 +74,14 @@ from pricemon.guard import (
     same_shrink,
     shrink_note,
 )
+from pricemon.health import (
+    QUARANTINED,
+    health_json,
+    quarantine_reason,
+    quarantined_ids,
+    store_health,
+    weekly_read_due,
+)
 from pricemon.history import (
     connect,
     load_snapshot,
@@ -614,7 +622,22 @@ def process(
     # A resting store is counted apart and never makes the run partial (D-056).
     resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
     resting_ids = {f.store_id for f in resting}
-    failed = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
+    unpublished = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
+    # Store health after this run (D-073): a quarantined store is listed as not updated
+    # but never makes the run partial.
+    slow = set(pace.delays()) | set(load_min_delays(cfg.stores.parent / STORE_PACE_FILE))
+    listed_now = [f.store_id for f in fetches]
+    health_before = store_health(history, listed_now)
+    this_run = {
+        "started_at": iso(run_at),
+        "status": "held" if held else "partial",
+        "published": [] if held else sorted(published),
+        "stores_not_updated": [{"store_id": f.store_id} for f in unpublished],
+        "stores_resting": [{"store_id": f.store_id} for f in resting],
+    }
+    health_after = store_health([*history, this_run], listed_now, slow)
+    quarantined_now = {sid for sid, h in health_after.items() if h.state == QUARANTINED}
+    failed = [f for f in unpublished if f.store_id not in quarantined_now]
     status = "held" if held else ("partial" if failed else "ok")
     record: dict[str, Any] = {
         "run_id": run_at.strftime("%Y%m%dT%H%M%SZ"),
@@ -631,9 +654,13 @@ def process(
                 "status": f.status,
                 "reason": f.reason,
                 "last_ok_at": last_ok.get(f.store_id),
+                **({"health": QUARANTINED} if f.store_id in quarantined_now else {}),
             }
-            for f in failed
+            for f in unpublished
         ],
+        # Store health states (D-073): counts, the stale and quarantined stores, and the
+        # stores that entered stale or quarantine with this run.
+        "health": health_json(health_before, health_after),
         "stores_resting": [
             {
                 **_resting_json(f, pace, f.store_id in started_rest),
@@ -769,16 +796,37 @@ def resting_fetch(store: Store, run_at: datetime, until: datetime) -> StoreFetch
     return f
 
 
+def quarantined_fetch(store: Store, run_at: datetime) -> StoreFetch:
+    """A quarantined store not read in this run: it is read on its weekday (D-073)."""
+    f = StoreFetch(store_id=store.id, host=store.host, observed_at=run_at)
+    f.status = "quarantined"
+    f.reason = quarantine_reason(store.id)
+    return f
+
+
 def split_resting(
-    stores: list[Store], pace: PaceState, run_at: datetime
+    stores: list[Store],
+    pace: PaceState,
+    run_at: datetime,
+    quarantined: set[str] | frozenset[str] = frozenset(),
 ) -> tuple[list[Store], dict[str, StoreFetch]]:
-    """The stores to read, and a resting fetch for each store that rests now."""
-    resting: dict[str, StoreFetch] = {}
+    """The stores to read, and a fetch for each store not read now: one that rests
+    (D-056), or a quarantined one off its weekly day (D-073)."""
+    skipped: dict[str, StoreFetch] = {}
     for s in stores:
         until = pace.resting_until(s.id, run_at)
         if until is not None:
-            resting[s.id] = resting_fetch(s, run_at, until)
-    return [s for s in stores if s.id not in resting], resting
+            skipped[s.id] = resting_fetch(s, run_at, until)
+        elif s.id in quarantined and not weekly_read_due(s.id, run_at.date()):
+            skipped[s.id] = quarantined_fetch(s, run_at)
+    return [s for s in stores if s.id not in skipped], skipped
+
+
+def load_quarantined(cfg: RunConfig) -> set[str]:
+    """The stores quarantined after the last committed run (D-073)."""
+    if not cfg.stores.exists():
+        return set()
+    return quarantined_ids(read_runs(cfg.data), [s.id for s in load_stores(cfg.stores)])
 
 
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
@@ -829,7 +877,7 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     stores = shard_stores(load_stores(cfg.stores), run_at.date(), k, n)
     pace = load_pace(cfg.data)
     load_memories(cfg)
-    to_read, resting = split_resting(stores, pace, run_at)
+    to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg))
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(
         interval_s=cfg.edge_interval_s,
@@ -956,7 +1004,7 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         else:
             pace = load_pace(cfg.data)
             load_memories(cfg)
-            to_read, resting = split_resting(stores, pace, run_at)
+            to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg))
             read = {
                 f.store_id: f for f in asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
             }
