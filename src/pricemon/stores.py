@@ -10,7 +10,7 @@ history stays in ``data/`` as written, and every public surface shows them as
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -69,8 +69,10 @@ def _raw(path: Path) -> dict[str, Any]:
     return dict(loaded)
 
 
-def load_stores(path: Path) -> list[Store]:
-    """The listed stores; raises on a store without a terms value or with ``ban`` (D-042)."""
+def load_stores(path: Path, on: date | None = None) -> list[Store]:
+    """The listed stores read ``on`` that day (today by default: a store whose start
+    date in ``config/store-start.yml`` is later is not listed yet, D-076); raises on a
+    store without a terms value or with ``ban`` (D-042)."""
     raw = _raw(path)
     missing = [str(s.get("id")) for s in raw["stores"] if not s.get("terms")]
     if missing:
@@ -98,7 +100,36 @@ def load_stores(path: Path) -> list[Store]:
     retired = {r.id for r in load_retired(path)}
     if retired & set(ids):
         raise ValueError(f"stores both monitored and retired: {sorted(retired & set(ids))}")
-    return stores
+    start = load_start_dates(path.parent / STORE_START_FILE, set(ids))
+    today = on or datetime.now(UTC).date()
+    return [s for s in stores if start.get(s.id, today) <= today]
+
+
+STORE_START_FILE = "store-start.yml"
+
+
+def load_start_dates(path: Path, listed: set[str]) -> dict[str, date]:
+    """When listed stores are first read (``config/store-start.yml``, D-076): a store
+    whose date is later than today is not listed yet, so a large addition enters in
+    groups. A key that is not a date, or an unknown store, is refused: the dates are set
+    when the addition is merged."""
+    if not path.exists():
+        return {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out: dict[str, date] = {}
+    for key, ids in (raw.get("start_on") or {}).items():
+        if not isinstance(key, date):
+            try:
+                key = date.fromisoformat(str(key))
+            except ValueError:
+                raise ValueError(
+                    f"{path}: start date {key!r} is not a date; set the dates before merging"
+                ) from None
+        for sid in ids or []:
+            if str(sid) not in listed:
+                raise ValueError(f"{path}: {sid} is not in the store list")
+            out[str(sid)] = key
+    return out
 
 
 STORE_PACE_FILE = "store-pace.yml"
