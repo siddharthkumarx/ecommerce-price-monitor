@@ -1,0 +1,47 @@
+# First-read dates for the 40 stores added by D-068 (D-076): two groups of 20, a
+# week apart, so their first-day product pages are spread. The dates assume the
+# earliest merge (7 green runs from 7 Dec): if main is fast-forwarded later, move both
+# dates so group 1 starts on the merge day and group 2 seven days after it.
+start_on:
+  2026-12-14:
+    - autodromo
+    - krewe
+    - parker-clay
+    - american-bass
+    - earpeace
+    - linsoul
+    - alaffia
+    - jack-black
+    - broadsheet-coffee
+    - flair-espresso
+    - in-pursuit-of-tea
+    - saint-frank-coffee
+    - vigilante-coffee
+    - astral
+    - fireside-outdoor
+    - pactimo
+    - tenkara-usa
+    - dustin-s-fishtanks
+    - k-h-pet-products
+    - clckr
+  2026-12-21:
+    - bad-birdie
+    - myles-apparel
+    - railcar-fine-goods
+    - aperion-audio
+    - hsu-research
+    - magnepan
+    - honest-amish
+    - true-botanicals
+    - cat-cloud
+    - floating-leaves-tea
+    - mother-tongue-coffee
+    - sparrow-coffee
+    - advanced-elements
+    - baboon-to-the-moon
+    - gordini
+    - renogy
+    - toaks
+    - fringe-studio
+    - natural-farm
+    - moshi
