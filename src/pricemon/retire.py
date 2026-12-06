@@ -157,14 +157,18 @@ def refresh_status(data: Path) -> Path | None:
 def _drop_pace(data: Path, store_id: str, name: str = "pace.json") -> Path | None:
     """Take a store out of the pace memory (D-056) or, with ``name="currency.json"``,
     out of the US-dollar proof memory (D-060; it is proven again from its next page
-    read); the path if it changed."""
+    read) and the ``.js`` memory (D-070); the path if it changed."""
     path = data / name
     if not path.exists():
         return None
     raw = json.loads(path.read_text(encoding="utf-8"))
-    if store_id not in (raw.get("stores") or {}):
+    changed = False
+    for key in ("stores", "js_checks"):
+        if store_id in (raw.get(key) or {}):
+            del raw[key][store_id]
+            changed = True
+    if not changed:
         return None
-    del raw["stores"][store_id]
     path.write_text(json.dumps(raw, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
 

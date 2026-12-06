@@ -23,6 +23,14 @@ are the requests Shopify rate-limits first. Now a store's proof is remembered:
 The state is read by every shard (from the commit the run started on) and written by
 the process step, which commits it with the rest of ``data/``. Only the stores'
 pages update it; no other source can prove US dollars.
+
+The same file keeps each store's latest ``.js`` cross-check (D-070, review R-07),
+under ``js_checks``: when today's product ``.js`` is refused (HTTP 429), a match from
+the last ``JS_MEMORY_DAYS`` days stands in, named with its date. Only a match counts:
+a later mismatch replaces it and the store must be checked again. It is never used
+with a change signal or without a valid US-dollar proof, so it is never weaker than
+the page rule. Missing from a file written before D-070, it is seeded once from the
+run log.
 """
 
 from __future__ import annotations
@@ -42,6 +50,8 @@ from pricemon.fetch import CurrencyPlan, StoreFetch
 STATE_FILE = "currency.json"
 PROOF_DAYS = 7
 WEEKDAYS = 7
+JS_MEMORY_DAYS = 7
+JS_KEY = "js_checks"
 
 
 @dataclass
@@ -63,6 +73,20 @@ class Proof:
         return _parse(self.proven_at).date()
 
 
+@dataclass
+class JsCheck:
+    """The latest ``.js`` cross-check of one store's sampled product (D-070)."""
+
+    checked_at: str  # UTC ISO of the run that read it
+    result: str  # match | mismatch
+    handle: str | None = None
+    run_id: str | None = None
+
+    @property
+    def day(self) -> date:
+        return _parse(self.checked_at).date()
+
+
 def slot_weekday(store_id: str) -> int:
     """The store's weekly re-proof day (0 = Monday), stable across runs."""
     digest = hashlib.sha256(f"currency|{store_id}".encode()).hexdigest()
@@ -77,6 +101,17 @@ def last_slot_day(store_id: str, day: date) -> date:
 @dataclass
 class CurrencyState:
     stores: dict[str, Proof] = field(default_factory=dict)
+    # The latest .js cross-check per store (D-070).
+    js: dict[str, JsCheck] = field(default_factory=dict)
+
+    def js_valid(self, store_id: str, day: date) -> str | None:
+        """The date (YYYY-MM-DD) of the store's latest ``.js`` check when it matched
+        within ``JS_MEMORY_DAYS`` days of ``day``; None otherwise."""
+        check = self.js.get(store_id)
+        if check is None or check.result != "match":
+            return None
+        age = (day - check.day).days
+        return check.day.isoformat() if 0 <= age <= JS_MEMORY_DAYS else None
 
     def valid(self, store_id: str, day: date) -> Proof | None:
         """The store's USD proof if it is still valid on ``day``."""
@@ -109,10 +144,14 @@ class CurrencyState:
             proof=proof.day.isoformat() if proof else None,
             proof_host=(stored.host or None) if stored else None,
             prev_prices=prev_prices,
+            js_checked=self.js_valid(store_id, day),
         )
 
     def to_json(self) -> dict[str, Any]:
         return {sid: asdict(p) for sid, p in sorted(self.stores.items())}
+
+    def js_json(self) -> dict[str, Any]:
+        return {sid: asdict(c) for sid, c in sorted(self.js.items())}
 
 
 def page_currencies(f: StoreFetch) -> list[str]:
@@ -120,12 +159,29 @@ def page_currencies(f: StoreFetch) -> list[str]:
     return sorted(f.currencies)
 
 
+def js_result(f: StoreFetch) -> tuple[str, str | None] | None:
+    """(result, handle) of the store's ``.js`` cross-check in this run; None when no
+    ``.js`` was compared (refused, not on the storefront, or not reached). Any
+    mismatch wins over a match."""
+    done = [w for w in f.witnesses if w.js in ("match", "mismatch")]
+    if not done:
+        return None
+    bad = next((w for w in done if w.js == "mismatch"), None)
+    return ("mismatch", bad.handle) if bad else ("match", done[0].handle)
+
+
 def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at: datetime) -> None:
-    """Apply one run's product-page readings, in place. A store whose page was not read
-    (or showed no currency) keeps its proof as it was."""
+    """Apply one run's product-page readings and ``.js`` cross-checks, in place. A store
+    whose page was not read (or showed no currency) keeps its proof as it was; a store
+    whose ``.js`` was not compared keeps its last check (D-070)."""
     stamp = _iso(run_at)
     run_id = run_at.strftime("%Y%m%dT%H%M%SZ")
     for f in fetches:
+        js = js_result(f)
+        if js is not None:
+            state.js[f.store_id] = JsCheck(
+                checked_at=stamp, result=js[0], handle=js[1], run_id=run_id
+            )
         seen = page_currencies(f)
         if not seen:
             continue  # no page read (proof not due, or the page was refused)
@@ -140,6 +196,30 @@ def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at:
 
 def keep_listed(state: CurrencyState, listed: set[str]) -> None:
     state.stores = {k: v for k, v in state.stores.items() if k in listed}
+    state.js = {k: v for k, v in state.js.items() if k in listed}
+
+
+def seed_js_from_runs(runs: Iterable[Mapping[str, Any]]) -> dict[str, JsCheck]:
+    """The ``.js`` memory from the committed run log (D-070): for each store, its
+    latest run whose report compared a ``.js`` (match or mismatch), in any status."""
+    out: dict[str, JsCheck] = {}
+    for r in runs:
+        started = r.get("started_at")
+        if not started:
+            continue
+        for s in r.get("stores") or []:
+            done = [w for w in s.get("witnesses") or [] if w.get("js") in ("match", "mismatch")]
+            if not done:
+                continue
+            bad = next((w for w in done if w.get("js") == "mismatch"), None)
+            pick = bad or done[0]
+            out[str(s["store_id"])] = JsCheck(
+                checked_at=str(started),
+                result="mismatch" if bad else "match",
+                handle=pick.get("handle"),
+                run_id=str(r.get("run_id") or ""),
+            )
+    return out
 
 
 def seed_from_runs(runs: Iterable[Mapping[str, Any]]) -> CurrencyState:
@@ -185,7 +265,8 @@ def load_prev_prices(snapshot: Path) -> dict[str, dict[int, int]]:
 
 def load_currency(data: Path) -> CurrencyState:
     """The committed proof memory; empty when missing or unreadable (every store's
-    page is read, as before D-060)."""
+    page is read, as before D-060). A file written before D-070 has no ``.js``
+    memory: it is seeded from the run log."""
     path = data / STATE_FILE
     try:
         raw = json.loads(path.read_text(encoding="utf-8"))
@@ -195,7 +276,25 @@ def load_currency(data: Path) -> CurrencyState:
         }
     except (OSError, ValueError, TypeError, AttributeError):
         return CurrencyState()
-    return CurrencyState(stores)
+    if JS_KEY not in raw:
+        return CurrencyState(stores, _seed_js(data))
+    try:
+        js = {
+            str(sid): JsCheck(**{k: v for k, v in c.items() if k in JsCheck.__annotations__})
+            for sid, c in (raw.get(JS_KEY) or {}).items()
+        }
+    except (ValueError, TypeError, AttributeError):
+        js = {}  # an unreadable .js memory: every .js is read, as before D-070
+    return CurrencyState(stores, js)
+
+
+def _seed_js(data: Path) -> dict[str, JsCheck]:
+    from pricemon.outputs import read_runs
+
+    try:
+        return seed_js_from_runs(read_runs(data, detail=True))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {}
 
 
 def save_currency(data: Path, state: CurrencyState, run_at: datetime | None = None) -> Path:
@@ -204,10 +303,12 @@ def save_currency(data: Path, state: CurrencyState, run_at: datetime | None = No
     payload = {
         "updated_at": _iso(run_at) if run_at else None,
         "note": (
-            "US-dollar proof per store (D-060): the latest product-page currency reading, "
-            "written by every run; do not edit by hand."
+            "US-dollar proof per store (D-060): the latest product-page currency reading; "
+            "js_checks: the latest .js cross-check per store (D-070). Written by every "
+            "run; do not edit by hand."
         ),
         "stores": state.to_json(),
+        JS_KEY: state.js_json(),
     }
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -236,11 +337,15 @@ def main(argv: list[str] | None = None) -> int:
         p.error("nothing to do: pass --seed")
     runs = read_runs(a.data, detail=True)  # the per-store reports (D-066)
     state = seed_from_runs(runs)
+    state.js = seed_js_from_runs(runs)
     if a.stores.exists():
         keep_listed(state, {s.id for s in load_stores(a.stores)})
     last = max((str(r["started_at"]) for r in runs if r.get("started_at")), default=None)
     save_currency(a.data, state, _parse(last) if last else None)
-    print(f"{len(state.stores)} stores proven, written to {a.data / STATE_FILE}")
+    print(
+        f"{len(state.stores)} stores proven, {len(state.js)} .js checks, "
+        f"written to {a.data / STATE_FILE}"
+    )
     return 0
 
 

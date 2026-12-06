@@ -125,6 +125,7 @@ def test_a_full_record_splits_into_a_slim_line_and_its_detail_file(tmp_path: Pat
         "jsonld_match": 1,
         "usd_stores": 1,
         "usd_reused": 0,
+        "js_reused": 0,
         "blocked": 1,
         "variants_held_back": 4,
         "variants_held": 4,

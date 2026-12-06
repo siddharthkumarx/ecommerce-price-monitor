@@ -83,6 +83,12 @@ and D-036.
   A sampled product missing from the storefront (404) moves the check to the next
   product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
   to 2 rounds at the end of the shard (INC-014, D-063).
+- **`.js` memory (D-070).** When a store's `.js` answers 429, its exact `.js` match of
+  the last 7 days stands in, named with its date, and the store is not asked again
+  that day. Only with a valid US-dollar proof and no change signal; a mismatch
+  replaces the match; no recent match, no publish.
+- **Per-store minimum gap (D-071).** `config/store-pace.yml` names stores read with a
+  longer gap between requests (darc-sport: 75 s). Slower only, never faster.
 - **US-dollar proof (D-060).** Each store's product page proves US dollars once a
   week (its own weekday), and at once on a change signal (another host, most matched
   prices moved together) or a page that showed another currency; the proof is kept

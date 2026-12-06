@@ -25,10 +25,10 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `witness.py` | Parsers for the three witnesses: `/products.json`, `/products/<handle>.js`, JSON-LD offers; `price_to_cents`. |
 | `screen.py` | Excluded-category content screen. |
 | `recon.py`, `terms.py`, `sources.py`, `checks.py` | Recon (with the Terms of Service field), the site register and `config/stores.yml`, the live-checks runner. |
-| `stores.py` | Loads `config/stores.yml` into `Store` objects (with `terms`) and its `retired` list; category titles. |
+| `stores.py` | Loads `config/stores.yml` into `Store` objects (with `terms`) and its `retired` list; per-store minimum gaps from `config/store-pace.yml` (D-071); category titles. |
 | `display.py` | How a store is named and linked on public surfaces: listed stores by name, retired stores labelled (D-046). |
 | `fetch.py` | Per store: robots, all `/products.json` pages, a daily `.js` sample, the product page when the currency proof is due. Returns raw catalog rows plus a `StoreFetch` report. |
-| `currency.py` | The US-dollar proof memory `data/currency.json`: when each store's proof is due (weekly slot, 7-day validity, change signals) and its update after a run (D-060). |
+| `currency.py` | The US-dollar proof memory `data/currency.json`: when each store's proof is due (weekly slot, 7-day validity, change signals) and its update after a run (D-060); the same file keeps each store's latest `.js` cross-check (`js_checks`, D-070). |
 | `models.py` | Pydantic `VariantRow` (the validation rules). `StoreFetch` lives in `fetch.py`, `ChangeEvent` in `changes.py`. |
 | `guard.py` | The batch guard (row validation itself is the Pydantic model). |
 | `normalize.py` | Raw Shopify JSON to `VariantRow` (integer cents, UTC, fixed availability values). |
@@ -69,7 +69,11 @@ run-wide by `EdgeGuard`:
    on the storefront: the next product of the same order is tried, at most
    `WITNESS_TRIES` (INC-013). A witness 429 defers that store's check to the end of
    the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
-   request; INC-014, D-063); the store's catalog is kept meanwhile. A 429 waits for
+   request; INC-014, D-063); the store's catalog is kept meanwhile. With a valid
+   currency proof and no change signal, a `.js` 429 is not deferred when the store's
+   latest `.js` check (`data/currency.json`, `js_checks`) matched within 7 days: that
+   match stands in (`StoreFetch.js_memory`, its date), no page is asked that day, and
+   the run record counts it (`js_memory`, D-070). A 429 waits for
    that store only; 3 stores in a row refusing the same request class slow that
    class for the runner (`EdgeGuard.class_wide`). Only 5 different stores in a row
    refusing their catalog (robots.txt answering does not count as a catalog success;

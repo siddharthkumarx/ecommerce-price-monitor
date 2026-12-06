@@ -1289,3 +1289,63 @@ events). Amends D-062 and D-056.
 
 Note for the 157-store branch (`popo/magical-curie-bhb3f4`): its own "D-060" takes
 the next free number when it is rebased, D-068.
+
+## D-069 - Exempt list for the commit-message check (2026-12-06, owner decision)
+
+`e12d6ea`, the GitHub merge of PR #10, has the PR title as its body; git reads
+"F1-RELIABILITY: no more half-store runs" as a trailer, so `commit-messages` failed on
+`main` and on every branch holding it. `main` is never rewritten.
+
+- `.githooks/exempt-commits` lists commits by full id; they skip the trailer check
+  only, the forbidden-footer check still runs on them. `e12d6ea` is the one entry.
+- A commit goes there only for a false trailer already on `main`, never a real one.
+- Pull requests still reach `main` as fast-forwards, not with the merge button.
+
+## D-070 - The `.js` memory (2026-12-06, owner decision, review R-07, question 2)
+
+INC-015's last follow-up: on 5 Dec the catalogs held, but 42 of 117 stores were not
+updated because their product `.js`, the second source, answered 429 from one runner
+and stayed refused. Since 28 Nov the `.js` matched `/products.json` for every product
+compared (1,300 products, 5,439 variants). The owner chose the review's option: a
+recent match stands in. Amends D-010 and D-063 for the daily run.
+
+- **Kept.** `data/currency.json` keeps, under `js_checks`, each store's latest `.js`
+  cross-check (result, date, handle, run). Any mismatch replaces a match. A file
+  written before D-070 is seeded once from the run log.
+- **Used.** When today's `.js` answers 429 (or the witness class is cooling for the
+  runner), the store's `.js` match of the last 7 days stands in: the store is
+  published, `js_memory` names the match's date, and nothing more is asked of its
+  product pages that day (a due currency re-proof waits, as it does on a refused
+  page: "re-proof due ... not done: product .js rate-limited").
+- **Never weaker.** Only with a valid US-dollar proof (D-060) and no change signal
+  (another host, most prices moved at once); never in recon or checks; a store with
+  no match in 7 days still fails as before. A `.js` read today always decides.
+- **Shown.** The per-store report (`js_memory`), the run record (`js_memory` count),
+  the run summary and feed (`js_reused`, added), the README and the dataset card.
+- **Effect on the committed log.** It would have published 42 more stores on 5 Dec
+  (evening) and 48 more on 5 Dec (morning): every store lost to a refused `.js` had a
+  match of the last 7 days. Fewer requests, never more.
+
+## D-071 - A per-store minimum gap (2026-12-06, owner decision, review question 4)
+
+darc-sport grew to 5 catalog pages and answered 429 (`Retry-After: 60`) on a later
+page on most days since 30 Nov; it rests until 12 Dec (D-056). The owner chose a
+longer pause inside its paging over retiring or quarantining it.
+
+- `config/store-pace.yml` (kept by hand; `stores.yml` is generated) gives a store a
+  minimum gap between its requests: darc-sport 75 s (its `Retry-After` plus a
+  margin). The retry backoff stretches by the same factor; the pace memory can only
+  make it slower; a gap below the run pace changes nothing.
+- Such a store is known slow: its catalog 429s are its own, never a refused runner
+  (D-064).
+- Measured after its rest: if it is still refused with the gap, retire or quarantine
+  it (owner).
+
+## D-072 - Owner answers to review questions 1 and 3 (2026-12-06)
+
+- **Question 1, no.** A shard stopped because its runner was refused (D-064) does not
+  hand its unread stores to the next runner of the same run: no second IP after a
+  refusal. The honest numbers (D-065) carry the gap. Asked again after 7 runs with
+  D-070, with the measured bad shards per day.
+- **Question 3, 90 %.** A delivered (complete) day and a green run stay at 90 % of
+  the stores published (D-065); below it the alert is raised.

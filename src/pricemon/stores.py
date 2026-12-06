@@ -101,6 +101,24 @@ def load_stores(path: Path) -> list[Store]:
     return stores
 
 
+STORE_PACE_FILE = "store-pace.yml"
+
+
+def load_min_delays(path: Path) -> dict[str, float]:
+    """Per-store minimum gaps between requests (``config/store-pace.yml``, D-071): store
+    id -> seconds. Empty when the file is absent. A gap that is not a positive number
+    is refused."""
+    if not path.exists():
+        return {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out: dict[str, float] = {}
+    for sid, value in (raw.get("min_delay_s") or {}).items():
+        if isinstance(value, bool) or not isinstance(value, int | float) or value <= 0:
+            raise ValueError(f"{path}: min_delay_s for {sid} must be a positive number")
+        out[str(sid)] = float(value)
+    return out
+
+
 def load_retired(path: Path) -> list[RetiredStore]:
     """The ``retired`` list of stores.yml (or of config/retired.yml); empty when absent."""
     if not path.exists():

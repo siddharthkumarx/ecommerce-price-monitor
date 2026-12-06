@@ -96,6 +96,9 @@ def checks(run: dict[str, Any]) -> dict[str, Any]:
         "second_source": {
             "js_checked": js_checked,
             "js_matches": js_matches,
+            # Stores whose .js was refused that run, published on a .js match of the
+            # last 7 days (D-070); added, never in the counts above.
+            "js_reused": summary["js_reused"],
             "jsonld_checked": ld_checked,
             "jsonld_matches": ld_matches,
         },
