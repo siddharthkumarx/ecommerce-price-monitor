@@ -15,15 +15,17 @@ mypy clean.
    90-day due list and its request; `terms-change` issue after a check.
 4. **S-4, prepared (D-076).** `config/store-start.yml` start dates; the gate defined.
    Branch `f1-157-ready` (rebased `popo/magical-curie-bhb3f4`, its D-060 is D-068,
-   `config/store-start.yml` with two groups whose dates are set at merge). Not merged.
+   `config/store-start.yml` with two groups of 20 on 14 and 21 Dec, the earliest
+   merge). Not merged.
 5. **Lows (D-077).** R-15 (no repeat at 0 rows), R-17. Open: R-12, R-13, R-14, R-16,
    R-18.
 
 Manual run of 6 Dec (07:38 UTC, owner's exception to one run a day): the first live
 run of D-070, on the F1-JSMEM code. Its result is in INC-015's last follow-up.
 
-At the S-4 gate: set the two dates in `config/store-start.yml` on `f1-157-ready`
-(group 1 the merge day, group 2 seven days later), rebase on `main`, fast-forward.
+At the S-4 gate: on `f1-157-ready`, move the two dates in `config/store-start.yml`
+if the merge day is later than 14 Dec (group 1 the merge day, group 2 seven days
+later), rebase on `main`, fast-forward.
 
 ## Continue here (F1-JSMEM, on `main`)
 
