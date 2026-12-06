@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run reads 117 US online stores and records every price: 63,637 prices in the latest run."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 117 US online stores and record every price. 63,610 prices live; 27,985 of them read by the run of 6 December 2026 from 60 of 117 stores, 35,625 kept from earlier runs."></picture></p>
 
 # Shopify price monitor
 
@@ -17,38 +17,38 @@
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 5 December 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 6 December 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
-| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | $24.99 | $49.99 | yes |
-| Big Agnes | [Fly Creek HV 1 Carbon Footprint](https://www.bigagnes.com/products/fly-creek-hv-1-carbon-footprint) | $35.00 | $70.00 | yes |
-| Dagne Dover | [Axel Lunch Box in Dark Moss](https://www.dagnedover.com/products/axel-lunch-box-large-dark-moss-reset) | $40.00 | $80.00 | yes |
+| Altec Lansing | [Altec Lansing NanoBuds ANC Headphones (Pearl White)](https://www.alteclansing.com/products/nanobuds-anc) | $34.99 | $69.99 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 | Gamma Sports | [Ergonomic Micro-Shear Cutter (Right Hand)](https://gammasports.com/products/mxehc) | $14.88 | $29.99 | yes |
+| Juuk Design | [20mm Vitero (Aluminum) (Rossa)](https://juukdesign.com/products/20mm-vitero-aluminum) | $64.50 | $129.00 | yes |
+| Klean Kanteen | [12oz Camp Mug - SALE (Matte White)](https://www.kleankanteen.com/products/12oz-camp-mug-sale) | $14.47 | $28.95 | yes |
 
-The full table has 63,637 rows: [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 63,610 rows (27,985 read by the run of 6 December 2026, 35,625 kept from earlier runs for the stores it did not update): [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 5 December 2026: 311 price drops, 50 price rises, 287 sales started, 2 sales ended, 132 items sold out, 91 items back in stock, 151 new product options, 127 product options removed. The biggest moves:
+In the run of 6 December 2026: 18 price drops, 87 price rises, 1 sale started, 21 sales ended, 33 items sold out, 4 items back in stock, 7 new product options, 34 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Stamina Products | [Stamina X Fortress](https://staminaproducts.com/products/stamina-x-fortress) | Price up, Sale ended (+66.7%) | $539.99 | $899.99 |
-| HyperX | [HyperX OMEN 35L Gaming Desktop GT18-0712t PC, Windows 11 Home, Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, Stealth black (Stealth black metal)](https://hyperx.com/products/hyperx-omen-35l-gaming-desktop-gt18-0712t) | Price up, Back in stock (+55.6%) | $2,699.99 | $4,199.99 |
-| Dagne Dover | [Station Patch in Cherry](https://www.dagnedover.com/products/station-patch-cherry) | Price down, Sale started (-50.0%) | $10.00 | $5.00 |
-| HyperX | [HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal (Shadow black glass)](https://hyperx.com/products/hyperx-omen-35l-gaming-desktop-gt18-0732t) | Price up (+50.0%) | $3,399.99 | $5,099.99 |
-| NEST New York | [Chai Candle Duo](https://www.nestnewyork.com/products/chai-candle-duo) | Price down, Sale started (-42.3%) | $104.00 | $60.00 |
-| Dagne Dover | [Mara Phone Sling in Camel](https://www.dagnedover.com/products/mara-phone-sling-camel) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
-| Dagne Dover | [Mara Phone Sling in Dark Moss](https://www.dagnedover.com/products/mara-phone-sling-dark-moss-reset) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
-| Dagne Dover | [Mara Phone Sling in Dune](https://www.dagnedover.com/products/mara-phone-sling-dune-reset) | Price down, Sale started (-40.0%) | $75.00 | $45.00 |
+| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Gray)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
+| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Royal Blue)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
+| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Red)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Blue/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Pink/White)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Green/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
+| Altec Lansing | [Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones (black-1)](https://www.alteclansing.com/products/comfort-q-2-0-headphones-black) | Price up, Sale ended (+100.0%) | $34.99 | $69.99 |
+| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-117 US online stores in 10 categories, read every day. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
+117 US online stores in 10 categories, each due to be read once a day. The run of 6 December 2026 updated 60 of 117; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
 
 | Category | Stores | |
 |---|---:|---|
@@ -67,11 +67,11 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 73 of 73 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 3 stores showed US dollars on their page, 70 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,136 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 73 of 117 stores updated; 43 kept their previous prices; 1 resting (rate-limited).
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 399 page requests in 49.7 minutes, and no store blocked us.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 60 of 60 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 12 stores showed US dollars on their page, 48 more used a proof from the last 7 days.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 875 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 60 of 117 stores updated; 56 kept their previous prices; 1 resting (rate-limited).
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 382 page requests in 45.1 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Daily runs delivered so far: 43."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 29 of 39, 9 more in part."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -116,7 +116,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 37 of 38 due runs so far were delivered. Since the on-time trigger took over from GitHub's scheduler, 20 of 20 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 29 of 39 due runs so far were delivered complete (at least 90 % of the stores updated), and 9 more only in part (the stores not updated kept their last good prices). Since the on-time trigger took over from GitHub's scheduler, 21 of 21 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -135,35 +135,35 @@ After the free sample, you get a quote: a fixed monthly price for a running moni
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 5 December 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 6 December 2026.
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
 | `store_id` | text | Store, as listed in `config/stores.yml` | `altec-lansing` |
-| `product_id` | integer | The store's product id | `9535940231450` |
-| `variant_id` | integer | The store's id for this option (size, colour); unique per store | `49437810655514` |
-| `handle` | text | Product address: `https://<store>/products/<handle>` | `hydrawave` |
-| `product_title` | text | Product name as shown by the store | `Altec Lansing HydraWave EVERYTHINGPROOF® Speaker` |
-| `variant_title` | text | Option name (`Default Title` when there is only one) | `Coral Pink/White` |
-| `price_cents` | integer | Current price in US cents | `2499` |
-| `compare_at_cents` | integer or empty | "Was" price in US cents when on sale, else empty | `4999` |
+| `product_id` | integer | The store's product id | `8213590180122` |
+| `variant_id` | integer | The store's id for this option (size, colour); unique per store | `44871770636570` |
+| `handle` | text | Product address: `https://<store>/products/<handle>` | `nanobuds-anc` |
+| `product_title` | text | Product name as shown by the store | `Altec Lansing NanoBuds ANC Headphones` |
+| `variant_title` | text | Option name (`Default Title` when there is only one) | `Pearl White` |
+| `price_cents` | integer | Current price in US cents | `3499` |
+| `compare_at_cents` | integer or empty | "Was" price in US cents when on sale, else empty | `6999` |
 | `available` | true/false | In stock | `true` |
-| `valid_from` | UTC time | When this price and stock state was first seen | `2026-11-30T06:17:17Z` |
+| `valid_from` | UTC time | When this price and stock state was first seen | `2026-11-27T18:49:09Z` |
 
 The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes), one row per change:
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
-| `observed_at` | UTC time | Run that saw the change | `2026-12-05T06:17:11Z` |
-| `store_id` | text | Store | `barebones-living` |
-| `variant_id` | integer | Product option | `16194157641818` |
-| `product_title` | text | Product name | `Cast Iron Skillet Griddle` |
+| `observed_at` | UTC time | Run that saw the change | `2026-12-06T06:17:16Z` |
+| `store_id` | text | Store | `altec-lansing` |
+| `variant_id` | integer | Product option | `45635327885594` |
+| `product_title` | text | Product name | `Altec Lansing NanoBuds Sport 2.0 Headphones` |
 | `event` | text | One of: `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed` | `price_down` |
-| `old_price_cents` | integer or empty | Price before, US cents | `7499` |
-| `new_price_cents` | integer or empty | Price after, US cents | `5999` |
+| `old_price_cents` | integer or empty | Price before, US cents | `3999` |
+| `new_price_cents` | integer or empty | Price after, US cents | `2499` |
 | `old_compare_at_cents` | integer or empty | "Was" price before | `(empty)` |
-| `new_compare_at_cents` | integer or empty | "Was" price after | `7499` |
-| `price_change_pct` | number or empty | Price change in percent, for price events | `-20.0` |
+| `new_compare_at_cents` | integer or empty | "Was" price after | `4999` |
+| `price_change_pct` | number or empty | Price change in percent, for price events | `-37.5` |
 
 The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases), one release per month: `events-YYYY-MM-DD.parquet` holds every change event of that day (the change-log fields above) and `snapshot-YYYY-MM.parquet` every open row at the end of the month (the snapshot fields above). Each file is written once, after its day or month is over, and never replaced.
 

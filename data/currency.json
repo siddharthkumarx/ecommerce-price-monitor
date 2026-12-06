@@ -77,10 +77,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "lcd-5s",
+      "handle": "mobius-microphone-replacement",
       "host": "www.audeze.com",
-      "proven_at": "2026-12-04T06:17:15Z",
-      "run_id": "20261204T061715Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "azio": {
       "currencies": [
@@ -167,10 +167,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "evolution-x-deluxe",
+      "handle": "umbrella-holder",
       "host": "cabeau.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "camille-rose": {
       "currencies": [
@@ -185,10 +185,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "arc-3-gaming-open-ear-gaming-earbuds-black",
+      "handle": "scene-water-resistant-bluetooth-speaker-grey",
       "host": "cleeraudio.com",
-      "proven_at": "2026-12-04T06:17:15Z",
-      "run_id": "20261204T061715Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "clixo": {
       "currencies": [
@@ -248,10 +248,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "treatment-balm",
+      "handle": "oatmeal-aloe-conditioner",
       "host": "earthbath.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "elevate-jump-ropes": {
       "currencies": [
@@ -311,10 +311,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "parker-padel-racquet",
+      "handle": "librarian-foam-pickleball",
       "host": "gammasports.com",
-      "proven_at": "2026-12-04T06:17:15Z",
-      "run_id": "20261204T061715Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "get-rx-d": {
       "currencies": [
@@ -338,10 +338,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "copy-of-standard-shipping-in-us-1lb",
+      "handle": "hp100-se",
       "host": "gradolabs.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "gravity-blanket": {
       "currencies": [
@@ -482,10 +482,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": null,
+      "handle": "the-glass-gloss-bundle",
       "host": "www.juviasplace.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "keap": {
       "currencies": [
@@ -527,10 +527,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "ls4149-shore-heather",
+      "handle": "ls8212-tan-coffee",
       "host": "linksoul.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "little-partners": {
       "currencies": [
@@ -761,19 +761,19 @@
       "currencies": [
         "USD"
       ],
-      "handle": "freedom-no-pull-dog-harness-small-no-leash",
+      "handle": "soft-and-chewy-training-treats-pick-2-save",
       "host": "pupford.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "puro-sound-labs": {
       "currencies": [
         "USD"
       ],
-      "handle": "puropro-hybrid-active-noise-cancelling-volume-limited-headphones-scratch-dent",
+      "handle": "purocalm",
       "host": "purosound.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "rain-design": {
       "currencies": [
@@ -790,8 +790,8 @@
       ],
       "handle": "womens-hari-ankle-sock",
       "host": "www.richer-poorer.com",
-      "proven_at": "2026-12-05T06:17:11Z",
-      "run_id": "20261205T061711Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "sabrent": {
       "currencies": [
@@ -941,10 +941,10 @@
       "currencies": [
         "USD"
       ],
-      "handle": "period-all-night-cotton-overnight-set",
+      "handle": "bladder-basic-brief",
       "host": "www.thinx.com",
-      "proven_at": "2026-12-04T06:17:15Z",
-      "run_id": "20261204T061715Z"
+      "proven_at": "2026-12-06T06:17:16Z",
+      "run_id": "20261206T061716Z"
     },
     "timbuk2": {
       "currencies": [
@@ -1055,5 +1055,5 @@
       "run_id": "20261205T061711Z"
     }
   },
-  "updated_at": "2026-12-05T19:50:43Z"
+  "updated_at": "2026-12-06T06:17:16Z"
 }

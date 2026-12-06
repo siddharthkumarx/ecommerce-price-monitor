@@ -28,8 +28,8 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 5 December 2026, 19:50 UTC, status `partial`, 73 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
-- **Rows in the latest snapshot:** 63,637 product options.
+- **Latest run:** 6 December 2026, 06:17 UTC, status `partial`, 60 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
+- **Rows in the latest snapshot:** 63,610 product options: 27,985 read by the run of 6 December 2026 from 60 of 117 stores, 35,625 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
 - **Stores by category:** apparel 8, audio 10, beauty 12, coffee_tea 12, fitness 15, home_kitchen 11, outdoor 10, pet 10, tech_accessories 13, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026).
 
@@ -39,7 +39,8 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 |---|---|---|
 | `latest/snapshot.csv` | one per product option | current price, compare-at price, stock, and since when |
 | `changes/YYYY/YYYY-MM-DD.csv` | one per change | price up/down, sale start/end, sold out, back in stock, new, removed |
-| `runs.jsonl` | one per run | run status, stores updated, quality counts, request counts |
+| `runs.jsonl` | one per run | run status, stores updated and published (`published`), live rows read and kept (`rows_published`, `rows_carried`), quality counts, request counts |
+| `runs/YYYY/<run_id>.json` | one file per run | that run's per-store reports (status, reason, rows, second-source results; request detail kept 60 days) and reject examples |
 | `public/feed.json` | one summary | the public feed: latest good run, its checks, totals, daily change counts |
 | `events-YYYY-MM-DD.parquet` (release `history-YYYY-MM`) | one per change event | the day's change log as Parquet, written once after the day |
 | `snapshot-YYYY-MM.parquet` (release `history-YYYY-MM`) | one per product option | the snapshot at the end of the month, written once |
@@ -57,6 +58,7 @@ Field definitions with real examples: the data dictionary in the [README](https:
 | `monitor.id`, `title`, `repo`, `dashboard` | What this monitor is and where to see it |
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
+| `monitor.stores_retired`, `stores_retired_total` | The newest 20 retired stores, newest first (capped with D-065 so the feed cannot outgrow its limit), and how many stores are retired in all |
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
 | `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
@@ -65,6 +67,8 @@ Field definitions with real examples: the data dictionary in the [README](https:
 | `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url` | The GitHub Actions run |
+| `last_run.rows_observed`, `rows_published`, `rows_carried` | Added with D-065: rows that run read, the live rows it read itself (stores it published), and the live rows kept from earlier runs for the stores it did not update (`rows_published` + `rows_carried` = `rows_live`) |
+| `last_run.oldest_live_price_days` | Added with D-065: days between that run and the oldest read among the live prices (0 when every store with prices was updated) |
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
 | `checks.rows_rejected` | Rows that broke a validation rule and were set aside |
 | `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json` or that a store check held (D-062), plus every row of a held run (so 0 or those stores' rows in a published feed) |
@@ -74,22 +78,24 @@ Field definitions with real examples: the data dictionary in the [README](https:
 | `totals.days_running` | Days from the first good run to today, inclusive |
 | `totals.runs_total`, `runs_good`, `runs_held` | All runs, ok or partial runs, held runs |
 | `schedule.slots`, `delivered`, `missed` | Due run slots so far, those that got a good (ok or partial) run, late or not, and those with no run |
+| `schedule.delivered_complete`, `partial`, `complete_share` | Added with D-065: delivered slots whose run published at least `complete_share` (0.9) of the stores it covered, and delivered slots below it (`delivered_complete` + `partial` = `delivered`) |
 | `schedule.on_time_since` | The first slot started by the on-time trigger (UTC), or empty before it; on-time counts start there |
 | `schedule.on_time_slots`, `on_time`, `on_time_pct` | Slots from `on_time_since` on, those whose first run (good or held) started within `on_time_window_h` hours (on time is about the schedule only, D-057, so a held slot can also count in `held`), and their share in percent (empty before the first such slot) |
 | `schedule.note` | How the earlier slots went, in one sentence (INC-009) |
-| `daily[]` | Up to 60 UTC dates, oldest first: `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs. The first run is the baseline (every row `new`) and is left out |
+| `daily[]` | Up to 60 UTC dates, oldest first: `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out |
+| `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed under 30,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
 
 ## Collection
 
 - Public catalog endpoints only (`/products.json`, `/products/<handle>.js`, product pages), requested with `country=US`.
-- robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; a `429` makes the store that sent it wait, and the whole run slows down when 3 stores in a row send one; a challenge page stops a store; no proxies, no anti-bot bypass.
+- robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; a `429` makes the store that sent it wait, and the whole run slows down when 3 stores in a row send one; when 5 stores in a row refuse their catalog, the machine running that part of the run is taken as refused: that part stops at once and no store is blamed for it (D-064); a challenge page stops a store; no proxies, no anti-bot bypass.
 - Honest user agent: `ecommerce-price-monitor/0.1 (+https://siddharthkumar.com)`.
 
 ## Quality checks (latest run)
 
-- Second-source check: 73 of 73 sampled products matched the product `.js` feed exactly.
-- Currency proof: 3 stores showed USD on a product page in this run; 70 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,136; stale compare-at prices below the price ignored: 1,719.
+- Second-source check: 60 of 60 sampled products matched the product `.js` feed exactly.
+- Currency proof: 12 stores showed USD on a product page in this run; 48 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 875; stale compare-at prices below the price ignored: 2,010.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
