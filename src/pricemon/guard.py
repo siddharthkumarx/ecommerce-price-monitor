@@ -355,6 +355,8 @@ def same_shrink(current: list[Hold], previous_holds: Sequence[Mapping[str, objec
         prev = before.get(hold.key)
         if prev is None or hold.rows_now is None:
             return False
+        if hold.rows_now == 0:
+            return False  # an empty catalog is never accepted, repeated or not (R-15)
         if hold.ids_sample is not None:
             sample = prev.get("ids_sample")
             if not isinstance(sample, list) or not hold.ids_sample:

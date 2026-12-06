@@ -585,7 +585,10 @@ def _currency_decided(
     non-USD page still holds the store in the batch guard; this only decides whether
     there is a proof at all."""
     if out.currencies:
-        out.currency_check = "proven today"
+        # USD proves it; any other currency is read today too, and the batch guard
+        # holds the store (D-006). The label says which (review R-17).
+        read = sorted(out.currencies)
+        out.currency_check = "proven today" if read == ["USD"] else f"read today: {', '.join(read)}"
         return True
     if plan is None:
         out.status, out.reason = "failed", "no currency proof on sampled product pages"

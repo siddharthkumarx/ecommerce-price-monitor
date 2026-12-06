@@ -39,6 +39,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
@@ -274,7 +275,13 @@ def load_currency(data: Path) -> CurrencyState:
             str(sid): Proof(**{k: v for k, v in p.items() if k in Proof.__annotations__})
             for sid, p in (raw.get("stores") or {}).items()
         }
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        if path.exists():  # unreadable, not absent: say so (review R-17)
+            print(
+                f"warning: {path} unreadable ({type(exc).__name__}); "
+                "every store reads a product page",
+                file=sys.stderr,
+            )
         return CurrencyState()
     if JS_KEY not in raw:
         return CurrencyState(stores, _seed_js(data))

@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timedelta
@@ -218,7 +219,12 @@ def load_pace(data: Path) -> PaceState:
             str(sid): StorePace(**{k: v for k, v in e.items() if k in StorePace.__annotations__})
             for sid, e in (raw.get("stores") or {}).items()
         }
-    except (OSError, ValueError, TypeError, AttributeError):
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        if path.exists():  # unreadable, not absent: say so (review R-17)
+            print(
+                f"warning: {path} unreadable ({type(exc).__name__}); normal pace for every store",
+                file=sys.stderr,
+            )
         return PaceState()
     return PaceState(stores)
 

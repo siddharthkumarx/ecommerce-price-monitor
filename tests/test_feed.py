@@ -117,11 +117,29 @@ def test_committed_feed_follows_the_contract() -> None:
     assert path.stat().st_size < MAX_BYTES
 
 
+def _strings(node: object) -> list[str]:
+    if isinstance(node, str):
+        return [node.lower()]
+    if isinstance(node, dict):
+        return [s for k, v in node.items() for s in (*_strings(k), *_strings(v))]
+    if isinstance(node, list):
+        return [s for v in node for s in _strings(v)]
+    return []
+
+
 def test_committed_feed_has_no_product_names() -> None:
-    text = (ROOT / "data" / "public" / "feed.json").read_text().lower()
+    values = _strings(json.loads((ROOT / "data" / "public" / "feed.json").read_text()))
     with (ROOT / "data" / "latest" / "snapshot.csv").open(encoding="utf-8") as fh:
         titles = {r["product_title"].strip().lower() for r in csv.DictReader(fh)}
-    leaked = [t for t in titles if len(t) > 6 and t in text]
+    # A title is a leak when it is a whole value of the feed, or a title of several
+    # words inside one. A one-word title that is also a plain word of the feed (a
+    # product named "Accessories" against "Tech accessories") is not (review R-17).
+    whole = set(values)
+    leaked = [
+        t
+        for t in titles
+        if len(t) > 6 and (t in whole or (" " in t and any(t in v for v in values)))
+    ]
     assert not leaked, leaked[:5]
 
 
