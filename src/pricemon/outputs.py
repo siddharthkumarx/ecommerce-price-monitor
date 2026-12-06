@@ -128,6 +128,9 @@ def store_summary(run: dict[str, Any]) -> dict[str, int]:
             for s in stores
             if s.get("status") == "ok" and str(s.get("currency_check") or "").startswith("proven 2")
         ),
+        # Stores published on a .js match from an earlier run of the last 7 days,
+        # because today's .js was refused (D-070).
+        "js_reused": sum(1 for s in stores if s.get("status") == "ok" and s.get("js_memory")),
         "blocked": sum(1 for s in stores if str(s.get("reason") or "").startswith("blocked")),
         # Rows read but held back by a check: .js disagreed or a store check held them.
         "variants_held_back": sum(
@@ -146,6 +149,7 @@ SUMMARY_KEYS = (
     "jsonld_match",
     "usd_stores",
     "usd_reused",
+    "js_reused",
     "blocked",
     "variants_held_back",
     "variants_held",

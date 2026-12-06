@@ -261,6 +261,8 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
     # From the per-store reports, or from the slim run log line (D-066).
     summary = store_summary(run)
     js_checked, js_match = summary["js_checked"], summary["js_match"]
+    # js_reused: stores published on a .js match from the last 7 days (D-070).
+    js_reused = summary["js_reused"]
     # usd_reused: stores published on a USD proof from an earlier run (D-060).
     usd_stores, usd_reused = summary["usd_stores"], summary["usd_reused"]
     blocked = summary["blocked"]
@@ -274,6 +276,7 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "compare_at_ignored": run.get("compare_at_ignored", 0),
         "js_checked": js_checked,
         "js_match": js_match,
+        "js_reused": js_reused,
         "usd_stores": usd_stores,
         "usd_reused": usd_reused,
         "blocked": blocked,

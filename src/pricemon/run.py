@@ -119,7 +119,14 @@ from pricemon.polite import (
     make_client,
 )
 from pricemon.schedule import dispatch_slot
-from pricemon.stores import Store, load_retired, load_stores, unlisted_ids
+from pricemon.stores import (
+    STORE_PACE_FILE,
+    Store,
+    load_min_delays,
+    load_retired,
+    load_stores,
+    unlisted_ids,
+)
 
 EXIT_OK, EXIT_CRASHED, EXIT_PARTIAL, EXIT_HELD = 0, 1, 2, 3
 _SNAPSHOT_IDS = "SELECT DISTINCT store_id FROM prev"
@@ -149,6 +156,8 @@ class RunConfig:
     run_at: datetime | None = None
     # Per-store delays from the pace memory (D-056): store id -> seconds.
     store_delays: dict[str, float] = field(default_factory=dict)
+    # Per-store minimum gaps from config/store-pace.yml (D-071): store id -> seconds.
+    min_delays: dict[str, float] = field(default_factory=dict)
     # The US-dollar proof memory (D-060); None: every sampled product page is read
     # and must show the currency (callers without the memory, as before D-060).
     currency: CurrencyState | None = None
@@ -166,14 +175,16 @@ def currency_plans(cfg: RunConfig, stores: list[Store], day: Any) -> dict[str, C
 def load_memories(cfg: RunConfig) -> None:
     """The committed per-store memories a fetching step reads (D-056, D-060)."""
     cfg.store_delays = load_pace(cfg.data).delays()
+    cfg.min_delays = load_min_delays(cfg.stores.parent / STORE_PACE_FILE)
     cfg.currency = load_currency(cfg.data)
     cfg.prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
 
 
 def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:
     """The store's pace: slower (delay and retry backoff stretched by the same
-    factor) when the pace memory says so, never faster than the run's pace."""
-    delay = cfg.store_delays.get(store_id)
+    factor) when the pace memory or the store's minimum gap (D-071) says so, never
+    faster than the run's pace."""
+    delay = max(cfg.store_delays.get(store_id) or 0.0, cfg.min_delays.get(store_id) or 0.0)
     if not delay or delay <= cfg.polite.delay_s or cfg.polite.delay_s <= 0:
         return cfg.polite
     factor = delay / cfg.polite.delay_s
@@ -225,7 +236,7 @@ async def fetch_all(
                 clock=guard.clock,
                 defer_witness=defer,
                 # Its catalog 429s are its own: never a refused runner (D-064).
-                known_slow=store.id in cfg.store_delays,
+                known_slow=store.id in cfg.store_delays or store.id in cfg.min_delays,
             )
 
         sessions: dict[str, StoreSession] = {}

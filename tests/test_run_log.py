@@ -73,9 +73,12 @@ def test_splitting_the_committed_log_changes_no_public_output(tmp_path: Path) ->
     for old, merged in zip(original, read_runs(data, detail=True), strict=True):
         assert {k: merged[k] for k in old} == old
     assert migrate_runs(data) == 0  # idempotent
-    assert (data / "runs.jsonl").stat().st_size < 0.2 * (
-        ROOT / "data" / "runs.jsonl"
-    ).stat().st_size
+    # The committed log was split by the first F1-SCALE run (6 Dec 2026): the shrink
+    # holds only while it still has full lines.
+    if any(k in r for r in original for k in DETAIL_KEYS):
+        assert (data / "runs.jsonl").stat().st_size < 0.2 * (
+            ROOT / "data" / "runs.jsonl"
+        ).stat().st_size
 
 
 def _legacy(run_id: str, started: str) -> dict[str, Any]:
@@ -125,6 +128,7 @@ def test_a_full_record_splits_into_a_slim_line_and_its_detail_file(tmp_path: Pat
         "jsonld_match": 1,
         "usd_stores": 1,
         "usd_reused": 0,
+        "js_reused": 0,
         "blocked": 1,
         "variants_held_back": 4,
         "variants_held": 4,

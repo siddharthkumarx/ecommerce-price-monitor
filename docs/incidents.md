@@ -425,6 +425,13 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   stores a run updates; it is the review's question 2 (a `.js` match memory), for the
   owner. F1-SCALE makes it visible: the public numbers say 73 of 117, and the alert
   names each store.
+- **Fix of that gap (D-070, 6 Dec, owner decision).** When today's `.js` answers 429,
+  the store's exact `.js` match of the last 7 days stands in, only with a valid
+  US-dollar proof and no change signal, named with its date; no more requests to that
+  store's product pages that day. On the committed log every one of the 42 stores
+  (and the 48 of the morning run) had such a match. Tests: `tests/test_js_memory.py`.
+  darc-sport, refused on a later catalog page, gets a 75 s minimum gap after its rest
+  (D-071, `tests/test_store_pace.py`).
 
 ## INC-016 - Public numbers overstated the half run of 5 Dec (2026-12-05)
 

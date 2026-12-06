@@ -1,8 +1,37 @@
 # Build progress
 
+## Continue here (F1-JSMEM, on `main`)
+
+Status: **ON `main`** (6 Dec 2026). The owner's answers to the lifetime review's
+questions 1 to 4 (D-069 to D-072), built and pushed straight to `main` on top of
+F1-SCALE (fast-forwarded the same morning). Tests on fixtures for every change; full
+suite green; ruff and mypy clean.
+
+1. **D-069.** `commit-messages` skips the false trailer of `e12d6ea` only
+   (`.githooks/exempt-commits`); CI green again.
+2. **D-070, `.js` memory (R-07).** A refused `.js` uses the store's exact `.js` match
+   of the last 7 days (with a valid US-dollar proof and no change signal), named with
+   its date; no more requests to that store's pages that day. `data/currency.json`
+   gets `js_checks`, seeded once from the run log by the first run. On the committed
+   log it publishes 115 of 117 on 5 Dec (evening) instead of 73.
+3. **D-071.** `config/store-pace.yml`: darc-sport read with a 75 s gap after its rest
+   (until 12 Dec).
+4. **D-072.** No second runner for a refused shard's stores (asked again after 7
+   runs); 90 % stays the green floor.
+
+The run of 6 Dec, 06:17 UTC, started before F1-SCALE and D-070 reached `main`: it ran
+the F1-RELIABILITY code. The run of 7 Dec is the first with both. Expect in its last
+line of `data/runs.jsonl`: `js_memory` about 30 to 45 when one runner's `.js` is
+refused (0 on a clean day), `published` 105 or more of 117, `summary.js_reused` equal
+to `js_memory`, and `data/currency.json` with `js_checks` for about 117 stores. Then
+the F1-SCALE table below applies, with `published` read as above.
+
+Still open: the review's question 5 (`none_found` stores: S-7's 90-day re-read is the
+default); S-4 (157 stores, after 7 green runs in a row), S-5, S-7, S-8.
+
 ## Continue here (f1-scale-1205)
 
-Status: **READY FOR THE OWNER** (5 Dec 2026). Task F1-SCALE from the lifetime review
+Status: **ON `main`** (fast-forwarded 6 Dec 2026). Was: **READY FOR THE OWNER** (5 Dec 2026). Task F1-SCALE from the lifetime review
 (`docs/reviews/2026-12-05-lifetime.md`, plan v2). Branch `f1-scale-1205`, cut from
 `f1-review-1205` (= `f1-reliability-1205` + the review), with `main` merged in up to
 `e1796c4` (the data of daily #67), so `main` reaches it as a fast-forward. Decisions:
@@ -85,8 +114,8 @@ the issue names the store or the shard and why.
 Not built here (plan v2, later parts): S-4 (rebase and admit the 157 stores), S-5
 (health states, quarantine), S-7 (Terms upkeep), S-8 (owner signals); from S-6 the
 7-day shrink check, the zero-row flag and the repeat rules for 0 rows. The review's
-questions 1 to 5 are still open for Siddharth (retry a refused shard's stores on the
-next runner; a `.js` match memory; 90 or 95 %; darc-sport; the `none_found` stores).
+questions 1 to 4 are answered (D-070 to D-072, above); question 5 (the `none_found`
+stores) is open.
 
 ## F1-RELIABILITY (merged into `main`, PR #10)
 

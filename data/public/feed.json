@@ -1,6 +1,6 @@
 {
   "schema": "steadydata.feed/v1",
-  "generated_at": "2026-12-05T20:40:27Z",
+  "generated_at": "2026-12-06T07:02:22Z",
   "monitor": {
     "id": "ecommerce-price-monitor",
     "title": "Daily price monitor, 117 US online stores",
@@ -48,11 +48,11 @@
     "stores_shown_without_name": 0,
     "stores_retired": [
       {
-        "name": "JLab",
-        "category": "Audio",
-        "category_id": "audio",
-        "retired_on": "2026-11-27",
-        "label": "retired on 27 Nov 2026"
+        "name": "Store #88",
+        "category": "Home & kitchen",
+        "category_id": "home_kitchen",
+        "retired_on": "2026-11-28",
+        "label": "retired on 28 Nov 2026"
       },
       {
         "name": "Store #5",
@@ -62,9 +62,16 @@
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #88",
-        "category": "Home & kitchen",
-        "category_id": "home_kitchen",
+        "name": "Store #305",
+        "category": "Toys & kids",
+        "category_id": "toys_kids",
+        "retired_on": "2026-11-28",
+        "label": "retired on 28 Nov 2026"
+      },
+      {
+        "name": "Store #288",
+        "category": "Tech accessories",
+        "category_id": "tech_accessories",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
@@ -76,28 +83,21 @@
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #130",
-        "category": "Coffee & tea",
-        "category_id": "coffee_tea",
+        "name": "Store #197",
+        "category": "Pet",
+        "category_id": "pet",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #151",
-        "category": "Fitness",
-        "category_id": "fitness",
+        "name": "Store #192",
+        "category": "Pet",
+        "category_id": "pet",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #155",
-        "category": "Fitness",
-        "category_id": "fitness",
-        "retired_on": "2026-11-28",
-        "label": "retired on 28 Nov 2026"
-      },
-      {
-        "name": "Store #158",
+        "name": "Store #175",
         "category": "Fitness",
         "category_id": "fitness",
         "retired_on": "2026-11-28",
@@ -111,54 +111,55 @@
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #175",
+        "name": "Store #158",
         "category": "Fitness",
         "category_id": "fitness",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #192",
-        "category": "Pet",
-        "category_id": "pet",
+        "name": "Store #155",
+        "category": "Fitness",
+        "category_id": "fitness",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #197",
-        "category": "Pet",
-        "category_id": "pet",
+        "name": "Store #151",
+        "category": "Fitness",
+        "category_id": "fitness",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #288",
-        "category": "Tech accessories",
-        "category_id": "tech_accessories",
+        "name": "Store #130",
+        "category": "Coffee & tea",
+        "category_id": "coffee_tea",
         "retired_on": "2026-11-28",
         "label": "retired on 28 Nov 2026"
       },
       {
-        "name": "Store #305",
-        "category": "Toys & kids",
-        "category_id": "toys_kids",
-        "retired_on": "2026-11-28",
-        "label": "retired on 28 Nov 2026"
+        "name": "JLab",
+        "category": "Audio",
+        "category_id": "audio",
+        "retired_on": "2026-11-27",
+        "label": "retired on 27 Nov 2026"
       }
-    ]
+    ],
+    "stores_retired_total": 14
   },
   "last_run": {
-    "run_id": "20261205T195043Z",
-    "started_at": "2026-12-05T19:50:43Z",
-    "finished_at": "2026-12-05T20:40:27Z",
+    "run_id": "20261206T061716Z",
+    "started_at": "2026-12-06T06:17:16Z",
+    "finished_at": "2026-12-06T07:02:22Z",
     "status": "partial",
-    "stores_ok": 73,
+    "stores_ok": 60,
     "stores_total": 117,
-    "rows_live": 63637,
-    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/47561896288",
-    "requests": 399,
-    "duration_s": 2984.5,
-    "stores_added": 1,
+    "rows_live": 63610,
+    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/47617132856",
+    "requests": 382,
+    "duration_s": 2706.1,
+    "stores_added": 0,
     "baseline_rows": 0,
     "stores_resting": 1,
     "resting": [
@@ -171,88 +172,97 @@
         "until": "2026-12-12T19:50:43Z"
       }
     ],
-    "stores_published": 73,
-    "stores_stale": 44,
-    "stores_ok_share": 0.624,
+    "stores_published": 60,
+    "stores_stale": 57,
+    "stores_ok_share": 0.513,
     "stale": {
-      "stores": 44,
+      "stores": 57,
       "by_reason": {
         "rate-limited": 1,
         "resting (rate-limited)": 1,
-        "second source not checked": 42
+        "second source not checked": 55
       },
       "last_published": {
-        "1 day": 43,
-        "2 to 7 days": 1,
+        "1 day": 55,
+        "2 to 7 days": 2,
         "over 7 days": 0,
         "never": 0
       },
       "oldest_last_ok_at": "2026-12-03T06:17:09Z"
-    }
+    },
+    "rows_observed": 27985,
+    "rows_published": 27985,
+    "rows_carried": 35625,
+    "oldest_live_price_days": 3
   },
   "checks": {
-    "rows_validated": 38668,
+    "rows_validated": 27985,
     "rows_rejected": 0,
     "held_back": 0,
-    "second_source_checks": 75,
-    "second_source_matches": 75,
+    "second_source_checks": 72,
+    "second_source_matches": 71,
     "second_source": {
-      "js_checked": 73,
-      "js_matches": 73,
-      "jsonld_checked": 2,
-      "jsonld_matches": 2
+      "js_checked": 60,
+      "js_matches": 60,
+      "jsonld_checked": 12,
+      "jsonld_matches": 11
     },
-    "rows_compared_with_last_run": 38517,
+    "rows_compared_with_last_run": 27978,
     "suspicious_price_moves": 0,
     "guard_holds": 0
   },
   "totals": {
-    "days_running": 32,
-    "runs_total": 45,
-    "runs_good": 43,
+    "days_running": 33,
+    "runs_total": 46,
+    "runs_good": 44,
     "runs_held": 2
   },
   "schedule": {
-    "slots": 38,
-    "delivered": 37,
+    "slots": 39,
+    "delivered": 38,
+    "delivered_complete": 29,
+    "partial": 9,
+    "complete_share": 0.9,
     "missed": 0,
     "on_time_window_h": 2,
     "on_time_since": "2026-11-22T06:17:00Z",
-    "on_time_slots": 20,
-    "on_time": 20,
+    "on_time_slots": 21,
+    "on_time": 21,
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009)."
   },
   "daily": [
-    {"date":"2026-11-05","runs":1,"rows_live":2950,"price_down":0,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":4,"back_in_stock":2,"new":1,"removed":3,"baseline_rows":0},
-    {"date":"2026-11-06","runs":1,"rows_live":2960,"price_down":9,"price_up":0,"discount_start":9,"discount_end":0,"out_of_stock":8,"back_in_stock":8,"new":16,"removed":5,"baseline_rows":0},
-    {"date":"2026-11-07","runs":1,"rows_live":2960,"price_down":1,"price_up":10,"discount_start":0,"discount_end":10,"out_of_stock":5,"back_in_stock":2,"new":3,"removed":3,"baseline_rows":0},
-    {"date":"2026-11-08","runs":1,"rows_live":4035,"price_down":0,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":1,"back_in_stock":1,"new":0,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-09","runs":1,"rows_live":3021,"price_down":74,"price_up":26,"discount_start":47,"discount_end":24,"out_of_stock":4,"back_in_stock":1,"new":62,"removed":1,"baseline_rows":0},
-    {"date":"2026-11-10","runs":1,"rows_live":3044,"price_down":11,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":23,"back_in_stock":4,"new":24,"removed":1,"baseline_rows":0},
-    {"date":"2026-11-11","runs":1,"rows_live":3070,"price_down":1,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":9,"back_in_stock":4,"new":29,"removed":2,"baseline_rows":0},
-    {"date":"2026-11-12","runs":1,"rows_live":3058,"price_down":24,"price_up":1,"discount_start":13,"discount_end":0,"out_of_stock":7,"back_in_stock":1,"new":4,"removed":17,"baseline_rows":0},
-    {"date":"2026-11-13","runs":1,"rows_live":3066,"price_down":53,"price_up":0,"discount_start":26,"discount_end":0,"out_of_stock":11,"back_in_stock":2,"new":0,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-14","runs":1,"rows_live":3069,"price_down":1,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":6,"back_in_stock":13,"new":4,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-15","runs":1,"rows_live":3065,"price_down":0,"price_up":2,"discount_start":0,"discount_end":0,"out_of_stock":8,"back_in_stock":1,"new":0,"removed":4,"baseline_rows":0},
-    {"date":"2026-11-16","runs":1,"rows_live":3041,"price_down":1,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":7,"back_in_stock":0,"new":0,"removed":26,"baseline_rows":0},
-    {"date":"2026-11-17","runs":1,"rows_live":3050,"price_down":1,"price_up":33,"discount_start":0,"discount_end":33,"out_of_stock":7,"back_in_stock":14,"new":12,"removed":3,"baseline_rows":0},
-    {"date":"2026-11-18","runs":1,"rows_live":3065,"price_down":2,"price_up":1,"discount_start":1,"discount_end":0,"out_of_stock":2,"back_in_stock":4,"new":14,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-19","runs":1,"rows_live":3069,"price_down":169,"price_up":20,"discount_start":98,"discount_end":0,"out_of_stock":3,"back_in_stock":2,"new":6,"removed":2,"baseline_rows":0},
-    {"date":"2026-11-20","runs":1,"rows_live":3063,"price_down":46,"price_up":1,"discount_start":13,"discount_end":0,"out_of_stock":12,"back_in_stock":18,"new":7,"removed":14,"baseline_rows":0},
-    {"date":"2026-11-21","runs":1,"rows_live":3059,"price_down":24,"price_up":0,"discount_start":24,"discount_end":0,"out_of_stock":4,"back_in_stock":16,"new":0,"removed":4,"baseline_rows":0},
-    {"date":"2026-11-22","runs":1,"rows_live":3059,"price_down":7,"price_up":2,"discount_start":0,"discount_end":1,"out_of_stock":9,"back_in_stock":8,"new":0,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-23","runs":1,"rows_live":3069,"price_down":0,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":12,"back_in_stock":4,"new":10,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-24","runs":1,"rows_live":3065,"price_down":1,"price_up":3,"discount_start":1,"discount_end":0,"out_of_stock":4,"back_in_stock":7,"new":0,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-25","runs":1,"rows_live":3061,"price_down":11,"price_up":7,"discount_start":1,"discount_end":0,"out_of_stock":5,"back_in_stock":7,"new":2,"removed":5,"baseline_rows":0},
-    {"date":"2026-11-26","runs":4,"rows_live":3078,"price_down":1,"price_up":1,"discount_start":0,"discount_end":1,"out_of_stock":10,"back_in_stock":7,"new":17,"removed":0,"baseline_rows":0},
-    {"date":"2026-11-27","runs":5,"rows_live":38317,"price_down":10,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":9,"back_in_stock":3,"new":35424,"removed":0,"baseline_rows":35424},
-    {"date":"2026-11-28","runs":5,"rows_live":60086,"price_down":111,"price_up":65,"discount_start":33,"discount_end":25,"out_of_stock":606,"back_in_stock":118,"new":32266,"removed":98,"baseline_rows":32159},
-    {"date":"2026-11-29","runs":1,"rows_live":60042,"price_down":7,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":117,"back_in_stock":2,"new":11,"removed":55,"baseline_rows":0},
-    {"date":"2026-11-30","runs":1,"rows_live":60025,"price_down":280,"price_up":100,"discount_start":30,"discount_end":28,"out_of_stock":251,"back_in_stock":42,"new":51,"removed":68,"baseline_rows":0},
-    {"date":"2026-12-02","runs":1,"rows_live":59398,"price_down":351,"price_up":6115,"discount_start":276,"discount_end":5824,"out_of_stock":585,"back_in_stock":620,"new":481,"removed":1108,"baseline_rows":0},
-    {"date":"2026-12-03","runs":1,"rows_live":64080,"price_down":7,"price_up":387,"discount_start":2,"discount_end":368,"out_of_stock":90,"back_in_stock":541,"new":4868,"removed":186,"baseline_rows":0},
-    {"date":"2026-12-04","runs":1,"rows_live":63618,"price_down":206,"price_up":1508,"discount_start":111,"discount_end":836,"out_of_stock":208,"back_in_stock":255,"new":144,"removed":606,"baseline_rows":0},
-    {"date":"2026-12-05","runs":2,"rows_live":63637,"price_down":712,"price_up":117,"discount_start":623,"discount_end":2,"out_of_stock":224,"back_in_stock":161,"new":288,"removed":269,"baseline_rows":0}
-  ]
+    {"date":"2026-11-05","runs":1,"rows_live":2950,"price_down":0,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":4,"back_in_stock":2,"new":1,"removed":3,"baseline_rows":0,"stores_published":6,"stores_total":7},
+    {"date":"2026-11-06","runs":1,"rows_live":2960,"price_down":9,"price_up":0,"discount_start":9,"discount_end":0,"out_of_stock":8,"back_in_stock":8,"new":16,"removed":5,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-07","runs":1,"rows_live":2960,"price_down":1,"price_up":10,"discount_start":0,"discount_end":10,"out_of_stock":5,"back_in_stock":2,"new":3,"removed":3,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-08","runs":1,"rows_live":4035,"price_down":0,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":1,"back_in_stock":1,"new":0,"removed":0,"baseline_rows":0,"stores_published":5,"stores_total":7},
+    {"date":"2026-11-09","runs":1,"rows_live":3021,"price_down":74,"price_up":26,"discount_start":47,"discount_end":24,"out_of_stock":4,"back_in_stock":1,"new":62,"removed":1,"baseline_rows":0,"stores_published":4,"stores_total":7},
+    {"date":"2026-11-10","runs":1,"rows_live":3044,"price_down":11,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":23,"back_in_stock":4,"new":24,"removed":1,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-11","runs":1,"rows_live":3070,"price_down":1,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":9,"back_in_stock":4,"new":29,"removed":2,"baseline_rows":0,"stores_published":6,"stores_total":7},
+    {"date":"2026-11-12","runs":1,"rows_live":3058,"price_down":24,"price_up":1,"discount_start":13,"discount_end":0,"out_of_stock":7,"back_in_stock":1,"new":4,"removed":17,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-13","runs":1,"rows_live":3066,"price_down":53,"price_up":0,"discount_start":26,"discount_end":0,"out_of_stock":11,"back_in_stock":2,"new":0,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-14","runs":1,"rows_live":3069,"price_down":1,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":6,"back_in_stock":13,"new":4,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-15","runs":1,"rows_live":3065,"price_down":0,"price_up":2,"discount_start":0,"discount_end":0,"out_of_stock":8,"back_in_stock":1,"new":0,"removed":4,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-16","runs":1,"rows_live":3041,"price_down":1,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":7,"back_in_stock":0,"new":0,"removed":26,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-17","runs":1,"rows_live":3050,"price_down":1,"price_up":33,"discount_start":0,"discount_end":33,"out_of_stock":7,"back_in_stock":14,"new":12,"removed":3,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-18","runs":1,"rows_live":3065,"price_down":2,"price_up":1,"discount_start":1,"discount_end":0,"out_of_stock":2,"back_in_stock":4,"new":14,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-19","runs":1,"rows_live":3069,"price_down":169,"price_up":20,"discount_start":98,"discount_end":0,"out_of_stock":3,"back_in_stock":2,"new":6,"removed":2,"baseline_rows":0,"stores_published":6,"stores_total":7},
+    {"date":"2026-11-20","runs":1,"rows_live":3063,"price_down":46,"price_up":1,"discount_start":13,"discount_end":0,"out_of_stock":12,"back_in_stock":18,"new":7,"removed":14,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-21","runs":1,"rows_live":3059,"price_down":24,"price_up":0,"discount_start":24,"discount_end":0,"out_of_stock":4,"back_in_stock":16,"new":0,"removed":4,"baseline_rows":0,"stores_published":6,"stores_total":7},
+    {"date":"2026-11-22","runs":1,"rows_live":3059,"price_down":7,"price_up":2,"discount_start":0,"discount_end":1,"out_of_stock":9,"back_in_stock":8,"new":0,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-23","runs":1,"rows_live":3069,"price_down":0,"price_up":0,"discount_start":0,"discount_end":0,"out_of_stock":12,"back_in_stock":4,"new":10,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-24","runs":1,"rows_live":3065,"price_down":1,"price_up":3,"discount_start":1,"discount_end":0,"out_of_stock":4,"back_in_stock":7,"new":0,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-25","runs":1,"rows_live":3061,"price_down":11,"price_up":7,"discount_start":1,"discount_end":0,"out_of_stock":5,"back_in_stock":7,"new":2,"removed":5,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-26","runs":4,"rows_live":3078,"price_down":1,"price_up":1,"discount_start":0,"discount_end":1,"out_of_stock":10,"back_in_stock":7,"new":17,"removed":0,"baseline_rows":0,"stores_published":7,"stores_total":7},
+    {"date":"2026-11-27","runs":5,"rows_live":38317,"price_down":10,"price_up":1,"discount_start":0,"discount_end":0,"out_of_stock":9,"back_in_stock":3,"new":35424,"removed":0,"baseline_rows":35424,"stores_published":72,"stores_total":71},
+    {"date":"2026-11-28","runs":5,"rows_live":60086,"price_down":111,"price_up":65,"discount_start":33,"discount_end":25,"out_of_stock":606,"back_in_stock":118,"new":32266,"removed":98,"baseline_rows":32159,"stores_published":129,"stores_total":129},
+    {"date":"2026-11-29","runs":1,"rows_live":60042,"price_down":7,"price_up":3,"discount_start":0,"discount_end":0,"out_of_stock":117,"back_in_stock":2,"new":11,"removed":55,"baseline_rows":0,"stores_published":116,"stores_total":117},
+    {"date":"2026-11-30","runs":1,"rows_live":60025,"price_down":280,"price_up":100,"discount_start":30,"discount_end":28,"out_of_stock":251,"back_in_stock":42,"new":51,"removed":68,"baseline_rows":0,"stores_published":115,"stores_total":117},
+    {"date":"2026-12-02","runs":1,"rows_live":59398,"price_down":351,"price_up":6115,"discount_start":276,"discount_end":5824,"out_of_stock":585,"back_in_stock":620,"new":481,"removed":1108,"baseline_rows":0,"stores_published":115,"stores_total":117},
+    {"date":"2026-12-03","runs":1,"rows_live":64080,"price_down":7,"price_up":387,"discount_start":2,"discount_end":368,"out_of_stock":90,"back_in_stock":541,"new":4868,"removed":186,"baseline_rows":0,"stores_published":59,"stores_total":117},
+    {"date":"2026-12-04","runs":1,"rows_live":63618,"price_down":206,"price_up":1508,"discount_start":111,"discount_end":836,"out_of_stock":208,"back_in_stock":255,"new":144,"removed":606,"baseline_rows":0,"stores_published":116,"stores_total":117},
+    {"date":"2026-12-05","runs":2,"rows_live":63637,"price_down":712,"price_up":117,"discount_start":623,"discount_end":2,"out_of_stock":224,"back_in_stock":161,"new":288,"removed":269,"baseline_rows":0,"stores_published":115,"stores_total":117},
+    {"date":"2026-12-06","runs":1,"rows_live":63610,"price_down":18,"price_up":87,"discount_start":1,"discount_end":21,"out_of_stock":33,"back_in_stock":4,"new":7,"removed":34,"baseline_rows":0,"stores_published":60,"stores_total":117}
+  ],
+  "daily_rows_dropped": 0
 }

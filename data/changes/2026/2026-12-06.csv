@@ -1,0 +1,206 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-12-06T06:17:16Z,altec-lansing,8218407534874,44889270518042,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Hero Blue,price_up,1299,1599,1999,1999,23.1
+2026-12-06T06:17:16Z,altec-lansing,8218408354074,44889274712346,shockwave-200,Altec Lansing Shockwave 200 Party Speaker,Black,price_up,9999,12999,22999,22999,30.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909560529178,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Funky Green,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909560561946,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Groovy Orange,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909560594714,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Pop Pink,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909560627482,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Electric Purple,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909560660250,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Classic Red,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407600410,44909585793306,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Wave Blue,price_up,1999,2499,3499,3499,25.0
+2026-12-06T06:17:16Z,altec-lansing,8218407534874,45461457895706,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Princess Pink,price_up,1299,1599,1999,1999,23.1
+2026-12-06T06:17:16Z,altec-lansing,8425553854746,45635325427994,nanobuds-3-0,Altec Lansing NanoBuds 3.0 Headphones,Black,price_up,1499,1799,2999,2999,20.0
+2026-12-06T06:17:16Z,altec-lansing,8425554182426,45635327885594,nanobuds-sport-2-0,Altec Lansing NanoBuds Sport 2.0 Headphones,Black,price_down,3999,2499,,4999,-37.5
+2026-12-06T06:17:16Z,altec-lansing,8425554182426,45635327885594,nanobuds-sport-2-0,Altec Lansing NanoBuds Sport 2.0 Headphones,Black,discount_start,3999,2499,,4999,
+2026-12-06T06:17:16Z,altec-lansing,8930081603866,47708685861146,altec-lansing-nanobuds-anc-2-0,Altec Lansing NanoBuds ANC 2.0,Default Title,price_up,3499,4999,5999,5999,42.9
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,price_up,1499,1999,2499,,33.4
+2026-12-06T06:17:16Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,discount_end,1499,1999,2499,,
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,price_up,2499,4999,4999,,100.0
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,discount_end,2499,4999,4999,,
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,price_up,2499,4999,4999,,100.0
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,discount_end,2499,4999,4999,,
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,price_up,2499,4999,4999,,100.0
+2026-12-06T06:17:16Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,discount_end,2499,4999,4999,,
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,price_up,2999,6999,6999,,133.4
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,discount_end,2999,6999,6999,,
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,price_up,2999,6999,6999,,133.4
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,discount_end,2999,6999,6999,,
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,price_up,2999,6999,6999,,133.4
+2026-12-06T06:17:16Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,discount_end,2999,6999,6999,,
+2026-12-06T06:17:16Z,altec-lansing,9535961170202,49437959586074,hydrablast-2-0,Altec Lansing HydraBlast 2.0 EVERYTHINGPROOF® Speaker,Black Gray,price_up,4999,5999,8999,8999,20.0
+2026-12-06T06:17:16Z,altec-lansing,9535961170202,49437959618842,hydrablast-2-0,Altec Lansing HydraBlast 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,price_up,4999,5999,8999,8999,20.0
+2026-12-06T06:17:16Z,altec-lansing,9536004489498,50807937663258,sonic-boom-120,Altec Lansing Sonic Boom 120 Rugged EVERYTHINGPROOF® Portable Party Speaker,black-1,price_up,9999,12999,17999,17999,30.0
+2026-12-06T06:17:16Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,price_up,3499,6999,6999,,100.0
+2026-12-06T06:17:16Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,discount_end,3499,6999,6999,,
+2026-12-06T06:17:16Z,altec-lansing,10049662386458,51328077234458,toughboxx-black-orange,Altec Lansing ToughBoxx,Black/Orange,price_up,8999,9999,12999,12999,11.1
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,price_up,1999,3999,3499,,100.1
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,discount_end,1999,3999,3499,,
+2026-12-06T06:17:16Z,altec-lansing,10050417131802,51332654268698,comfort-pro-anc-headphones-black,Altec Lansing Comfort Pro ANC Headphones,Black,price_up,5999,6999,7999,7999,16.7
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,price_up,1999,3999,3499,,100.1
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,discount_end,1999,3999,3499,,
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,price_up,1999,3999,3499,,100.1
+2026-12-06T06:17:16Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,discount_end,1999,3999,3499,,
+2026-12-06T06:17:16Z,american-barbell,4533856600136,32074621845576,obsolete-american-barbell-stainless-bearing-bar-comp-spec,15KG American Barbell Stainless Bearing Bar - Blemished,Default Title,out_of_stock,58000,58000,,,
+2026-12-06T06:17:16Z,american-barbell,485123716,44975179366649,california-bar,American Barbell Cerakote California Bar,20KG - Fire Red,out_of_stock,32500,32500,52000,52000,
+2026-12-06T06:17:16Z,audeze,7818225123406,43665615487054,maxwell-2-reskin,Maxwell 2 ReSkin,Whiteboard,out_of_stock,1999,1999,,,
+2026-12-06T06:17:16Z,azio,1041008066603,10731924422699,retro-classic-usb,Retro Classic USB,Artisan,out_of_stock,19999,19999,,,
+2026-12-06T06:17:16Z,beautyblender,8524242976812,46168761466924,beautyblender®-golden-essentials-blending-duo,Beautyblender® Golden Essentials Blending Duo Holiday Kit,Default Title,out_of_stock,3200,3200,4000,4000,
+2026-12-06T06:17:16Z,crosley,12562312266046,54067759251774,gemma-medium-record-player-cabinet-with-vinyl-storage-cf1181,GEMMA MEDIUM RECORD PLAYER CABINET WITH VINYL STORAGE,White Oak,out_of_stock,35900,35900,,,
+2026-12-06T06:17:16Z,gir,3269945458752,26882837381184,spatula,GIR Spatula,Red / Ultimate,out_of_stock,1196,1196,1595,1595,
+2026-12-06T06:17:16Z,gir,3269945458752,28891706949696,spatula,GIR Spatula,Slate / Mini,out_of_stock,746,746,995,995,
+2026-12-06T06:17:16Z,gir,8513116733636,45797005820100,5-piece-spatula-set,5-Piece Spatula Set,Red,out_of_stock,5996,5996,7995,7995,
+2026-12-06T06:17:16Z,haba-usa,6721313734754,39820976259170,little-friends-town-villa-decorative-decals,Little Friends Town Villa Decorative Decals,Default Title,out_of_stock,999,999,1999,1999,
+2026-12-06T06:17:16Z,hyperx,8843241488541,47661065011357,omen-16l-gaming-desktop-tg03-0060m,"OMEN 16L Gaming Desktop TG03-0060m PC, Windows 11 Home, AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Snow white",Ceramic White,out_of_stock,179999,179999,179999,179999,
+2026-12-06T06:17:16Z,hyperx,7764616118429,48636596879517,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Blue,out_of_stock,3900,3900,9999,9999,
+2026-12-06T06:17:16Z,hyperx,15423520669853,67733905113245,hyperx-bundle-omen-27-fhd-144hz-gaming-monitor-cloud-iii-wired-headset-pulsefire-saga-wired-mouse,"HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse",Black-Blue,out_of_stock,35277,35277,39997,39997,
+2026-12-06T06:17:16Z,juvia-s-place,9266260038,33980321158,nubian-eyeshadow-palette,The Nubian Palette,Default Title,price_down,1500,1200,2500,2500,-20.0
+2026-12-06T06:17:16Z,juvia-s-place,4440862392423,31689952591975,the-violets-eyeshadow-palette,The Violets Palette,Default Title,price_down,900,600,1500,1500,-33.3
+2026-12-06T06:17:16Z,juvia-s-place,4440880218215,31690019569767,the-nudes-eyeshadow-palette,The Nudes Palette,Default Title,price_down,900,600,1500,1500,-33.3
+2026-12-06T06:17:16Z,juvia-s-place,4440888868967,31690043588711,the-chocolates-eyeshadow-palette,The Chocolates Palette,Default Title,price_down,900,600,1500,1500,-33.3
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973197927,lip-gloss,Lip Gloss,It's Glass,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973230695,lip-gloss,Lip Gloss,It's Electric,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973263463,lip-gloss,Lip Gloss,So Glazed,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973296231,lip-gloss,Lip Gloss,Caramel Rose,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973328999,lip-gloss,Lip Gloss,Barely There,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973361767,lip-gloss,Lip Gloss,Kiss Me,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649662644327,32651973394535,lip-gloss,Lip Gloss,Sis!,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982438503,lip-liner,Luxe Lip Liner,Kola,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982471271,lip-liner,Luxe Lip Liner,Scorpio,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982504039,lip-liner,Luxe Lip Liner,So Rare,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982536807,lip-liner,Luxe Lip Liner,Lush,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982569575,lip-liner,Luxe Lip Liner,Love Me,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,32651982602343,lip-liner,Luxe Lip Liner,Sweet Nothing,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4651757764711,32660239974503,the-glass-gloss-bundle,The Glass Gloss Bundle,Default Title,price_up,1800,2160,3600,3600,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6570790387815,39392735199335,the-rebel-grey,The Rebel Greys Palette,Default Title,price_up,360,400,1200,1200,11.1
+2026-12-06T06:17:16Z,juvia-s-place,6570790682727,39392736149607,the-rebel-mint,The Rebel Mints Palette,Default Title,price_up,360,400,1200,1200,11.1
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,39469516390503,lip-liner,Luxe Lip Liner,Brownie,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,39469517275239,lip-liner,Luxe Lip Liner,Ruby,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,4649665331303,39469517504615,lip-liner,Luxe Lip Liner,Wine,price_up,650,780,1300,1300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6613976580199,39550778572903,olori-3-eyeshadow-palette,The Olori 3 Palette,Default Title,price_up,450,600,1500,1500,33.3
+2026-12-06T06:17:16Z,juvia-s-place,6657355808871,39700741357671,nubian-earth-palette,The Nubian Earth Palette,Default Title,price_down,1500,1200,2500,2500,-20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652382311,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Mochaccino,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652415079,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Salted Caramel,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652447847,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Brown Sugar,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652480615,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cream de Cacao,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652513383,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Butterscotch,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652546151,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Kenyan Koffee,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960652578919,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Chocolate Drip,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960655200359,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Macchiato,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960655233127,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Dulce Latte,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960655265895,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Honey Honey,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960655298663,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cookie Butter,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6725268340839,39960655331431,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Coffee Break,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6734300479591,39981425754215,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Strawberry n' Cream,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6734300479591,39981425786983,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Pineapple Pearl,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6734300479591,39981425819751,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Neopolitan,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6734300479591,39981425852519,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Choco Milo,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6734300479591,39981425885287,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Bubblegum,price_up,750,900,1500,1500,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260476928103,volumizing-gloss-sticks,Volumizing Gloss Stick,Blackberry,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260476960871,volumizing-gloss-sticks,Volumizing Gloss Stick,Chocolate,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260476993639,volumizing-gloss-sticks,Volumizing Gloss Stick,Cocoa,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477026407,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Life,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477059175,volumizing-gloss-sticks,Volumizing Gloss Stick,True Nude,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477091943,volumizing-gloss-sticks,Volumizing Gloss Stick,Rich Honey,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477124711,volumizing-gloss-sticks,Volumizing Gloss Stick,Sugar Cookie,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477157479,volumizing-gloss-sticks,Volumizing Gloss Stick,Rose,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477190247,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Mauve,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477223015,volumizing-gloss-sticks,Volumizing Gloss Stick,So Peach,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477255783,volumizing-gloss-sticks,Volumizing Gloss Stick,Pink Velvet,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6843810283623,40260477288551,volumizing-gloss-sticks,Volumizing Gloss Stick,Stay Clear,price_down,750,450,1500,1500,-40.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708857921639,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Guava Berry,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708857954407,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Strawberry Bliss,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708857987175,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Drink,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708858019943,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Tutti Frutti,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708858052711,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Melon,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,6985046327399,40708858085479,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Velvet,price_up,700,840,1400,1400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7165974577255,41103589081191,lets-be-clear-bundle,Let's be Clear Bundle,Default Title,price_up,1700,2040,3400,3400,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7165976707175,41103597600871,barbielicious-lip-bundle,Barbielicious Lip Bundle,Default Title,price_up,1650,1980,3300,3300,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7458319335527,41942332735591,pink-smoothie-mega-bundle,Pink Smoothie Mega Bundle,Default Title,price_up,3350,4020,6700,6700,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7458549301351,41943444881511,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Pink Drink + Wine,price_up,1100,1320,2200,2200,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7458549301351,41943444914279,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Pink Velvet + Kola,price_up,1100,1320,2200,2200,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7458549301351,41943444947047,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Guava Berry+ Scorpio,price_up,1100,1320,2200,2200,20.0
+2026-12-06T06:17:16Z,juvia-s-place,7458549301351,41943444979815,pink-smoothie-duo-bundle,Pink Smoothie Duo Bundle,Strawverry Bliss + Brown,price_up,1100,1320,2200,2200,20.0
+2026-12-06T06:17:16Z,klean-kanteen,366924671,42493068869827,stainless-steel-pint-cup-16oz-4-pack,16oz Pint Cup - 4 Pack,White,out_of_stock,4495,4495,,,
+2026-12-06T06:17:16Z,klean-kanteen,7661791051971,42620265857219,3oz-rise-food-box-half-snack,2.8oz Rise Food Box - Half Snack,Default Title,out_of_stock,1095,1095,,,
+2026-12-06T06:17:16Z,klean-kanteen,15044409590132,54553272746356,food-box-small-snack-set,Food Box Small Snack Set,Autumn Glaze,out_of_stock,4950,4950,5485,5485,
+2026-12-06T06:17:16Z,klean-kanteen,15044409590132,54553272779124,food-box-small-snack-set,Food Box Small Snack Set,Sea Spray,out_of_stock,4950,4950,5485,5485,
+2026-12-06T06:17:16Z,klean-kanteen,15044409590132,54553272811892,food-box-small-snack-set,Food Box Small Snack Set,Tofu,out_of_stock,4950,4950,5485,5485,
+2026-12-06T06:17:16Z,klean-kanteen,15044409983348,54553273303412,food-box-big-snack-set,Food Box Big Snack Set,Autumn Glaze,out_of_stock,7195,7195,7980,7980,
+2026-12-06T06:17:16Z,klean-kanteen,15044409983348,54553273368948,food-box-big-snack-set,Food Box Big Snack Set,Tofu,out_of_stock,7195,7195,7980,7980,
+2026-12-06T06:17:16Z,linksoul,7290318520395,41269637578827,ls6221-pure-grey,Heritage Twill 5-Pocket Pant - Ellis Straight,pure grey / 35 / 30,out_of_stock,13000,13000,13000,13000,
+2026-12-06T06:17:16Z,linksoul,7688467939403,42386381078603,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / s,removed,6400,,12800,,
+2026-12-06T06:17:16Z,linksoul,7688467939403,42386381111371,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / m,removed,6400,,12800,,
+2026-12-06T06:17:16Z,linksoul,7688467939403,42386381144139,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / l,removed,6400,,12800,,
+2026-12-06T06:17:16Z,linksoul,7688467939403,42386381176907,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / xl,removed,6400,,12800,,
+2026-12-06T06:17:16Z,linksoul,7688467939403,42386381209675,ls4171-steel-blue-ocean,Neptune Sweater Quarter-Zip,steel blue / ocean / xxl,removed,6400,,12800,,
+2026-12-06T06:17:16Z,linksoul,7901987831883,42719203983435,ls1490-black,The Paradise Tee,black / xl,out_of_stock,3800,3800,3800,3800,
+2026-12-06T06:17:16Z,maple-landmark,10470629802123,51433990881419,customized-nametrain-2,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470644940939,51434053206155,customized-nametrain-3,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470654771339,51434066116747,customized-nametrain-4,Customized NameTrain,Default Title,removed,6820,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470710444171,51434145611915,customized-nametrain-5,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470710739083,51434146988171,customized-nametrain-6,Customized NameTrain,Default Title,removed,7670,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470872285323,51435047157899,customized-nametrain-7,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10470914359435,51435155292299,customized-nametrain-20,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-06T06:17:16Z,maple-landmark,10471519649931,51439501475979,customized-nametrain-23,Customized NameTrain,Default Title,removed,6820,,,,
+2026-12-06T06:17:16Z,maple-landmark,10471596294283,51439606399115,customized-nametrain-24,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-06T06:17:16Z,maple-landmark,10471910408331,51440592584843,customized-nametrain-25,Customized NameTrain,Default Title,removed,6820,,,,
+2026-12-06T06:17:16Z,maple-landmark,10471911227531,51440595337355,customized-nametrain-26,Customized NameTrain,Default Title,removed,6820,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472013398155,51441003167883,customized-nametrain-27,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472045576331,51441105600651,customized-nametrain-32,Customized NameTrain,Default Title,removed,5120,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472304705675,51442761302155,customized-nametrain-33,Customized NameTrain,Default Title,removed,6140,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472339046539,51443056148619,customized-nametrain-46,Customized NameTrain,Default Title,removed,4340,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472389017739,51443379503243,customized-nametrain-47,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472392130699,51443400867979,customized-nametrain-48,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472394981515,51443423150219,customized-nametrain-49,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472414314635,51443624968331,customized-nametrain-50,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472450883723,51443808010379,customized-nametrain-51,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472462286987,51443842580619,customized-nametrain-52,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472577204363,51444252672139,customized-nametrain-53,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472579530891,51444259979403,customized-nametrain-54,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472585592971,51444271677579,customized-nametrain-55,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472665219211,51444656767115,customized-nametrain-56,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-06T06:17:16Z,maple-landmark,10472666497163,51444661256331,customized-nametrain-57,Customized NameTrain,Default Title,removed,2100,,,,
+2026-12-06T06:17:16Z,maple-landmark,10474981556363,51461551554699,customized-nametrain-36,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-06T06:17:16Z,maple-landmark,10474989191307,51461561122955,customized-nametrain-37,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-06T06:17:16Z,maple-landmark,10475191074955,51462690341003,customized-nametrain-38,Customized NameTrain,Default Title,new,,8520,,,
+2026-12-06T06:17:16Z,maple-landmark,10475192320139,51462694862987,customized-nametrain-39,Customized NameTrain,Default Title,new,,8520,,,
+2026-12-06T06:17:16Z,maple-landmark,10475296227467,51463761133707,customized-nametrain-2,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-06T06:17:16Z,maple-landmark,10475300421771,51463794000011,customized-nametrain-3,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-06T06:17:16Z,maple-landmark,10475302944907,51463808581771,customized-nametrain-4,Customized NameTrain,Default Title,new,,1400,,,
+2026-12-06T06:17:16Z,modkat,10747668267201,49326980956353,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / Gray / Large - 24"" x 34.5""",back_in_stock,16049,16049,21398,21398,
+2026-12-06T06:17:16Z,modkat,10747668267201,49326981054657,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / White / Large - 24"" x 34.5""",back_in_stock,16049,16049,21398,21398,
+2026-12-06T06:17:16Z,modkat,10747668267201,49326981152961,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / Gray / Extra Large - 34.5"" x 46.5""",back_in_stock,16874,16874,22498,22498,
+2026-12-06T06:17:16Z,modkat,10747668267201,49326981251265,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"Gray / White / Extra Large - 34.5"" x 46.5""",back_in_stock,16874,16874,22498,22498,
+2026-12-06T06:17:16Z,nest-new-york,8210883772616,44637790273736,voyages-opulent-osmanthus-eau-de-parfum-100ml,VOYAGES Opulent Osmanthus Eau de Parfum (100ml),Default Title,removed,25000,,,,
+2026-12-06T06:17:16Z,nest-new-york,8320648478920,45110587228360,moroccan-amber-reed-diffuser-liquid-refill-set,Moroccan Amber Reed Diffuser & Liquid Refill Set,Default Title,out_of_stock,11300,11300,,,
+2026-12-06T06:17:16Z,nugget,8352976273608,45251235250376,bugg-sandbar,Bugg™ - Sandbar,Default Title,out_of_stock,7900,7900,,,
+2026-12-06T06:17:16Z,nugget,8352976502984,45251235545288,bugg-tidepool,Bugg™ - Tidepool,Default Title,out_of_stock,7900,7900,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7635337281588,45058788524084,4-way-stretch-every-day-kit-cotton-stretch-boxer-briefs-black-charcoal-underwear-3-pack,4-Way Stretch Every Day Kit Cotton Stretch Boxer Briefs (3-Pack),L / BLACK/CHARCOAL,out_of_stock,1499,1499,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7635338625076,45058792128564,bowo-cushion-crew-black-white-socks-3-pack-100691-0050,BOWO Cushion Crew - Neutrals (3-Pack),13-15 / BLACK/WHITE,removed,1299,,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7635338625076,45058792194100,bowo-cushion-crew-black-white-socks-3-pack-100691-0050,BOWO Cushion Crew - Neutrals (3-Pack),6-12 / BLACK/WHITE,removed,1299,,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7635343114292,45058800353332,supersoft-classic-fit-crew-neck-tee-dark-teal-shirt-1-pack,SuperSoft Classic Fit Crew Neck Tee (1-Pack),XL / DARK TEAL,out_of_stock,1499,1499,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7743770820660,45890075852852,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),XL / BROWN,out_of_stock,2499,2499,,,
+2026-12-06T06:17:16Z,pair-of-thieves,7743771607092,45890079588404,superiair-boxer-briefs-brown-underwear-3-pack-107219-2750,Superiair Boxer Briefs (3-Pack),M / BROWN,out_of_stock,1999,1999,,,
+2026-12-06T06:17:16Z,puro-sound-labs,7415283450011,42554336772251,bt2200-plus,BT2200-Plus Volume Limited Kids’ Bluetooth Headphones,Blue,out_of_stock,8910,8910,9900,9900,
+2026-12-06T06:17:16Z,puro-sound-labs,8312081612955,45711319072923,scratch-dent-bt2200-plus-volume-limited-kids-bluetooth-headphones,Scratch & Dent - BT2200-Plus Volume Limited Kids’ Bluetooth Headphones,Blue,out_of_stock,6900,6900,9900,9900,
+2026-12-06T06:17:16Z,wildbird,7565770260546,42521682214978,acai-cloudblend-footless-pajamas,Açaí - CloudBlend™ Footless Pajamas,6-12 Months,out_of_stock,1680,1680,2800,2800,
+2026-12-06T06:17:16Z,wildbird,7565775929410,42521691717698,cherry-cloudblend-footless-pajamas,Cherry - CloudBlend™ Footless Pajamas,6-12 Months,out_of_stock,1680,1680,2800,2800,

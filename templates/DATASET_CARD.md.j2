@@ -74,7 +74,7 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
 | `checks.rows_rejected` | Rows that broke a validation rule and were set aside |
 | `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json` or that a store check held (D-062), plus every row of a held run (so 0 or those stores' rows in a published feed) |
-| `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source` |
+| `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source`. A store whose `.js` was refused (HTTP 429) is not counted here: it was published on its exact `.js` match of the last 7 days, counted in `checks.second_source.js_reused` (D-070) |
 | `checks.second_source_matches` | Those comparisons that agreed exactly |
 | `checks.rows_compared_with_last_run`, `suspicious_price_moves`, `guard_holds` | The batch guard: rows matched with the last good data, prices that moved below 0.2x or above 5x, hold reasons raised |
 | `totals.days_running` | Days from the first good run to today, inclusive |
@@ -95,7 +95,7 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 
 ## Quality checks (latest run)
 
-- Second-source check: {{ q.js_match }} of {{ q.js_checked }} sampled products matched the product `.js` feed exactly.
+- Second-source check: {{ q.js_match }} of {{ q.js_checked }} sampled products matched the product `.js` feed exactly{% if q.js_reused %}; {{ q.js_reused }} more {{ "store was" if q.js_reused == 1 else "stores were" }} refused the `.js` this run and published on an exact match from the last 7 days (D-070){% endif %}.
 - Currency proof: {{ q.usd_stores }} stores showed USD on a product page in this run; {{ q.usd_reused }} more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
 - Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, samples) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
