@@ -101,6 +101,10 @@ class Facts:
     stores_covered: int = 0
     rows_published: int = 0
     rows_carried: int = 0
+    # Live rows of that run published on an earlier .js match (D-074), and from how
+    # many stores; 0 when the memory was not used.
+    memory_rows: int = 0
+    memory_stores: int = 0
 
     @property
     def complete_read(self) -> bool:
@@ -114,11 +118,18 @@ class Facts:
         live = f"{self.snapshot_rows:,} prices live"
         if not self.run:
             return live
+        memory = (
+            f" ({self.memory_rows:,} of them from {self.memory_stores} "
+            f"{'store' if self.memory_stores == 1 else 'stores'} checked against an earlier "
+            ".js match)"
+            if self.memory_rows
+            else ""
+        )
         if self.complete_read and not self.rows_carried:
-            return f"{live}, all read by the run of {self.run_date}"
+            return f"{live}, all read by the run of {self.run_date}{memory}"
         return (
             f"{live}; {self.rows_published:,} of them read by the run of {self.run_date} from "
-            f"{self.stores_published} of {self.stores_covered} stores, "
+            f"{self.stores_published} of {self.stores_covered} stores{memory}, "
             f"{self.rows_carried:,} kept from earlier runs"
         )
 
@@ -274,6 +285,17 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "throttle_events": (run.get("edge") or {}).get("throttle_events", 0),
         "duration_min": round((run.get("duration_s") or 0) / 60, 1),
         "status": run.get("status"),
+        # Stores published on an earlier .js match (D-074), named on the README with the
+        # date of that match, and their rows.
+        "js_memory": [
+            {
+                "store_id": m["store_id"],
+                "on": parse_iso(f"{m['js_match_on']}T00:00:00Z").strftime("%-d %b %Y"),
+                "rows": int(m.get("rows") or 0),
+            }
+            for m in (run.get("js_memory") or {}).get("stores") or []
+            if m.get("published")
+        ],
         # Resting stores (D-056), named on the README like every listed store.
         "resting": [
             {
@@ -324,10 +346,18 @@ def collect(
         split = rows_split({**run, "rows_live": facts.snapshot_rows})
         facts.rows_published = split["rows_published"]
         facts.rows_carried = split["rows_carried"]
+        if run.get("status") in ("ok", "partial"):
+            memory = [
+                m for m in (run.get("js_memory") or {}).get("stores") or [] if m.get("published")
+            ]
+            facts.memory_stores = len(memory)
+            facts.memory_rows = sum(int(m.get("rows") or 0) for m in memory)
         facts.changes, facts.change_counts = _changes(data, run, display)
         events = run.get("events") or {}
         facts.first_run = bool(events) and {k for k, v in events.items() if v} <= {"new"}
         facts.quality = _quality(run)
         for r in facts.quality["resting"]:
             r["name"] = display.name(r["store_id"])
+        for m in facts.quality["js_memory"]:
+            m["name"] = display.name(m["store_id"])
     return facts

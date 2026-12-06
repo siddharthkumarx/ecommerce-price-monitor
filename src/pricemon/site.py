@@ -24,6 +24,7 @@ from pricemon.display import Display, load_display
 from pricemon.feed import daily
 from pricemon.outputs import (
     build_status,
+    js_memory_of,
     on_time_text,
     parse_iso,
     published_counts,
@@ -158,6 +159,12 @@ def _not_updated(state: dict[str, Any]) -> str:
     when = state.get("last_ok_at")
     shown = f" · prices of {parse_iso(when).strftime('%-d %b')}" if when else ""
     return f"{state['status']}{shown}"
+
+
+def _memory_tag(entry: dict[str, Any]) -> str:
+    """A store published on an earlier .js match (D-074): "updated · .js match of 5 Dec"."""
+    on = parse_iso(f"{entry['js_match_on']}T00:00:00Z").strftime("%-d %b")
+    return f"updated · .js match of {on}"
 
 
 def tag(text: str, tone: str) -> str:
@@ -319,6 +326,10 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         )
     else:
         live_sub = f"product options in {len(stores)} stores, all read {good_day}"
+    memory_rows = js_memory_of(last_good)["rows"] if last_good else 0
+    if memory_rows:
+        # Rows published on an earlier .js match (D-074) are said, never folded in.
+        live_sub += f" · {memory_rows:,} on an earlier .js match"
     kpis = "".join(
         [
             _kpi(
@@ -394,6 +405,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # run changed no store's data, and its record may list no store at all.
     not_updated = {s["store_id"]: s for s in (last_good or {}).get("stores_not_updated") or []}
     resting = {r["store_id"]: r for r in (last_good or {}).get("stores_resting") or []}
+    # Stores published on an earlier .js match (D-074): said, with the match's date.
+    memory = {m["store_id"]: m for m in js_memory_of(last_good or {})["stores"]}
     store_rows: list[list[str]] = []
     cats = [c for c in CATEGORY_TITLES if c in by_cat] + sorted(set(by_cat) - set(CATEGORY_TITLES))
     for cat in cats:
@@ -436,6 +449,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         if rest
                         else tag(_not_updated(state), "look")
                         if state
+                        else tag(_memory_tag(memory[s.id]), "look")
+                        if s.id in memory
                         else (tag("updated", "good") if last_good else "-")
                     )
                     + "</td>",

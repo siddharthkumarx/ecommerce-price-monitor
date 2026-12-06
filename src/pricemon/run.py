@@ -66,6 +66,7 @@ from pricemon.fetch import (
     fetch_store,
     give_up_witness,
     resume_witness,
+    retry_second_source,
 )
 from pricemon.guard import (
     PrevVersion,
@@ -81,6 +82,7 @@ from pricemon.history import (
     previous_versions,
     write_snapshot,
 )
+from pricemon.jsmemory import js_matches, recent_runs
 from pricemon.models import VariantRow
 from pricemon.normalize import normalize_products
 from pricemon.outputs import (
@@ -102,11 +104,13 @@ from pricemon.pace import (
     PaceState,
     late_retry_eligible,
     load_pace,
+    rate_limit_failure,
     save_pace,
     update_pace,
 )
 from pricemon.polite import (
     CATALOG,
+    CLASS_WIDE_HOSTS,
     RUNNER_REFUSED_HALT,
     WITNESS,
     EdgeGuard,
@@ -140,6 +144,8 @@ class RunConfig:
     # Shard files of earlier shards of the same run: the run-wide pace and a halt
     # carry over to this shard (D-033).
     edge_from: list[Path] = field(default_factory=list)
+    # The retry runner (D-073): read --fetch-in (the shard files), write --fetch-out.
+    retry: bool = False
     run_at: datetime | None = None
     # Per-store delays from the pace memory (D-056): store id -> seconds.
     store_delays: dict[str, float] = field(default_factory=dict)
@@ -265,6 +271,8 @@ def blame_runner(results: Iterable[StoreFetch], halted_reason: str) -> int:
             f.reason = f"{RUNNER_REFUSED} ({why})"
             f.witness_pending = False
             f.products = []
+            f.catalog_kept = False
+            f.refused_runner = "catalog"
             n += 1
     return n
 
@@ -298,6 +306,7 @@ async def _witness_pass(
     plans: dict[str, CurrencyPlan],
     day: Any,
     edge: EdgeGuard,
+    rounds: int = WITNESS_ROUNDS,
 ) -> None:
     todo = [s for s in order if results[s.id].witness_pending]
     if not todo:
@@ -313,8 +322,8 @@ async def _witness_pass(
             )
             _log(results[s.id], prefix="witness ")
 
-    for round_no in range(1, WITNESS_ROUNDS + 1):
-        final = round_no == WITNESS_ROUNDS
+    for round_no in range(1, rounds + 1):
+        final = round_no == rounds
         cooldown = max(WITNESS_COOLDOWN_S * round_no, edge.witness_cooling())
         if edge.halted_reason:
             give_up(todo, "the run halted")
@@ -461,6 +470,260 @@ async def _late_pass(
             return
 
 
+# A runner refused for the second source (INC-017, D-073): at least CLASS_WIDE_HOSTS
+# stores, and more than half of the stores whose catalog it read, had their second-source
+# check refused with 429 to the end of the shard (run #67, shard 2: 42 of 58; 6 Dec,
+# shard 2: 55 of 57). The runner's limit, not the stores': their checks go to the retry
+# runner and their pace does not change.
+def second_source_counts(fetches: Iterable[StoreFetch]) -> tuple[int, int]:
+    """(stores whose second source stayed refused, stores whose catalog was read)."""
+    refused = read = 0
+    for f in fetches:
+        if f.catalog_kept:
+            refused += 1
+            read += 1
+        elif f.status in ("ok", "mismatch", "held", "excluded"):
+            read += 1
+    return refused, read
+
+
+def runner_refused_second_source(fetches: Iterable[StoreFetch]) -> bool:
+    refused, read = second_source_counts(fetches)
+    return refused >= CLASS_WIDE_HOSTS and 2 * refused > read
+
+
+# The retry runner (D-073): after the last shard, ONE fresh runner of the same run tries
+# once more what a refused runner left: the stores a shard refused for the catalog never
+# read (read whole), and the second-source checks of a runner refused for them (the
+# catalog read earlier in the run is kept). One try per store per run, never a third
+# runner, never a proxy, never a faster pace: the run-wide pace of the shards and each
+# store's own pace (D-056). Refused again, a store is "not updated" with its last_ok_at;
+# a refused second source may then fall back on the .js memory (D-074).
+RETRY_STORE, RETRY_SECOND = "store", "second source"
+RETRY_RECOVERED = "recovered"
+RETRY_REFUSED = "refused again"
+RETRY_FAILED = "failed"
+RETRY_NOT_TRIED = "not tried"
+
+
+@dataclass
+class RetryPlan:
+    """What the retry runner tries, in this order: second-source checks (cheap, their
+    catalog already read), then whole stores."""
+
+    second_source: list[str] = field(default_factory=list)
+    stores: list[str] = field(default_factory=list)
+
+    def __bool__(self) -> bool:
+        return bool(self.second_source or self.stores)
+
+    def kind(self, store_id: str) -> str | None:
+        if store_id in self.second_source:
+            return RETRY_SECOND
+        return RETRY_STORE if store_id in self.stores else None
+
+    def to_json(self) -> dict[str, list[str]]:
+        return {"second_source": list(self.second_source), "stores": list(self.stores)}
+
+
+def plan_retry(payloads: Iterable[dict[str, Any]]) -> RetryPlan:
+    """The retry runner's work, from the shard files of the run (never a retry file):
+    the unread stores of a shard refused for the catalog (D-064), and the stores whose
+    second source stayed refused on a runner refused for it (INC-017)."""
+    plan = RetryPlan()
+    for payload in sorted(payloads, key=lambda p: int(p["shard"][0])):
+        fetches = [StoreFetch.from_json(f) for f in payload.get("fetches") or []]
+        if (payload.get("edge") or {}).get("runner_refused"):
+            plan.stores += [
+                f.store_id for f in fetches if (f.reason or "").startswith(RUNNER_REFUSED)
+            ]
+        flag = (payload.get("second_source") or {}).get("refused")
+        if flag if flag is not None else runner_refused_second_source(fetches):
+            plan.second_source += [f.store_id for f in fetches if f.catalog_kept]
+    return plan
+
+
+def retry_outcome(f: StoreFetch) -> str:
+    """How one store's try on the retry runner ended (its ``retry`` field)."""
+    reason = f.reason or ""
+    if f.complete:
+        return RETRY_RECOVERED
+    if (
+        f.catalog_kept
+        or reason.startswith((WITNESS_THROTTLED, RUNNER_REFUSED))
+        or rate_limit_failure(f)
+    ):
+        return f"{RETRY_REFUSED}: {reason}"
+    return f"{RETRY_FAILED}: {reason or f.status}"
+
+
+def _untried(store: Store, kind: str, outcome: str, run_at: datetime) -> StoreFetch:
+    """A planned store the retry runner sent no request for, and why."""
+    f = StoreFetch(store_id=store.id, host=store.host, observed_at=run_at)
+    f.reason, f.retry, f.retry_kind = outcome.split(": ", 1)[-1], outcome, kind
+    return f
+
+
+async def retry_all(
+    plan: RetryPlan,
+    firsts: dict[str, StoreFetch],
+    stores: dict[str, Store],
+    cfg: RunConfig,
+    run_at: datetime,
+    edge: EdgeGuard,
+    client: httpx.AsyncClient | None = None,
+) -> list[StoreFetch]:
+    """The retry runner's one try per planned store (D-073). Second-source checks go one
+    store at a time, retried in place at most WITNESS_ATTEMPTS times per request; once
+    CLASS_WIDE_HOSTS stores in a row are refused again, the rest are not knocked on
+    ("refused again", no request). Whole stores are read as in a shard, with one
+    deferred-witness round and no late pass."""
+    day = run_at.date()
+    edge.store_scoped = True
+    planned = [stores[i] for i in [*plan.second_source, *plan.stores] if i in stores]
+    plans = currency_plans(cfg, planned, day)
+    results: dict[str, StoreFetch] = {}
+
+    def left() -> float:
+        return math.inf if edge.deadline is None else edge.deadline - edge.clock()
+
+    def stopped_why() -> str:
+        why = edge.halted_reason or ""
+        return f"{RETRY_REFUSED}: {why}" if edge.runner_refused else f"{RETRY_NOT_TRIED}: {why}"
+
+    async with nullcontext(client) if client is not None else make_client() as http:
+
+        def session_for(store: Store, config: PoliteConfig, defer: bool = True) -> StoreSession:
+            return StoreSession(
+                client=http,
+                base_url=store.base_url,
+                config=config,
+                edge=edge,
+                sleep=edge.sleep,
+                clock=edge.clock,
+                defer_witness=defer,
+                known_slow=store.id in cfg.store_delays,
+            )
+
+        second = [stores[i] for i in plan.second_source if i in stores and i in firsts]
+        for i, store in enumerate(second):
+            edge.check_deadline()
+            outcome = None
+            if edge.halted_reason:
+                outcome = stopped_why()
+            elif edge.class_wide(WITNESS):
+                outcome = (
+                    f"{RETRY_REFUSED}: the retry runner's second source was refused too "
+                    f"({CLASS_WIDE_HOSTS} stores in a row)"
+                )
+            elif left() < WITNESS_STORE_S:
+                outcome = f"{RETRY_NOT_TRIED}: not enough time left in the run budget"
+            if outcome is not None:
+                for rest in second[i:]:
+                    results[rest.id] = _untried(rest, RETRY_SECOND, outcome, run_at)
+                break
+            config = polite_for(cfg, store.id)
+            config = replace(config, max_attempts=min(config.max_attempts, WITNESS_ATTEMPTS))
+            out = await retry_second_source(
+                session_for(store, config, False), store, day, firsts[store.id], plans.get(store.id)
+            )
+            out.retry, out.retry_kind = retry_outcome(out), RETRY_SECOND
+            results[store.id] = out
+            _log(out, prefix="retry ")
+
+        whole = [stores[i] for i in plan.stores if i in stores]
+        edge.check_deadline()
+        if whole and edge.halted_reason:
+            for store in whole:
+                results[store.id] = _untried(store, RETRY_STORE, stopped_why(), run_at)
+        elif whole:
+            gate = asyncio.Semaphore(cfg.concurrency)
+            sessions: dict[str, StoreSession] = {}
+
+            async def one(store: Store) -> StoreFetch:
+                async with gate:
+                    session = sessions[store.id] = session_for(store, polite_for(cfg, store.id))
+                    result = await fetch_store(session, store, day, plans.get(store.id))
+                    _log(result, prefix="retry ")
+                    return result
+
+            order = sorted(daily_order(whole, day), key=lambda s: s.id in cfg.store_delays)
+            got = {r.store_id: r for r in await asyncio.gather(*(one(s) for s in order))}
+            await _witness_pass(order, got, sessions, plans, day, edge, rounds=1)
+            if edge.runner_refused:
+                blame_runner(got.values(), edge.halted_reason or RUNNER_REFUSED_HALT)
+            for sid, f in got.items():
+                f.retry, f.retry_kind = retry_outcome(f), RETRY_STORE
+                results[sid] = f
+    return [results[s.id] for s in planned if s.id in results]
+
+
+def with_retry(first: StoreFetch, second: StoreFetch | None, kind: str) -> StoreFetch:
+    """One store's result after the retry runner: the retry's answer when it sent a
+    request (its counts added to the first runner's), else the first result with why
+    the retry did not happen. A planned store missing from the retry file was not tried:
+    the retry runner did not finish."""
+    if second is None:
+        first.retry = f"{RETRY_NOT_TRIED}: the retry runner did not finish"
+        first.retry_kind = kind
+        return first
+    if not second.requests:
+        first.retry, first.retry_kind = second.retry, kind
+        return first
+    kept = second
+    kept.requests = first.requests + second.requests
+    kept.retries = first.retries + second.retries
+    kept.retry_causes = first.retry_causes + second.retry_causes
+    kept.retry_details = first.retry_details + second.retry_details
+    kept.request_log = first.request_log + second.request_log
+    kept.class_wide_429s = first.class_wide_429s + second.class_wide_429s
+    kept.elapsed_s = round(first.elapsed_s + second.elapsed_s, 1)
+    kept.late_retry = first.late_retry
+    kept.witness_deferred = first.witness_deferred
+    kept.refused_runner = first.refused_runner or second.refused_runner
+    kept.retry_kind = kind
+    if kind == RETRY_SECOND and first.catalog_kept and (kept.retry or "").startswith(RETRY_REFUSED):
+        # Refused again before the check could run (robots.txt, the retry runner itself):
+        # the catalog read earlier in the run is still the day's catalog (D-074).
+        kept.products, kept.catalog_kept = first.products, True
+    return kept
+
+
+def apply_js_memory(
+    fetches: list[StoreFetch], cfg: RunConfig, run_at: datetime
+) -> list[dict[str, Any]]:
+    """The .js memory (D-074): a store whose second source was refused on its runner
+    and refused again on the retry runner is published on its latest .js match of the
+    last 7 days, when today's catalog was read and its US-dollar proof is valid with no
+    change signal. The batch guard and store checks still run on it afterwards. Returns
+    the stores it stood in for, each with the date and run of its match."""
+    eligible = [
+        f
+        for f in fetches
+        if f.catalog_kept and f.products and (f.retry or "").startswith(RETRY_REFUSED)
+    ]
+    if not eligible:
+        return []
+    matches = js_matches(recent_runs(cfg.data, run_at), run_at)
+    proofs = load_currency(cfg.data)
+    prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
+    used: list[dict[str, Any]] = []
+    for f in eligible:
+        match = matches.get(f.store_id)
+        if match is None:
+            continue
+        plan = proofs.plan(f.store_id, run_at.date(), prev_prices.get(f.store_id))
+        if plan.proof is None or f.currency_signal:
+            continue  # no valid US-dollar proof without a change signal: no publish
+        f.status, f.reason = "ok", None
+        f.js_memory, f.js_memory_run = match.day, match.run_id
+        f.currency_check = f"proven {plan.proof}" + (
+            f"; re-proof due ({plan.due}) not done: second source refused" if plan.due else ""
+        )
+        used.append({"store_id": f.store_id, "js_match_on": match.day, "run_id": match.run_id})
+    return used
+
+
 def _env_run_meta() -> dict[str, Any]:
     server, repo, run_id = (
         os.environ.get("GITHUB_SERVER_URL"),
@@ -487,9 +750,13 @@ def process(
     started: float,
     edge: EdgeGuard | None = None,
     shards: list[dict[str, Any]] | None = None,
+    retry: dict[str, Any] | None = None,
 ) -> tuple[int, dict[str, Any]]:
     """Validate, guard, merge and write outputs. Returns (exit code, run record)."""
     data = cfg.data
+    # A refused second source, refused again on the retry runner, may stand on the .js
+    # memory (D-074); the checks below run on it like on any store.
+    memory = apply_js_memory(fetches, cfg, run_at)
     rows: list[VariantRow] = []
     per_store: dict[str, list[VariantRow]] = {}
     rejected: dict[str, int] = {}
@@ -604,6 +871,14 @@ def process(
     resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
     resting_ids = {f.store_id for f in resting}
     failed = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
+    for f in failed:
+        # A kept catalog that was not published is not part of the record (D-073).
+        if f.catalog_kept and f.status == "failed":
+            f.products = []
+    for m in memory:
+        sid = m["store_id"]
+        m["rows"] = len(published.get(sid) or []) if not held else 0
+        m["published"] = not held and sid in published
     status = "held" if held else ("partial" if failed else "ok")
     record: dict[str, Any] = {
         "run_id": run_at.strftime("%Y%m%dT%H%M%SZ"),
@@ -662,6 +937,14 @@ def process(
         "witness_deferred": {
             "deferred": sum(1 for f in fetches if f.witness_deferred),
             "recovered": sum(1 for f in fetches if f.witness_deferred == "recovered"),
+        },
+        # The retry runner (D-073): what it was given, and how each try ended.
+        "retry_runner": _retry_json(retry, fetches),
+        # The .js memory (D-074): stores whose refused second source stood on an earlier
+        # .js match, with its date, and the live rows this run published from them.
+        "js_memory": {
+            "stores": memory,
+            "rows": sum(int(m["rows"]) for m in memory),
         },
         # How each store's US-dollar prices were proven (D-060).
         "currency": {
@@ -732,6 +1015,31 @@ def process(
     return code, record
 
 
+def _retry_json(retry: dict[str, Any] | None, fetches: list[StoreFetch]) -> dict[str, Any]:
+    """The run record's ``retry_runner`` (D-073), counted from the stores' outcomes."""
+    tried = [f for f in fetches if f.retry]
+    out: dict[str, Any] = {
+        "planned": {
+            "second_source": sum(1 for f in tried if f.retry_kind == RETRY_SECOND),
+            "stores": sum(1 for f in tried if f.retry_kind == RETRY_STORE),
+        },
+        "ran": False,
+        "why": None,
+        "duration_s": 0.0,
+        "requests": 0,
+        "runner_refused": False,
+    }
+    out.update(retry or {})
+    for key, prefix in (
+        ("recovered", RETRY_RECOVERED),
+        ("refused_again", RETRY_REFUSED),
+        ("failed", RETRY_FAILED),
+        ("not_tried", RETRY_NOT_TRIED),
+    ):
+        out[key] = sum(1 for f in tried if (f.retry or "").startswith(prefix))
+    return out
+
+
 def _resting_json(f: StoreFetch, pace: PaceState, new: bool) -> dict[str, Any]:
     entry = pace.stores.get(f.store_id)
     reason = (
@@ -794,8 +1102,8 @@ def carried_edge(paths: list[Path], run_at: datetime) -> tuple[float, str | None
         if not path.exists():
             continue
         payload = json.loads(path.read_text(encoding="utf-8"))
-        if payload.get("run_at") != iso(run_at):
-            continue
+        if payload.get("run_at") != iso(run_at) or payload.get("retry"):
+            continue  # another run, or the retry runner's own file (D-073)
         e = payload.get("edge") or {}
         if e.get("runner_refused") or RUNNER_REFUSED_HALT in str(e.get("halted_reason") or ""):
             continue
@@ -836,12 +1144,23 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
         raw = asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
     read = {f.store_id: f for f in raw}
     fetches = [resting.get(s.id) or read[s.id] for s in stores]
+    refused, read_n = second_source_counts(fetches)
+    second_refused = runner_refused_second_source(fetches)
+    if second_refused:
+        # This runner was refused the second source (INC-017): the stores it refused are
+        # not blamed, and their checks go to the retry runner (D-073).
+        for f in fetches:
+            if f.catalog_kept or f.witness_deferred:
+                f.refused_runner = f.refused_runner or RETRY_SECOND
+        print(f"shard {k}/{n}: second source refused for {refused} of {read_n} stores", flush=True)
     payload = {
         "run_at": iso(run_at),
         "shard": [k, n],
         "stores": [s.id for s in stores],
         "duration_s": round(time.monotonic() - started, 1),
         "edge": _edge_json(edge),
+        # INC-017: the runner was refused the second source for most of its stores.
+        "second_source": {"refused": second_refused, "stores": refused, "read": read_n},
         "fetches": [f.to_json() for f in fetches],
     }
     cfg.fetch_out.parent.mkdir(parents=True, exist_ok=True)
@@ -857,22 +1176,94 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     return EXIT_OK
 
 
+def write_retry(cfg: RunConfig, run_at: datetime) -> int:
+    """The retry runner (D-073): read the run's shard files, try once what a refused
+    runner left, and write the retry file for the process step; no other output. Sends
+    no request when there is nothing to retry or an earlier shard tripped the breaker."""
+    assert cfg.fetch_out is not None
+    started = time.monotonic()
+    payloads, firsts = [], {}
+    for path in cfg.fetch_in:
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("run_at") != iso(run_at) or payload.get("retry"):
+            continue
+        payloads.append(payload)
+        for f in payload.get("fetches") or []:
+            firsts[f["store_id"]] = StoreFetch.from_json(f)
+    plan = plan_retry(payloads)
+    why: str | None = None
+    edge: EdgeGuard | None = None
+    results: list[StoreFetch] = []
+    shard_files = [p for p in cfg.fetch_in if p.exists()]
+    prev_interval, prev_halt = carried_edge(shard_files, run_at)
+    stores = {s.id: s for s in load_stores(cfg.stores)}
+    if not plan:
+        why = "nothing to retry"
+    elif prev_halt:
+        # The breaker (challenge pages) holds for the rest of the run (D-033, D-064).
+        why = f"{RETRY_NOT_TRIED}: halted in an earlier shard ({prev_halt})"
+        results = [
+            _untried(stores[i], plan.kind(i) or RETRY_STORE, why, run_at)
+            for i in [*plan.second_source, *plan.stores]
+            if i in stores
+        ]
+    else:
+        load_memories(cfg)
+        edge = EdgeGuard(
+            interval_s=cfg.edge_interval_s,
+            jitter_s=cfg.edge_jitter_s,
+            deadline=time.monotonic() + cfg.budget_s,
+            current_interval_s=max(cfg.edge_interval_s, prev_interval),
+        )
+        print(
+            f"retry runner: {len(plan.second_source)} second-source checks, "
+            f"{len(plan.stores)} whole stores",
+            flush=True,
+        )
+        results = asyncio.run(retry_all(plan, firsts, stores, cfg, run_at, edge))
+    out = {
+        "run_at": iso(run_at),
+        "retry": True,
+        "planned": plan.to_json(),
+        "why": why,
+        "duration_s": round(time.monotonic() - started, 1),
+        "edge": _edge_json(edge) if edge is not None else None,
+        "fetches": [f.to_json() for f in results],
+    }
+    cfg.fetch_out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cfg.fetch_out.with_name(cfg.fetch_out.name + ".tmp")
+    tmp.write_text(json.dumps(out), encoding="utf-8")
+    tmp.replace(cfg.fetch_out)
+    counts = Counter((f.retry or "").split(":", 1)[0] for f in results)
+    print(f"retry runner: {why or dict(counts)}, {sum(f.requests for f in results)} requests")
+    return EXIT_OK
+
+
 def read_shards(
     cfg: RunConfig, stores: list[Store], run_at: datetime
-) -> tuple[list[StoreFetch], EdgeGuard, list[dict[str, Any]]]:
-    """The fetches of every shard file, in store-list order; stores of a missing shard
-    are failed fetches. Returns the fetches, the combined edge counters and the shards."""
+) -> tuple[list[StoreFetch], EdgeGuard, list[dict[str, Any]], dict[str, Any]]:
+    """The fetches of every shard file, in store-list order, with the retry runner's
+    answers in place (D-073); stores of a missing shard are failed fetches. Returns the
+    fetches, the combined edge counters, the shards and the retry runner's summary."""
     by_id: dict[str, StoreFetch] = {}
     edge = EdgeGuard(interval_s=cfg.edge_interval_s, jitter_s=cfg.edge_jitter_s)
     edge.current_interval_s = 0.0
     shards: list[dict[str, Any]] = []
     halted: list[str] = []
+    payloads: list[dict[str, Any]] = []
+    retry_payload: dict[str, Any] | None = None
     for path in cfg.fetch_in:
         if not path.exists():
             continue
         payload = json.loads(path.read_text(encoding="utf-8"))
         if payload.get("run_at") != iso(run_at):
             raise ValueError(f"{path} belongs to run {payload.get('run_at')}, not {iso(run_at)}")
+        if payload.get("retry"):
+            retry_payload = payload  # the retry runner's file (D-073), applied below
+            continue
+        payloads.append(payload)
         for f in payload["fetches"]:
             fetch = StoreFetch.from_json(f)
             by_id[fetch.store_id] = fetch
@@ -896,6 +1287,9 @@ def read_shards(
                 # The runner was refused for the catalog; its unread stores are not
                 # blamed (D-064). Counted per day for the 157-store gate.
                 "runner_refused": refused,
+                # The runner was refused the second source for most of its stores
+                # (INC-017); their checks went to the retry runner (D-073).
+                "second_source_refused": bool((payload.get("second_source") or {}).get("refused")),
             }
         )
     if not shards:
@@ -904,6 +1298,7 @@ def read_shards(
         raise RuntimeError("no shard file to process")
     edge.current_interval_s = edge.current_interval_s or cfg.edge_interval_s
     edge.halted_reason = "; ".join(halted) or None
+    retry = _apply_retry(by_id, plan_retry(payloads), retry_payload, edge)
     fetches = []
     pace = load_pace(cfg.data)
     for s in stores:
@@ -916,12 +1311,52 @@ def read_shards(
                 found = StoreFetch(store_id=s.id, host=s.host, observed_at=run_at)
                 found.reason = "not read: its shard did not finish"
         fetches.append(found)
-    return fetches, edge, sorted(shards, key=lambda x: int(x["shard"][0]))
+    return fetches, edge, sorted(shards, key=lambda x: int(x["shard"][0])), retry
+
+
+def _apply_retry(
+    by_id: dict[str, StoreFetch],
+    plan: RetryPlan,
+    payload: dict[str, Any] | None,
+    edge: EdgeGuard,
+) -> dict[str, Any]:
+    """Put the retry runner's answers in place of the first ones (D-073), in
+    ``by_id``; returns what the run record says about the retry runner."""
+    got: dict[str, StoreFetch] = {}
+    if payload is not None:
+        got = {f["store_id"]: StoreFetch.from_json(f) for f in payload.get("fetches") or []}
+    # The retry runner's own requests, counted before its answers take in the first ones.
+    sent = sum(f.requests for f in got.values())
+    if payload is not None:
+        e = payload.get("edge") or {}
+        edge.throttle_events += int(e.get("throttle_events") or 0)
+        for cls, n in (e.get("class_throttles") or {}).items():
+            edge.class_throttles[cls] = edge.class_throttles.get(cls, 0) + int(n or 0)
+        edge.cooldown_s += float(e.get("cooldown_s") or 0.0)
+    for sid in [*plan.second_source, *plan.stores]:
+        first = by_id.get(sid)
+        kind = plan.kind(sid)
+        if first is None or kind is None:
+            continue
+        by_id[sid] = with_retry(first, got.get(sid), kind)
+    if payload is None:
+        why = "the retry runner did not finish" if plan else "nothing to retry"
+        return {"ran": False, "why": why}
+    e = payload.get("edge") or {}
+    return {
+        "ran": sent > 0,
+        "why": payload.get("why"),
+        "duration_s": float(payload.get("duration_s") or 0.0),
+        "requests": sent,
+        "runner_refused": bool(e.get("runner_refused")),
+    }
 
 
 def run(cfg: RunConfig, now: datetime | None = None) -> int:
     started = time.monotonic()
     run_at = (cfg.run_at or now or datetime.now(UTC)).replace(microsecond=0)
+    if cfg.retry:
+        return write_retry(cfg, run_at)
     if cfg.shard is not None:
         return write_shard(cfg, run_at)
     if cfg.fetch_in:
@@ -937,8 +1372,9 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
             deadline=time.monotonic() + cfg.budget_s,
         )
         shards: list[dict[str, Any]] = []
+        retry: dict[str, Any] | None = None
         if cfg.fetch_in:
-            fetches, edge, shards = read_shards(cfg, stores, run_at)
+            fetches, edge, shards, retry = read_shards(cfg, stores, run_at)
         else:
             pace = load_pace(cfg.data)
             load_memories(cfg)
@@ -947,7 +1383,7 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
                 f.store_id: f for f in asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
             }
             fetches = [resting.get(s.id) or read[s.id] for s in stores]
-        code, record = process(cfg, fetches, run_at, started, edge, shards)
+        code, record = process(cfg, fetches, run_at, started, edge, shards, retry)
     except Exception as exc:
         append_run(
             cfg.data,
@@ -995,7 +1431,14 @@ def main(argv: list[str] | None = None) -> int:
         help="earlier shard files of this run: their run-wide pace and halt carry over",
     )
     p.add_argument("--run-at", help="the run's start (UTC ISO), shared by its shards")
+    p.add_argument(
+        "--retry",
+        action="store_true",
+        help="the retry runner: try once what a refused runner left (--fetch-in, --fetch-out)",
+    )
     a = p.parse_args(argv)
+    if a.retry and a.fetch_out is None:
+        p.error("--retry needs --fetch-out")
     shard = None
     if a.shard:
         k, n = (int(x) for x in a.shard.split("/"))
@@ -1014,6 +1457,7 @@ def main(argv: list[str] | None = None) -> int:
         fetch_out=a.fetch_out,
         fetch_in=list(a.fetch_in),
         edge_from=list(a.edge_from),
+        retry=a.retry,
         run_at=parse_iso(a.run_at) if a.run_at else None,
     )
     return run(cfg)

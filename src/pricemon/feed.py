@@ -31,10 +31,12 @@ from pricemon.display import load_display
 from pricemon.outputs import (
     build_status,
     iso,
+    js_memory_of,
     parse_iso,
     published_counts,
     published_ids,
     read_runs,
+    retry_counts,
     rows_split,
     store_summary,
 )
@@ -258,6 +260,15 @@ def oldest_live_price_days(run: dict[str, Any]) -> int:
     return max(0, (started - parse_iso(str(oldest)).date()).days)
 
 
+def _memory(run: dict[str, Any]) -> dict[str, Any]:
+    """The .js memory of ``run`` (D-074), counted and dated, never named."""
+    used = js_memory_of(run)
+    dates: dict[str, int] = {}
+    for m in used["stores"]:
+        dates[m["js_match_on"]] = dates.get(m["js_match_on"], 0) + 1
+    return {"stores": len(used["stores"]), "rows": used["rows"], "match_dates": dates}
+
+
 def _public(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {}
@@ -347,6 +358,11 @@ def build_feed(
             "rows_observed": int(last.get("rows_observed") or 0),
             **rows_split(last),
             "oldest_live_price_days": oldest_live_price_days(last),
+            # Added with D-073 and D-074 (6 Dec 2026): what the retry runner was given and
+            # how its tries ended, and the stores and live rows published on an earlier
+            # .js match because that day's was refused twice, by the date of the match.
+            "retry_runner": retry_counts(last),
+            "js_memory": _memory(last),
         },
         "checks": checks(last),
         "totals": {

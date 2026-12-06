@@ -108,7 +108,10 @@ def test_never_proven_and_refused_publishes_nothing() -> None:
     assert out.status == "failed"
     assert out.reason is not None
     assert out.reason.startswith("no second-source check: product pages rate-limited")
-    assert out.products == []
+    # The catalog stays with the result, unpublished, for the retry runner (D-073); the
+    # process step drops it when the store is not published.
+    assert not out.complete
+    assert out.catalog_kept
 
 
 def test_an_expired_proof_and_a_page_without_currency_hold_the_store() -> None:

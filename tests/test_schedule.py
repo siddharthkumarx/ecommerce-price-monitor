@@ -112,7 +112,9 @@ def test_daily_gate_decides_every_trigger_and_watchdog_is_least_privilege() -> N
     assert "if" not in daily["jobs"]["slot"]  # the gate sees every trigger
     # Every job that reads stores or writes outputs waits for the gate.
     assert daily["jobs"]["fetch"]["needs"] == "slot"
-    assert daily["jobs"]["run"]["needs"] == ["slot", "fetch"]
+    # The retry runner comes after every shard, the process job after it (D-073).
+    assert daily["jobs"]["retry"]["needs"] == ["slot", "fetch"]
+    assert daily["jobs"]["run"]["needs"] == ["slot", "fetch", "retry"]
     for job in ("fetch", "run"):
         assert "needs.slot.outputs.run == 'true'" in daily["jobs"][job]["if"]
     watchdog = yaml.safe_load((WF / "watchdog.yml").read_text())

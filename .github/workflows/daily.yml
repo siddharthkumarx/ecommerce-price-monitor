@@ -157,8 +157,58 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
-  run:
+  # The retry runner (D-073, INC-017): ONE fresh runner after the last shard, never in
+  # parallel with a shard. It tries once more what a refused runner left: the stores a
+  # shard refused for the catalog never read (D-064), and the second-source (.js) checks
+  # of a runner refused for most of its stores. One try per store per run, never a third
+  # runner, never a proxy, never a faster pace. With nothing to retry it sends no request.
+  retry:
     needs: [slot, fetch]
+    if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.slot.outputs.sha || github.ref_name }}
+
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      - name: The shards of this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/shards
+          gh run download "$GITHUB_RUN_ID" --pattern 'fetch-*' --dir work/shards || true
+          find work/shards -name 'fetch-*.json' -printf '%p %s bytes\n'
+
+      - name: Try once what a refused runner left
+        timeout-minutes: 41
+        env:
+          RUN_AT: ${{ needs.slot.outputs.run_at }}
+        run: |
+          mapfile -t shards < <(find work/shards -name 'fetch-*.json' | sort)
+          uv run --no-dev python -m pricemon.run --stores config/stores.yml --retry \
+            --run-at "$RUN_AT" --fetch-in "${shards[@]}" work/shards/none.json \
+            --fetch-out work/fetch-retry.json
+
+      - name: Keep the retry for the process job
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fetch-retry
+          path: work/fetch-retry.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  run:
+    needs: [slot, fetch, retry]
     if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     # Owner limit: every job under 45 minutes (D-020); this one reads no store.
@@ -184,6 +234,7 @@ jobs:
         run: uv sync --locked --no-dev
 
       - name: Download the shards
+        # fetch-1 ... fetch-n and the retry runner's fetch-retry (D-073).
         run: |
           mkdir -p work/shards
           gh run download "$GITHUB_RUN_ID" --pattern 'fetch-*' --dir work/shards || true

@@ -94,7 +94,10 @@ def test_a_witness_throttle_never_halts_the_run_and_every_catalog_is_read() -> N
         assert f.status == "failed"
         assert f.reason is not None
         assert f.reason.startswith(WITNESS_THROTTLED)
-        assert f.products == []  # nothing unproven is published
+        # Nothing unproven is published: the catalog is kept, unpublished, for the
+        # retry runner (D-073), and the process step drops it (tests/test_retry_runner.py).
+        assert not f.complete
+        assert f.catalog_kept
         assert not f.witness_pending
     # Bounded knocking: one try per store in the shard (none while the class cools
     # down), then in each deferred round at most CLASS_WIDE_HOSTS stores before the

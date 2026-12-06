@@ -160,6 +160,25 @@ class StoreFetch:
     # 429s this store got while several stores were refused for the same request
     # class: the runner's limit, not the store's (INC-015).
     class_wide_429s: int = 0
+    # Today's catalog was read, screened and served from the configured host; only its
+    # second-source check (product .js or page) was refused with 429. The catalog is
+    # kept for the retry runner and the .js memory (INC-017, D-073, D-074); it is never
+    # published by itself.
+    catalog_kept: bool = False
+    # The runner this store was read on was refused (D-064, INC-017): "catalog" or
+    # "second source". The runner's limit, not the store's: its pace and rest count
+    # do not change in this run.
+    refused_runner: str | None = None
+    # The retry runner (D-073): None (not planned), "recovered", "refused again: ...",
+    # "failed: ..." or "not tried: ...".
+    retry: str | None = None
+    # What the retry runner was to do: "store" (a refused shard's unread store, read
+    # whole) or "second source" (the .js check of a catalog already read).
+    retry_kind: str | None = None
+    # The date (YYYY-MM-DD) of the earlier .js match that stood in for today's refused
+    # check (D-074), and the run it was read in.
+    js_memory: str | None = None
+    js_memory_run: str | None = None
 
     @property
     def complete(self) -> bool:
@@ -216,6 +235,12 @@ class StoreFetch:
             "currency_check": self.currency_check,
             "currency_signal": self.currency_signal,
             "class_wide_429s": self.class_wide_429s,
+            "catalog_kept": self.catalog_kept,
+            "refused_runner": self.refused_runner,
+            "retry": self.retry,
+            "retry_kind": self.retry_kind,
+            "js_memory": self.js_memory,
+            "js_memory_run": self.js_memory_run,
         }
 
 
@@ -346,6 +371,7 @@ async def fetch_store(
         _defer(out)
     except WitnessThrottled as exc:
         out.status, out.reason = "failed", f"{WITNESS_THROTTLED} ({exc.kind}, http 429)"
+        out.catalog_kept = bool(out.products)
     except StoreStopped as exc:
         out.status, out.reason = "failed", exc.reason
     except RobotsDisallowed as exc:
@@ -374,7 +400,7 @@ def _account(session: StoreSession, out: StoreFetch, started: float) -> None:
     out.class_wide_429s = session.class_wide_429s
     out.served_host = session.host
     out.elapsed_s = round(out.elapsed_s + time.monotonic() - started, 1)
-    if out.status in ("failed", "held") and not out.witness_pending:
+    if out.status in ("failed", "held") and not out.witness_pending and not out.catalog_kept:
         out.products = []
 
 
@@ -392,11 +418,13 @@ HOST_OUTSIDE_CONFIG = "not read: host outside config"
 
 def give_up_witness(out: StoreFetch, why: str = WITNESS_THROTTLED) -> None:
     """A deferred witness check that cannot run: the store fails honestly and nothing
-    unproven is published (D-006)."""
+    unproven is published (D-006). Its screened catalog is kept, unpublished, for the
+    retry runner and the .js memory (INC-017, D-073, D-074)."""
     out.witness_pending = False
     out.status, out.reason = "failed", why
     out.witness_deferred = f"failed: {why}"
-    out.products, out.witnesses = [], []
+    out.witnesses = []
+    out.catalog_kept = bool(out.products)
 
 
 async def resume_witness(
@@ -438,6 +466,51 @@ async def resume_witness(
     else:
         out.witness_deferred = f"failed: {out.reason}"
     _account(session, out, started)
+
+
+async def retry_second_source(
+    session: StoreSession,
+    store: Store,
+    day: date,
+    first: StoreFetch,
+    plan: CurrencyPlan | None = None,
+) -> StoreFetch:
+    """The second-source check of a store whose catalog was read on a runner refused
+    for it, tried once more on the retry runner (INC-017, D-073): robots.txt and the
+    configured host as for any read, then the day's sampled product's ``.js`` (and its
+    page when the US-dollar proof is due), compared with the catalog read earlier in the
+    run. Retried in place, never deferred. Returns this attempt only; the caller adds it
+    to the store's first result."""
+    started = time.monotonic()
+    out = StoreFetch(store_id=store.id, host=store.host, observed_at=first.observed_at)
+    out.products = first.products
+    out.pages = first.pages
+    out.witness_skipped = list(first.witness_skipped)
+    out.currency_signal = first.currency_signal
+    session.defer_witness = False
+    try:
+        await session.load_robots()
+        if session.stopped_reason:
+            out.status, out.reason = "failed", session.stopped_reason
+        elif session.host.lower() != store.host.lower():
+            out.status = "failed"
+            out.reason = (
+                f"{HOST_OUTSIDE_CONFIG} (served from {session.host}, configured {store.host})"
+            )
+        else:
+            await _witness_phase(session, store, day, out, plan)
+    except (WitnessThrottled, WitnessDeferred) as exc:
+        kind = getattr(exc, "kind", None) or (exc.args[0] if exc.args else "product .js")
+        out.status, out.reason = "failed", f"{WITNESS_THROTTLED} ({kind}, http 429)"
+        out.catalog_kept = True
+    except StoreStopped as exc:
+        out.status, out.reason = "failed", exc.reason
+    except RobotsDisallowed as exc:
+        out.status, out.reason = "failed", f"robots.txt disallows {exc}"
+    except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
+        out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
+    _account(session, out, started)
+    return out
 
 
 async def _fetch(

@@ -384,6 +384,37 @@ def published_counts(run: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+RETRY_KEYS = ("recovered", "refused_again", "failed", "not_tried")
+
+
+def retry_counts(run: dict[str, Any]) -> dict[str, Any]:
+    """What the retry runner of ``run`` was given and how its tries ended (D-073); all 0
+    for a run without one."""
+    r = run.get("retry_runner") or {}
+    planned = r.get("planned") or {}
+    return {
+        "planned": int(planned.get("second_source") or 0) + int(planned.get("stores") or 0),
+        "second_source": int(planned.get("second_source") or 0),
+        "stores": int(planned.get("stores") or 0),
+        **{k: int(r.get(k) or 0) for k in RETRY_KEYS},
+    }
+
+
+def js_memory_of(run: dict[str, Any]) -> dict[str, Any]:
+    """The stores ``run`` published on an earlier .js match (D-074), with its date and
+    their live rows; none for a held run."""
+    if run.get("status") not in GOOD_STATUSES:
+        return {"stores": [], "rows": 0}
+    used = [m for m in (run.get("js_memory") or {}).get("stores") or [] if m.get("published")]
+    return {
+        "stores": [
+            {"store_id": m["store_id"], "js_match_on": m["js_match_on"], "rows": int(m["rows"])}
+            for m in used
+        ],
+        "rows": sum(int(m["rows"]) for m in used),
+    }
+
+
 def _badge(label: str, message: str, color: str) -> dict[str, Any]:
     return {"schemaVersion": 1, "label": label, "message": message, "color": color}
 
@@ -429,6 +460,10 @@ def build_status(
                 **rows_split(last),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
                 "stores_not_updated": last.get("stores_not_updated") or [],
+                # The retry runner (D-073) and the stores published on an earlier .js
+                # match (D-074), each with the date of that match.
+                "retry_runner": retry_counts(last),
+                "js_memory": js_memory_of(last),
                 # Resting stores (D-056): not read, counted apart from the stores updated.
                 "stores_resting": len(last.get("stores_resting") or []),
                 "resting": [

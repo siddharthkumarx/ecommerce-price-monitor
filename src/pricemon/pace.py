@@ -162,8 +162,10 @@ def update_pace(
     for f in fetches:
         if f.status == "resting":
             continue  # not read: nothing new about it
-        if (f.reason or "").startswith(RUNNER_REFUSED):
-            continue  # the runner was refused, not this store (R-01, D-064)
+        if (f.reason or "").startswith(RUNNER_REFUSED) or f.refused_runner:
+            # The runner was refused (for the catalog, R-01, D-064; for the second source,
+            # INC-017), not this store: nothing about its own pace in this run.
+            continue
         entry = state.stores.get(f.store_id) or StorePace()
         if rate_limit_failure(f) and (run_wide_throttle or f.class_wide_429s):
             # The shared edge throttled the whole run, or several stores in a row for

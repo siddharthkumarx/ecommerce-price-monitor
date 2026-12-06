@@ -6,11 +6,12 @@ Alert when the run crashed (1) or was held (3), when the pipeline step produced
 no exit code (killed, timed out), or when an ok or partial run published fewer than
 ``STORES_OK_SHARE`` (90 %) of the stores (D-061; a store not updated, held by a check or
 resting is not published), held a store by a check (D-062, D-067), had a shard
-whose runner was refused (D-064), could not write the public feed (D-065), left the
-run log at or over 30 MB (D-066), had a store served from a host outside the config
-(D-067), or saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056). Writes ``--out``
-only when an alert is needed; the workflow opens or comments on the ``run-alert``
-issue from it.
+whose runner was refused (D-064) or refused the second source for most of its stores
+(INC-017), had a retry runner refused for the catalog (D-073), could not write the
+public feed (D-065), left the run log at or over 30 MB (D-066), had a store served from
+a host outside the config (D-067), or saw ``RESTS_STARTED_ALERT`` stores start a rest
+(D-056). Writes ``--out`` only when an alert is needed; the workflow opens or comments
+on the ``run-alert`` issue from it.
 """
 
 from __future__ import annotations
@@ -49,8 +50,15 @@ def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
         # The public feed could not be built or written (D-065): never silent.
         if (record.get("feed") or {}).get("error"):
             return True
-        # A shard whose runner was refused left its stores unread (D-064).
-        if any(s.get("runner_refused") for s in record.get("shards") or []):
+        # A shard whose runner was refused left its stores unread (D-064), or was refused
+        # the second source for most of its stores (INC-017); the retry runner was
+        # refused for the catalog too (D-073).
+        if any(
+            s.get("runner_refused") or s.get("second_source_refused")
+            for s in record.get("shards") or []
+        ):
+            return True
+        if (record.get("retry_runner") or {}).get("runner_refused"):
             return True
         if (record.get("edge") or {}).get("runner_refused"):
             return True
@@ -101,12 +109,39 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
                 "over 100 MB); this run was committed"
             )
         for shard in record.get("shards") or []:
+            k, n = shard["shard"]
             if shard.get("runner_refused"):
-                k, n = shard["shard"]
                 lines.append(
                     f"- shard {k} of {n}: the runner was refused for the catalog; its "
                     "unread stores are not blamed (no slower pace, no rest)"
                 )
+            if shard.get("second_source_refused"):
+                lines.append(
+                    f"- shard {k} of {n}: the runner was refused the second source (.js) for "
+                    "most of its stores (INC-017); they are not blamed, and their checks went "
+                    "to the retry runner"
+                )
+        retry = record.get("retry_runner") or {}
+        planned = retry.get("planned") or {}
+        if planned.get("second_source") or planned.get("stores"):
+            lines.append(
+                f"- retry runner: {planned.get('second_source', 0)} second-source checks and "
+                f"{planned.get('stores', 0)} whole stores given; {retry.get('recovered', 0)} "
+                f"recovered, {retry.get('refused_again', 0)} refused again, "
+                f"{retry.get('failed', 0)} failed, {retry.get('not_tried', 0)} not tried"
+                + (
+                    "; the retry runner was refused for the catalog"
+                    if retry.get("runner_refused")
+                    else ""
+                )
+            )
+        memory = (record.get("js_memory") or {}).get("stores") or []
+        for m in memory:
+            shown = "published" if m.get("published") else "not published (held by a check)"
+            lines.append(
+                f"- `.js` memory `{m['store_id']}`: {shown} on its `.js` match of "
+                f"{m['js_match_on']} (run `{m['run_id']}`), {m.get('rows', 0)} rows"
+            )
         for hold in record.get("guard", {}).get("holds", []):
             lines.append(f"- hold `{hold['key']}`: {hold['message']}")
         for s in record.get("stores_not_updated") or []:

@@ -171,7 +171,12 @@ def test_the_workflow_runs_shards_one_after_another() -> None:
     fetch = wf["jobs"]["fetch"]
     assert fetch["strategy"]["max-parallel"] == 1
     assert fetch["timeout-minutes"] <= 45
-    assert wf["jobs"]["run"]["needs"] == ["slot", "fetch"]
+    # One retry runner after the last shard, never beside one (D-073); then the process.
+    retry = wf["jobs"]["retry"]
+    assert retry["needs"] == ["slot", "fetch"]
+    assert "strategy" not in retry  # one runner, never a matrix
+    assert retry["timeout-minutes"] <= 45
+    assert wf["jobs"]["run"]["needs"] == ["slot", "fetch", "retry"]
     step = next(s for s in wf["jobs"]["run"]["steps"] if s.get("id") == "run")
     assert "--fetch-in" in step["run"]
 
