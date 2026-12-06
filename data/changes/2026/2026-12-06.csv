@@ -204,3 +204,642 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-06T06:17:16Z,puro-sound-labs,8312081612955,45711319072923,scratch-dent-bt2200-plus-volume-limited-kids-bluetooth-headphones,Scratch & Dent - BT2200-Plus Volume Limited Kids’ Bluetooth Headphones,Blue,out_of_stock,6900,6900,9900,9900,
 2026-12-06T06:17:16Z,wildbird,7565770260546,42521682214978,acai-cloudblend-footless-pajamas,Açaí - CloudBlend™ Footless Pajamas,6-12 Months,out_of_stock,1680,1680,2800,2800,
 2026-12-06T06:17:16Z,wildbird,7565775929410,42521691717698,cherry-cloudblend-footless-pajamas,Cherry - CloudBlend™ Footless Pajamas,6-12 Months,out_of_stock,1680,1680,2800,2800,
+2026-12-06T07:39:05Z,aer,6596041965664,40569506824288,travel-pack-3,Travel Pack 3,Navy [Final Sale],out_of_stock,21165,21165,24900,24900,
+2026-12-06T07:39:05Z,aer,7176461975648,41156345987168,travel-pack-3-small-ultra,Travel Pack 3 Small Ultra,Ultra [Final Sale],out_of_stock,23715,23715,27900,27900,
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16194216132698,beacon,Beacon Hanging Light,Red,price_up,2099,5999,5999,,185.8
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16194216132698,beacon,Beacon Hanging Light,Red,discount_end,2099,5999,5999,,
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16400844292186,beacon,Beacon Hanging Light,Antique Bronze,price_up,2099,5999,5999,,185.8
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16400844292186,beacon,Beacon Hanging Light,Antique Bronze,discount_end,2099,5999,5999,,
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16400856973402,beacon,Beacon Hanging Light,Copper,price_up,2099,5999,5999,,185.8
+2026-12-06T07:39:05Z,barebones-living,1669472321626,16400856973402,beacon,Beacon Hanging Light,Copper,discount_end,2099,5999,5999,,
+2026-12-06T07:39:05Z,barebones-living,4805037031514,32892661104730,cowboy-grill-ladle,Cowboy Grill Ladle,Default Title,price_down,3199,2399,3999,3999,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805037359194,32892661891162,cowboy-grill-coal-shovel,Cowboy Grill Coal Shovel,Default Title,price_down,3199,2399,3999,3999,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805037523034,32892662120538,cowboy-grill-chef-spoon,Cowboy Grill Chef Spoon,Default Title,price_down,2399,1799,2999,2999,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805037719642,32892663169114,cowboy-grill-fish-spatula,Cowboy Grill Fish Spatula,Default Title,price_down,2399,1799,2999,2999,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805038375002,32892665823322,cowboy-grill-carving-fork,Cowboy Grill Carving Fork,Default Title,price_down,2399,1799,2999,2999,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805056200794,32892750659674,cowboy-grill-roasting-sticks,Cowboy Grill Roasting Sticks,Default Title,price_down,1999,1499,2499,2499,-25.0
+2026-12-06T07:39:05Z,barebones-living,4805056397402,32892751052890,cowboy-grill-steel-skewers,Cowboy Grill Steel Skewers,Default Title,price_down,1999,1499,2499,2499,-25.0
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39499800772698,beacon,Beacon Hanging Light,Slate Gray,price_up,2099,2799,5999,5999,33.3
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39520680738906,beacon,Beacon Hanging Light,Olive Drab,price_up,2099,2799,5999,5999,33.3
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39753150103642,beacon,Beacon Hanging Light,Vintage White,price_up,2099,5999,5999,,185.8
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39753150103642,beacon,Beacon Hanging Light,Vintage White,discount_end,2099,5999,5999,,
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39879360675930,beacon,Beacon Hanging Light,Dusty Yellow,price_up,2099,2799,5999,5999,33.3
+2026-12-06T07:39:05Z,barebones-living,1669472321626,39879360872538,beacon,Beacon Hanging Light,Teal,price_up,2099,2799,5999,5999,33.3
+2026-12-06T07:39:05Z,barebones-living,6841046302810,40222156128346,bundle-essential-grilling-tools-3-pc,Essential Grilling Tools,Default Title,price_down,8719,6539,10899,10899,-25.0
+2026-12-06T07:39:05Z,barebones-living,14952638447984,52702442946928,crossback-apron-dusty-pink,Classic Crossback Apron,Pink,price_down,4319,3239,5399,5399,-25.0
+2026-12-06T07:39:05Z,barebones-living,15015576699248,53231427551600,classic-crossback-apron-black,Classic Crossback Apron,Black,price_down,4319,3239,5399,5399,-25.0
+2026-12-06T07:39:05Z,barebones-living,15044555768176,53364225081712,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Black/Tan,price_down,3839,2879,4799,4799,-25.0
+2026-12-06T07:39:05Z,barebones-living,15044555768176,53364226621808,reversible-suede-hot-pad-set,Reversible Suede Hot Pad Set,Terracotta/Tan,price_down,3839,2879,4799,4799,-25.0
+2026-12-06T07:39:05Z,camille-rose,1414515589213,12496380067933,buritti-nectar-repair-cholesterol-treatment,Buritti Nectar Repair Cholesterol Treatment,Default Title,out_of_stock,1599,1599,,,
+2026-12-06T07:39:05Z,dagne-dover,6590696390727,39460919935047,mara-phone-sling-storm-reset,Mara Phone Sling in Storm,Default Title,out_of_stock,4500,4500,7500,7500,
+2026-12-06T07:39:05Z,dagne-dover,6912431915079,40522029137991,ace-fanny-pack-oyster,Ace Fanny Pack in Oyster,Default Title,removed,4800,,9500,,
+2026-12-06T07:39:05Z,dagne-dover,6912433913927,40522031398983,frankie-jewelry-case-small-tangerine-dream,"Frankie Jewelry Case in Tangerine Dream, Small",Default Title,removed,2800,,5500,,
+2026-12-06T07:39:05Z,dagne-dover,7133511352391,41169949884487,landon-carryall-extra-large-matcha-latte,"Landon Carryall in Matcha Latte, Extra Large",Default Title,removed,13500,,27000,,
+2026-12-06T07:39:05Z,dagne-dover,7133512400967,41169951227975,ace-fanny-pack-moonlight,Ace Fanny Pack in Moonlight,Default Title,removed,4800,,9500,,
+2026-12-06T07:39:05Z,dagne-dover,7133514661959,41169954177095,dakota-keychain-matcha-latte,Dakota Keychain in Matcha Latte,Default Title,removed,2300,,4500,,
+2026-12-06T07:39:05Z,dagne-dover,7133514727495,41169954242631,mila-keychain-khaki,Mila Keychain in Khaki,Default Title,removed,2300,,4500,,
+2026-12-06T07:39:05Z,dagne-dover,7133514793031,41169954308167,mila-keychain-spice,Mila Keychain in Spice,Default Title,removed,2300,,4500,,
+2026-12-06T07:39:05Z,dagne-dover,7133514891335,41169954406471,hunter-keychain-khaki,Hunter Keychain in Khaki,Default Title,removed,2300,,4500,,
+2026-12-06T07:39:05Z,dagne-dover,7186488885319,41499319238727,hunter-toiletry-bag-small-rhubarb,"Hunter Toiletry Bag in Rhubarb, Small",Default Title,removed,2800,,5500,,
+2026-12-06T07:39:05Z,dagne-dover,7186489081927,41499319435335,indi-diaper-backpack-large-daylight,"Indi Diaper Backpack in Daylight, Large",Default Title,removed,12500,,25000,,
+2026-12-06T07:39:05Z,dagne-dover,7186489180231,41499319533639,indi-diaper-backpack-medium-washed-lilac,"Indi Diaper Backpack in Washed Lilac, Medium",Default Title,removed,11300,,22500,,
+2026-12-06T07:39:05Z,dagne-dover,7186489344071,41499319828551,jax-large-fanny-pack-pine,Jax Large Fanny Pack in Pine,Default Title,removed,6500,,13000,,
+2026-12-06T07:39:05Z,dagne-dover,7186489737287,41499320320071,landon-carryall-medium-washed-lilac,"Landon Carryall in Washed Lilac, Medium",Default Title,removed,10500,,21000,,
+2026-12-06T07:39:05Z,dagne-dover,7186490130503,41499320713287,micah-crossbody-daylight,Micah Crossbody in Daylight,Default Title,removed,6000,,12000,,
+2026-12-06T07:39:05Z,dagne-dover,9103003320391,49823481856071,landon-carryall-in-concrete-medium,"Landon Carryall in Concrete, Medium",Default Title,out_of_stock,14700,14700,21000,21000,
+2026-12-06T07:39:05Z,dagne-dover,9103137079367,49823752847431,landon-carryall-in-concrete-small,"Landon Carryall in Concrete, Small",Default Title,out_of_stock,11900,11900,17000,17000,
+2026-12-06T07:39:05Z,dagne-dover,9103280504903,49824743653447,jax-large-fanny-pack-in-brownstone,Jax Large Fanny Pack in Brownstone,Default Title,out_of_stock,9100,9100,13000,13000,
+2026-12-06T07:39:05Z,dagne-dover,9103428157511,49825787969607,rue-shoulder-bag-in-bubble-gum,Rue Shoulder Bag in Bubble Gum,Default Title,out_of_stock,10150,10150,14500,14500,
+2026-12-06T07:39:05Z,dagne-dover,9171700154439,50082777202759,landon-carryall-in-brownstone-satin,"Landon Carryall in Brownstone Satin, Large",Default Title,out_of_stock,16800,16800,24000,24000,
+2026-12-06T07:39:05Z,dagne-dover,9171701268551,50082781036615,landon-carryall-in-brownstone-satin-medium,"Landon Carryall in Brownstone Satin, Medium",Default Title,out_of_stock,14700,14700,21000,21000,
+2026-12-06T07:39:05Z,dagne-dover,9171708444743,50082820948039,indi-diaper-backpack-in-brownstone-satin-large,"Indi Diaper Backpack in Brownstone Satin, Large",Default Title,out_of_stock,17500,17500,25000,25000,
+2026-12-06T07:39:05Z,four-barrel-coffee,15527182401784,68202675503352,espresso-milk-preparation-12-12-afternoon-class,Espresso & Milk Preparation 12/12 afternoon class,Default Title,out_of_stock,22500,22500,,,
+2026-12-06T07:39:05Z,gravity-blanket,15480143872074,67979813060682,plush-weighted-blanket,Lush Weighted Blanket,Grey / 25 lbs,out_of_stock,27900,27900,,,
+2026-12-06T07:39:05Z,hyperlite-mountain-gear,6588921544749,39419747303469,sustain-nalgene-water-bottle,Nalgene® Sustain Water Bottle,Wide / Orange,out_of_stock,1500,1500,,,
+2026-12-06T07:39:05Z,hyperlite-mountain-gear,7682727510061,42035625820205,nitecore-nu25-mct-ul,Nitecore NU25 MCT UL,Default Title,out_of_stock,3695,3695,,,
+2026-12-06T07:39:05Z,hyperlite-mountain-gear,8240768647213,44067974447149,vertical-logo-tee,Vertical Logo Tee,Ice Blue / L,out_of_stock,3200,3200,,,
+2026-12-06T07:39:05Z,hyperwear,9619433029909,50219725095189,tall-compression-socks-neon-blue,Tall Compression Socks (Neon Blue),Large,back_in_stock,4599,4599,4599,4599,
+2026-12-06T07:39:05Z,hyperwear,9619433062677,50219725160725,mudgear-ruck-sock-all-black,MudGear Ruck Sock (All Black),Med,back_in_stock,2899,2899,2899,2899,
+2026-12-06T07:39:05Z,hyperwear,9619433062677,50219725193493,mudgear-ruck-sock-all-black,MudGear Ruck Sock (All Black),Large,back_in_stock,2899,2899,2899,2899,
+2026-12-06T07:39:05Z,hyperwear,9619433292053,50219725979925,mudgear-ruck-sock-army-green,MudGear Ruck Sock (Army Green),Small,back_in_stock,2899,2899,2899,2899,
+2026-12-06T07:39:05Z,hyperwear,9619433619733,50473896935701,tall-compression-socks-tactical-line-all-black,Tall Compression Socks Tactical Line (All Black),Wide Calf / Small,new,,4599,,4599,
+2026-12-06T07:39:05Z,hyperwear,9619433619733,50473896968469,tall-compression-socks-tactical-line-all-black,Tall Compression Socks Tactical Line (All Black),Wide Calf / Med,new,,4599,,4599,
+2026-12-06T07:39:05Z,hyperwear,9619433619733,50473897001237,tall-compression-socks-tactical-line-all-black,Tall Compression Socks Tactical Line (All Black),Wide Calf / Large,new,,4599,,4599,
+2026-12-06T07:39:05Z,hyperwear,9619433619733,50473897034005,tall-compression-socks-tactical-line-all-black,Tall Compression Socks Tactical Line (All Black),Wide Calf / XL,new,,4599,,4599,
+2026-12-06T07:39:05Z,hyperx,8593798758557,46543343026333,hyperx-pulsefire-fuse-wireless-gaming-mouse,HyperX Pulsefire Fuse – Wireless Gaming Mouse,Black,out_of_stock,2999,2999,4999,4999,
+2026-12-06T07:39:05Z,hyperx,8721324015773,47259911717021,omen-27-inch-qhd-180hz-gaming-monitor-omen-27q-g2,OMEN 27 inch QHD 180Hz Gaming Monitor - OMEN 27q G2,Black,out_of_stock,14999,14999,33999,33999,
+2026-12-06T07:39:05Z,jeffree-star-cosmetics,8161039777919,44560597352575,engraved-cowgirl-hat-necklace,Engraved Cowgirl Hat Necklace,Default Title,out_of_stock,3000,3000,,,
+2026-12-06T07:39:05Z,jeffree-star-cosmetics,8161074184319,44560782393471,saddle-up-slay-trio,Saddle Up & Slay Trio,Default Title,out_of_stock,9010,9010,10600,10600,
+2026-12-06T07:39:05Z,jeffree-star-cosmetics,8161221640319,44561860132991,limited-stock-the-holiday-rodeo-bundle,Limited Stock: The Holiday Rodeo Bundle (SIGNED),Default Title,removed,8900,,22000,,
+2026-12-06T07:39:05Z,jeffree-star-cosmetics,8161221673087,44561860165759,limited-stock-winter-stardust-bundle,Limited Stock: Winter Stardust Bundle (SIGNED),Default Title,new,,8900,,21600,
+2026-12-06T07:39:05Z,jeffree-star-cosmetics,8161221705855,44561860198527,limited-stock-the-dark-noel-bundle,Limited Stock: The Dark Noel Bundle (SIGNED),Default Title,new,,8900,,20700,
+2026-12-06T07:39:05Z,joola,9461705801942,50062259519702,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XS / Tropical Glow/Copacabana,out_of_stock,3995,3995,3995,3995,
+2026-12-06T07:39:05Z,lady-white-co,7578382401618,42396705718354,l-s-municipal-t-shirt-abyss,L/S MUNICIPAL T-SHIRT - ABYSS,M,out_of_stock,12000,12000,,,
+2026-12-06T07:39:05Z,lady-white-co,7578394263634,42396927000658,mini-hoodie-pigment-pitch-teal,MINI HOODIE - PIGMENT PITCH TEAL,M,out_of_stock,23000,23000,,,
+2026-12-06T07:39:05Z,lady-white-co,7578394263634,42396927033426,mini-hoodie-pigment-pitch-teal,MINI HOODIE - PIGMENT PITCH TEAL,L,out_of_stock,23000,23000,,,
+2026-12-06T07:39:05Z,lady-white-co,7676221554770,42813975134290,lw-c-x-evan-kinori-t-shirt-granite,LW - C x EVAN KINORI T-SHIRT - GRANITE,L,out_of_stock,11500,11500,,,
+2026-12-06T07:39:05Z,lady-white-co,7676221947986,42813976019026,lw-c-x-evan-kinori-t-shirt-anvil-grey,LW - C x EVAN KINORI T-SHIRT - ANVIL GREY,M,out_of_stock,11500,11500,,,
+2026-12-06T07:39:05Z,onsen,9138342091,32563288843,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Cinder Grey / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,32563288843,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Cinder Grey / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,32563288971,supima-waffle-bath-towel,Supima® Waffle Bath Towel,White / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,32563288971,supima-waffle-bath-towel,Supima® Waffle Bath Towel,White / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297266251,50915279755,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Cinder Grey / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,50915279755,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Cinder Grey / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,12297266251,50915279819,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,White / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,50915279819,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,White / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,12297266251,4059298136075,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Denim / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,4059298136075,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Denim / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,9138342091,4059338768395,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Denim / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,4059338768395,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Denim / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,543441911819,4104294203403,wool-dryer-balls,Wool Dryer Balls,Default Title,price_up,1120,1600,1600,,42.9
+2026-12-06T07:39:05Z,onsen,543441911819,4104294203403,wool-dryer-balls,Wool Dryer Balls,Default Title,discount_end,1120,1600,1600,,
+2026-12-06T07:39:05Z,onsen,12297266251,15386622525519,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Oatmeal / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,15386622525519,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Oatmeal / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,9138342091,15386649034831,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,15386649034831,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,15386649034831,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Individual,out_of_stock,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606231631,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Cinder Grey,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606231631,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Cinder Grey,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606264399,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Denim,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606264399,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Denim,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606297167,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / White,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606297167,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / White,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606329935,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Cinder Grey,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606329935,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Cinder Grey,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606395471,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Denim,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606395471,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Denim,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606428239,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / White,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606428239,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / White,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606461007,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Cinder Grey,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606461007,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Cinder Grey,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606493775,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Denim,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606493775,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Denim,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606526543,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / White,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,32682606526543,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / White,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,12297266251,39881900720207,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Forest / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,39881900720207,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Forest / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,9138342091,39881903374415,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Forest / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,39881903374415,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Forest / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,40384185466959,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Forest / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40384185499727,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Cinder Grey / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40384185565263,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Denim / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40384185630799,supima-waffle-bath-towel,Supima® Waffle Bath Towel,White / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40384185663567,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40384185663567,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Set of 2,out_of_stock,7670,10590,11800,11800,
+2026-12-06T07:39:05Z,onsen,12297266251,40384195166287,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Forest / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,40384195199055,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Cinder Grey / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,40384195264591,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Denim / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,40384195362895,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Oatmeal / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,40384195395663,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,White / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297445067,40384196542543,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Forest / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40384196542543,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Forest / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,40384196575311,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Cinder Grey / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40384196575311,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Cinder Grey / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,40384196640847,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Denim / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40384196640847,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Denim / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,40384196706383,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Oatmeal / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40384196706383,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Oatmeal / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,40384196739151,supima-waffle-hand-towels,Supima® Waffle Hand Towels,White / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40384196739151,supima-waffle-hand-towels,Supima® Waffle Hand Towels,White / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,40494296334415,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Forest / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,9138342091,40494296367183,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Cinder Grey / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,9138342091,40494296432719,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Denim / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,9138342091,40494296498255,supima-waffle-bath-towel,Supima® Waffle Bath Towel,White / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,9138342091,40494296531023,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Oatmeal / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,12297266251,40494344142927,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Forest / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297266251,40494344175695,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Cinder Grey / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297266251,40494344241231,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Denim / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297266251,40494344339535,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Oatmeal / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297266251,40494344372303,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,White / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297445067,40494396670031,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Forest / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297445067,40494396702799,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Cinder Grey / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297445067,40494396768335,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Denim / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297445067,40494396833871,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Oatmeal / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297445067,40494396866639,supima-waffle-hand-towels,Supima® Waffle Hand Towels,White / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297499083,40494433697871,supima-waffle-face-towels,Supima® Waffle Face Towels,Forest / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297499083,40494433730639,supima-waffle-face-towels,Supima® Waffle Face Towels,Cinder Grey / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297499083,40494433796175,supima-waffle-face-towels,Supima® Waffle Face Towels,Denim / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297499083,40494433861711,supima-waffle-face-towels,Supima® Waffle Face Towels,White / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297499083,40494433894479,supima-waffle-face-towels,Supima® Waffle Face Towels,Oatmeal / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,6974013833295,40586807083087,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Denim,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,40586807115855,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Forest,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,40586807148623,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Cinder Grey,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,40586807246927,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,White,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,40586807312463,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Oatmeal,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,40586814160975,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Denim,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,40586814193743,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Forest,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,40586814226511,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Cinder Grey,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,40586814324815,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,White,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,40586814390351,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Oatmeal,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,40780562792527,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,40780562792527,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,12297266251,40780562825295,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,40780562858063,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Sage / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,6974016225359,40780563546191,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Sage,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,40780563808335,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Sage,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,40780565250127,supima-waffle-face-towels,Supima® Waffle Face Towels,Sage / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297445067,40780567216207,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Sage / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,40780567216207,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Sage / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,40780567248975,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Sage / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,9138342091,40780567838799,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Sage / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,40780567838799,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Sage / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,40780567871567,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Sage / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,40780567904335,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Sage / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,7107291414607,40791811981391,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Cinder Grey,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812145231,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Denim,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812210767,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Forest,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812243535,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,White,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812243535,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,White,out_of_stock,14693,20990,26600,26600,
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812309071,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Oatmeal,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,40791812341839,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Sage,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328072783,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Oatmeal,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328072783,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Oatmeal,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328203855,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Oatmeal,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328203855,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Oatmeal,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328302159,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Oatmeal,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41389328302159,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Oatmeal,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597839951,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Grey Mist,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597839951,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Small / Grey Mist,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597872719,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Grey Mist,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597872719,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Medium / Grey Mist,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597905487,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Grey Mist,price_up,13930,19900,19900,,42.9
+2026-12-06T07:39:05Z,onsen,4817933631567,41912597905487,supima-waffle-bath-robe,Supima® Waffle Bath Robe,Large / Grey Mist,discount_end,13930,19900,19900,,
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674679887,supima-waffle-bath-mat,Supima® Waffle Bath Mat,White / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674679887,supima-waffle-bath-mat,Supima® Waffle Bath Mat,White / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674712655,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Cinder Grey / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674712655,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Cinder Grey / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674778191,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Oatmeal / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674778191,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Oatmeal / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674810959,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Denim / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,7534437564495,42002674810959,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Denim / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,7600108798031,42184687485007,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Cinder Grey,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,42184687583311,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,White,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,42184687616079,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Denim,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,42184687648847,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Oatmeal,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,42184690630735,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Sage,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,42184690663503,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Forest,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257467998287,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Forest,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257468031055,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257468063823,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,White,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257468129359,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Cinder Grey,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257468162127,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Sage,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,42257468227663,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Denim,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479368783,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Forest,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479401551,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Cinder Grey,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479467087,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,White,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479499855,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Denim,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479532623,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Oatmeal,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,42257479598159,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Sage,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7701080473679,42491149549647,antimicrobial-shower-curtain,Antimicrobial Gauze Shower Curtain,White,price_up,6930,9900,9900,,42.9
+2026-12-06T07:39:05Z,onsen,7701080473679,42491149549647,antimicrobial-shower-curtain,Antimicrobial Gauze Shower Curtain,White,discount_end,6930,9900,9900,,
+2026-12-06T07:39:05Z,onsen,7701080473679,42491149582415,antimicrobial-shower-curtain,Antimicrobial Gauze Shower Curtain,Oatmeal,price_up,6930,9900,9900,,42.9
+2026-12-06T07:39:05Z,onsen,7701080473679,42491149582415,antimicrobial-shower-curtain,Antimicrobial Gauze Shower Curtain,Oatmeal,discount_end,6930,9900,9900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292287055,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Small,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292287055,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Small,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292319823,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Medium,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292319823,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Medium,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292352591,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Large,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292352591,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,White / Large,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292385359,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Small,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292385359,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Small,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292418127,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Medium,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292418127,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Medium,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292450895,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Large,price_up,8330,11900,11900,,42.9
+2026-12-06T07:39:05Z,onsen,7701084209231,42491292450895,antimicrobial-gauze-robe,Antimicrobial Gauze Robe,Oatmeal / Large,discount_end,8330,11900,11900,,
+2026-12-06T07:39:05Z,onsen,7703249584207,42589783130191,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Grey Fog / Set of 2,price_up,3599,4999,5998,5998,38.9
+2026-12-06T07:39:05Z,onsen,7703249584207,42589783162959,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,White / Set of 2,price_up,3599,4999,5998,5998,38.9
+2026-12-06T07:39:05Z,onsen,7703249584207,42589783195727,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Spruce / Set of 2,price_up,3599,4999,5998,5998,38.9
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793517647,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Grey Fog / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793517647,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Grey Fog / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793550415,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,White / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793550415,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,White / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793583183,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Spruce / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,7703252140111,42589793583183,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Spruce / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797679183,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Grey Fog / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797679183,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Grey Fog / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797711951,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,White / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797711951,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,White / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797744719,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Spruce / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,7703253516367,42589797744719,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Spruce / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801087055,sculpted-terry-face-towels,Sculpted Terry Face Towels,Grey Fog / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801087055,sculpted-terry-face-towels,Sculpted Terry Face Towels,Grey Fog / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801119823,sculpted-terry-face-towels,Sculpted Terry Face Towels,White / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801119823,sculpted-terry-face-towels,Sculpted Terry Face Towels,White / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801152591,sculpted-terry-face-towels,Sculpted Terry Face Towels,Spruce / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703255711823,42589801152591,sculpted-terry-face-towels,Sculpted Terry Face Towels,Spruce / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703257645135,42589806886991,sculpted-terry-4pc-towel-bundle,Sculpted Terry 4pc Towel Bundle,Grey Fog,price_up,6169,8999,9490,9490,45.9
+2026-12-06T07:39:05Z,onsen,7703257645135,42589806886991,sculpted-terry-4pc-towel-bundle,Sculpted Terry 4pc Towel Bundle,Grey Fog,out_of_stock,6169,8999,9490,9490,
+2026-12-06T07:39:05Z,onsen,7703257645135,42589806919759,sculpted-terry-4pc-towel-bundle,Sculpted Terry 4pc Towel Bundle,White,price_up,6169,8999,9490,9490,45.9
+2026-12-06T07:39:05Z,onsen,7703257645135,42589806952527,sculpted-terry-4pc-towel-bundle,Sculpted Terry 4pc Towel Bundle,Spruce,price_up,6169,8999,9490,9490,45.9
+2026-12-06T07:39:05Z,onsen,7703258890319,42589809541199,sculpted-terry-6pc-towel-bundle,Sculpted Terry 6pc Towel Bundle,Grey Fog,price_up,7144,9999,10990,10990,40.0
+2026-12-06T07:39:05Z,onsen,7703258890319,42589809573967,sculpted-terry-6pc-towel-bundle,Sculpted Terry 6pc Towel Bundle,White,price_up,7144,9999,10990,10990,40.0
+2026-12-06T07:39:05Z,onsen,7703258890319,42589809606735,sculpted-terry-6pc-towel-bundle,Sculpted Terry 6pc Towel Bundle,Spruce,price_up,7144,9999,10990,10990,40.0
+2026-12-06T07:39:05Z,onsen,7703261249615,42589815636047,sculpted-terry-12pc-move-in-towel-bundle,Sculpted Terry 12pc Move-In Towel Bundle,Grey Fog,price_up,12095,17999,21990,21990,48.8
+2026-12-06T07:39:05Z,onsen,7703261249615,42589815668815,sculpted-terry-12pc-move-in-towel-bundle,Sculpted Terry 12pc Move-In Towel Bundle,White,price_up,12095,17999,21990,21990,48.8
+2026-12-06T07:39:05Z,onsen,7703261249615,42589815701583,sculpted-terry-12pc-move-in-towel-bundle,Sculpted Terry 12pc Move-In Towel Bundle,Spruce,price_up,12095,17999,21990,21990,48.8
+2026-12-06T07:39:05Z,onsen,9138342091,43493259706447,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Charcoal / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,43493259706447,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Charcoal / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,9138342091,43493259739215,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Charcoal / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,43493259771983,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Charcoal / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,12297266251,43493278875727,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Charcoal / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,43493278875727,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Charcoal / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,12297266251,43493278908495,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Charcoal / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,43493278941263,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Charcoal / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297445067,43493292933199,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Charcoal / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,43493292933199,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Charcoal / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,43493292965967,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Charcoal / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297499083,43493300535375,supima-waffle-face-towels,Supima® Waffle Face Towels,Charcoal / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,7624965652559,43493310857295,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Charcoal,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624967225423,43493312856143,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Charcoal,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7600108798031,43493324750927,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Charcoal,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7107291414607,43493335269455,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Charcoal,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,43493344084047,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Charcoal,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,43493346508879,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Charcoal,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,7624965652559,43590637617231,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal / Cinder Grey,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624967225423,43590641352783,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Oatmeal / Forest,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,43691779850319,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Oatmeal / Cinder Grey,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7600108798031,43691780079695,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Oatmeal / Cinder Grey,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7107291414607,43691780309071,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Oatmeal / Cinder Grey,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,43691780735055,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Oatmeal / Cinder Grey,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,43691781095503,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Oatmeal / Cinder Grey,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,7624965652559,43719337934927,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal / Forest,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,43719337934927,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal / Forest,out_of_stock,10620,14990,17700,17700,
+2026-12-06T07:39:05Z,onsen,7600108798031,43719388889167,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Oatmeal / Forest,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7107291414607,43719401930831,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Oatmeal / Forest,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,43719441252431,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Oatmeal / Forest,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,43719456587855,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Oatmeal / Forest,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,7624965652559,44297483124815,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal / White,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,44297483124815,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Oatmeal / White,out_of_stock,10620,14990,17700,17700,
+2026-12-06T07:39:05Z,onsen,7624965652559,44297483157583,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Denim / Cinder Grey,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624965652559,44297483190351,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Forest / Sage,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624967225423,44297516908623,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Oatmeal / White,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7624967225423,44297516941391,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Denim / Cinder Grey,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7600108798031,44297537355855,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Oatmeal / White,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,44297537355855,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Oatmeal / White,out_of_stock,11330,15990,20600,20600,
+2026-12-06T07:39:05Z,onsen,7600108798031,44297537388623,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Denim / Cinder Grey,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7600108798031,44297537421391,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Forest / Sage,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7107291414607,44297553281103,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Oatmeal / White,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,7107291414607,44297553313871,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Denim / Cinder Grey,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,44297638084687,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Oatmeal / White,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,44297638117455,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Denim / Cinder Grey,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,44297712697423,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Forest / Sage,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,44297762046031,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Oatmeal / White,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,44297762078799,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Denim / Cinder Grey,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533257437263,supima-waffle-face-towels,Supima® Waffle Face Towels,White / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533257437263,supima-waffle-face-towels,Supima® Waffle Face Towels,White / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533261172815,supima-waffle-face-towels,Supima® Waffle Face Towels,Oatmeal / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533261172815,supima-waffle-face-towels,Supima® Waffle Face Towels,Oatmeal / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533267988559,supima-waffle-face-towels,Supima® Waffle Face Towels,Cinder Grey / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533267988559,supima-waffle-face-towels,Supima® Waffle Face Towels,Cinder Grey / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533268873295,supima-waffle-face-towels,Supima® Waffle Face Towels,Denim / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533268873295,supima-waffle-face-towels,Supima® Waffle Face Towels,Denim / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533270478927,supima-waffle-face-towels,Supima® Waffle Face Towels,Forest / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533270478927,supima-waffle-face-towels,Supima® Waffle Face Towels,Forest / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533271593039,supima-waffle-face-towels,Supima® Waffle Face Towels,Sage / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533271593039,supima-waffle-face-towels,Supima® Waffle Face Towels,Sage / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,12297499083,44533491892303,supima-waffle-face-towels,Supima® Waffle Face Towels,Charcoal / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,44533491892303,supima-waffle-face-towels,Supima® Waffle Face Towels,Charcoal / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,7703252140111,44539635597391,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Spruce / Set of 4,price_up,7199,9999,11998,11998,38.9
+2026-12-06T07:39:05Z,onsen,7703252140111,44539635630159,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Grey Fog / Set of 4,price_up,7199,9999,11998,11998,38.9
+2026-12-06T07:39:05Z,onsen,7703252140111,44539635662927,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,White / Set of 4,price_up,7199,9999,11998,11998,38.9
+2026-12-06T07:39:05Z,onsen,7703253516367,44539643166799,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Spruce / Set of 4,price_up,4199,5999,6998,6998,42.9
+2026-12-06T07:39:05Z,onsen,7703253516367,44539643199567,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,Grey Fog / Set of 4,price_up,4199,5999,6998,6998,42.9
+2026-12-06T07:39:05Z,onsen,7703253516367,44539643232335,sculpted-terry-hand-towels,Sculpted Terry Hand Towels,White / Set of 4,price_up,4199,5999,6998,6998,42.9
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672858703,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,White / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672858703,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,White / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672891471,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Grey Fog / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672891471,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Grey Fog / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672891471,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Grey Fog / Individual,out_of_stock,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672924239,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Spruce / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,7703249584207,45011672924239,sculpted-terry-bath-mat,Sculpted Terry Bath Mat,Spruce / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,7534437564495,45011804094543,supima-waffle-bath-mat,Supima® Waffle Bath Mat,White / Set of 2,price_up,5390,7990,9800,9800,48.2
+2026-12-06T07:39:05Z,onsen,7534437564495,45011804127311,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Oatmeal / Set of 2,price_up,5390,7990,9800,9800,48.2
+2026-12-06T07:39:05Z,onsen,7534437564495,45011804160079,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Cinder Grey / Set of 2,price_up,5390,7990,9800,9800,48.2
+2026-12-06T07:39:05Z,onsen,7534437564495,45011804192847,supima-waffle-bath-mat,Supima® Waffle Bath Mat,Denim / Set of 2,price_up,5390,7990,9800,9800,48.2
+2026-12-06T07:39:05Z,onsen,9138342091,45488369041487,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Golden Ochre / Set of 2,price_up,7670,10590,11800,11800,38.1
+2026-12-06T07:39:05Z,onsen,9138342091,45488418553935,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Golden Ochre / Set of 4,price_up,12980,18990,23600,23600,46.3
+2026-12-06T07:39:05Z,onsen,9138342091,45488560734287,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Golden Ochre / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,9138342091,45488560734287,supima-waffle-bath-towel,Supima® Waffle Bath Towel,Golden Ochre / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297266251,45488828809295,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Golden Ochre / Set of 2,price_up,11570,15990,17800,17800,38.2
+2026-12-06T07:39:05Z,onsen,12297266251,45488886284367,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Golden Ochre / Set of 4,price_up,19580,27990,35600,35600,43.0
+2026-12-06T07:39:05Z,onsen,12297266251,45488961716303,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Golden Ochre / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,12297266251,45488961716303,supima-waffle-bath-sheet,Supima® Waffle Bath Sheet,Golden Ochre / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,12297445067,45489028694095,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Golden Ochre / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,12297445067,45489028694095,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Golden Ochre / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,12297445067,45489042653263,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Golden Ochre / Set of 4,price_up,5900,7990,11800,11800,35.4
+2026-12-06T07:39:05Z,onsen,12297499083,45489201741903,supima-waffle-face-towels,Supima® Waffle Face Towels,Golden Ochre / Set of 4,price_up,2900,3990,5800,5800,37.6
+2026-12-06T07:39:05Z,onsen,12297499083,45489260462159,supima-waffle-face-towels,Supima® Waffle Face Towels,Golden Ochre / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,12297499083,45489260462159,supima-waffle-face-towels,Supima® Waffle Face Towels,Golden Ochre / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,7624965652559,45489435115599,supima-waffle-4pc-bath-towel-bundle,Supima® Waffle 4pc Bath Towel Bundle,Golden Ochre,price_up,10620,14990,17700,17700,41.1
+2026-12-06T07:39:05Z,onsen,7624967225423,45489546821711,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Golden Ochre,price_up,14160,19990,23700,23700,41.2
+2026-12-06T07:39:05Z,onsen,7600108798031,45489613504591,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Golden Ochre,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7107291414607,45489687920719,supima-waffle-6pc-bath-sheet-bundle,Supima® Waffle 6pc Bath Sheet Bundle,Golden Ochre,price_up,14693,20990,26600,26600,42.9
+2026-12-06T07:39:05Z,onsen,6974013833295,45489953374287,supima-waffle-12pc-bath-towel-move-in-bundle,Supima® Waffle 12pc Bath Towel Move-In Bundle,Golden Ochre,price_up,21693,30990,41200,41200,42.9
+2026-12-06T07:39:05Z,onsen,6974016225359,45490119901263,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Golden Ochre,price_up,27993,39990,53200,53200,42.9
+2026-12-06T07:39:05Z,onsen,7600108798031,45703158693967,supima-waffle-bath-6pc-towel-bundle,Supima® Waffle 6pc Bath Towel Bundle,Twilight Blue,price_up,11330,15990,20600,20600,41.1
+2026-12-06T07:39:05Z,onsen,7703252140111,46054803439695,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Chambray / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,7703252140111,46054803439695,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Chambray / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,7703252140111,46054803472463,sculpted-terry-bath-towels,Sculpted Terry Bath Towels,Chambray / Set of 4,price_up,7199,9999,11998,11998,38.9
+2026-12-06T07:39:05Z,onsen,7703258890319,46054806618191,sculpted-terry-6pc-towel-bundle,Sculpted Terry 6pc Towel Bundle,Chambray,price_up,7144,9999,10990,10990,40.0
+2026-12-06T07:39:05Z,onsen,7703261249615,46054807994447,sculpted-terry-12pc-move-in-towel-bundle,Sculpted Terry 12pc Move-In Towel Bundle,Chambray,price_up,12095,17999,21990,21990,48.8
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764320335,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Denim / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764320335,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Denim / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764418639,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,White / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764418639,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,White / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764516943,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Oatmeal / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764516943,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Oatmeal / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764615247,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Cinder Grey / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764615247,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Cinder Grey / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764713551,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Charcoal / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764713551,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Charcoal / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764811855,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Forest / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764811855,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Forest / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764910159,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Sage / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831764910159,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Sage / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15471922544719,67831765008463,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Golden Ochre / Individual,price_up,6230,8900,8900,,42.9
+2026-12-06T07:39:05Z,onsen,15471922544719,67831765008463,supima-waffle-bath-sheet-byob,Supima® Waffle Bath Sheet,Golden Ochre / Individual,discount_end,6230,8900,8900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716558927,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Denim / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716558927,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Denim / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716657231,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,White / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716657231,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,White / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716755535,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Oatmeal / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716755535,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Oatmeal / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716755535,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Oatmeal / Individual,out_of_stock,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716853839,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Cinder Grey / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716853839,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Cinder Grey / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716952143,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Charcoal / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851716952143,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Charcoal / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717050447,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Forest / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717050447,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Forest / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717148751,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Sage / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717148751,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Sage / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717247055,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Golden Ochre / Individual,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476659781711,67851717247055,supima-waffle-bath-towel-byob,Supima® Waffle Bath Towel,Golden Ochre / Individual,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086181967,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Denim / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086181967,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Denim / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086247503,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,White / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086247503,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,White / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086313039,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Oatmeal / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086313039,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Oatmeal / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086378575,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Cinder Grey / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086378575,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Cinder Grey / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086444111,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Charcoal / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086444111,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Charcoal / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086509647,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Forest / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086509647,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Forest / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086575183,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Sage / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086575183,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Sage / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086640719,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Golden Ochre / Set of 2,price_up,4130,5900,5900,,42.9
+2026-12-06T07:39:05Z,onsen,15476675510351,67852086640719,supima-waffle-hand-towels-byob,Supima® Waffle Hand Towels,Golden Ochre / Set of 2,discount_end,4130,5900,5900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852188876879,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Denim / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852188876879,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Denim / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852188942415,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,White / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852188942415,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,White / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189007951,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Oatmeal / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189007951,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Oatmeal / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189073487,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Cinder Grey / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189073487,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Cinder Grey / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189139023,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Charcoal / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189139023,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Charcoal / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189204559,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Forest / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189204559,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Forest / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189270095,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Sage / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189270095,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Sage / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189335631,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Golden Ochre / Set of 2,price_up,2030,2900,2900,,42.9
+2026-12-06T07:39:05Z,onsen,15476690976847,67852189335631,supima-waffle-face-towels-byob,Supima® Waffle Face Towels,Golden Ochre / Set of 2,discount_end,2030,2900,2900,,
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700024911,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Denim / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700024911,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Denim / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700090447,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Oatmeal / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700090447,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Oatmeal / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700155983,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Cinder Grey / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700155983,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,Cinder Grey / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700221519,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,White / Individual,price_up,3430,4900,4900,,42.9
+2026-12-06T07:39:05Z,onsen,15476728299599,67852700221519,supima-waffle-bath-mat-byob,Supima® Waffle Bath Mat,White / Individual,discount_end,3430,4900,4900,,
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924092495,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Chambray / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924092495,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Chambray / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924158031,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Spruce / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924158031,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Spruce / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924223567,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Grey Fog / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924223567,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,Grey Fog / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924289103,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,White / Set of 2,price_up,4199,5999,5999,,42.9
+2026-12-06T07:39:05Z,onsen,15476734296143,67852924289103,sculpted-terry-bath-towels-byob,Sculpted Terry Bath Towels,White / Set of 2,discount_end,4199,5999,5999,,
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042581583,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,White / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042581583,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,White / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042614351,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,Spruce / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042614351,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,Spruce / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042647119,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,Grey Fog / Set of 4,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476737179727,67853042647119,sculpted-terry-face-towels-byob,Sculpted Terry Face Towels,Grey Fog / Set of 4,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191544911,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,White / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191544911,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,White / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191610447,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,Spruce / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191610447,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,Spruce / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191675983,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,Grey Fog / Set of 2,price_up,2449,3499,3499,,42.9
+2026-12-06T07:39:05Z,onsen,15476741374031,67853191675983,sculpted-terry-hand-towels-byob,Sculpted Terry Hand Towels,Grey Fog / Set of 2,discount_end,2449,3499,3499,,
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201113167,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,White / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201113167,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,White / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201178703,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,Grey Fog / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201178703,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,Grey Fog / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201178703,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,Grey Fog / Individual,out_of_stock,2099,2999,2999,,
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201244239,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,Spruce / Individual,price_up,2099,2999,2999,,42.9
+2026-12-06T07:39:05Z,onsen,15476742258767,67853201244239,sculpted-terry-bath-mat-byob,Sculpted Terry Bath Mat,Spruce / Individual,discount_end,2099,2999,2999,,
+2026-12-06T07:39:05Z,oofos,7770895712371,42292879884403,mens-oocoozie-thermo-mule-alpine-moss,Men's OOcoozie Thermo Mule - Alpine Moss,13 / Black & Alpine Moss Thermo,out_of_stock,11995,11995,,,
+2026-12-06T07:39:05Z,oofos,7951257010291,42980290822259,womens-oocloog-clog-nomad,Women's OOcloog Clog - Nomad,9 / Nomad,back_in_stock,7995,7995,,,
+2026-12-06T07:39:05Z,oofos,7951299182707,42980332470387,mens-oocloog-clog-nomad,Men's OOcloog Clog - Nomad,6 / Nomad,out_of_stock,7995,7995,,,
+2026-12-06T07:39:05Z,oofos,7951299182707,42980332503155,mens-oocloog-clog-nomad,Men's OOcloog Clog - Nomad,7 / Nomad,back_in_stock,7995,7995,,,
+2026-12-06T07:39:05Z,oofos,8009030729843,43110448627827,womens-oomy-zen-black,Women's OOmy Zen - Black,6 / Black,back_in_stock,9995,9995,,,
+2026-12-06T07:39:05Z,oofos,8031248646259,43177759473779,womens-oocloog-stacked-clog-portobello,Women's OOcloog Stacked Clog - Portobello,8 / Nomad & Portobello,back_in_stock,8495,8495,,,
+2026-12-06T07:39:05Z,oofos,8037935087731,43200239796339,mens-oocloog-stacked-clog-portobello,Men's OOcloog Stacked Clog - Portobello,6 / Nomad & Portobello,back_in_stock,8495,8495,,,
+2026-12-06T07:39:05Z,oofos,7969011466355,44158034051187,bauer-oofos-womens-ooahh-sport-slide-sandal-slate,BAUER/OOFOS Women's OOahh Sport Slide Sandal – Slate,9 / Bauer Slate,out_of_stock,6995,6995,,,
+2026-12-06T07:39:05Z,oofos,8218001440883,44453304139891,womens-ooriginal-sport-sandal-chalk,Women's OOriginal Sport Sandal - Chalk (SALE),6 / Black & Chalk,out_of_stock,4299,4299,6995,6995,
+2026-12-06T07:39:05Z,oofos,8218022740083,44453380685939,mens-ooriginal-sport-sandal-chalk,Men's OOriginal Sport Sandal - Chalk (SALE),4 / Black & Chalk,out_of_stock,4299,4299,6995,6995,
+2026-12-06T07:39:05Z,oofos,8259328016499,44921249333363,bauer-oofos-womens-ooriginal-sport-sandal-moonstone,BAUER/OOFOS Women's OOriginal Sport Sandal – Moonstone,7 / Bauer Moonstone,out_of_stock,6995,6995,,,
+2026-12-06T07:39:05Z,oofos,8259332374643,44921269387379,bauer-oofos-mens-ooriginal-sport-sandal-moonstone,BAUER/OOFOS Men's OOriginal Sport Sandal – Moonstone,5 / Bauer Moonstone,out_of_stock,6995,6995,,,
+2026-12-06T07:39:05Z,oofos,8271162540147,44993547960435,mens-oomy-zen-sunburst-final-sale,Men's OOmy Zen - Sunburst (FINAL SALE),10.5 / Chalk & Sunburst,out_of_stock,4799,4799,9995,9995,
+2026-12-06T07:39:05Z,oofos,8290104508531,45092083794035,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (SALE),9 / Black & Lavender,out_of_stock,4499,4499,7995,7995,
+2026-12-06T07:39:05Z,oofos,8337491230835,45255563018355,womens-ooahh-sport-slide-sandal-night-camo,Women's OOahh Sport Slide Sandal - Night Camo (SALE),5 / Night Camo,out_of_stock,4299,4299,6995,6995,
+2026-12-06T07:39:05Z,oofos,8340609466483,45265989894259,mens-ooahh-sport-slide-sandal-night-camo,Men's OOahh Sport Slide Sandal - Night Camo (SALE),3 / Night Camo,out_of_stock,4499,4499,6995,6995,
+2026-12-06T07:39:05Z,oofos,8368520495219,45376497516659,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,6.5 / Nomad,out_of_stock,12995,12995,,,
+2026-12-06T07:39:05Z,oofos,8368520495219,45376497746035,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,10 / Nomad,out_of_stock,12995,12995,,,
+2026-12-06T07:39:05Z,oofos,8368523772019,45376505282675,mens-roam-ripstop-alpine-moss,Men's Roam Ripstop - Alpine Moss,8 / Alpine Moss,back_in_stock,12995,12995,,,
+2026-12-06T07:39:05Z,oofos,8391949746291,45462017572979,womens-oomega-posh-mule-truffle,Women's OOmega Posh Mule - Truffle,5 / Truffle,back_in_stock,13995,13995,,,
+2026-12-06T07:39:05Z,oofos,8391949746291,45462017704051,womens-oomega-posh-mule-truffle,Women's OOmega Posh Mule - Truffle,7.5 / Truffle,out_of_stock,13995,13995,,,
+2026-12-06T07:39:05Z,oofos,8394708942963,45471555125363,mens-roam-thermo-black,Men's Roam Thermo - Black,12.5 / Black,out_of_stock,13995,13995,,,
+2026-12-06T07:39:05Z,prodigal,9626995458287,51392302874863,mulu-espresso,Mulu Espresso,250 grams / November 2,out_of_stock,2500,2500,,,
+2026-12-06T07:39:05Z,scosche,7747529146435,43514087505987,smswdex-magicmount-select-ms-window-dash-extendo,MagicMount™ Select MS Window/Dash Extended Reach,Default Title,price_up,1499,1699,2499,2499,13.3
+2026-12-06T07:39:05Z,scosche,7747531046979,43514089406531,magicmounttm-select-ms-window-dash,MagicMount™ Select MS Window/Dash,Default Title,price_down,1799,1499,2499,2499,-16.7
+2026-12-06T07:39:05Z,scosche,7747531735107,43514090094659,sms1cd-magsafe-compatible-magnetic-phone-mount-for-cd-slot,MagicMount™ Select MS CD,Default Title,price_up,1399,1499,2499,2499,7.1
+2026-12-06T07:39:05Z,scosche,7747536683075,43514095042627,sms2cd-magsafe-compatible-phone-mount-for-cd-slot,MagicMount™ MS CD Slot,Default Title,price_down,1999,1499,,1999,-25.0
+2026-12-06T07:39:05Z,scosche,7747536683075,43514095042627,sms2cd-magsafe-compatible-phone-mount-for-cd-slot,MagicMount™ MS CD Slot,Default Title,discount_start,1999,1499,,1999,
+2026-12-06T07:39:05Z,scotch-porter,9092342094,31762272206,face-care-collection,Face Care Collection,Default Title,out_of_stock,3100,3100,4400,4400,
+2026-12-06T07:39:05Z,scotch-porter,4485249335395,32141319831651,superior-hair-care-collection,Superior Hair Collection,Default Title,out_of_stock,5150,5150,6400,6400,
+2026-12-06T07:39:05Z,scotch-porter,7998224269498,44255066980538,scotch-porter-beard-gro-bundle,Beard Gro Starter Set,Default Title,out_of_stock,2900,2900,3500,3500,
+2026-12-06T07:39:05Z,sunski,7531985535145,44745542107305,tera,Tera,Black Silver Cat 4,out_of_stock,9800,9800,9800,9800,
+2026-12-06T07:39:05Z,sunski,8328545370281,44934756237481,ferrata-lens-kit,Ferrata Lens Kit,Tortoise Bronze,out_of_stock,4500,4500,4500,4500,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10479640412225,51270036521025,augusto-castillo-gesha-26,Augusto Castillo Gesha,10oz Whole Bean,new,,2800,,,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10479640412225,51270036553793,augusto-castillo-gesha-26,Augusto Castillo Gesha,2lb Whole Bean,new,,8000,,,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10479640412225,51270036586561,augusto-castillo-gesha-26,Augusto Castillo Gesha,5lb Whole Bean,new,,19000,,,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10478370816065,51270937444417,jhonny-alvarado-honeyed-26,Jhonny Alvarado - Honeyed,10oz Whole Bean,new,,2350,,,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10478370816065,51270937477185,jhonny-alvarado-honeyed-26,Jhonny Alvarado - Honeyed,2lb Whole Bean,new,,6750,,,
+2026-12-06T07:39:05Z,sweet-bloom-coffee,10478370816065,51270937509953,jhonny-alvarado-honeyed-26,Jhonny Alvarado - Honeyed,5lb Whole Bean,new,,15650,,,
+2026-12-06T07:39:05Z,takeya,6686719115373,39744581468269,tritan-motivational-water-bottle-with-straw-lid-1,Tritan Motivational Water Bottle With Straw Lid,64oz / Stormy Black,price_down,1999,1560,,3899,-22.0
+2026-12-06T07:39:05Z,takeya,6686719115373,39744581468269,tritan-motivational-water-bottle-with-straw-lid-1,Tritan Motivational Water Bottle With Straw Lid,64oz / Stormy Black,discount_start,1999,1560,,3899,
+2026-12-06T07:39:05Z,takeya,3937633534061,39937965883501,tritan-water-bottle-with-spout-lid,Tritan Water Bottle With Spout Lid,40oz / Stormy Black,price_down,1699,900,,1799,-47.0
+2026-12-06T07:39:05Z,takeya,3937633534061,39937965883501,tritan-water-bottle-with-spout-lid,Tritan Water Bottle With Spout Lid,40oz / Stormy Black,discount_start,1699,900,,1799,
+2026-12-06T07:39:05Z,takeya,1622151889005,40308936671341,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,18oz / Lavender Field,price_down,2899,1450,,2899,-50.0
+2026-12-06T07:39:05Z,takeya,1622151889005,40308936671341,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,18oz / Lavender Field,discount_start,2899,1450,,2899,
+2026-12-06T07:39:05Z,takeya,1622151889005,40308940996717,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,32oz / Lavender Field,price_down,3499,1750,,3499,-50.0
+2026-12-06T07:39:05Z,takeya,1622151889005,40308940996717,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,32oz / Lavender Field,discount_start,3499,1750,,3499,
+2026-12-06T07:39:05Z,takeya,1622151889005,40507085291629,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Blush,price_down,2999,1799,,2999,-40.0
+2026-12-06T07:39:05Z,takeya,1622151889005,40507085291629,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Blush,discount_start,2999,1799,,2999,
+2026-12-06T07:39:05Z,takeya,6887574012013,40510194188397,straw-tumbler,Straw Tumbler,32oz / Vivacity Purple,price_down,3499,2099,,3499,-40.0
+2026-12-06T07:39:05Z,takeya,6887574012013,40510194188397,straw-tumbler,Straw Tumbler,32oz / Vivacity Purple,discount_start,3499,2099,,3499,
+2026-12-06T07:39:05Z,takeya,6686719115373,40552833417325,tritan-motivational-water-bottle-with-straw-lid-1,Tritan Motivational Water Bottle With Straw Lid,32oz / Stormy Black,price_down,1599,800,,1599,-50.0
+2026-12-06T07:39:05Z,takeya,6686719115373,40552833417325,tritan-motivational-water-bottle-with-straw-lid-1,Tritan Motivational Water Bottle With Straw Lid,32oz / Stormy Black,discount_start,1599,800,,1599,
+2026-12-06T07:39:05Z,takeya,1623783637101,40714283352173,actives-insulated-water-bottle,Actives Water Bottle With Spout Lid,32oz / Tart Orange,price_down,3499,1750,,3499,-50.0
+2026-12-06T07:39:05Z,takeya,1623783637101,40714283352173,actives-insulated-water-bottle,Actives Water Bottle With Spout Lid,32oz / Tart Orange,discount_start,3499,1750,,3499,
+2026-12-06T07:39:05Z,takeya,7069523640429,40714757341293,traveler-coffee-mug,Traveler Leakproof Coffee Mug,17oz / Onyx,price_down,2999,1200,,2999,-60.0
+2026-12-06T07:39:05Z,takeya,7069523640429,40714757341293,traveler-coffee-mug,Traveler Leakproof Coffee Mug,17oz / Onyx,discount_start,2999,1200,,2999,
+2026-12-06T07:39:05Z,takeya,7069523640429,40714772086893,traveler-coffee-mug,Traveler Leakproof Coffee Mug,17oz / Blush,price_down,2999,1200,,2999,-60.0
+2026-12-06T07:39:05Z,takeya,7069523640429,40714772086893,traveler-coffee-mug,Traveler Leakproof Coffee Mug,17oz / Blush,discount_start,2999,1200,,2999,
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155514477,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Matcha,price_down,2999,1750,,3499,-41.6
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155514477,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Matcha,discount_start,2999,1750,,3499,
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155547245,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Mist,price_down,2999,1750,,3499,-41.6
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155547245,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Mist,discount_start,2999,1750,,3499,
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155580013,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Dragon Fruit,price_down,2999,1750,,3499,-41.6
+2026-12-06T07:39:05Z,takeya,7093242757229,40737155580013,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Dragon Fruit,discount_start,2999,1750,,3499,
+2026-12-06T07:39:05Z,takeya,7093242757229,40737162362989,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Vivacity Purple,price_down,2999,1750,,3499,-41.6
+2026-12-06T07:39:05Z,takeya,7093242757229,40737162362989,40oz-straw-tumbler,Straw Tumbler With Handle,40oz / Vivacity Purple,discount_start,2999,1750,,3499,
+2026-12-06T07:39:05Z,takeya,7173075861613,40943480733805,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid,Actives Kids Glow In The Dark Water Bottle With Straw Lid,18oz / Lightning Green,price_down,2899,1450,,2899,-50.0
+2026-12-06T07:39:05Z,takeya,7173075861613,40943480733805,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid,Actives Kids Glow In The Dark Water Bottle With Straw Lid,18oz / Lightning Green,discount_start,2899,1450,,2899,
+2026-12-06T07:39:05Z,takeya,1622151889005,42005327183981,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,32oz / Fresh Mint,price_down,2499,1750,3499,3499,-30.0
+2026-12-06T07:39:05Z,takeya,1622151889005,42047857295469,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Tart Orange,price_down,2999,1799,,2999,-40.0
+2026-12-06T07:39:05Z,takeya,1622151889005,42047857295469,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Tart Orange,discount_start,2999,1799,,2999,
+2026-12-06T07:39:05Z,takeya,1622151889005,42047870271597,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Lavender Field,price_down,2999,1799,,2999,-40.0
+2026-12-06T07:39:05Z,takeya,1622151889005,42047870271597,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Lavender Field,discount_start,2999,1799,,2999,
+2026-12-06T07:39:05Z,takeya,1622151889005,42459792638061,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Confetti Purple Love,price_down,2999,1799,,2999,-40.0
+2026-12-06T07:39:05Z,takeya,1622151889005,42459792638061,actives-insulated-water-bottle-w-straw,Actives Water Bottle With Straw Lid,22oz / Confetti Purple Love,discount_start,2999,1799,,2999,
+2026-12-06T07:39:05Z,takeya,7668406026349,42594597175405,32oz-sport-water-bottle-soft-touch,Sport Soft Touch Water Bottle With Spout Lid,32oz / Peach Jelly,price_down,3999,1650,,3299,-58.7
+2026-12-06T07:39:05Z,takeya,7668406026349,42594597175405,32oz-sport-water-bottle-soft-touch,Sport Soft Touch Water Bottle With Spout Lid,32oz / Peach Jelly,discount_start,3999,1650,,3299,
+2026-12-06T07:39:05Z,takeya,7871703580781,43630859911277,originals-water-bottle-with-spout-lid,Originals Water Bottle with Spout Lid,40oz / White,price_down,2799,1950,3999,3899,-30.3
+2026-12-06T07:39:05Z,takeya,8244182450285,45774556135533,actives-water-bottle-with-spout-lid-customized-24,Actives Water Bottle With Spout Lid - customized,18oz / Midnight,removed,4097,,,,
+2026-12-06T07:39:05Z,takeya,8244190445677,45774747467885,actives-water-bottle-with-spout-lid-customized-26,Actives Water Bottle With Spout Lid - customized,18oz / Midnight,removed,4097,,,,
+2026-12-06T07:39:05Z,takeya,8244255752301,45775967092845,actives-water-bottle-with-spout-lid-customized-27,Actives Water Bottle With Spout Lid - customized,18oz / Midnight,removed,4097,,,,
+2026-12-06T07:39:05Z,takeya,8244283637869,45776145973357,traveler-leakproof-coffee-mug-customized,Traveler Leakproof Coffee Mug - customized,25oz / Onyx,removed,4198,,,,
+2026-12-06T07:39:05Z,takeya,8244283900013,45776147677293,actives-water-bottle-with-spout-lid-customized-28,Actives Water Bottle With Spout Lid - customized,24oz / Bluestone,removed,3898,,,,
+2026-12-06T07:39:05Z,takeya,8244284162157,45776148562029,actives-water-bottle-with-spout-lid-customized-29,Actives Water Bottle With Spout Lid - customized,24oz / Morning Mist,removed,3898,,,,
+2026-12-06T07:39:05Z,takeya,8244301332589,45776459432045,takeya-sport-water-bottle-customized-130,Takeya Sport Water Bottle - customized,22oz / Indigo / Spout,removed,4098,,,,
+2026-12-06T07:39:05Z,takeya,8244312768621,45776490332269,actives-water-bottle-with-spout-lid-customized-30,Actives Water Bottle With Spout Lid - customized,22oz / Teal,removed,4197,,,,
+2026-12-06T07:39:05Z,takeya,8244375715949,45776673898605,actives-water-bottle-with-spout-lid-customized-31,Actives Water Bottle With Spout Lid - customized,40oz / Bluestone,removed,5197,,,,
+2026-12-06T07:39:05Z,takeya,8244416938093,45776877617261,actives-water-bottle-with-straw-lid-customized-4,Actives Water Bottle With Straw Lid - customized,18oz / Blush,removed,3498,,,,
+2026-12-06T07:39:05Z,takeya,8244529070189,45777106239597,actives-water-bottle-with-spout-lid-customized-32,Actives Water Bottle With Spout Lid - customized,22oz / Bluestone,removed,4197,,,,
+2026-12-06T07:39:05Z,takeya,8244535296109,45777113514093,actives-water-bottle-with-spout-lid-customized-33,Actives Water Bottle With Spout Lid - customized,22oz / Bluestone,removed,4197,,,,
+2026-12-06T07:39:05Z,takeya,8245251276909,45780395524205,actives-water-bottle-with-spout-lid-customized-34,Actives Water Bottle With Spout Lid - customized,24oz / Bluestone,removed,4497,,,,
+2026-12-06T07:39:05Z,takeya,8245958934637,45784265031789,takeya-sport-water-bottle-customized-131,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,removed,4098,,,,
+2026-12-06T07:39:05Z,takeya,8245959884909,45784266178669,takeya-sport-water-bottle-customized-132,Takeya Sport Water Bottle - customized,22oz / Alpine / Spout,removed,4098,,,,
+2026-12-06T07:39:05Z,takeya,8245960573037,45784266965101,takeya-sport-water-bottle-customized-133,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,removed,4098,,,,
+2026-12-06T07:39:05Z,takeya,8246037774445,45784798199917,actives-water-bottle-with-straw-lid-customized-5,Actives Water Bottle With Straw Lid - customized,32oz / Fresh Mint,removed,3647,,,,
+2026-12-06T07:39:05Z,takeya,8246110814317,45785812828269,actives-water-bottle-with-spout-lid-customized-480,Actives Water Bottle With Spout Lid - customized,32oz / Citron Green,removed,4697,,,,
+2026-12-06T07:39:05Z,takeya,8246111436909,45785813778541,actives-water-bottle-with-spout-lid-customized-481,Actives Water Bottle With Spout Lid - customized,18oz / Blush,removed,3498,,,,
+2026-12-06T07:39:05Z,takeya,15543934943341,68362657464429,takeya-sport-water-bottle-customized-126,Takeya Sport Water Bottle - customized,32oz / Eucalyptus / Spout,new,,4598,,,
+2026-12-06T07:39:05Z,takeya,15543939891309,68362668081261,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid-customized-12,Actives Kids Glow In The Dark Water Bottle With Straw Lid - customized,18oz / Glow Worm Blue,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15544226545773,68364274139245,takeya-sport-water-bottle-customized-127,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,new,,4098,,,
+2026-12-06T07:39:05Z,takeya,15545161810029,68370340446317,actives-kids-water-bottle-with-straw-lid-customized-43,Actives Kids Water Bottle With Straw Lid - customized,16oz / Super Pink,new,,3398,,,
+2026-12-06T07:39:05Z,takeya,15545166364781,68370355388525,actives-kids-water-bottle-with-straw-lid-customized-44,Actives Kids Water Bottle With Straw Lid - customized,16oz / Super Pink,new,,3398,,,
+2026-12-06T07:39:05Z,takeya,15545330663533,68371193593965,takeya-sport-water-bottle-customized-128,Takeya Sport Water Bottle - customized,32oz / Moonlight / Straw,new,,5197,,,
+2026-12-06T07:39:05Z,takeya,15545554927725,68373270626413,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid-customized-13,Actives Kids Glow In The Dark Water Bottle With Straw Lid - customized,18oz / Summer Glow Pink,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15545655427181,68373403172973,actives-water-bottle-with-spout-lid-customized-24,Actives Water Bottle With Spout Lid - customized,24oz / Onyx,new,,4497,,,
+2026-12-06T07:39:05Z,takeya,15545660276845,68373429190765,actives-water-bottle-with-spout-lid-customized-26,Actives Water Bottle With Spout Lid - customized,24oz / Blush,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15545760448621,68373587460205,actives-water-bottle-with-spout-lid-customized-27,Actives Water Bottle With Spout Lid - customized,24oz / Citron Green,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15545762513005,68373598765165,actives-water-bottle-with-spout-lid-customized-28,Actives Water Bottle With Spout Lid - customized,18oz / Teal,new,,4097,,,
+2026-12-06T07:39:05Z,takeya,15545765068909,68373604794477,actives-water-bottle-with-spout-lid-customized-29,Actives Water Bottle With Spout Lid - customized,24oz / Citron Green,new,,4497,,,
+2026-12-06T07:39:05Z,takeya,15545768902765,68373617279085,actives-water-bottle-with-spout-lid-customized-30,Actives Water Bottle With Spout Lid - customized,24oz / Blush,new,,4497,,,
+2026-12-06T07:39:05Z,takeya,15545782435949,68373756903533,actives-water-bottle-with-spout-lid-customized-31,Actives Water Bottle With Spout Lid - customized,24oz / Citron Green,new,,4497,,,
+2026-12-06T07:39:05Z,takeya,15545787482221,68373804515437,actives-water-bottle-with-spout-lid-customized-32,Actives Water Bottle With Spout Lid - customized,24oz / Blush,new,,4497,,,
+2026-12-06T07:39:05Z,takeya,15545806618733,68373999419501,actives-water-bottle-with-spout-lid-customized-33,Actives Water Bottle With Spout Lid - customized,18oz / Bluestone,new,,4097,,,
+2026-12-06T07:39:05Z,takeya,15545905447021,68374737027181,takeya-sport-water-bottle-customized-129,Takeya Sport Water Bottle - customized,22oz / Peony / Spout,new,,4697,,,
+2026-12-06T07:39:05Z,takeya,15545924321389,68374769008749,takeya-sport-water-bottle-customized-130,Takeya Sport Water Bottle - customized,40oz / Obsidian / Spout,new,,5697,,,
+2026-12-06T07:39:05Z,takeya,15545940312173,68374799777901,straw-tumbler-customized-2,Straw Tumbler - customized,32oz / Cucumber,new,,4098,,,
+2026-12-06T07:39:05Z,takeya,15545944113261,68374804824173,takeya-sport-water-bottle-customized-240,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,new,,4098,,,
+2026-12-06T07:39:05Z,takeya,15545949356141,68374815015021,originals-water-bottle-with-spout-lid-customized-2,Originals Water Bottle with Spout Lid - customized,32oz / Black,new,,2908,,3299,
+2026-12-06T07:39:05Z,takeya,15545949651053,68374816292973,originals-water-bottle-with-spout-lid-customized-3,Originals Water Bottle with Spout Lid - customized,32oz / Black,new,,2908,,3299,
+2026-12-06T07:39:05Z,takeya,15546116866157,68375525326957,actives-water-bottle-with-spout-lid-customized-286,Actives Water Bottle With Spout Lid - customized,18oz / Midnight,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15546120732781,68375578804333,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid-customized-19,Actives Kids Glow In The Dark Water Bottle With Straw Lid - customized,18oz / Lightning Green,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15546153369709,68375778066541,dayrise-coffee-tumbler-customized-45,Dayrise Coffee Tumbler - customized,12oz / Ivory,new,,3598,,,
+2026-12-06T07:39:05Z,takeya,15546158874733,68375881777261,takeya-sport-water-bottle-customized-241,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,new,,4098,,,
+2026-12-06T07:39:05Z,takeya,15546244268141,68376924291181,actives-water-bottle-with-spout-lid-customized-287,Actives Water Bottle With Spout Lid - customized,18oz / Blush,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15546263928941,68377157697645,takeya-sport-water-bottle-customized-242,Takeya Sport Water Bottle - customized,22oz / Indigo / Spout,new,,4098,,,
+2026-12-06T07:39:05Z,takeya,15546541178989,68378564919405,takeya-sport-water-bottle-customized-243,Takeya Sport Water Bottle - customized,40oz / Indigo / Straw,new,,5697,,,
+2026-12-06T07:39:05Z,takeya,15546541998189,68378571112557,actives-kids-glow-in-the-dark-water-bottle-with-straw-lid-customized-20,Actives Kids Glow In The Dark Water Bottle With Straw Lid - customized,18oz / Lightning Green,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15546558709869,68378728267885,takeya-sport-water-bottle-customized-244,Takeya Sport Water Bottle - customized,40oz / Indigo / Straw,new,,5697,,,
+2026-12-06T07:39:05Z,takeya,15546703052909,68380654829677,actives-water-bottle-with-straw-lid-customized-4,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Cool Rays,new,,3598,,,
+2026-12-06T07:39:05Z,takeya,15546707411053,68380675244141,actives-water-bottle-with-spout-lid-customized-288,Actives Water Bottle With Spout Lid - customized,24oz / Midnight,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15546707509357,68380675342445,actives-water-bottle-with-straw-lid-customized-98,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Purple Love,new,,3598,,,
+2026-12-06T07:39:05Z,takeya,15546904543341,68381285285997,actives-water-bottle-with-straw-lid-customized-99,Actives Water Bottle With Straw Lid - customized,18oz / Blush,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15547524022381,68383594512493,actives-water-bottle-with-spout-lid-customized-34,Actives Water Bottle With Spout Lid - customized,24oz / Onyx,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15547795832941,68385877229677,actives-water-bottle-with-spout-lid-customized-289,Actives Water Bottle With Spout Lid - customized,32oz / Mystic Blue,new,,3048,,3499,
+2026-12-06T07:39:05Z,takeya,15548066201709,68387672850541,takeya-sport-water-bottle-customized-131,Takeya Sport Water Bottle - customized,32oz / Eucalyptus / Straw,new,,4598,,,
+2026-12-06T07:39:05Z,takeya,15548511846509,68389424496749,dayrise-coffee-tumbler-customized-46,Dayrise Coffee Tumbler - customized,12oz / Dark Roast,new,,3598,,,
+2026-12-06T07:39:05Z,takeya,15548639412333,68389974311021,actives-water-bottle-with-spout-lid-customized-290,Actives Water Bottle With Spout Lid - customized,18oz / Blush,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15548692725869,68390099583085,originals-water-bottle-with-spout-lid-customized-4,Originals Water Bottle with Spout Lid - customized,32oz / Black,new,,2908,,3299,
+2026-12-06T07:39:05Z,takeya,15548850012269,68390636650605,takeya-sport-water-bottle-customized-132,Takeya Sport Water Bottle - customized,32oz / Indigo / Spout,new,,4598,,,
+2026-12-06T07:39:05Z,takeya,15549092790381,68392646967405,actives-water-bottle-with-spout-lid-customized-291,Actives Water Bottle With Spout Lid - customized,32oz / Midnight,new,,4697,,,
+2026-12-06T07:39:05Z,takeya,15549135552621,68393117909101,actives-water-bottle-with-straw-lid-customized-5,Actives Water Bottle With Straw Lid - customized,24oz / Lilac,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15549135781997,68393124986989,actives-water-bottle-with-straw-lid-customized-100,Actives Water Bottle With Straw Lid - customized,24oz / Midnight,new,,3898,,,
+2026-12-06T07:39:05Z,takeya,15549158228077,68393348825197,actives-water-bottle-with-spout-lid-customized-292,Actives Water Bottle With Spout Lid - customized,18oz / Midnight,new,,3498,,,
+2026-12-06T07:39:05Z,takeya,15549293854829,68394040885357,actives-water-bottle-with-straw-lid-customized-101,Actives Water Bottle With Straw Lid - customized,22oz / Lavender Field,new,,2398,,2999,
+2026-12-06T07:39:05Z,takeya,15549303750765,68394054615149,straw-tumbler-with-handle-customized-15,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2349,,3499,
+2026-12-06T07:39:05Z,takeya,15549304635501,68394056319085,straw-tumbler-with-handle-customized-16,Straw Tumbler With Handle - customized,40oz / Matcha,new,,2349,,3499,
+2026-12-06T07:39:05Z,takeya,15549312630893,68394180116589,straw-tumbler-with-handle-customized-17,Straw Tumbler With Handle - customized,40oz / Vivacity Purple,new,,2349,,3499,
+2026-12-06T07:39:05Z,takeya,15549324984429,68394285924461,actives-water-bottle-with-straw-lid-customized-102,Actives Water Bottle With Straw Lid - customized,18oz / Lavender Field,new,,2648,,2899,
+2026-12-06T07:39:05Z,takeya,15549398548589,68395436277869,straw-tumbler-with-handle-customized-18,Straw Tumbler With Handle - customized,40oz / Vivacity Purple,new,,2349,,3499,
+2026-12-06T07:39:05Z,takeya,15549404577901,68395534844013,straw-tumbler-with-handle-customized-19,Straw Tumbler With Handle - customized,40oz / Matcha,new,,2349,,3499,
+2026-12-06T07:39:05Z,takeya,15549919133805,68399896199277,straw-tumbler-with-handle-customized-20,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2349,,3499,
+2026-12-06T07:39:05Z,the-honest-kitchen,7558716850426,42498516091130,dehydrated-grain-free-chicken-and-fish-dehydrated-cat-food,Dehydrated Grain Free Chicken & Fish,4 lb,out_of_stock,5499,5499,5499,5499,
+2026-12-06T07:39:05Z,tivoli-audio,5041626316931,39722360864899,model-one-bluetooth-am-fm-radio,Model One BT,Oak / Black / Black,out_of_stock,17999,17999,,,
+2026-12-06T07:39:05Z,tom-bihn,5300697799,42635414765757,daylight-briefcase,Daylight Briefcase,Aubergine Ballistic/Mountain Grey 210 Cerylon,out_of_stock,12000,12000,,,
+2026-12-06T07:39:05Z,tom-bihn,6099785973949,42695898988733,small-travel-tray,Small Travel Tray,Moss 210 Cerylon,out_of_stock,2600,2600,,,
+2026-12-06T07:39:05Z,tom-bihn,6841468321981,48367067791549,techonaut-45,Techonaut 45,Ursa Ballistic/Northwest Sky 200 Halcyon,out_of_stock,42500,42500,,,
+2026-12-06T07:39:05Z,tom-bihn,1899378769983,48419675766973,synik-30,Synik 30,Deep Blue Ballistic/Cantaloupe 200 Halcyon,out_of_stock,35500,35500,,,
+2026-12-06T07:39:05Z,tom-bihn,10630007623,68147096649917,cubelet,Cubelet,Juniper 200 Halcyon,out_of_stock,2500,2500,,,
+2026-12-06T07:39:05Z,vivo,10203803812116,52449062256916,pp-cw03-4wd,Wood Grain PET Acoustic Ceiling Beams (x4),Default Title,out_of_stock,34999,34999,34999,34999,
+2026-12-06T07:39:05Z,vivo,10336155697428,53621159985428,cart-43pa,"White Mobile TV and Monitor Cart w/ Mechanical Arm - 17"" to 43"" Screens",Default Title,out_of_stock,12499,12499,12499,12499,

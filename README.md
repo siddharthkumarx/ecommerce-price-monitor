@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 117 US online stores and record every price. 63,610 prices live; 27,985 of them read by the run of 6 December 2026 from 60 of 117 stores, 35,625 kept from earlier runs."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 117 US online stores and record every price. 63,642 prices live; 57,933 of them read by the run of 6 December 2026 from 116 of 117 stores, 5,709 kept from earlier runs."></picture></p>
 
 # Shopify price monitor
 
@@ -22,33 +22,33 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
 | Altec Lansing | [Altec Lansing NanoBuds ANC Headphones (Pearl White)](https://www.alteclansing.com/products/nanobuds-anc) | $34.99 | $69.99 | yes |
+| Big Agnes | [Fly Creek HV 1 Carbon Footprint](https://www.bigagnes.com/products/fly-creek-hv-1-carbon-footprint) | $35.00 | $70.00 | yes |
+| Dagne Dover | [Axel Lunch Box in Dark Moss](https://www.dagnedover.com/products/axel-lunch-box-large-dark-moss-reset) | $40.00 | $80.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 | Gamma Sports | [Ergonomic Micro-Shear Cutter (Right Hand)](https://gammasports.com/products/mxehc) | $14.88 | $29.99 | yes |
-| Juuk Design | [20mm Vitero (Aluminum) (Rossa)](https://juukdesign.com/products/20mm-vitero-aluminum) | $64.50 | $129.00 | yes |
-| Klean Kanteen | [12oz Camp Mug - SALE (Matte White)](https://www.kleankanteen.com/products/12oz-camp-mug-sale) | $14.47 | $28.95 | yes |
 
-The full table has 63,610 rows (27,985 read by the run of 6 December 2026, 35,625 kept from earlier runs for the stores it did not update): [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 63,642 rows (57,933 read by the run of 6 December 2026, 5,709 kept from earlier runs for the stores it did not update): [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 6 December 2026: 18 price drops, 87 price rises, 1 sale started, 21 sales ended, 33 items sold out, 4 items back in stock, 7 new product options, 34 product options removed. The biggest moves:
+In the run of 6 December 2026: 35 price drops, 281 price rises, 20 sales started, 126 sales ended, 66 items sold out, 11 items back in stock, 66 new product options, 34 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Gray)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
-| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Royal Blue)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
-| Altec Lansing | [Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker (Black/Red)](https://www.alteclansing.com/products/hydrajolt-2) | Price up, Sale ended (+133.4%) | $29.99 | $69.99 |
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Blue/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Pink/White)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing Kid Safe Pro ANC Headphones (Green/Black)](https://www.alteclansing.com/products/kid-safe-pro-anc-headphones) | Price up, Sale ended (+100.1%) | $19.99 | $39.99 |
-| Altec Lansing | [Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones (black-1)](https://www.alteclansing.com/products/comfort-q-2-0-headphones-black) | Price up, Sale ended (+100.0%) | $34.99 | $69.99 |
-| Altec Lansing | [Altec Lansing HydraWave EVERYTHINGPROOF® Speaker (Coral Pink/White)](https://www.alteclansing.com/products/hydrawave) | Price up, Sale ended (+100.0%) | $24.99 | $49.99 |
+| Barebones Living | [Beacon Hanging Light (Red)](https://barebonesliving.com/products/beacon) | Price up, Sale ended (+185.8%) | $20.99 | $59.99 |
+| Barebones Living | [Beacon Hanging Light (Antique Bronze)](https://barebonesliving.com/products/beacon) | Price up, Sale ended (+185.8%) | $20.99 | $59.99 |
+| Barebones Living | [Beacon Hanging Light (Copper)](https://barebonesliving.com/products/beacon) | Price up, Sale ended (+185.8%) | $20.99 | $59.99 |
+| Barebones Living | [Beacon Hanging Light (Vintage White)](https://barebonesliving.com/products/beacon) | Price up, Sale ended (+185.8%) | $20.99 | $59.99 |
+| Takeya | [Traveler Leakproof Coffee Mug (17oz / Onyx)](https://takeyausa.com/products/traveler-coffee-mug) | Price down, Sale started (-60.0%) | $29.99 | $12.00 |
+| Takeya | [Traveler Leakproof Coffee Mug (17oz / Blush)](https://takeyausa.com/products/traveler-coffee-mug) | Price down, Sale started (-60.0%) | $29.99 | $12.00 |
+| Takeya | [Sport Soft Touch Water Bottle With Spout Lid (32oz / Peach Jelly)](https://takeyausa.com/products/32oz-sport-water-bottle-soft-touch) | Price down, Sale started (-58.7%) | $39.99 | $16.50 |
+| Takeya | [Actives Kids Glow In The Dark Water Bottle With Straw Lid (18oz / Lightning Green)](https://takeyausa.com/products/actives-kids-glow-in-the-dark-water-bottle-with-straw-lid) | Price down, Sale started (-50.0%) | $28.99 | $14.50 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-117 US online stores in 10 categories, each due to be read once a day. The run of 6 December 2026 updated 60 of 117; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
+117 US online stores in 10 categories, each due to be read once a day. The run of 6 December 2026 updated 116 of 117. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
 
 | Category | Stores | |
 |---|---:|---|
@@ -67,11 +67,11 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. Latest run: 60 of 60 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 12 stores showed US dollars on their page, 48 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 875 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 60 of 117 stores updated; 56 kept their previous prices; 1 resting (rate-limited).
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 382 page requests in 45.1 minutes, and no store blocked us.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 116 of 116 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 7 stores showed US dollars on their page, 109 more used a proof from the last 7 days.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,248 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 116 of 117 stores updated; 1 resting (rate-limited).
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 394 page requests in 26.8 minutes, and no store blocked us.
 
 ## How it works
 
@@ -86,7 +86,7 @@ JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. 
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 29 of 39, 9 more in part."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 30 of 39, 8 more in part."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -116,7 +116,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 29 of 39 due runs so far were delivered complete (at least 90 % of the stores updated), and 9 more only in part (the stores not updated kept their last good prices). Since the on-time trigger took over from GitHub's scheduler, 21 of 21 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 30 of 39 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices). Since the on-time trigger took over from GitHub's scheduler, 21 of 21 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -174,7 +174,7 @@ The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price
 
 One scheduled GitHub Actions job (`.github/workflows/daily.yml`) runs `python -m pricemon.run`:
 
-1. **Fetch** (`polite.py`, `fetch.py`): robots.txt per RFC 9309 (Protego), `/products.json` pages with `country=US`, then one product per store per day cross-checked against `/products/<handle>.js` and the page's JSON-LD. Per-store delay with jitter, one run-wide pace for Shopify's shared edge (`EdgeGuard`): a 429 makes only that store wait its `Retry-After` (a store's product-page check waits for the end of its shard), and only when 3 stores in a row refuse the same kind of request does the run pause and slow down; a challenge page stops a store and challenge pages on 4 stores halt the run; a 429 never halts it (INC-015); a 38-minute request budget keeps the job under 45 minutes. US-dollar proof memory (`currency.py`, `data/currency.json`): a store's product page is read when its proof is due (weekly, or at once on a new host or a mass price move, D-060). Per-store pace memory (`pace.py`, `data/pace.json`): a store that answered 429/503 is read slower and late in its shard the next day, gets one late retry after a cooldown, and rests for 7 days after 3 rate-limited runs in a row (D-056).
+1. **Fetch** (`polite.py`, `fetch.py`): robots.txt per RFC 9309 (Protego), `/products.json` pages with `country=US`, then one product per store per day cross-checked against `/products/<handle>.js` and the page's JSON-LD. Per-store delay with jitter, one run-wide pace for Shopify's shared edge (`EdgeGuard`): a 429 makes only that store wait its `Retry-After` (a store's product-page check waits for the end of its shard), and only when 3 stores in a row refuse the same kind of request does the run pause and slow down; a challenge page stops a store and challenge pages on 4 stores halt the run; a 429 never halts it (INC-015); a 38-minute request budget keeps the job under 45 minutes. US-dollar proof memory (`currency.py`, `data/currency.json`): a store's product page is read when its proof is due (weekly, or at once on a new host or a mass price move, D-060). The same file keeps each store's latest `.js` cross-check: when today's `.js` answers 429, a match from the last 7 days stands in, only with a valid US-dollar proof and no change signal, and the store is not asked again that day (D-070). Per-store pace memory (`pace.py`, `data/pace.json`): a store that answered 429/503 is read slower and late in its shard the next day, gets one late retry after a cooldown, and rests for 7 days after 3 rate-limited runs in a row (D-056).
 2. **Validate** (`models.py`, `normalize.py`, `guard.py`): Pydantic rows (integer cents, `compare_at >= price`, fixed availability values), then a batch guard: a store's own row drop, unit-error moves, rejects or non-USD page hold that store (its last good rows stay); drops, unit-error moves or unexplained mass changes across the stores that would publish, non-USD on 2 stores or holds on more than 20 % of them hold the run (D-062).
 3. **History** (`history.py`, `changes.py`): an SCD2 merge in DuckDB; open versions are the committed snapshot, every change is an event in the committed change log, mirrored to immutable Parquet release files.
 4. **Outputs** (`outputs.py`, `sheets.py`, `site.py`, `readme.py`, `visuals.py`): change log, `runs.jsonl`, `status.json` and shields.io badges, Google Sheet, static dashboard, and this README with its visuals, re-rendered after every run.

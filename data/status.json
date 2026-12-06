@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T07:02:22Z",
+  "generated_at": "2026-12-06T08:05:53Z",
   "first_run": "2026-11-04T08:46:55Z",
   "days_running": 33,
-  "runs_total": 46,
-  "runs_good": 44,
+  "runs_total": 47,
+  "runs_good": 45,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
@@ -11,8 +11,8 @@
     "on_time_window_h": 2,
     "delivered": 38,
     "complete_share": 0.9,
-    "delivered_complete": 29,
-    "partial": 9,
+    "delivered_complete": 30,
+    "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
       "2026-11-08T06:17:00Z",
@@ -21,8 +21,7 @@
       "2026-11-19T06:17:00Z",
       "2026-11-21T06:17:00Z",
       "2026-12-03T06:17:00Z",
-      "2026-12-05T06:17:00Z",
-      "2026-12-06T06:17:00Z"
+      "2026-12-05T06:17:00Z"
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
@@ -55,358 +54,21 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261206T061716Z",
-    "started_at": "2026-12-06T06:17:16Z",
-    "status": "partial",
-    "duration_s": 2706.1,
-    "stores_ok": 60,
+    "run_id": "20261206T073905Z",
+    "started_at": "2026-12-06T07:39:05Z",
+    "status": "ok",
+    "duration_s": 1608.5,
+    "stores_ok": 116,
     "stores_total": 117,
-    "stores_published": 60,
-    "stores_stale": 57,
-    "stores_ok_share": 0.513,
-    "rows_live": 63610,
-    "rows_observed": 27985,
-    "rows_published": 27985,
-    "rows_carried": 35625,
+    "stores_published": 116,
+    "stores_stale": 1,
+    "stores_ok_share": 0.991,
+    "rows_live": 63642,
+    "rows_observed": 57933,
+    "rows_published": 57933,
+    "rows_carried": 5709,
     "hold_reasons": [],
-    "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "64-audio"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "sundown-audio"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "tivoli-audio"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "dagne-dover"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "lady-white-co"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "sunski"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "beauty-bakerie"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (product .js, http 429)",
-        "status": "failed",
-        "store_id": "camille-rose"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "danessa-myricks-beauty"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "innersense-organic-beauty"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "jeffree-star-cosmetics"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "milani-cosmetics"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "scotch-porter"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "sigma-beauty"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "field-company"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "gravity-blanket"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "onsen"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (product .js, http 429)",
-        "status": "failed",
-        "store_id": "sheets-giggles"
-      },
-      {
-        "last_ok_at": "2026-12-04T06:17:15Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "takeya"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "aer"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "barebones-living"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "big-agnes"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "hyperlite-mountain-gear"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "timbuk2"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "dogwood-coffee"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (product .js, http 429)",
-        "status": "failed",
-        "store_id": "elixr-coffee"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "heine-brothers-coffee"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "kettl"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "numi-organic-tea"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "pique"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "sweet-bloom-coffee"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "verve-coffee-roasters"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "hyperwear"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "joola"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "oofos"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "paddletek"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "peak-pilates"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "stamina-products"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "vatic-pro"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "boxiecat"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "exotic-nutrition"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "jones-natural-chews"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "p-l-a-y-pet-lifestyle-and-you"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "pawstruck"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "the-honest-kitchen"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "incipio"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "rain-design"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "scosche"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "tom-bihn"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "vivo"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "angel-dear"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "baby-brezza"
-      },
-      {
-        "last_ok_at": "2026-12-05T06:17:11Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "clixo"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "grovia"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "little-partners"
-      },
-      {
-        "last_ok_at": "2026-12-05T19:50:43Z",
-        "reason": "no second-source check: product pages rate-limited (still rate-limited after the deferred passes)",
-        "status": "failed",
-        "store_id": "mockingbird"
-      }
-    ],
+    "stores_not_updated": [],
     "stores_resting": 1,
     "resting": [
       {
@@ -416,7 +78,7 @@
       }
     ]
   },
-  "rows_today": 27985,
-  "stores_read_today": 60,
+  "rows_today": 57933,
+  "stores_read_today": 116,
   "stores_listed": 117
 }

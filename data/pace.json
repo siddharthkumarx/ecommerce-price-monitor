@@ -2,7 +2,7 @@
   "note": "Per-store pace memory (D-056), written by every run; do not edit by hand.",
   "stores": {
     "64-audio": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -10,7 +10,7 @@
       "resting_until": null
     },
     "azio": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -18,7 +18,7 @@
       "resting_until": null
     },
     "baby-brezza": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -26,7 +26,7 @@
       "resting_until": null
     },
     "barebones-living": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -34,7 +34,7 @@
       "resting_until": null
     },
     "big-agnes": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -42,7 +42,7 @@
       "resting_until": null
     },
     "boxiecat": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -50,7 +50,7 @@
       "resting_until": null
     },
     "camille-rose": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -58,7 +58,7 @@
       "resting_until": null
     },
     "crosley": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -66,7 +66,7 @@
       "resting_until": null
     },
     "dagne-dover": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T06:17:11Z",
       "rate_limited_runs": 0,
@@ -74,7 +74,7 @@
       "resting_until": null
     },
     "danessa-myricks-beauty": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -90,7 +90,7 @@
       "resting_until": "2026-12-12T19:50:43Z"
     },
     "dogwood-coffee": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -98,23 +98,15 @@
       "resting_until": null
     },
     "elixr-coffee": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
-    "get-rx-d": {
-      "clean_runs": 2,
-      "delay_s": 8.0,
-      "last_rate_limited": "2026-12-05T06:17:11Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "grado-labs": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -122,7 +114,7 @@
       "resting_until": null
     },
     "gravity-blanket": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -130,7 +122,7 @@
       "resting_until": null
     },
     "grovia": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -138,7 +130,7 @@
       "resting_until": null
     },
     "half-magic": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -146,7 +138,7 @@
       "resting_until": null
     },
     "heine-brothers-coffee": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -154,23 +146,15 @@
       "resting_until": null
     },
     "hyperlite-mountain-gear": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
-    "hyperwear": {
-      "clean_runs": 2,
-      "delay_s": 8.0,
-      "last_rate_limited": "2026-12-03T06:17:09Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "jambys": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -178,7 +162,7 @@
       "resting_until": null
     },
     "jones-natural-chews": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -186,7 +170,7 @@
       "resting_until": null
     },
     "juvia-s-place": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -194,39 +178,23 @@
       "resting_until": null
     },
     "kettl": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
-    "maple-landmark": {
-      "clean_runs": 2,
-      "delay_s": 8.0,
-      "last_rate_limited": "2026-12-05T06:17:11Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "modkat": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
-    "nanit": {
-      "clean_runs": 2,
-      "delay_s": 8.0,
-      "last_rate_limited": "2026-12-05T06:17:11Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "onsen": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -234,7 +202,7 @@
       "resting_until": null
     },
     "oofos": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -242,7 +210,7 @@
       "resting_until": null
     },
     "pa-lante-packs": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -250,7 +218,7 @@
       "resting_until": null
     },
     "pair-of-thieves": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -258,7 +226,7 @@
       "resting_until": null
     },
     "puro-sound-labs": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -266,7 +234,7 @@
       "resting_until": null
     },
     "rain-design": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -274,7 +242,7 @@
       "resting_until": null
     },
     "richer-poorer": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -282,7 +250,7 @@
       "resting_until": null
     },
     "scotch-porter": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T06:17:11Z",
       "rate_limited_runs": 0,
@@ -290,7 +258,7 @@
       "resting_until": null
     },
     "sheets-giggles": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -298,7 +266,7 @@
       "resting_until": null
     },
     "sigma-beauty": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -306,7 +274,7 @@
       "resting_until": null
     },
     "snuggle-me-organic": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -314,7 +282,7 @@
       "resting_until": null
     },
     "stamina-products": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -322,7 +290,7 @@
       "resting_until": null
     },
     "sundown-audio": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T06:17:11Z",
       "rate_limited_runs": 0,
@@ -330,7 +298,7 @@
       "resting_until": null
     },
     "sunski": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -338,7 +306,7 @@
       "resting_until": null
     },
     "sweet-bloom-coffee": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -346,23 +314,15 @@
       "resting_until": null
     },
     "takeya": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
-      "rate_limited_runs": 2,
-      "resting_since": null,
-      "resting_until": null
-    },
-    "timbuk2": {
-      "clean_runs": 2,
-      "delay_s": 8.0,
-      "last_rate_limited": "2026-12-03T06:17:09Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
     "ubbi": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -370,7 +330,7 @@
       "resting_until": null
     },
     "vatic-pro": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -378,7 +338,7 @@
       "resting_until": null
     },
     "verve-coffee-roasters": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 16.0,
       "last_rate_limited": "2026-12-06T06:17:16Z",
       "rate_limited_runs": 0,
@@ -386,7 +346,7 @@
       "resting_until": null
     },
     "wildbird": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-05T19:50:43Z",
       "rate_limited_runs": 0,
@@ -394,5 +354,5 @@
       "resting_until": null
     }
   },
-  "updated_at": "2026-12-06T06:17:16Z"
+  "updated_at": "2026-12-06T07:39:05Z"
 }
