@@ -13,6 +13,8 @@ on:
 permissions:
   contents: write
   actions: read
+  # A Terms reading that differs from config/stores.yml opens an issue (D-075).
+  issues: write
 
 concurrency:
   group: checks-${{ github.ref }}
@@ -92,3 +94,18 @@ jobs:
             sleep $((2 ** i))
           done
           exit 1
+
+      # A listed store whose Terms read differently from config/stores.yml: one issue
+      # for the owner to review by hand (D-075, as D-055). Nothing changes on its own.
+      - name: Issue for changed Terms
+        if: always() && steps.dup.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="$(sed -n 's/^id:[[:space:]]*//p' checks/request.yml)"
+          [ -d "checks/results/$id" ] || exit 0
+          uv run --no-dev python -m pricemon.termsread --changes "checks/results/$id" --out terms-change.md
+          if [ -f terms-change.md ]; then
+            gh label create terms-change --color 5319E7 --description "A store's Terms read differently (D-075)" --force
+            gh issue create --title "Terms changed in $id" --label terms-change --body-file terms-change.md
+          fi

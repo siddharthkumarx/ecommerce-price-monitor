@@ -208,7 +208,8 @@ jobs:
           echo "pipeline exit code $code"
 
       - name: Publish Google Sheet
-        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '2'
+        # main only, like the mirror (D-074, review R-10).
+        if: github.ref == 'refs/heads/main' && (steps.run.outputs.code == '0' || steps.run.outputs.code == '2')
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           GOOGLE_SHEET_ID: ${{ vars.GOOGLE_SHEET_ID }}
@@ -273,6 +274,7 @@ jobs:
       # uploaded from main only. A file is uploaded once and never replaced or
       # deleted; a failed upload is repaired by the next run.
       - name: Mirror the history to Releases
+        id: mirror
         if: always() && github.ref == 'refs/heads/main' && steps.commit.outcome == 'success'
         continue-on-error: true
         run: |
@@ -293,6 +295,16 @@ jobs:
             fi
             gh release upload "$tag" "$file"
           done < work/releases/plan.txt
+          # The mirror is complete, or the alert says what is missing (D-074, R-10).
+          echo '{}' > work/assets.json
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | { grep '^history-' || true; } |
+            while read -r tag; do
+              names="$(gh release view "$tag" --json assets --jq '[.assets[].name]')"
+              jq --arg t "$tag" --argjson n "$names" '. + {($t): $n}' work/assets.json > work/assets.tmp
+              mv work/assets.tmp work/assets.json
+            done
+          uv run --no-dev python -m pricemon.releases --data data --assets work/assets.json \
+            --today "$(date -u +%F)" --check mirror-alert.md
 
       - name: Alert on failed or held run
         id: alert
@@ -321,6 +333,15 @@ jobs:
                 ;;
             esac
           done
+          # The history mirror: a failed step or missing files (D-074, review R-10).
+          if [ "${{ steps.mirror.outcome }}" = "failure" ] || [ -s mirror-alert.md ]; then
+            [ -f alert.md ] || printf 'Pipeline exit code: `%s`\n' "${{ steps.run.outputs.code }}" > alert.md
+            if [ -s mirror-alert.md ]; then
+              { printf '\n'; cat mirror-alert.md; } >> alert.md
+            else
+              printf '\n- history mirror: the upload step failed; the next run uploads what is missing\n' >> alert.md
+            fi
+          fi
           if [ ! -f alert.md ]; then
             exit 0
           fi
@@ -331,6 +352,33 @@ jobs:
             gh issue comment "$number" --body-file alert.md
           else
             gh issue create --title "Daily run needs attention" --label run-alert --body-file alert.md
+          fi
+
+      # Owner signals (D-074): the Sunday weekly check as a comment on the weekly-check
+      # issue, and one token-expiry issue from 14 days before the on-time token expires.
+      - name: Owner signals
+        if: always() && github.ref == 'refs/heads/main' && steps.run.outputs.code != ''
+        continue-on-error: true
+        run: |
+          today="$(date -u +%F)"
+          weekly=""
+          if [ "$(date -u +%u)" = "7" ]; then weekly="--weekly-out weekly.md"; fi
+          # shellcheck disable=SC2086
+          uv run --no-dev python -m pricemon.owner --data data --today "$today" $weekly --token-out token.md
+          if [ -f weekly.md ]; then
+            gh label create weekly-check --color 0E8A16 --description "Weekly owner check (D-074)" --force
+            number="$(gh issue list --label weekly-check --state open --json number --jq '.[0].number')"
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file weekly.md
+            else
+              gh issue create --title "Weekly owner check" --label weekly-check --body-file weekly.md
+            fi
+          fi
+          if [ -f token.md ]; then
+            gh label create token-expiry --color FBCA04 --description "On-time trigger token expires (D-074)" --force
+            if [ -z "$(gh issue list --label token-expiry --state open --json number --jq '.[0].number')" ]; then
+              gh issue create --title "Renew the on-time trigger token" --label token-expiry --body-file token.md
+            fi
           fi
 
       - name: Fail the job when an alert was raised

@@ -25,6 +25,7 @@ from typing import Any
 from pricemon.fetch import HOST_OUTSIDE_CONFIG
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
+from pricemon.owner import TRIGGER_MISSES, trigger_missed
 from pricemon.stores import category_title, load_stores
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
@@ -32,8 +33,13 @@ from pricemon.stores import category_title, load_stores
 RESTS_STARTED_ALERT = 2
 
 
-def needs_alert(code: int | None, record: dict[str, Any] | None) -> bool:
+def needs_alert(
+    code: int | None, record: dict[str, Any] | None, runs: list[dict[str, Any]] | None = None
+) -> bool:
     if code in (None, 1, 3) or record is None:
+        return True
+    # The on-time trigger did not start the last 2 slots (D-074, review R-09).
+    if runs and trigger_missed(runs):
         return True
     if code in (0, 2):
         total = int(record.get("stores_total") or 0)
@@ -84,7 +90,12 @@ def _last_ok(entry: dict[str, Any]) -> str:
     )
 
 
-def render(code: int | None, record: dict[str, Any] | None, run_url: str | None) -> str:
+def render(
+    code: int | None,
+    record: dict[str, Any] | None,
+    run_url: str | None,
+    runs: list[dict[str, Any]] | None = None,
+) -> str:
     lines = [f"Pipeline exit code: `{code if code is not None else 'none (step did not finish)'}`"]
     if run_url:
         lines.append(f"Workflow run: {run_url}")
@@ -139,6 +150,11 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
                 "once a week from now on, and a `quarantine` issue proposes retirement and a "
                 "replacement (D-053)"
             )
+    if runs and trigger_missed(runs):
+        lines.append(
+            f"- the on-time trigger did not start the last {TRIGGER_MISSES} slots (the schedule "
+            "or the watchdog did): check the server's cron and its token (docs/maintainers.md)"
+        )
     lines += ["", "The last good data stays live until a run succeeds."]
     return "\n".join(lines) + "\n"
 
@@ -221,8 +237,8 @@ def main(argv: list[str] | None = None) -> int:
     code = int(a.code) if a.code.strip().isdigit() else None
     runs = read_runs(a.data)
     record = runs[-1] if runs else None
-    if needs_alert(code, record):
-        a.out.write_text(render(code, record, a.run_url), encoding="utf-8")
+    if needs_alert(code, record, runs):
+        a.out.write_text(render(code, record, a.run_url, runs), encoding="utf-8")
         print(f"alert written to {a.out}")
     else:
         print("no alert")

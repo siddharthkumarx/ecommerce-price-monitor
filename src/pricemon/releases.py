@@ -158,6 +158,35 @@ def plan(
     return todo
 
 
+# A mirror file may lag this many days (a failed upload heals on the next run); later
+# it is missing, and the daily run alerts (D-074, review R-10).
+MIRROR_GRACE_DAYS = 3
+
+
+def missing(data: Path, assets: dict[str, set[str]], today: date) -> list[str]:
+    """Mirror files that should be on Releases by ``today`` and are not: the events of
+    every day ``MIRROR_GRACE_DAYS`` or more ago, and the snapshot of every finished month
+    once the new month is ``MIRROR_GRACE_DAYS`` days old. Nothing is built."""
+    out: list[str] = []
+    months: set[str] = set()
+    for csv_path in sorted((data / "changes").glob("*/*.csv")):
+        day = date.fromisoformat(csv_path.stem)
+        month = f"{day:%Y-%m}"
+        months.add(month)
+        name = f"events-{day.isoformat()}.parquet"
+        if (today - day).days >= MIRROR_GRACE_DAYS and name not in assets.get(tag(month), set()):
+            out.append(f"{tag(month)}/{name}")
+    for month in sorted(months):
+        name = f"snapshot-{month}.parquet"
+        if (
+            month < f"{today:%Y-%m}"
+            and today.day > MIRROR_GRACE_DAYS
+            and name not in assets.get(tag(month), set())
+        ):
+            out.append(f"{tag(month)}/{name}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -166,9 +195,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--assets", type=Path, help="JSON: release tag -> asset names already there")
     p.add_argument("--today", type=date.fromisoformat, required=True, help="UTC date of the run")
     p.add_argument("--out", type=Path, default=Path("work/releases"))
+    p.add_argument(
+        "--check", type=Path, help="after the uploads: write the missing files here (D-074)"
+    )
     a = p.parse_args(argv)
     raw = json.loads(a.assets.read_text(encoding="utf-8")) if a.assets and a.assets.exists() else {}
     assets = {str(k): set(v) for k, v in raw.items()}
+    if a.check is not None:
+        gone = missing(a.data, assets, a.today)
+        if gone:
+            a.check.write_text(
+                f"- history mirror: {len(gone)} files missing on Releases after "
+                f"{MIRROR_GRACE_DAYS} days: "
+                + ", ".join(f"`{g}`" for g in gone[:10])
+                + (" ..." if len(gone) > 10 else "")
+                + "\n",
+                encoding="utf-8",
+            )
+        print(f"{len(gone)} mirror files missing")
+        return 0
     for release, path in plan(a.data, assets, a.today, a.out):
         print(f"{release} {path}")
     return 0

@@ -1,0 +1,5 @@
+# The on-time trigger (D-030, D-035): the owner's server cron dispatches each daily
+# slot with a fine-grained token (`pricemon-dispatch`, 90 days). Set the expiry date
+# again when the token is renewed: from 14 days before it, the daily run opens a
+# `token-expiry` issue (D-074).
+token_expires: 2027-02-20

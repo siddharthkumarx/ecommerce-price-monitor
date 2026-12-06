@@ -116,8 +116,8 @@ def test_a_quarantined_store_is_read_on_its_weekday_only() -> None:
         assert (to_read == stores) == (d == 0)
         if d:
             assert skipped[sid].status == "quarantined"
-            assert skipped[sid].reason is not None
-            assert skipped[sid].reason.startswith("quarantined: not published for 14 days")
+            reason = skipped[sid].reason or ""
+            assert reason.startswith("quarantined: not published for 14 days")
     # Not quarantined: read every day.
     to_read, _ = split_resting(stores, PaceState(), datetime(2026, 12, 8, tzinfo=UTC))
     assert to_read == stores

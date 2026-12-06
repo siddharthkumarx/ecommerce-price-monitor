@@ -136,9 +136,22 @@ def sentences(text: str) -> list[str]:
     return out
 
 
+# Automated collection in phrasings the words above miss (review R-08, D-075): the
+# Termly template, "non-human means", extraction tools, a routine that monitors or
+# copies pages, and price monitoring or competitive intelligence named outright.
+_PHRASES = re.compile(
+    r"\b(?:(?:automated|automatic)\s+or\s+non-?human\s+means|non-?human\s+means"
+    r"|systematic(?:ally)?\s+(?:retriev\w*|collect\w*|download\w*|extract\w*|copy\w*)"
+    r"|extraction\s+(?:tools?|software|programs?|scripts?)"
+    r"|(?:device|software|routine|program|script)s?\s+to\s+(?:monitor|copy|download|extract)"
+    r"|monitor\s+or\s+copy|price\s+monitoring|competitive\s+intelligence)\b",
+    re.IGNORECASE,
+)
+
+
 def automation(sentence: str) -> re.Match[str] | None:
     """The first word or phrase in ``sentence`` that names automated access."""
-    return _EXPLICIT.search(sentence) or _AUTOMATED.search(sentence)
+    return _EXPLICIT.search(sentence) or _AUTOMATED.search(sentence) or _PHRASES.search(sentence)
 
 
 def permits(sentence: str) -> bool:

@@ -42,6 +42,14 @@ def page(*sentences: str) -> str:
         "You agree not to reproduce, duplicate, copy, sell, resell or exploit any portion of "
         "the Service without express written permission by us.",
         "No content of the site may be used for any commercial purpose.",
+        # Review R-08 (D-075): five phrasings the words above missed.
+        "You may not access the Site through any automated or non-human means.",
+        "You may not systematically retrieve data or other content from the Site to "
+        "create a collection without our written permission.",
+        "You agree not to use scripts or extraction tools to download product listings.",
+        "You may not use any device, software or routine to monitor or copy our web pages "
+        "without our prior written permission.",
+        "Price monitoring or competitive intelligence is strictly prohibited.",
     ],
 )
 def test_bans(sentence: str) -> None:
