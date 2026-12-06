@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.fetch import HOST_OUTSIDE_CONFIG
-from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
+from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, js_memory_stores, read_runs
 
 # Two or more stores starting a rest in one run looks like a run-wide limit, not
 # one store's (D-056): the owner should look.
@@ -135,7 +135,7 @@ def render(code: int | None, record: dict[str, Any] | None, run_url: str | None)
                     else ""
                 )
             )
-        memory = (record.get("js_memory") or {}).get("stores") or []
+        memory = js_memory_stores(record)
         for m in memory:
             shown = "published" if m.get("published") else "not published (held by a check)"
             lines.append(

@@ -129,7 +129,7 @@ def store_summary(run: dict[str, Any]) -> dict[str, int]:
             if s.get("status") == "ok" and str(s.get("currency_check") or "").startswith("proven 2")
         ),
         # Stores published on a .js match from an earlier run of the last 7 days,
-        # because today's .js was refused (D-070).
+        # because today's .js was refused on two runners (D-070, D-074).
         "js_reused": sum(1 for s in stores if s.get("status") == "ok" and s.get("js_memory")),
         "blocked": sum(1 for s in stores if str(s.get("reason") or "").startswith("blocked")),
         # Rows read but held back by a check: .js disagreed or a store check held them.
@@ -404,12 +404,19 @@ def retry_counts(run: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def js_memory_stores(run: dict[str, Any]) -> list[dict[str, Any]]:
+    """The run record's ``js_memory`` stores (D-074). A record written by F1-JSMEM
+    (D-070) holds a count there instead: it names no store, so none is read."""
+    memory = run.get("js_memory")
+    return list(memory.get("stores") or []) if isinstance(memory, dict) else []
+
+
 def js_memory_of(run: dict[str, Any]) -> dict[str, Any]:
     """The stores ``run`` published on an earlier .js match (D-074), with its date and
     their live rows; none for a held run."""
     if run.get("status") not in GOOD_STATUSES:
         return {"stores": [], "rows": 0}
-    used = [m for m in (run.get("js_memory") or {}).get("stores") or [] if m.get("published")]
+    used = [m for m in js_memory_stores(run) if m.get("published")]
     return {
         "stores": [
             {"store_id": m["store_id"], "js_match_on": m["js_match_on"], "rows": int(m["rows"])}

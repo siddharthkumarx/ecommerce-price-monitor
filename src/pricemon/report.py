@@ -17,6 +17,7 @@ from typing import Any
 from pricemon.display import Display, load_display
 from pricemon.outputs import (
     build_status,
+    js_memory_stores,
     parse_iso,
     published_counts,
     published_ids,
@@ -296,7 +297,7 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
                 "on": parse_iso(f"{m['js_match_on']}T00:00:00Z").strftime("%-d %b %Y"),
                 "rows": int(m.get("rows") or 0),
             }
-            for m in (run.get("js_memory") or {}).get("stores") or []
+            for m in js_memory_stores(run)
             if m.get("published")
         ],
         # Resting stores (D-056), named on the README like every listed store.
@@ -350,9 +351,7 @@ def collect(
         facts.rows_published = split["rows_published"]
         facts.rows_carried = split["rows_carried"]
         if run.get("status") in ("ok", "partial"):
-            memory = [
-                m for m in (run.get("js_memory") or {}).get("stores") or [] if m.get("published")
-            ]
+            memory = [m for m in js_memory_stores(run) if m.get("published")]
             facts.memory_stores = len(memory)
             facts.memory_rows = sum(int(m.get("rows") or 0) for m in memory)
         facts.changes, facts.change_counts = _changes(data, run, display)

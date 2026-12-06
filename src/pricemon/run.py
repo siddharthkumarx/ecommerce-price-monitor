@@ -82,7 +82,6 @@ from pricemon.history import (
     previous_versions,
     write_snapshot,
 )
-from pricemon.jsmemory import js_matches, recent_runs
 from pricemon.models import VariantRow
 from pricemon.normalize import normalize_products
 from pricemon.outputs import (
@@ -707,7 +706,11 @@ def apply_js_memory(
     and refused again on the retry runner is published on its latest .js match of the
     last 7 days, when today's catalog was read and its US-dollar proof is valid with no
     change signal. The batch guard and store checks still run on it afterwards. Returns
-    the stores it stood in for, each with the date and run of its match."""
+    the stores it stood in for, each with the date and run of its match.
+
+    The match is the store's latest ``.js`` check in ``data/currency.json`` (D-070): a
+    later mismatch replaces it, and a store published on the memory has no check of
+    its own that day, so the memory never renews itself."""
     eligible = [
         f
         for f in fetches
@@ -715,23 +718,24 @@ def apply_js_memory(
     ]
     if not eligible:
         return []
-    matches = js_matches(recent_runs(cfg.data, run_at), run_at)
     proofs = load_currency(cfg.data)
     prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
     used: list[dict[str, Any]] = []
     for f in eligible:
-        match = matches.get(f.store_id)
-        if match is None:
-            continue
         plan = proofs.plan(f.store_id, run_at.date(), prev_prices.get(f.store_id))
+        if plan.js_checked is None:
+            continue  # no .js match in the last 7 days (or a later mismatch)
         if plan.proof is None or f.currency_signal:
             continue  # no valid US-dollar proof without a change signal: no publish
+        check = proofs.js[f.store_id]
         f.status, f.reason = "ok", None
-        f.js_memory, f.js_memory_run = match.day, match.run_id
+        f.js_memory, f.js_memory_run = plan.js_checked, check.run_id
         f.currency_check = f"proven {plan.proof}" + (
             f"; re-proof due ({plan.due}) not done: second source refused" if plan.due else ""
         )
-        used.append({"store_id": f.store_id, "js_match_on": match.day, "run_id": match.run_id})
+        used.append(
+            {"store_id": f.store_id, "js_match_on": plan.js_checked, "run_id": check.run_id}
+        )
     return used
 
 

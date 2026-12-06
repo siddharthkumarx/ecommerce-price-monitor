@@ -1,7 +1,5 @@
 # Per-store minimum gap between requests, in seconds (D-071): a store that refuses its
 # catalog paging at the normal pace is read slower, never faster. The pace memory
 # (data/pace.json, D-056) can only make it slower still. Kept by hand; not generated.
-min_delay_s:
-  # Refused the fifth /products.json page with 429 (Retry-After 60) on most days
-  # since 30 Nov; its Retry-After plus a margin.
-  darc-sport: 75
+# darc-sport, the one store given a gap here, was retired on 6 Dec 2026 (D-076).
+min_delay_s: {}

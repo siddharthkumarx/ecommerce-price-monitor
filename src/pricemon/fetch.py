@@ -86,7 +86,8 @@ class CurrencyPlan:
     # price-level change signal.
     prev_prices: Mapping[int, int] | None = None
     # The date (YYYY-MM-DD) of the store's latest .js cross-check when it matched in
-    # the last 7 days (D-070): it stands in when today's .js is refused.
+    # the last 7 days (D-070). Used only after the retry runner was refused too (D-074,
+    # ``run.apply_js_memory``), never on the store's first runner.
     js_checked: str | None = None
 
 
@@ -553,12 +554,11 @@ async def _witness_js_phase(
     store: Store,
     day: date,
     out: StoreFetch,
-    remembered: str | None = None,
 ) -> bool:
     """The ``.js`` cross-check of the day's sample. False when no sampled product is on
-    the storefront (the store fails). When the ``.js`` answers 429 and ``remembered``
-    (the date of a recent match, D-070) is given, that match stands in: nothing more
-    is asked of the store's product pages today."""
+    the storefront (the store fails). A ``.js`` 429 is never answered here by the
+    ``.js`` memory: the check is deferred, then tried once on the retry runner, and
+    only refused there too may the memory stand in (D-074, in ``run.process``)."""
     # The day's sample, then the next products of the same order when a sampled
     # product is listed in /products.json but not on the storefront (INC-013).
     candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)
@@ -569,14 +569,7 @@ async def _witness_js_phase(
         if str(product["handle"]) in skipped:
             continue  # tried before a deferral: not on the storefront
         w = WitnessResult(product_id=int(product["id"]), handle=str(product["handle"]))
-        try:
-            code = await _witness_js(session, product, w)
-        except (WitnessDeferred, WitnessThrottled):
-            if remembered is None:
-                raise  # nothing to fall back on: the store waits or fails
-            out.js_memory = remembered
-            out.witnesses = []
-            return True
+        code = await _witness_js(session, product, w)
         if code in _NOT_ON_STOREFRONT:
             out.witness_skipped.append(f"{w.handle}: not on the storefront (http {code})")
             continue
@@ -599,15 +592,9 @@ async def _witness_phase(
     out: StoreFetch,
     plan: CurrencyPlan | None = None,
 ) -> None:
-    # The stored proof can stand in for today's page only without a change signal.
-    usable = plan.proof if plan is not None and out.currency_signal is None else None
-    # A recent .js match stands in for a refused .js only where the stored proof does
-    # (D-070): with a valid US-dollar proof and no change signal.
-    remembered = plan.js_checked if plan is not None and usable else None
     if not any(w.js == "match" for w in out.witnesses):
         out.witnesses = []
-        out.js_memory = None
-        if not await _witness_js_phase(session, store, day, out, remembered):
+        if not await _witness_js_phase(session, store, day, out):
             return
     products = {int(p["id"]): p for p in out.products if p.get("id")}
     # products.json and .js come from the same backend: a .js that disagrees blocks the
@@ -616,9 +603,10 @@ async def _witness_phase(
     if bad:
         out.status, out.reason = "mismatch", "; ".join(bad)
         return
+    # The stored proof can stand in for today's page only without a change signal.
+    usable = plan.proof if plan is not None and out.currency_signal is None else None
     due = None if plan is None else (out.currency_signal or plan.due)
-    # Today's .js was refused: the page, the same refused class, is not asked either.
-    page_refused = out.js_memory is not None and bool(due)
+    page_refused = False
     if plan is None or due:
         for w in out.witnesses:
             if w.page != "not read":
@@ -663,8 +651,6 @@ def _currency_decided(
             out.currency_check = f"proven {usable}"
         else:
             why = "product page rate-limited" if page_refused else "no currency on the page"
-            if out.js_memory is not None:
-                why = "product .js rate-limited"
             out.currency_check = f"proven {usable}; re-proof due ({due}) not done: {why}"
         return True
     page = next((w.page for w in out.witnesses), "not read")

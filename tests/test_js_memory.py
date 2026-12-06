@@ -1,7 +1,8 @@
-"""D-070 (review R-07): the .js memory. When today's product .js answers 429, the
-store's exact .js match of the last 7 days stands in, named with its date; only with a
-valid US-dollar proof and no change signal, so never weaker than the page rule. A
-mismatch replaces a match; a store with no recent match fails as before."""
+"""D-070 (review R-07) and D-074: the .js memory. data/currency.json keeps each
+store's latest .js check; a mismatch replaces a match. The store's exact .js match of
+the last 7 days stands in for a refused .js only after the retry runner was refused too
+(D-073, D-074; tests/test_retry_runner.py), never on the store's first runner, and only
+with a valid US-dollar proof and no change signal."""
 
 from __future__ import annotations
 
@@ -65,52 +66,31 @@ def pages(paths: list[str]) -> int:
 
 
 # -- in fetch_store -----------------------------------------------------------------
-def test_a_refused_js_uses_a_recent_match_and_asks_nothing_more() -> None:
+def test_the_first_runner_never_uses_the_memory() -> None:
+    # A recent match and a valid proof: the refused .js still fails the store on its
+    # runner; its catalog is kept, unpublished, for the retry runner (D-073, D-074).
     plan = CurrencyPlan(proof=PROOF, proof_host="shop.example", js_checked="2026-11-03")
-    out, paths = run(js_429(shop()), plan)
-    assert out.status == "ok", out.reason
-    assert out.js_memory == "2026-11-03"
-    assert out.witnesses == []  # nothing compared today
-    assert out.currency_check == f"proven {PROOF}"
-    assert pages(paths) == 0
-    assert out.report()["js_memory"] == "2026-11-03"
-    assert out.products  # the catalog read today is published
-
-
-def test_a_deferred_js_uses_the_memory_at_once_with_one_request() -> None:
-    plan = CurrencyPlan(proof=PROOF, proof_host="shop.example", js_checked="2026-11-03")
-    out, paths = run(js_429(shop()), plan, defer=True)
-    assert out.status == "ok", out.reason
-    assert not out.witness_pending
-    assert sum(p.endswith(".js") for p in paths) == 1  # no retry, no deferral
-
-
-def test_a_due_re_proof_is_not_asked_when_the_js_was_refused() -> None:
-    plan = CurrencyPlan(
-        due="weekly re-proof", proof=PROOF, proof_host="shop.example", js_checked="2026-11-03"
-    )
-    out, paths = run(js_429(shop()), plan)
-    assert out.status == "ok", out.reason
-    assert out.currency_check == (
-        f"proven {PROOF}; re-proof due (weekly re-proof) not done: product .js rate-limited"
-    )
-    assert pages(paths) == 0
-
-
-def test_no_recent_match_fails_as_before() -> None:
-    out, _ = run(js_429(shop()), CurrencyPlan(proof=PROOF, proof_host="shop.example"))
+    out, _ = run(js_429(shop()), plan)
     assert out.status == "failed"
     assert out.reason is not None
     assert out.reason.startswith(WITNESS_THROTTLED)
     assert out.js_memory is None
-    assert out.products == []
+    assert out.catalog_kept
+    assert out.products  # kept for the retry; the process step publishes none of it
+
+
+def test_a_deferred_js_waits_for_the_shard_end_not_for_the_memory() -> None:
+    plan = CurrencyPlan(proof=PROOF, proof_host="shop.example", js_checked="2026-11-03")
+    out, _ = run(js_429(shop()), plan, defer=True)
+    assert out.witness_pending  # deferred to the end of the shard (D-063)
+    assert out.js_memory is None
+    assert not out.complete
 
 
 def test_no_valid_currency_proof_means_no_memory() -> None:
     out, _ = run(js_429(shop()), CurrencyPlan(due="never proven", js_checked="2026-11-03"))
     assert out.status == "failed"
     assert out.js_memory is None
-    assert out.products == []
 
 
 def test_a_change_signal_means_no_memory() -> None:
@@ -226,19 +206,50 @@ def test_retiring_a_store_drops_its_js_memory(tmp_path: Path) -> None:
     assert _drop_pace(tmp_path, "a", "currency.json") is None
 
 
-def test_a_run_records_the_count_and_writes_the_memory(tmp_path: Path) -> None:
+def test_a_run_records_the_stores_and_writes_the_memory(tmp_path: Path) -> None:
     import time
 
     from pricemon.run import RunConfig, process
 
     at = datetime(2026, 12, 7, 6, 17, tzinfo=UTC)
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
-    remembered = fetched("b", catalog(3), at)
-    remembered.witnesses = []
-    remembered.js_memory = "2026-12-05"
-    _, rec = process(cfg, [fetched("a", catalog(3), at), remembered], at, time.monotonic())
-    assert rec["js_memory"] == 1
+    proof = Proof(proven_at="2026-12-04T06:17:00Z", currencies=["USD"], host="b.example")
+    earlier = JsCheck(
+        checked_at="2026-12-05T06:17:00Z", result="match", handle="h", run_id="20261205T061700Z"
+    )
+    save_currency(cfg.data, CurrencyState({"b": proof}, {"b": earlier}), at)
+    # b: .js refused on its runner and again on the retry runner, catalog read today.
+    refused = fetched("b", catalog(3), at)
+    refused.witnesses, refused.status = [], "failed"
+    refused.reason = f"{WITNESS_THROTTLED} (product .js, http 429)"
+    refused.catalog_kept = True
+    refused.retry = f"refused again: {refused.reason}"
+    _, rec = process(cfg, [fetched("a", catalog(3), at), refused], at, time.monotonic())
+    assert [m["store_id"] for m in rec["js_memory"]["stores"]] == ["b"]
+    assert rec["js_memory"]["stores"][0]["js_match_on"] == "2026-12-05"
+    assert rec["js_memory"]["stores"][0]["run_id"] == "20261205T061700Z"
     assert store_summary(rec)["js_reused"] == 1
     saved = load_currency(cfg.data)
     assert saved.js["a"].result == "match"
-    assert "b" not in saved.js  # refused today: no new check
+    assert saved.js["b"] == earlier  # refused today: no new check, no renewal
+
+
+def test_a_due_re_proof_waits_and_says_why(tmp_path: Path) -> None:
+    import time
+
+    from pricemon.run import RunConfig, process
+
+    at = datetime(2026, 12, 7, 6, 17, tzinfo=UTC)
+    cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
+    # A proof of 29 Nov: still valid on 6 Dec's slot logic, due again (weekly).
+    proof = Proof(proven_at="2026-11-30T06:17:00Z", currencies=["USD"], host="b.example")
+    check = JsCheck(checked_at="2026-12-05T06:17:00Z", result="match", handle="h", run_id="r")
+    save_currency(cfg.data, CurrencyState({"b": proof}, {"b": check}), at)
+    refused = fetched("b", catalog(3), at)
+    refused.witnesses, refused.status = [], "failed"
+    refused.catalog_kept, refused.retry = True, "refused again: product .js, http 429"
+    _, rec = process(cfg, [refused], at, time.monotonic())
+    report = next(s for s in rec["stores"] if s["store_id"] == "b")
+    assert report["status"] == "ok"
+    assert report["currency_check"].startswith("proven 2026-11-30; re-proof due (")
+    assert report["currency_check"].endswith("not done: second source refused")

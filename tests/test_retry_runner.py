@@ -28,10 +28,17 @@ import pytest
 
 import pricemon.run as run_mod
 from pricemon.alert import needs_alert, render
-from pricemon.currency import CurrencyState, Proof, save_currency
+from pricemon.currency import (
+    JS_MEMORY_DAYS,
+    CurrencyState,
+    JsCheck,
+    Proof,
+    load_currency,
+    save_currency,
+    update_currency,
+)
 from pricemon.feed import build_feed
 from pricemon.fetch import RUNNER_REFUSED, WITNESS_THROTTLED, StoreFetch
-from pricemon.jsmemory import MEMORY_DAYS, js_matches
 from pricemon.normalize import slim_product
 from pricemon.outputs import build_status, iso, read_runs
 from pricemon.pace import load_pace
@@ -391,15 +398,18 @@ def test_the_retry_runner_never_goes_faster_and_never_runs_twice(
 
 
 def _history(data: Path, stores_path: Path, ids: list[str]) -> None:
-    """Day 1 (6 Dec): every store published with its .js match; US-dollar proofs."""
+    """Day 1 (6 Dec): every store published with its .js match, which the run keeps in
+    data/currency.json (js_checks, D-070); US-dollar proofs of 4 Dec."""
     cfg = RunConfig(stores=stores_path, data=data)
     run_mod.process(cfg, [fetched(i, catalog(30), DAY1) for i in ids], DAY1, time.monotonic())
-    proofs = {
+    state = load_currency(data)
+    assert set(state.js) == set(ids)  # written by the run, not by hand
+    state.stores = {
         i: Proof(proven_at="2026-12-04T06:17:15Z", currencies=["USD"], host=f"{i}.example")
         for i in ids
         if i != "s5"  # s5 has no US-dollar proof
     }
-    save_currency(data, CurrencyState(proofs), DAY1)
+    save_currency(data, state, DAY1)
 
 
 def _refused_again(store_id: str, sent: bool) -> StoreFetch:
@@ -558,26 +568,18 @@ def test_the_memory_never_skips_the_retry_and_never_skips_the_checks(tmp_path: P
 
 
 def test_a_match_counts_for_7_days_and_never_renews_itself() -> None:
-    def run_of(day: datetime, store: dict[str, Any]) -> dict[str, Any]:
-        return {
-            "run_id": day.strftime("%Y%m%dT%H%M%SZ"),
-            "started_at": iso(day),
-            "status": "partial",
-            "stores": [store],
-        }
-
-    match = {"store_id": "a", "status": "ok", "witnesses": [{"js": "match", "handle": "h"}]}
-    memory = {"store_id": "a", "status": "ok", "witnesses": [], "js_memory": "2026-11-30"}
-    old = datetime(2026, 11, 30, 6, 17, tzinfo=UTC)
-    runs = [run_of(old, match), run_of(DAY1, memory)]
-    # 30 Nov is 7 days before 7 Dec: still in; the memory-published run of 6 Dec does
-    # not count as a match of its own.
-    assert js_matches(runs, RUN_AT)["a"].day == "2026-11-30"
-    assert MEMORY_DAYS == 7
-    later = datetime(2026, 12, 8, 6, 17, tzinfo=UTC)
-    assert js_matches(runs, later) == {}  # 8 days: gone
-    held = {**match, "status": "held"}
-    assert js_matches([run_of(DAY1, held)], RUN_AT) == {}  # a match not published: no
+    old = JsCheck(checked_at="2026-11-30T06:17:00Z", result="match", handle="h", run_id="r")
+    state = CurrencyState(js={"a": old})
+    # 30 Nov is 7 days before 7 Dec: still in.
+    assert JS_MEMORY_DAYS == 7
+    assert state.js_valid("a", RUN_AT.date()) == "2026-11-30"
+    # A store published on the memory compared no .js of its own: its check stays the
+    # one of 30 Nov, so the memory ends on 8 Dec.
+    memory = fetched("a", catalog(3), DAY1)
+    memory.witnesses, memory.js_memory = [], "2026-11-30"
+    update_currency(state, [memory], DAY1)
+    assert state.js["a"] == old
+    assert state.js_valid("a", datetime(2026, 12, 8, tzinfo=UTC).date()) is None
 
 
 def test_the_words_come_from_the_fields() -> None:
@@ -628,3 +630,20 @@ def test_a_retry_file_never_counts_as_an_earlier_shard(tmp_path: Path) -> None:
     payload["edge"]["halted_reason"] = "run halted: the runner was refused (5 stores)"
     retry.write_text(json.dumps(payload))
     assert run_mod.carried_edge([shard, retry], RUN_AT) == (4.5, None)
+
+
+def test_a_record_of_f1_jsmem_counts_is_read_without_a_store(tmp_path: Path) -> None:
+    # F1-JSMEM (D-070) wrote js_memory as a count. Should a run of it be on main before
+    # this branch, its record names no store: every surface reads it as no memory.
+    from pricemon.outputs import js_memory_of, js_memory_stores
+
+    record = {
+        "run_id": "20261207T061730Z",
+        "started_at": iso(RUN_AT),
+        "status": "partial",
+        "js_memory": 3,
+        "stores": [],
+    }
+    assert js_memory_stores(record) == []
+    assert js_memory_of(record) == {"stores": [], "rows": 0}
+    assert "`.js` memory" not in render(run_mod.EXIT_PARTIAL, record, None)

@@ -53,6 +53,6 @@ def test_the_file_is_optional_and_checked(tmp_path: Path) -> None:
 def test_the_committed_file_names_listed_stores_only() -> None:
     gaps = load_min_delays(ROOT / "config" / STORE_PACE_FILE)
     listed = {s.id for s in load_stores(ROOT / "config" / "stores.yml")}
-    assert gaps, "config/store-pace.yml is read"
     assert set(gaps) <= listed
-    assert gaps["darc-sport"] == 75.0
+    # darc-sport was retired instead (D-076): no gap is kept for a retired store.
+    assert "darc-sport" not in gaps
