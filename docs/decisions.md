@@ -1349,3 +1349,85 @@ longer pause inside its paging over retiring or quarantining it.
   D-070, with the measured bad shards per day.
 - **Question 3, 90 %.** A delivered (complete) day and a green run stay at 90 % of
   the stores published (D-065); below it the alert is raised.
+
+## D-073 - One retry runner for a refused shard (2026-12-06, owner answer to review question 1)
+
+Replaces the first point of D-072 ("no second runner"): the owner's answer of 6 Dec
+is yes, and it covers the second source too. On 5 Dec (#67) and 6 Dec one runner per
+run was refused the product `.js` for most of its stores (INC-017): 42 and 55 stores
+were not updated although their catalog had been read, while the other runner of the
+same run read every `.js`.
+
+- **What a runner refused is.** On the catalog, as D-064 (5 stores in a row). On the
+  second source (new, `run.runner_refused_second_source`): at least 3 stores
+  (`CLASS_WIDE_HOSTS`) and more than half of the stores whose catalog the shard read
+  were refused their `.js` check. Those stores keep their catalog in the shard file,
+  unpublished (`catalog_kept`), are marked `refused_runner`, and are not blamed in
+  the pace memory: the refusal was the runner's (as D-064).
+- **One retry runner.** A `retry` job after the last shard and before the process
+  job: one fresh runner, at the run's pace (never faster: the pace of the last shard
+  or slower), no proxy. It gets the stores a catalog-refused shard never read (read
+  whole, as in a shard, with the deferred `.js` pass) and the `.js` checks of a
+  second-source-refused shard (one store at a time, on the kept catalog; the page
+  only when the store's US-dollar proof is due). 3 stores in a row refused stop it.
+  45 minutes, 41 for the step, inside the same request budget rules.
+- **Hard limits.** One retry per store per run; never a third runner (the retry job
+  has no matrix and runs once); a store whose shard was not refused is not retried;
+  nothing is retried after a shard halted the run (breaker, budget).
+- **Refused again** is "not updated" with `last_ok_at`, as today, unless the `.js`
+  memory stands in (D-074). The run record says what the retry runner was given and
+  how each try ended (`retry_runner`: planned, recovered, refused again, failed, not
+  tried); so do the status, the feed (`last_run.retry_runner`) and the alert.
+- A retry runner refused for the catalog raises the alert, as a refused shard does.
+
+## D-074 - The `.js` memory only after the retry (2026-12-06, owner answer to review question 2)
+
+Amends D-070. The owner's answer: yes, but only as the fallback after the retry of
+D-073. D-070's memory stood in on the store's first runner; it no longer does.
+
+- **Kept from D-070.** `data/currency.json` keeps each store's latest `.js` check
+  (`js_checks`; a mismatch replaces a match; seeded once from the run log); retire
+  and hide drop it; `js_reused` in the summary and the feed.
+- **Used only** for a store whose `.js` check was refused on its runner and again on
+  the retry runner, whose catalog was read that day, and whose latest check matched
+  in the last 7 days. With a valid US-dollar proof and no change signal (D-060), as
+  in D-070. The store then goes through the batch guard and every store check on
+  today's catalog like any other store (a held store publishes nothing).
+- **Never renews itself.** A store published on the memory compared no `.js` that
+  day: its check stays, and the memory ends 7 days after the last real match.
+- **Said.** The per-store report (`js_memory`: the match's date, `js_memory_run`),
+  the run record (`js_memory`: stores, dates, rows), status and feed
+  (`last_run.js_memory`: stores, rows, match dates, no store named), the README, the
+  dataset card, the site ("updated · .js match of 6 Dec") and the alert.
+- A run record written by D-070's code holds a count under `js_memory`; it is read as
+  naming no store.
+
+## D-075 - The delivered floor: 90 % now, 95 % after the 157 stores (2026-12-06, owner answer to review question 3)
+
+Confirms the second point of D-072. A delivered (complete) day and a green run need
+90 % of the stores published (D-065, `COMPLETE_SHARE`), unchanged. When the 157
+stores (the branch of D-068) have run stable, the floor becomes 95 %: a later change,
+with its own decision and test, not made here.
+
+## D-076 - darc-sport retired (2026-12-06, owner answer to review question 4)
+
+Replaces D-071 for darc-sport. Its catalog grew from 247 to 1,225 products (5 pages
+of `/products.json`) and the fifth page answered 429 in 6 of the 7 runs from 30 Nov
+to 5 Dec; it rests until 12 Dec (D-056). The owner retires it rather than giving it
+a longer gap.
+
+- `config/retired.yml` names it with that reason; its history stays (D-053); the
+  next run closes its live rows without change events. 116 stores stay, in 2 shards
+  of 58.
+- `config/store-pace.yml` keeps no gap (D-071 stays as a mechanism, unused).
+- Its replacement comes with the 157-store branch (D-068), not here.
+
+## D-077 - `none_found` stores: no hand reading (2026-12-06, owner answer to review question 5)
+
+No hand reading of the stores whose terms were `none_found` before a merge. The
+90-day re-read of the review's S-7 (terms upkeep, planned, not built yet) is enough.
+No change here.
+
+The extra answer of 6 Dec on the commit-message check (an exempt list by full commit
+id, `e12d6ea` its only entry, `main` never rewritten, every other commit checked) is
+D-069, on `main` since `3c2cd59`.

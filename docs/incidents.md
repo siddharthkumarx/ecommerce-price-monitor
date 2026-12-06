@@ -432,6 +432,10 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   (and the 48 of the morning run) had such a match. Tests: `tests/test_js_memory.py`.
   darc-sport, refused on a later catalog page, gets a 75 s minimum gap after its rest
   (D-071, `tests/test_store_pace.py`).
+- **Changed by the owner's answers of 6 Dec (INC-017, D-073 to D-076).** The memory
+  stands in only after the store's `.js` was tried once more on a fresh runner and
+  refused again; darc-sport is retired instead of slowed. INC-017 follows this
+  incident's last follow-up: the runner-level `.js` refusal.
 
 ## INC-016 - Public numbers overstated the half run of 5 Dec (2026-12-05)
 
@@ -456,3 +460,41 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   many stores they count. Also from the review (R-04): a feed that cannot be written
   now raises the alert instead of a printed line.
 - **Regression tests:** `tests/test_partial_day.py`.
+
+## INC-017 - One runner refused the second source for most of its stores (2026-12-06)
+
+INC-015's last follow-up. Since the D-063 fix no catalog was throttled for a runner,
+but one runner per run was refused the product `.js`, the second source, for most of
+its stores, while the other runner of the same run read every `.js`.
+
+- **Runs (per-store reports, `data/runs/2026/`).**
+  - #67, `20261205T195043Z` (5 Dec, by hand): shard 1, 59 stores, 57 published, no
+    `.js` 429. Shard 2, 58 stores: all 58 catalogs read, 16 published, 42 not
+    updated because their `.js` was refused (42 deferred, 0 recovered; 33 `.js`
+    requests answered 429, the rest were not sent while the class cooled). 73 of 117.
+  - `20261206T061716Z` (6 Dec, scheduled): shard 1, 59 stores, 58 published, 1
+    resting (darc-sport), no `.js` 429. Shard 2, 58 stores: 57 catalogs read, 2
+    published, 55 not updated for a refused `.js` (55 deferred, 0 recovered; 33 `.js`
+    429s), 1 out of retries on a catalog 429. 60 of 117.
+- **The runner's limit, not the stores'.** The refused shard's catalogs answered 200
+  and the other runner of the same run read every `.js` with 200. D-064 sees a
+  refused runner on the catalog only, so these shards ran to their end as partial.
+- **What our code made worse.** (1) Each refused `.js` was blamed on its store: the
+  run of 6 Dec slowed 22 stores in `data/pace.json`, 21 of them for second-source
+  429s only (49 stores are now slowed, read later and slower the next day). (2) The
+  catalog read was dropped with the refused check, so nothing could use it later in
+  the run. (3) No store had a second try anywhere but the same refused runner.
+- **Fix (D-073, D-074).** A shard refused the `.js` for at least 3 stores and more
+  than half of the stores whose catalog it read is a refused runner: its stores keep
+  their catalog unpublished and are not blamed in pace. One retry runner after the
+  last shard tries each such store's `.js` once more at the same pace (and reads the
+  stores of a catalog-refused shard whole). Refused again, the store's `.js` match of
+  the last 7 days stands in, shown with its date, when today's catalog passes every
+  check and its US-dollar proof is valid; otherwise it is "not updated" with
+  `last_ok_at`. Same pace, no proxy, no extra run, never a third runner.
+- **On the committed data**, for 7 Dec: all 116 listed stores have a `.js` match of 4
+  to 6 Dec and a valid US-dollar proof, so a second-source refusal on both runners
+  would still publish them, with the date of the match said.
+- **Regression tests:** `tests/test_retry_runner.py`, `tests/test_js_memory.py`
+  (rewritten for D-074), `tests/test_witness_throttle.py`,
+  `tests/test_currency_memory.py`, `tests/test_shards.py`, `tests/test_schedule.py`.

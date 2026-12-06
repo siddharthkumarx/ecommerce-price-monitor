@@ -68,7 +68,15 @@ and D-036.
   stores slowed by the pace memory do not count) mean the runner was refused: the
   shard stops at once, its unread stores are "not read: the runner was refused", no
   store is blamed (no slower pace, no rest), and the next shard (a new runner)
-  reads as normal. The alert names the shard.
+  reads as normal. The alert names the shard. A shard refused the second source
+  (`.js`) for at least 3 stores and more than half of the stores whose catalog it
+  read is a refused runner too (INC-017): those stores are not blamed either.
+- **One retry runner (D-073).** After the last shard a fresh runner gives each store
+  of a refused shard ONE more try in the same run, at the same pace: a store the
+  refused shard never read is read whole; a store whose `.js` check was refused has
+  that check tried again on its kept catalog. One retry per store per run, never a
+  third runner, never a proxy, never a faster pace. Refused again, the store is
+  "not updated" with its `last_ok_at`, as before (unless the `.js` memory stands in).
 - **The configured host only (D-067).** A store served from any other host (a
   robots.txt redirect, even to `www.`) is not read: "not read: host outside config";
   the alert names it and the owner changes `host` in `config/stores.yml` after a look.
@@ -83,12 +91,16 @@ and D-036.
   A sampled product missing from the storefront (404) moves the check to the next
   product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
   to 2 rounds at the end of the shard (INC-014, D-063).
-- **`.js` memory (D-070).** When a store's `.js` answers 429, its exact `.js` match of
-  the last 7 days stands in, named with its date, and the store is not asked again
-  that day. Only with a valid US-dollar proof and no change signal; a mismatch
-  replaces the match; no recent match, no publish.
-- **Per-store minimum gap (D-071).** `config/store-pace.yml` names stores read with a
-  longer gap between requests (darc-sport: 75 s). Slower only, never faster.
+- **`.js` memory (D-070, D-074), only after the retry.** `data/currency.json` keeps
+  each store's latest `.js` check (a mismatch replaces a match). When a store's `.js`
+  check was refused on its shard's runner and again on the retry runner, its exact
+  `.js` match of the last 7 days stands in, shown with its date, only when today's
+  catalog passed every check and its US-dollar proof is valid with no change signal.
+  Never on the store's first runner. A store published on the memory has no check of
+  its own that day, so the memory ends 7 days after the last real match.
+- **Per-store minimum gap (D-071).** `config/store-pace.yml` can name stores read with
+  a longer gap between requests. Slower only, never faster. None is named since
+  darc-sport was retired (D-076).
 - **US-dollar proof (D-060).** Each store's product page proves US dollars once a
   week (its own weekday), and at once on a change signal (another host, most matched
   prices moved together) or a page that showed another currency; the proof is kept
@@ -127,7 +139,12 @@ and D-036.
 - **Stores not updated are said (D-061).** `runs.jsonl`, `status.json`, `feed.json`,
   the `stores-updated` badge and the dashboard say which stores were not published
   today and when their live prices were read (`last_ok_at`); an alert is raised when
-  fewer than 90 % of the stores were published.
+  fewer than 90 % of the stores were published. The floor stays 90 % until the 157
+  stores are stable, then 95 % (D-075).
+- **The `.js` memory is said (D-074).** `runs.jsonl` (`js_memory`), `status.json`,
+  `feed.json` (`last_run.js_memory`: stores, rows and match dates), the README, the
+  dashboard and the alert say which stores and rows were published on an earlier
+  `.js` match and its date; the retry runner's counts are in `retry_runner`.
 - **Public numbers from real fields (D-065).** No surface says a run "recorded" the
   whole live table: it says how many prices are live, how many the run read itself
   and from how many stores, and how many were kept from earlier runs. The README

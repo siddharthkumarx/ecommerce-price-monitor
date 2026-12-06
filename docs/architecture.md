@@ -25,7 +25,7 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `witness.py` | Parsers for the three witnesses: `/products.json`, `/products/<handle>.js`, JSON-LD offers; `price_to_cents`. |
 | `screen.py` | Excluded-category content screen. |
 | `recon.py`, `terms.py`, `sources.py`, `checks.py` | Recon (with the Terms of Service field), the site register and `config/stores.yml`, the live-checks runner. |
-| `stores.py` | Loads `config/stores.yml` into `Store` objects (with `terms`) and its `retired` list; per-store minimum gaps from `config/store-pace.yml` (D-071); category titles. |
+| `stores.py` | Loads `config/stores.yml` into `Store` objects (with `terms`) and its `retired` list; per-store minimum gaps from `config/store-pace.yml` (D-071; none since D-076); category titles. |
 | `display.py` | How a store is named and linked on public surfaces: listed stores by name, retired stores labelled (D-046). |
 | `fetch.py` | Per store: robots, all `/products.json` pages, a daily `.js` sample, the product page when the currency proof is due. Returns raw catalog rows plus a `StoreFetch` report. |
 | `currency.py` | The US-dollar proof memory `data/currency.json`: when each store's proof is due (weekly slot, 7-day validity, change signals) and its update after a run (D-060); the same file keeps each store's latest `.js` cross-check (`js_checks`, D-070). |
@@ -69,17 +69,39 @@ run-wide by `EdgeGuard`:
    on the storefront: the next product of the same order is tried, at most
    `WITNESS_TRIES` (INC-013). A witness 429 defers that store's check to the end of
    the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
-   request; INC-014, D-063); the store's catalog is kept meanwhile. With a valid
-   currency proof and no change signal, a `.js` 429 is not deferred when the store's
-   latest `.js` check (`data/currency.json`, `js_checks`) matched within 7 days: that
-   match stands in (`StoreFetch.js_memory`, its date), no page is asked that day, and
-   the run record counts it (`js_memory`, D-070). A 429 waits for
+   request; INC-014, D-063); the store's catalog is kept meanwhile. The `.js`
+   memory is never used here, on the store's first runner (3b). A 429 waits for
    that store only; 3 stores in a row refusing the same request class slow that
    class for the runner (`EdgeGuard.class_wide`). Only 5 different stores in a row
    refusing their catalog (robots.txt answering does not count as a catalog success;
    stores slowed by the pace memory do not count) stop the shard: the runner was
    refused (`EdgeGuard.runner_refused`, D-064); its unread stores are not blamed and
-   the next shard reads as normal.
+   the next shard reads as normal. A shard whose second source (`.js`) was refused
+   for at least 3 stores and for more than half of the stores whose catalog it read
+   (`run.runner_refused_second_source`, INC-017) marks those stores
+   `refused_runner: "second source"`: they are not blamed in the pace memory either.
+   A store whose catalog was read but whose `.js` check was refused keeps that
+   catalog in the shard file (`catalog_kept`), unpublished.
+3a. **Retry runner (D-073):** after the last shard, the `retry` job starts a fresh
+   runner and gives each store one more try, at the pace of the run (never faster,
+   never a proxy): the stores a refused shard never read (whole store) and the `.js`
+   check of the stores of a shard whose second source was refused (on the kept
+   catalog). One store at a time for the `.js` checks; 3 stores in a row refused
+   stop the retry runner (the rest stay "refused again"). It writes
+   `work/fetch-retry.json`; the process job puts each store's retry in place of its
+   first try. A store is never read by a third runner; refused again, it is "not
+   updated" with its `last_ok_at`, unless the `.js` memory stands in (3b).
+3b. **`.js` memory (D-070, D-074, `run.apply_js_memory`):** each run writes every
+   store's latest `.js` check to `data/currency.json` (`js_checks`; a mismatch
+   replaces a match). Only for a store whose `.js` check was refused on both runners
+   while its catalog was read, its latest check, when it matched in the last 7 days,
+   stands in with its date (`StoreFetch.js_memory`), when its US-dollar proof is
+   valid and no change signal stands (step 5). The store then goes through the batch
+   guard and the store checks like any other. A store published on the memory
+   compared no `.js` that day, so its check is not renewed and the memory ends 7 days
+   after the last real match. The run record (`js_memory`: stores, dates, rows), the
+   summary and feed (`js_reused`, `last_run.js_memory`), the README, the site and the
+   alert say which stores and rows used it.
 4. **Content screen:** the catalog is screened for excluded categories; a hit not
    reviewed in `config/screen-review.yml` stops the store (`excluded`) and alerts.
 5. **Currency proof (D-060):** a product page must show USD (JSON-LD
@@ -233,7 +255,7 @@ with no `runs.jsonl` entry of status `ok`/`partial` within 3 hours after the slo
 |---|---|---|
 | `ci.yml` | every push | commit-message check, ruff, mypy, pytest, gitleaks, pip-audit, file-size check |
 | `checks.yml` | `workflow_dispatch` only (D-051) | live checks; commits `checks/results/<id>/` |
-| `daily.yml` | `17 6 * * *` (the Black Friday extra runs ended on 27 Nov 2026, D-031); `workflow_dispatch` | job `timeout-minutes: 45` (D-020), no request after 38 minutes, a `pages` job that deploys `site/` when `vars.PAGES_ENABLED` is `true` (D-026), `concurrency: daily` (no cancel), commits `data/`, uploads Parquet, publishes Sheet, builds `site/`. A failed or held run opens or updates a GitHub issue labelled `run-alert` and fails the job (GitHub's failure email). A `slot` gate job skips a scheduled run whose slot is already filled (D-027) and runs an on-time dispatch (`slot` time, or `auto` from the owner's own cron) once per slot (D-028, D-030). |
+| `daily.yml` | `17 6 * * *` (the Black Friday extra runs ended on 27 Nov 2026, D-031); `workflow_dispatch` | job `timeout-minutes: 45` (D-020), no request after 38 minutes, a `pages` job that deploys `site/` when `vars.PAGES_ENABLED` is `true` (D-026), `concurrency: daily` (no cancel), commits `data/`, uploads Parquet, publishes Sheet, builds `site/`. A failed or held run opens or updates a GitHub issue labelled `run-alert` and fails the job (GitHub's failure email). A `slot` gate job skips a scheduled run whose slot is already filled (D-027) and runs an on-time dispatch (`slot` time, or `auto` from the owner's own cron) once per slot (D-028, D-030). Jobs in order: `slot`, `fetch` (one shard per 60 stores, one at a time, D-033), `retry` (one fresh runner for what a refused shard left, D-073; 45 minutes like the others), `run` (process, commit). |
 | `watchdog.yml` | `47 8 * * *`, `47 16 * * *`; `workflow_dispatch` | if no ok, partial or held run started since the latest daily slot and none is queued or running: starts `daily.yml`, opens or updates a `run-alert` issue, fails (INC-007, D-027) |
 
 Scheduled workflows run on the default branch, `main`. GitHub can start a slot
