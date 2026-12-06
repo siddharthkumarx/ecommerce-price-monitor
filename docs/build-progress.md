@@ -51,12 +51,11 @@ Siddharth's steps:
    If `main` has a newer data commit by then, the fast-forward stops: merge
    `origin/main` into `f1-scale-1205` (no rebase), push it, then repeat.
 3. No run by hand: the scheduled run of 6 Dec, 06:17 UTC, is this branch's check.
-4. Decide how the CI job `commit-messages` treats `e12d6ea`: it checks every commit
-   reachable from HEAD, so it is red on `main` and on every branch that holds `main`,
-   this one too (every commit new to `main` passes: `scripts/check-commit-messages.sh
-   origin/main..HEAD`). `main` is never rewritten; the choice (for example a list of
-   exempt commits by full id, or checking only the commits new to `main`) is the
-   owner's, because it changes a policy check.
+4. `commit-messages` and `e12d6ea`: Siddharth chose the exempt list on 6 Dec. The
+   check still reads every commit reachable from HEAD; commits listed by full id in
+   `.githooks/exempt-commits` skip the trailer check only (the "Generated with"
+   footer check still runs on them). `e12d6ea` is the one entry. Add a commit there
+   only for a false trailer already on `main`, never for a real one.
 5. Do not merge `popo/magical-curie-bhb3f4` (157 stores) yet: it waits for 7 green
    runs in a row (review, S-4 gate). When it is rebased, its own "D-060" becomes D-068.
 

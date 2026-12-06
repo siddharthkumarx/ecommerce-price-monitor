@@ -1,0 +1,6 @@
+# Commits the trailer check skips, by full id: commits already on main, which is
+# never rewritten. Only a false trailer goes here, never a real Co-authored-by or
+# similar; the "Generated with" footer check still runs on these commits.
+# e12d6ea: GitHub merge of PR #10; its body line "F1-RELIABILITY: no more
+# half-store runs" is the PR title, which git reads as a trailer.
+e12d6ea6e95d8a975a9faae0bb8b39f0a04884a7
