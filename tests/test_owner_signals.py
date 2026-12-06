@@ -117,7 +117,7 @@ def test_mirror_files_missing_after_three_days(tmp_path: Path) -> None:
 
 # -- Terms upkeep ---------------------------------------------------------------------
 def test_every_listed_store_has_a_terms_reading_date() -> None:
-    listed = [s.id for s in load_stores(ROOT / "config" / "stores.yml")]
+    listed = [s.id for s in load_stores(ROOT / "config" / "stores.yml", date.max)]
     read_on = load_read_on(ROOT / "config" / READ_FILE)
     assert set(listed) <= set(read_on), sorted(set(listed) - set(read_on))
     assert (

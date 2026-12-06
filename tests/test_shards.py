@@ -4,7 +4,7 @@ and writes a file; one process step turns the files into every output."""
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -189,7 +189,10 @@ def test_the_shard_count_follows_the_store_list() -> None:
     assert shard_plan(STORES_PER_SHARD + 1) == [1, 2]
     assert shard_plan(150) == [1, 2, 3]
     committed = (ROOT / "config" / "stores.yml").read_text()
-    assert monitored_count(committed) == len(load_stores(ROOT / "config" / "stores.yml"))
+    # Every listed store, started or not (D-076): a store not started yet only makes
+    # the shards a little lighter.
+    every = load_stores(ROOT / "config" / "stores.yml", date.max)
+    assert monitored_count(committed) == len(every)
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "daily.yml").read_text())
     assert wf["jobs"]["fetch"]["strategy"]["matrix"]["shard"] == (
         "${{ fromJSON(needs.slot.outputs.shards) }}"

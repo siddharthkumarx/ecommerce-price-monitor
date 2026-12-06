@@ -88,7 +88,8 @@ def terms_due_count(read_path: Path, stores_path: Path, today: date) -> int | No
     """How many listed stores are due a Terms re-read; None without the record."""
     if not read_path.exists() or not stores_path.exists():
         return None
-    return len(due(load_read_on(read_path), [s.id for s in load_stores(stores_path)], today))
+    listed = [s.id for s in load_stores(stores_path, date.max)]  # started or not (D-076)
+    return len(due(load_read_on(read_path), listed, today))
 
 
 def render_read_on(read: dict[str, tuple[date, str, str]], listed: Iterable[str]) -> str:
@@ -107,7 +108,7 @@ def render_read_on(read: dict[str, tuple[date, str, str]], listed: Iterable[str]
 
 def request_for(stores_path: Path, ids: list[str], today: date) -> str:
     """A terms check request (checks/request.yml) for the due stores, by name."""
-    names = {s.id: s.name for s in load_stores(stores_path)}
+    names = {s.id: s.name for s in load_stores(stores_path, date.max)}
     lines = [
         "# Live check request. Started by hand only (D-051): Run workflow on",
         "# .github/workflows/checks.yml for the branch; results are committed to",
@@ -123,7 +124,7 @@ def request_for(stores_path: Path, ids: list[str], today: date) -> str:
 
 def changes(results_dir: Path, stores_path: Path) -> list[str]:
     """Listed stores whose reading in ``results_dir`` differs from their ``terms`` value."""
-    listed = {s.id: s for s in load_stores(stores_path)}
+    listed = {s.id: s for s in load_stores(stores_path, date.max)}
     out: list[str] = []
     for path in [*results_dir.glob("recon.json"), *results_dir.glob("terms.json")]:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -152,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, help="with --changes: write the issue body here")
     a = p.parse_args(argv)
     stores_path = a.config / "stores.yml"
-    listed = [s.id for s in load_stores(stores_path)]
+    # Every listed store, started or not (config/store-start.yml, D-076).
+    listed = [s.id for s in load_stores(stores_path, date.max)]
     if a.seed:
         path = a.config / READ_FILE
         path.write_text(render_read_on(readings(a.results), listed), encoding="utf-8")
