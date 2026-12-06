@@ -20,8 +20,11 @@ mypy clean.
 5. **Lows (D-077).** R-15 (no repeat at 0 rows), R-17. Open: R-12, R-13, R-14, R-16,
    R-18.
 
-Manual run of 6 Dec (07:38 UTC, owner's exception to one run a day): the first live
-run of D-070, on the F1-JSMEM code. Its result is in INC-015's last follow-up.
+Manual run of 6 Dec (07:39 UTC, owner's exception to one run a day), on the F1-JSMEM
+code: `ok`, 116 of 117 published (darc-sport resting), no `.js` refused so the memory
+was not needed (INC-015, last follow-up). The run of 7 Dec is the first with D-073 to
+D-077: expect `health` in its record (takeya `stale` before it if it fails again,
+darc-sport `resting`), and on Sunday 13 Dec the first weekly owner check.
 
 At the S-4 gate: on `f1-157-ready`, move the two dates in `config/store-start.yml`
 if the merge day is later than 14 Dec (group 1 the merge day, group 2 seven days

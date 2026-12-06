@@ -432,6 +432,11 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   (and the 48 of the morning run) had such a match. Tests: `tests/test_js_memory.py`.
   darc-sport, refused on a later catalog page, gets a 75 s minimum gap after its rest
   (D-071, `tests/test_store_pace.py`).
+- **Manual run of 6 Dec (`20261206T073905Z`, 07:39 UTC, the owner's exception to one
+  run a day), on the D-070 code.** `ok`, the first since 27 Nov: 116 of 117 published,
+  darc-sport resting (it does not make a run partial); 394 requests, shards of 816 s
+  and 756 s; every `.js` answered (116 of 116 matched), so `js_memory` 0: neither
+  runner was refused this time, and the memory waits for a day when one is.
 
 ## INC-016 - Public numbers overstated the half run of 5 Dec (2026-12-05)
 
