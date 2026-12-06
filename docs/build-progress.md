@@ -1,8 +1,82 @@
 # Build progress
 
+## Continue here (f1-answers-1206)
+
+Status: **READY FOR THE OWNER** (6 Dec 2026). The owner's answers of 6 Dec to the
+lifetime review (`docs/reviews/2026-12-05-lifetime.md`, "Owner answers"). Branch
+`f1-answers-1206`, cut from `f1-scale-1205` (`f78ed5f`) and `3c2cd59`, with `main`
+merged in up to `ecba9b4`, so `main` reaches it as a fast-forward. Decisions: D-073 to
+D-077 (D-068 stays reserved for `popo/magical-curie-bhb3f4`; D-069 to D-072 were
+taken on `main` by F1-JSMEM). Incident: INC-017. Full suite green (532 tests), ruff,
+ruff format and mypy clean.
+
+**Read first: F1-JSMEM.** `main` got F1-JSMEM (`62a8c39`, 6 Dec, 07:12 UTC), built on
+earlier answers: no second runner (D-072), the `.js` memory on a store's first 429
+(D-070), darc-sport slowed to a 75 s gap (D-071). The answers of 6 Dec given for this
+branch say the opposite on all three, so this branch keeps F1-JSMEM's storage
+(`js_checks` in `data/currency.json`, seeded once from the run log; `js_reused`) and
+changes its use: the memory stands in only after the retry runner was refused too
+(D-074), one retry runner exists (D-073), darc-sport is retired (D-076) and
+`config/store-pace.yml` keeps no gap. If F1-JSMEM's answers are the ones you want,
+do not fast-forward: `main` keeps F1-JSMEM as it is.
+
+Done on the branch (a fixture test for every change):
+
+1. **Retry runner (D-073, INC-017).** A shard refused the `.js` for at least 3 stores
+   and more than half of the stores whose catalog it read is a refused runner: its
+   stores keep their catalog unpublished and are not blamed in pace. A new `retry`
+   job after the last shard gives them, and the unread stores of a catalog-refused
+   shard, ONE more try on a fresh runner at the run's pace. Never a third runner,
+   never a proxy, never faster; 3 stores in a row refused stop it.
+2. **`.js` memory after the retry (D-074, amends D-070).** Refused on both runners,
+   a store whose catalog passed every check is published on its `.js` match of the
+   last 7 days (from `js_checks`), with its date, only with a valid US-dollar proof
+   and no change signal. It never renews itself. Said in the run record, status,
+   feed, README, dataset card, site and alert.
+3. **90 % floor (D-075).** Unchanged; 95 % after the 157 stores are stable, later.
+4. **darc-sport retired (D-076).** History kept, reason in `config/retired.yml`;
+   116 stores in 2 shards of 58. Replacement with the 157-store branch.
+5. **`none_found` (D-077).** No change; S-7's 90-day re-read (planned) is enough.
+6. **Commit messages.** Already on `main` as D-069 (`3c2cd59`): nothing more here.
+
+Siddharth's steps:
+
+1. Read "Read first: F1-JSMEM" above and decide which answers `main` runs on 7 Dec.
+2. Before 7 Dec 06:17 UTC, fast-forward `main` to `f1-answers-1206` (not the merge button): `git fetch origin`
+3. `git checkout main`
+4. `git merge --ff-only origin/f1-answers-1206`
+5. `git push origin main`
+6. If step 4 stops because `main` has a newer commit: merge `origin/main` into `f1-answers-1206` (no rebase), push it, wait for CI green, then steps 2 to 5 again.
+7. Run nothing by hand: the scheduled run of 7 Dec, 06:17 UTC, is the check.
+8. Do not merge `popo/magical-curie-bhb3f4` with this; its number is D-068.
+9. After the run, compare its last line of `data/runs.jsonl` with the table below.
+
+Expect for the run of 7 Dec (the first with this code; 116 stores, 2 shards of 58;
+all 116 have a `.js` match of 4 to 6 Dec and a valid US-dollar proof; 23 weekly
+re-proofs are due, 14 and 9 per shard; 48 stores start slowed by the pace memory, 28
+and 20):
+
+| what | where | both runners clean | one runner refused the `.js` (as on 5 and 6 Dec) |
+|---|---|---|---|
+| stores | `stores_total`, feed `monitor.stores_total` | 116 | 116 |
+| stores published per shard | per-store reports by shard (`shards[].stores` 58 and 58) | about 55 to 58 each | the clean shard about 55 to 58; the refused shard's stores about 55 to 58 after the retry and the memory |
+| stores published in all | `published` | 105 or more (90 %); status `ok` or `partial` | 105 or more |
+| refused shard | `shards[].second_source_refused` | `false`, `false` | `true` for that shard |
+| retries used | `retry_runner` | `planned` 0 and 0, `ran` false, `why` "nothing to retry" | `planned.second_source` about 40 to 57, `planned.stores` 0; `recovered` + `refused_again` + `failed` + `not_tried` = planned; `requests` 1 to 2 per store, a page more for a due re-proof |
+| `.js` memory rows | `js_memory`, `summary.js_reused` | `stores` [], `rows` 0; 0 | one entry per store refused again (match dated 4 to 6 Dec), `rows` about 500 a store; `js_reused` = their count |
+| pace | `data/pace.json` | as before | no store slowed for the refused shard's `.js` 429s |
+| `.js` checks | `data/currency.json` | `js_checks` written, about 116 stores | the same; memory stores keep their earlier date |
+| darc-sport | `retired_rows_closed`, snapshot | 5,709 rows closed, no change events; snapshot 63,610 rows less those 5,709, plus the day's changes | the same |
+| feed | `data/public/feed.json` | `feed_written` true; `monitor.stores_retired_total` 15; `last_run.retry_runner` all 0; `last_run.js_memory` 0 stores | `last_run.retry_runner` counts as above; `last_run.js_memory` {stores, rows, `match_dates`}, no store named; `checks.second_source.js_reused` |
+| alert | `run-alert` issue | none, unless under 105 published | raised: the shard "refused the second source (.js) for most of its stores (INC-017)", the retry runner's line, one line per memory store; the job ends red as for D-064 |
+
+If the retry runner is refused too, its stores are "refused again": with a match and a
+proof they still publish on the memory; a catalog refusal there raises the alert.
+
 ## Continue here (F1-JSMEM, on `main`)
 
-Status: **ON `main`** (6 Dec 2026). The owner's answers to the lifetime review's
+Status: **ON `main`** (6 Dec 2026); its use of the memory, D-071 and D-072 are
+changed by `f1-answers-1206` (D-073 to D-076). The owner's answers to the lifetime review's
 questions 1 to 4 (D-069 to D-072), built and pushed straight to `main` on top of
 F1-SCALE (fast-forwarded the same morning). Tests on fixtures for every change; full
 suite green; ruff and mypy clean.
