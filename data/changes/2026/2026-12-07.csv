@@ -1,0 +1,623 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-12-07T06:17:09Z,altec-lansing,8218408485146,44889274843418,soundrover-75,Altec Lansing SoundRover 75 Party Speaker,Black,price_down,16999,9999,,16999,-41.2
+2026-12-07T06:17:09Z,altec-lansing,8218408485146,44889274843418,soundrover-75,Altec Lansing SoundRover 75 Party Speaker,Black,discount_start,16999,9999,,16999,
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437791912218,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Black,price_down,3499,1999,,2999,-42.9
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437791912218,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Black,discount_start,3499,1999,,2999,
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437791977754,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Aqua White,price_down,3499,1999,,2999,-42.9
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437791977754,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Aqua White,discount_start,3499,1999,,2999,
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437792010522,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Barbie Pink White,price_down,3499,1999,,2999,-42.9
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437792010522,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Barbie Pink White,discount_start,3499,1999,,2999,
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437792076058,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Periwinkle Blue White,price_down,3499,1999,,2999,-42.9
+2026-12-07T06:17:09Z,altec-lansing,9535935840538,49437792076058,hydramini-2,Altec Lansing HydraMini 2.0 EVERYTHINGPROOF® Speaker,Periwinkle Blue White,discount_start,3499,1999,,2999,
+2026-12-07T06:17:09Z,altec-lansing,9535965921562,49437984686362,altec-lansing-hydraboom-2-0-everythingproof®-speaker,Altec Lansing HydraBoom 2.0 EVERYTHINGPROOF® Speaker,Default Title,price_down,11999,7999,,11999,-33.3
+2026-12-07T06:17:09Z,altec-lansing,9535965921562,49437984686362,altec-lansing-hydraboom-2-0-everythingproof®-speaker,Altec Lansing HydraBoom 2.0 EVERYTHINGPROOF® Speaker,Default Title,discount_start,11999,7999,,11999,
+2026-12-07T06:17:09Z,altec-lansing,9693268377882,49977452757274,nanophones-2-0-anc-headphones,Altec Lansing Nanophones ANC 2.0 Headphones,Metallic Blue,price_down,5999,3999,,5999,-33.3
+2026-12-07T06:17:09Z,altec-lansing,9693268377882,49977452757274,nanophones-2-0-anc-headphones,Altec Lansing Nanophones ANC 2.0 Headphones,Metallic Blue,discount_start,5999,3999,,5999,
+2026-12-07T06:17:09Z,angel-dear,9657586188523,48771770056939,sabrina-floral-swaddle-blanket,Sabrina Floral - Swaddle Blanket,45X45,removed,2400,,3000,,
+2026-12-07T06:17:09Z,angel-dear,9661335797995,48775677444331,vintage-reindeer-santa-uni-long-sleeve-loungewear-set,Vintage Reindeer & Santa Uni - Bamboo Long Sleeve Loungewear Set,5/6Y,out_of_stock,3240,3240,3600,3600,
+2026-12-07T06:17:09Z,angel-dear,9661366239467,48775714046187,bow-trellis-tree-adult-long-sleeve-coat-style-with-pants,Bow Trellis Tree - Bamboo - Adult Long Sleeve Coat Style with Pants,XS,new,,7380,,8200,
+2026-12-07T06:17:09Z,angel-dear,9661366239467,48775714078955,bow-trellis-tree-adult-long-sleeve-coat-style-with-pants,Bow Trellis Tree - Bamboo - Adult Long Sleeve Coat Style with Pants,S,new,,7380,,8200,
+2026-12-07T06:17:09Z,angel-dear,9661366239467,48775714111723,bow-trellis-tree-adult-long-sleeve-coat-style-with-pants,Bow Trellis Tree - Bamboo - Adult Long Sleeve Coat Style with Pants,M,new,,7380,,8200,
+2026-12-07T06:17:09Z,angel-dear,9661366239467,48775714144491,bow-trellis-tree-adult-long-sleeve-coat-style-with-pants,Bow Trellis Tree - Bamboo - Adult Long Sleeve Coat Style with Pants,L,new,,7380,,8200,
+2026-12-07T06:17:09Z,angel-dear,9661366239467,48775714177259,bow-trellis-tree-adult-long-sleeve-coat-style-with-pants,Bow Trellis Tree - Bamboo - Adult Long Sleeve Coat Style with Pants,XL,new,,7380,,8200,
+2026-12-07T06:17:09Z,bandolier,11236892311588,51490502213668,dillon-pouchette-tomato-red-woven-gold,Dillon Pouchette - Tomato Red Woven/Gold,Default Title,out_of_stock,16800,16800,,,
+2026-12-07T06:17:09Z,bandolier,15415768711204,67679174983716,dillon-zipper-carryall-tote-bark-gold,Dillon Zipper Carryall Tote - Bark/Gold,One Size,out_of_stock,24800,24800,,,
+2026-12-07T06:17:09Z,bandolier,15528382005284,68190187814948,dani-magnet-crossbody-phone-case-black-gold,Dani Magnet Crossbody Phone Case - Black/Gold,Default Title,out_of_stock,15800,15800,,,
+2026-12-07T06:17:09Z,barebones-living,6757378719834,40005779554394,neelum-tote-bag,Neelum Totes - Khaki,26L Oversized Tote,out_of_stock,4799,4799,5999,5999,
+2026-12-07T06:17:09Z,big-agnes,7743321506041,43185513496825,gear-lofts,Gear Lofts,Triangle,back_in_stock,2495,2495,2495,2495,
+2026-12-07T06:17:09Z,big-agnes,7641301221625,46151838662905,big-six-camp-chair,Big Six Camp Chair,Brown Sugar,back_in_stock,24995,24995,24995,24995,
+2026-12-07T06:17:09Z,cabeau,14852250566959,56691426623791,slim-tne-s3-deluxe,Slim TNE S3® Deluxe,Verona (Olive Green),price_down,4999,4799,5999,5999,-4.0
+2026-12-07T06:17:09Z,cabeau,14852250566959,56691426656559,slim-tne-s3-deluxe,Slim TNE S3® Deluxe,Havana (Pink),price_down,4999,4799,5999,5999,-4.0
+2026-12-07T06:17:09Z,cabeau,14852250566959,56691426689327,slim-tne-s3-deluxe,Slim TNE S3® Deluxe,Santorini (Dusk Blue),price_down,4999,4799,5999,5999,-4.0
+2026-12-07T06:17:09Z,cabeau,14852250566959,56691426722095,slim-tne-s3-deluxe,Slim TNE S3® Deluxe,Tokyo (Plum),price_down,4999,4799,5999,5999,-4.0
+2026-12-07T06:17:09Z,clixo,9549362954530,49348426531106,new-wheels-add-on,Wheels Add-Ons,Default Title,out_of_stock,1999,1999,,,
+2026-12-07T06:17:09Z,crosley,12562328387902,54067786875198,cr3517a,Voyager Cd Player,Amythest,out_of_stock,7900,7900,,,
+2026-12-07T06:17:09Z,crosley,12562336514366,54067799195966,cr6237aft,Dean Record Player,Natural,out_of_stock,16900,16900,,,
+2026-12-07T06:17:09Z,dagne-dover,6590697373767,39460921016391,axel-lunch-box-large-storm-reset,Axel Lunch Box in Storm,Default Title,out_of_stock,4000,4000,8000,8000,
+2026-12-07T06:17:09Z,dagne-dover,6590697406535,39460921049159,axel-lunch-box-large-dark-moss-reset,Axel Lunch Box in Dark Moss,Default Title,out_of_stock,4000,4000,8000,8000,
+2026-12-07T06:17:09Z,dagne-dover,6590697439303,39460921081927,axel-lunch-box-large-heather-grey-reset,Axel Lunch Box in Heather Grey,Default Title,out_of_stock,4000,4000,8000,8000,
+2026-12-07T06:17:09Z,dagne-dover,6809054085191,40124524953671,dakota-backpack-large-dark-moss-air-mesh,"Dakota Backpack in Dark Moss Air Mesh, Large",Default Title,out_of_stock,12500,12500,25000,25000,
+2026-12-07T06:17:09Z,dagne-dover,7133512302663,41169951129671,ace-fanny-pack-khaki,Ace Fanny Pack in Khaki,Default Title,out_of_stock,4800,4800,9500,9500,
+2026-12-07T06:17:09Z,dagne-dover,7133514825799,41169954340935,mila-keychain-matcha-latte,Mila Keychain in Matcha Latte,Default Title,out_of_stock,2300,2300,4500,4500,
+2026-12-07T06:17:09Z,dagne-dover,7186487935047,41499317764167,ace-fanny-pack-washed-lilac,Ace Fanny Pack in Washed Lilac,Default Title,out_of_stock,4800,4800,9500,9500,
+2026-12-07T06:17:09Z,dagne-dover,7186488328263,41499318452295,dakota-backpack-medium-washed-lilac,"Dakota Backpack in Washed Lilac, Medium",Default Title,out_of_stock,11300,11300,22500,22500,
+2026-12-07T06:17:09Z,dagne-dover,7312955244615,42096504471623,nora-shoulder-bag-cypress-shearling,Nora Shoulder Bag in Cypress Shearling,Default Title,out_of_stock,6800,6800,13500,13500,
+2026-12-07T06:17:09Z,dagne-dover,9103133507655,49823737905223,landon-carryall-in-central-park-jersey-mesh-medium,"Landon Carryall in Central Park Jersey Mesh, Medium",Default Title,out_of_stock,14700,14700,21000,21000,
+2026-12-07T06:17:09Z,dagne-dover,9103176302663,49823902990407,hunter-toiletry-bag-in-concrete-large,"Hunter Toiletry Bag in Concrete, Large",Default Title,out_of_stock,5250,5250,7500,7500,
+2026-12-07T06:17:09Z,dagne-dover,9103415115847,49825745535047,rhys-backpack-in-bubble-gum,Rhys Backpack in Bubble Gum,Default Title,out_of_stock,14000,14000,20000,20000,
+2026-12-07T06:17:09Z,dagne-dover,9171716341831,50082853879879,mila-toiletry-organizer-in-onyx-satin-large,"Mila Toiletry Organizer in Brownstone Satin, Large",Default Title,out_of_stock,5600,5600,8000,8000,
+2026-12-07T06:17:09Z,elevate-jump-ropes,9777646993749,50242105049429,jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,4 x 1x 50MIN,price_down,26600,26500,,,-0.4
+2026-12-07T06:17:09Z,elevate-jump-ropes,9777646993749,50242105082197,jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,10x 1x 50MIN,price_down,55300,55200,,,-0.2
+2026-12-07T06:17:09Z,elevate-jump-ropes,9858260926805,50511486452053,innocence-beaded-jump-rope,Beaded Jump Rope – Innocence,Default Title,out_of_stock,2999,2999,,,
+2026-12-07T06:17:09Z,elevate-jump-ropes,11565126779221,54842693747029,elevate-rope-gift-card,Elevate Rope gift card,"€25,00",price_down,2761,2760,,,-0.0
+2026-12-07T06:17:09Z,elevate-jump-ropes,11565126779221,54842693779797,elevate-rope-gift-card,Elevate Rope gift card,"€50,00",price_down,5522,5519,,,-0.1
+2026-12-07T06:17:09Z,elevate-jump-ropes,11565126779221,54842693812565,elevate-rope-gift-card,Elevate Rope gift card,"€100,00",price_down,11044,11038,,,-0.1
+2026-12-07T06:17:09Z,exotic-nutrition,8346156269884,45230387167548,teepee-tent,Teepee Tent,Medium,out_of_stock,999,999,2099,2099,
+2026-12-07T06:17:09Z,exotic-nutrition,10413421625660,53157102944572,fleece-strips,Fleece Strips,Default Title,out_of_stock,499,499,549,549,
+2026-12-07T06:17:09Z,gir,3270070304832,26883503194176,whisk,GIR Whisk,Black / Mini,out_of_stock,1046,1046,1395,1395,
+2026-12-07T06:17:09Z,gir,7028972028100,41123519103172,products-3piece-spatula-set,3-Piece Spatula Set,Slate,out_of_stock,2621,2621,3495,3495,
+2026-12-07T06:17:09Z,gir,4377060311129,41663399395524,tongs,GIR Tongs,Navy / 16 Inch Grill,out_of_stock,2096,2096,2795,2795,
+2026-12-07T06:17:09Z,gir,7897866698948,43718680969412,quad-chopper,Quad Chopper,Black / Mini,out_of_stock,1295,1295,,,
+2026-12-07T06:17:09Z,gravity-blanket,4881334435914,43424300826698,gravity-blanket,Original Weighted Blanket,White / 25lb,out_of_stock,24900,24900,24900,24900,
+2026-12-07T06:17:09Z,gravity-blanket,4660673347658,67647270060106,weighted-blanket-for-kids,Kids Original Weighted Blanket,Navy / 5 lbs,out_of_stock,14900,14900,14900,14900,
+2026-12-07T06:17:09Z,gravity-blanket,15502116257866,68064244334666,chunky-knit-fleece-weighted-blanket,Chunky Knit Fleece Weighted Blanket,25 lbs / Grey,out_of_stock,29900,29900,,,
+2026-12-07T06:17:09Z,grovia,8735293931719,46670388986055,rumparooz-one-size-cloth-diaper-cover,Rumparooz One Size Cloth Diaper Cover,Pine / Snap,out_of_stock,1495,1495,,,
+2026-12-07T06:17:09Z,haba-usa,7613721247842,42829706002530,haba-magic-rain-fun-color-changing-bath-book,Magic Rain Fun Color Changing Bath Book,Default Title,out_of_stock,999,999,,,
+2026-12-07T06:17:09Z,hyperwear,9619433226517,50219725947157,tall-compression-socks-neon-green,Tall Compression Socks (Neon Green),Large,out_of_stock,4599,4599,4599,4599,
+2026-12-07T06:17:09Z,hyperx,7006261084317,40998813827229,hyperx-cloud-ii,HyperX Cloud II – Gaming Headset,Black-Red,price_up,4499,7999,7999,7999,77.8
+2026-12-07T06:17:09Z,hyperx,7006261084317,40998813827229,hyperx-cloud-ii,HyperX Cloud II – Gaming Headset,Black-Red,discount_end,4499,7999,7999,7999,
+2026-12-07T06:17:09Z,hyperx,7034039009437,41077932687517,hyperx-alloy-core-rgb-gaming-keyboard,HyperX Alloy Core RGB – Gaming Keyboard,Black / US Layout / Membrane,price_up,3999,5499,5499,5499,37.5
+2026-12-07T06:17:09Z,hyperx,7034039009437,41077932687517,hyperx-alloy-core-rgb-gaming-keyboard,HyperX Alloy Core RGB – Gaming Keyboard,Black / US Layout / Membrane,discount_end,3999,5499,5499,5499,
+2026-12-07T06:17:09Z,hyperx,7034044088477,41077971288221,hyperx-alloy-origins-core-mechanical-gaming-keyboard,HyperX Alloy Origins Core - Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_up,6999,10499,10499,10499,50.0
+2026-12-07T06:17:09Z,hyperx,7034044088477,41077971288221,hyperx-alloy-origins-core-mechanical-gaming-keyboard,HyperX Alloy Origins Core - Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,discount_end,6999,10499,10499,10499,
+2026-12-07T06:17:09Z,hyperx,7280612606109,41950612652189,hyperx-alloy-origins-65,HyperX Alloy Origins 65 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_up,4999,11499,11499,11499,130.0
+2026-12-07T06:17:09Z,hyperx,7280612606109,41950612652189,hyperx-alloy-origins-65,HyperX Alloy Origins 65 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,discount_end,4999,11499,11499,11499,
+2026-12-07T06:17:09Z,hyperx,7327719325853,42135502422173,hyperx-cloud-alpha-wireless,HyperX Cloud Alpha – Wireless Gaming Headset,Black-Red,price_up,10899,14999,19999,19999,37.6
+2026-12-07T06:17:09Z,hyperx,7361659601053,42241642496157,hyperx-rubber-keycaps-gaming-accessory,HyperX Rubber Keycaps – Gaming Accessory Kit,Pink / US Layout,price_down,2499,1999,,1999,-20.0
+2026-12-07T06:17:09Z,hyperx,7592912814237,42982168068253,hyperx-cloud-stinger-2-core-wired-gaming-headset,HyperX Cloud Stinger 2 Core – Gaming Headset,Black,price_up,2999,3999,3999,3999,33.3
+2026-12-07T06:17:09Z,hyperx,7592912814237,42982168068253,hyperx-cloud-stinger-2-core-wired-gaming-headset,HyperX Cloud Stinger 2 Core – Gaming Headset,Black,discount_end,2999,3999,3999,3999,
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742419613,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Red,price_down,3299,2499,3299,3299,-24.2
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742419613,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Red,discount_start,3299,2499,3299,3299,
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742485149,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Light Blue,price_down,3299,2499,3299,3299,-24.2
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742485149,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Light Blue,discount_start,3299,2499,3299,3299,
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742550685,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Light Green,price_down,3299,2499,3299,3299,-24.2
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742550685,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Light Green,discount_start,3299,2499,3299,3299,
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742583453,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Purple,price_down,3299,2499,3299,3299,-24.2
+2026-12-07T06:17:09Z,hyperx,7661461373085,43202742583453,hyperx-coiled-cable-keyboard-cables,HyperX USB–C Coiled Cable,Purple,discount_start,3299,2499,3299,3299,
+2026-12-07T06:17:09Z,hyperx,7708691988637,43416225153181,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,White,price_up,5999,6999,8999,8999,16.7
+2026-12-07T06:17:09Z,hyperx,7708691988637,43416225185949,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,Black,price_up,5999,6999,8999,8999,16.7
+2026-12-07T06:17:09Z,hyperx,7764616118429,43656365375645,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,7764616118429,43656365375645,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,7764616118429,43656365408413,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Red,price_up,5799,9999,9999,9999,72.4
+2026-12-07T06:17:09Z,hyperx,7764616118429,43656365408413,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Red,discount_end,5799,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,7782106955933,43813801787549,hyperx-cloud-stinger-2-wired-gaming-headset-playstation,HyperX Cloud Stinger 2 – Gaming Headset – PlayStation,White,out_of_stock,4999,4999,4999,4999,
+2026-12-07T06:17:09Z,hyperx,7928353292445,44417441988765,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,Black / US Layout,price_down,2999,2499,2999,2999,-16.7
+2026-12-07T06:17:09Z,hyperx,7928353292445,44417441988765,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,Black / US Layout,discount_start,2999,2499,2999,2999,
+2026-12-07T06:17:09Z,hyperx,7928353292445,44417442021533,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,White / US Layout,price_down,2999,2499,2999,2999,-16.7
+2026-12-07T06:17:09Z,hyperx,7928353292445,44417442021533,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,White / US Layout,discount_start,2999,2499,2999,2999,
+2026-12-07T06:17:09Z,hyperx,8049327505565,44858948190365,hyperx-alloy-rise-mechanical-gaming-keyboard,HyperX Alloy Rise – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,out_of_stock,9999,9999,19999,19999,
+2026-12-07T06:17:09Z,hyperx,8226365603997,45263142748317,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,Black,price_up,3998,3999,4999,4999,0.0
+2026-12-07T06:17:09Z,hyperx,8397953892509,45776721051805,hyperx-quadcast-2-usb-microphone,HyperX QuadCast 2 – USB Microphone,Black,price_up,11887,14999,14999,14999,26.2
+2026-12-07T06:17:09Z,hyperx,8397953892509,45776721051805,hyperx-quadcast-2-usb-microphone,HyperX QuadCast 2 – USB Microphone,Black,discount_end,11887,14999,14999,14999,
+2026-12-07T06:17:09Z,hyperx,8445960913053,45943274537117,hyperx-cloud-mix-2-gaming-headset,HyperX Cloud MIX 2 – Gaming Headset,Black,price_up,11899,19999,19999,19999,68.1
+2026-12-07T06:17:09Z,hyperx,8445960913053,45943274537117,hyperx-cloud-mix-2-gaming-headset,HyperX Cloud MIX 2 – Gaming Headset,Black,discount_end,11899,19999,19999,19999,
+2026-12-07T06:17:09Z,hyperx,8448746061981,45953570504861,hyperx-quadcast-2-s-usb-microphone,HyperX QuadCast 2 S – USB Microphone,Black,price_up,13999,14999,19999,19999,7.1
+2026-12-07T06:17:09Z,hyperx,8460037128349,46007426875549,omen-35l-gaming-desktop-gt16-0066m,"OMEN 35L Gaming Desktop GT16-0066m PC, Windows 11 Home, AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 4060, Black",Black,price_down,249999,174999,249999,249999,-30.0
+2026-12-07T06:17:09Z,hyperx,8460037128349,46007426875549,omen-35l-gaming-desktop-gt16-0066m,"OMEN 35L Gaming Desktop GT16-0066m PC, Windows 11 Home, AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 4060, Black",Black,discount_start,249999,174999,249999,249999,
+2026-12-07T06:17:09Z,hyperx,7764616118429,46157527416989,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White-Pink,price_up,6900,9999,9999,9999,44.9
+2026-12-07T06:17:09Z,hyperx,7764616118429,46157527416989,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White-Pink,discount_end,6900,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,7361659601053,46492687073437,hyperx-rubber-keycaps-gaming-accessory,HyperX Rubber Keycaps – Gaming Accessory Kit,Red / US Layout,price_down,2499,1999,,1999,-20.0
+2026-12-07T06:17:09Z,hyperx,8397953892509,46573195821213,hyperx-quadcast-2-usb-microphone,HyperX QuadCast 2 – USB Microphone,Frost,price_up,9998,11999,14999,14999,20.0
+2026-12-07T06:17:09Z,hyperx,8603449589917,46592844431517,hyperx-cloud-jet-wireless-gaming-headset,HyperX Cloud Jet – Wireless Gaming Headset,Black,price_up,4799,4999,7999,7999,4.2
+2026-12-07T06:17:09Z,hyperx,8637919690909,46760503935133,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Red,price_up,10999,17999,17999,17999,63.6
+2026-12-07T06:17:09Z,hyperx,8637919690909,46760503935133,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Red,discount_end,10999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,8637919690909,46760503967901,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black,price_up,10999,17999,17999,17999,63.6
+2026-12-07T06:17:09Z,hyperx,8637919690909,46760503967901,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black,discount_end,10999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,8661557936285,46942625890461,omen-16l-gaming-desktop-tg03-0055m-pc,"OMEN 16L Gaming Desktop TG03-0055m PC, Windows 11 Home, AMD Ryzen™ 5, 16GB RAM, 512GB SSD, AMD Radeon™ RX 7600, Black",Black Metal,price_up,124999,169999,169999,169999,36.0
+2026-12-07T06:17:09Z,hyperx,8661557936285,46942625890461,omen-16l-gaming-desktop-tg03-0055m-pc,"OMEN 16L Gaming Desktop TG03-0055m PC, Windows 11 Home, AMD Ryzen™ 5, 16GB RAM, 512GB SSD, AMD Radeon™ RX 7600, Black",Black Metal,discount_end,124999,169999,169999,169999,
+2026-12-07T06:17:09Z,hyperx,8683487953053,47056128508061,hyperx-solocast-2-gaming-usb-condenser-microphone,HyperX SoloCast 2 – USB Microphone,Black,price_up,4498,5999,5999,5999,33.4
+2026-12-07T06:17:09Z,hyperx,8683487953053,47056128508061,hyperx-solocast-2-gaming-usb-condenser-microphone,HyperX SoloCast 2 – USB Microphone,Black,discount_end,4498,5999,5999,5999,
+2026-12-07T06:17:09Z,hyperx,8683488018589,47056128540829,hyperx-cloud-alpha-2-wireless-gaming-headset,HyperX Cloud Alpha 2 – Wireless Gaming Headset,Black,price_up,19999,22999,29999,29999,15.0
+2026-12-07T06:17:09Z,hyperx,8683487985821,47056128573597,hyperx-flipcast-streaming-xlr-usb-dynamic-microphone,HyperX FlipCast – USB/XLR Dynamic Microphone,Black,price_up,13799,17999,22999,22999,30.4
+2026-12-07T06:17:09Z,hyperx,8721324015773,47259911717021,omen-27-inch-qhd-180hz-gaming-monitor-omen-27q-g2,OMEN 27 inch QHD 180Hz Gaming Monitor - OMEN 27q G2,Black,price_up,14999,33999,33999,33999,126.7
+2026-12-07T06:17:09Z,hyperx,8721324015773,47259911717021,omen-27-inch-qhd-180hz-gaming-monitor-omen-27q-g2,OMEN 27 inch QHD 180Hz Gaming Monitor - OMEN 27q G2,Black,discount_end,14999,33999,33999,33999,
+2026-12-07T06:17:09Z,hyperx,8721324081309,47259911749789,omen-27-inch-fhd-180hz-gaming-monitor-omen-27-g2,OMEN 27 inch FHD 180Hz Gaming Monitor - OMEN 27 G2,Black,price_up,12999,27999,27999,27999,115.4
+2026-12-07T06:17:09Z,hyperx,8721324081309,47259911749789,omen-27-inch-fhd-180hz-gaming-monitor-omen-27-g2,OMEN 27 inch FHD 180Hz Gaming Monitor - OMEN 27 G2,Black,discount_end,12999,27999,27999,27999,
+2026-12-07T06:17:09Z,hyperx,8744349270173,47310091780253,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,Black,price_up,7999,12999,12999,12999,62.5
+2026-12-07T06:17:09Z,hyperx,8744349270173,47310091780253,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,Black,discount_end,7999,12999,12999,12999,
+2026-12-07T06:17:09Z,hyperx,8744349270173,47310091813021,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,White,price_up,9999,12999,12999,12999,30.0
+2026-12-07T06:17:09Z,hyperx,8744349270173,47310091813021,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,White,discount_end,9999,12999,12999,12999,
+2026-12-07T06:17:09Z,hyperx,8753944592541,47322241400989,omen-35l-gaming-desktop-gt17-0050m-pc,"OMEN 35L Gaming Desktop GT17-0050m PC, Windows 11 Home, AMD Ryzen™ 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070 Ti, Stealth Black",Shadow Black,price_up,284999,449999,449999,449999,57.9
+2026-12-07T06:17:09Z,hyperx,8753944592541,47322241400989,omen-35l-gaming-desktop-gt17-0050m-pc,"OMEN 35L Gaming Desktop GT17-0050m PC, Windows 11 Home, AMD Ryzen™ 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070 Ti, Stealth Black",Shadow Black,discount_end,284999,449999,449999,449999,
+2026-12-07T06:17:09Z,hyperx,8637919690909,47325354459293,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White,price_up,12999,17999,17999,17999,38.5
+2026-12-07T06:17:09Z,hyperx,8637919690909,47325354459293,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White,discount_end,12999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,7764616118429,47331550986397,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White,price_up,6711,9999,9999,9999,49.0
+2026-12-07T06:17:09Z,hyperx,7764616118429,47331550986397,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White,discount_end,6711,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8765770662045,47357608427677,omen-1000w-power-supply-atx-3-1-fully-modular-80-plus-gold,OMEN 1000W Power Supply - ATX 3.1 Fully Modular 80 Plus Gold,Black,price_up,12999,29999,29999,29999,130.8
+2026-12-07T06:17:09Z,hyperx,8765770662045,47357608427677,omen-1000w-power-supply-atx-3-1-fully-modular-80-plus-gold,OMEN 1000W Power Supply - ATX 3.1 Fully Modular 80 Plus Gold,Black,discount_end,12999,29999,29999,29999,
+2026-12-07T06:17:09Z,hyperx,8765770924189,47357608493213,omen-360mm-argb-liquid-cooler-black,OMEN 360mm aRGB Liquid Cooler - Black,Black,price_up,10999,24999,24999,24999,127.3
+2026-12-07T06:17:09Z,hyperx,8765770924189,47357608493213,omen-360mm-argb-liquid-cooler-black,OMEN 360mm aRGB Liquid Cooler - Black,Black,discount_end,10999,24999,24999,24999,
+2026-12-07T06:17:09Z,hyperx,8765770891421,47357608525981,omen-modular-120mm-fan-triple-pack-black,OMEN Modular 120mm Fan - Triple Pack Black,Black,price_up,6499,12999,12999,12999,100.0
+2026-12-07T06:17:09Z,hyperx,8765770891421,47357608525981,omen-modular-120mm-fan-triple-pack-black,OMEN Modular 120mm Fan - Triple Pack Black,Black,discount_end,6499,12999,12999,12999,
+2026-12-07T06:17:09Z,hyperx,8769348993181,47376951247005,hyperx-bundle-cloud-iii-s-wireless-alloy-rise-pulsefire-saga-pro-wireless,HyperX Bundle - Cloud III S Wireless + Alloy Rise + Pulsefire Saga Pro Wireless,Black-Red,out_of_stock,24999,24999,49999,49999,
+2026-12-07T06:17:09Z,hyperx,8776802271389,47398124486813,omen-35l-gaming-desktop-gt16-0080t-pc,"OMEN 35L Gaming Desktop GT16-0080t PC, Windows 11 Home, Intel® Core™ i7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Valorant Limited Edition",Black,price_down,309999,239999,309999,309999,-22.6
+2026-12-07T06:17:09Z,hyperx,8776802271389,47398124486813,omen-35l-gaming-desktop-gt16-0080t-pc,"OMEN 35L Gaming Desktop GT16-0080t PC, Windows 11 Home, Intel® Core™ i7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Valorant Limited Edition",Black,discount_start,309999,239999,309999,309999,
+2026-12-07T06:17:09Z,hyperx,8789866545309,47443466682525,omen-gaming-laptop-16-ap0047nr,"OMEN Gaming Laptop 16-ap0047nr 16"", Windows 11 Home,  AMD Ryzen™ AI 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, 2K, Shadow black",Shadow Black,price_up,159999,259999,259999,259999,62.5
+2026-12-07T06:17:09Z,hyperx,8789866545309,47443466682525,omen-gaming-laptop-16-ap0047nr,"OMEN Gaming Laptop 16-ap0047nr 16"", Windows 11 Home,  AMD Ryzen™ AI 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, 2K, Shadow black",Shadow Black,discount_end,159999,259999,259999,259999,
+2026-12-07T06:17:09Z,hyperx,8791875977373,47447396778141,omen-16l-gaming-desktop-tg03-0085t,"OMEN 16L Gaming Desktop TG03-0085t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Snow white",Ceramic White,price_up,189999,299999,299999,299999,57.9
+2026-12-07T06:17:09Z,hyperx,8791875977373,47447396778141,omen-16l-gaming-desktop-tg03-0085t,"OMEN 16L Gaming Desktop TG03-0085t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Snow white",Ceramic White,discount_end,189999,299999,299999,299999,
+2026-12-07T06:17:09Z,hyperx,8791875944605,47447396810909,omen-max-gaming-laptop-16,"OMEN MAX Gaming Laptop 16, Windows 11 Home, 16"", AMD Ryzen™ AI 9, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, WQXGA, Shadow black",Shadow Black,price_up,299999,389999,389999,389999,30.0
+2026-12-07T06:17:09Z,hyperx,8791875944605,47447396810909,omen-max-gaming-laptop-16,"OMEN MAX Gaming Laptop 16, Windows 11 Home, 16"", AMD Ryzen™ AI 9, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, WQXGA, Shadow black",Shadow Black,discount_end,299999,389999,389999,389999,
+2026-12-07T06:17:09Z,hyperx,8791876010141,47447396843677,omen-max-gaming-laptop-16-ak0047nr,"OMEN MAX Gaming Laptop 16-ak0047nr 16"", Windows 11 Home, Windows Laptop, AMD Ryzen™ AI 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, WQXGA, Shadow black",Shadow Black,price_up,179999,269999,269999,269999,50.0
+2026-12-07T06:17:09Z,hyperx,8791876010141,47447396843677,omen-max-gaming-laptop-16-ak0047nr,"OMEN MAX Gaming Laptop 16-ak0047nr 16"", Windows 11 Home, Windows Laptop, AMD Ryzen™ AI 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, WQXGA, Shadow black",Shadow Black,discount_end,179999,269999,269999,269999,
+2026-12-07T06:17:09Z,hyperx,8791875911837,47447396876445,omen-35l-gaming-desktop-gt16-0107t,"OMEN 35L Gaming Desktop GT16-0107t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, Black",Shadow Black Metal,price_up,239999,357499,359999,359999,49.0
+2026-12-07T06:17:09Z,hyperx,8798756667549,47478469755037,hyperx-origins-2-1800-gaming-keyboard,HyperX Origins 2 1800 – Mechanical Gaming Keyboard,Black / Key Travel Distance: 1.8 mm / HyperX Red - Linear,price_up,8999,9999,13999,13999,11.1
+2026-12-07T06:17:09Z,hyperx,8820420313245,47572364984477,hyperx-cloudx-flight-2-wireless-gaming-headset,HyperX CloudX Flight 2 – Wireless Gaming Headset,Black,price_up,7999,13999,13999,13999,75.0
+2026-12-07T06:17:09Z,hyperx,8820420313245,47572364984477,hyperx-cloudx-flight-2-wireless-gaming-headset,HyperX CloudX Flight 2 – Wireless Gaming Headset,Black,discount_end,7999,13999,13999,13999,
+2026-12-07T06:17:09Z,hyperx,8852030259357,47692583764125,hyperx-omen-15-inch-gaming-laptop-pc-15-gb0261nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, 2.5K, Shadow black",Shadow black,price_up,149999,159999,219999,219999,6.7
+2026-12-07T06:17:09Z,hyperx,8852030226589,47692583796893,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0762nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ i7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, 2.5K, Shadow black",Shadow black,price_up,159999,229999,229999,229999,43.8
+2026-12-07T06:17:09Z,hyperx,8852030226589,47692583796893,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0762nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ i7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, 2.5K, Shadow black",Shadow black,discount_end,159999,229999,229999,229999,
+2026-12-07T06:17:09Z,hyperx,8855692542109,47712422920349,hyperx-origins-2-pro-65-gaming-keyboard,HyperX Origins 2 Pro 65 – Magnetic Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_up,7599,9999,14999,14999,31.6
+2026-12-07T06:17:09Z,hyperx,8871683326109,47757317800093,hyperx-cloud-iii-s-gaming-earbuds,HyperX Cloud Earbuds III S,Black,price_up,4922,5999,5999,5999,21.9
+2026-12-07T06:17:09Z,hyperx,8871683326109,47757317800093,hyperx-cloud-iii-s-gaming-earbuds,HyperX Cloud Earbuds III S,Black,discount_end,4922,5999,5999,5999,
+2026-12-07T06:17:09Z,hyperx,8871683326109,47757317832861,hyperx-cloud-iii-s-gaming-earbuds,HyperX Cloud Earbuds III S,Red,price_up,4999,5999,5999,5999,20.0
+2026-12-07T06:17:09Z,hyperx,8871683326109,47757317832861,hyperx-cloud-iii-s-gaming-earbuds,HyperX Cloud Earbuds III S,Red,discount_end,4999,5999,5999,5999,
+2026-12-07T06:17:09Z,hyperx,8871683293341,47757317865629,hyperx-cloud-iii-gaming-earbuds,HyperX Cloud Earbuds III,Black,price_up,2999,3999,3999,3999,33.3
+2026-12-07T06:17:09Z,hyperx,8871683293341,47757317865629,hyperx-cloud-iii-gaming-earbuds,HyperX Cloud Earbuds III,Black,discount_end,2999,3999,3999,3999,
+2026-12-07T06:17:09Z,hyperx,8871683293341,47757317898397,hyperx-cloud-iii-gaming-earbuds,HyperX Cloud Earbuds III,Red,price_up,2999,3999,3999,3999,33.3
+2026-12-07T06:17:09Z,hyperx,8871683293341,47757317898397,hyperx-cloud-iii-gaming-earbuds,HyperX Cloud Earbuds III,Red,discount_end,2999,3999,3999,3999,
+2026-12-07T06:17:09Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,price_down,49999,39999,49999,49999,-20.0
+2026-12-07T06:17:09Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,discount_start,49999,39999,49999,49999,
+2026-12-07T06:17:09Z,hyperx,8895046811805,47857636835485,hyperx-clutch-talon-wireless-gaming-controller-xbox,HyperX Clutch Talon – Wireless Gaming Controller - Xbox,Black,price_up,14613,15999,15999,15999,9.5
+2026-12-07T06:17:09Z,hyperx,8895046811805,47857636835485,hyperx-clutch-talon-wireless-gaming-controller-xbox,HyperX Clutch Talon – Wireless Gaming Controller - Xbox,Black,discount_end,14613,15999,15999,15999,
+2026-12-07T06:17:09Z,hyperx,8895638077597,47860061634717,hyperx-cloud-stinger-3-wireless-gaming-headset,HyperX Cloud Stinger 3 – Wireless Gaming Headset,Black,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,8895638077597,47860061634717,hyperx-cloud-stinger-3-wireless-gaming-headset,HyperX Cloud Stinger 3 – Wireless Gaming Headset,Black,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8895638077597,47860061667485,hyperx-cloud-stinger-3-wireless-gaming-headset,HyperX Cloud Stinger 3 – Wireless Gaming Headset,White,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,8895638077597,47860061667485,hyperx-cloud-stinger-3-wireless-gaming-headset,HyperX Cloud Stinger 3 – Wireless Gaming Headset,White,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8895638110365,47860061700253,hyperx-cloud-stinger-3-wired-gaming-headset,HyperX Cloud Stinger 3 – Gaming Headset,Black,price_up,3999,4999,4999,4999,25.0
+2026-12-07T06:17:09Z,hyperx,8895638110365,47860061700253,hyperx-cloud-stinger-3-wired-gaming-headset,HyperX Cloud Stinger 3 – Gaming Headset,Black,discount_end,3999,4999,4999,4999,
+2026-12-07T06:17:09Z,hyperx,8895638110365,47860061733021,hyperx-cloud-stinger-3-wired-gaming-headset,HyperX Cloud Stinger 3 – Gaming Headset,White,price_up,3529,4999,4999,4999,41.7
+2026-12-07T06:17:09Z,hyperx,8895638110365,47860061733021,hyperx-cloud-stinger-3-wired-gaming-headset,HyperX Cloud Stinger 3 – Gaming Headset,White,discount_end,3529,4999,4999,4999,
+2026-12-07T06:17:09Z,hyperx,8895957008541,47862576087197,hyperx-cloudx-stinger-3-wired-gaming-headset,HyperX CloudX Stinger 3 – Gaming Headset – Xbox,Black,price_up,3999,4999,4999,4999,25.0
+2026-12-07T06:17:09Z,hyperx,8895957008541,47862576087197,hyperx-cloudx-stinger-3-wired-gaming-headset,HyperX CloudX Stinger 3 – Gaming Headset – Xbox,Black,discount_end,3999,4999,4999,4999,
+2026-12-07T06:17:09Z,hyperx,8895956975773,47862576119965,hyperx-cloudx-stinger-3-wireless-gaming-headset,HyperX CloudX Stinger 3 – Wireless Gaming Headset – Xbox,Black,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,8895956975773,47862576119965,hyperx-cloudx-stinger-3-wireless-gaming-headset,HyperX CloudX Stinger 3 – Wireless Gaming Headset – Xbox,Black,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8895956975773,47862576119965,hyperx-cloudx-stinger-3-wireless-gaming-headset,HyperX CloudX Stinger 3 – Wireless Gaming Headset – Xbox,Black,out_of_stock,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8922319618205,48299456561309,hyperx-xbox-bundle-cloudx-stinger-3-wireless-headset-clutch-gladiate-controller,"HyperX Xbox Bundle - CloudX Stinger 3 Wireless Headset, Clutch Gladiate Controller",Black,out_of_stock,10999,10999,13998,13998,
+2026-12-07T06:17:09Z,hyperx,9006830289053,48714041753757,hyperx-omen-16-inch-gaming-laptop-pc-16-am2935nr,"HyperX OMEN 16 inch Gaming Laptop PC 16-am2935nr 16"", Windows 11 Home, Windows Laptop, Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,price_up,239999,359999,359999,359999,50.0
+2026-12-07T06:17:09Z,hyperx,9006830289053,48714041753757,hyperx-omen-16-inch-gaming-laptop-pc-16-am2935nr,"HyperX OMEN 16 inch Gaming Laptop PC 16-am2935nr 16"", Windows 11 Home, Windows Laptop, Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,discount_end,239999,359999,359999,359999,
+2026-12-07T06:17:09Z,hyperx,9015408165021,48758466150557,hyperx-cloud-alpha-air-open-back-gaming-headset,HyperX Cloud Alpha Air - Open-Back Gaming Headset,Black,price_up,11999,12999,14999,14999,8.3
+2026-12-07T06:17:09Z,hyperx,9021256695965,48785646190749,hyperx-solocast-2-pro-gaming-usb-condenser-microphone,HyperX SoloCast 2 Pro - Gaming USB Condenser Microphone,Black,price_up,7999,8999,8999,8999,12.5
+2026-12-07T06:17:09Z,hyperx,9021256695965,48785646190749,hyperx-solocast-2-pro-gaming-usb-condenser-microphone,HyperX SoloCast 2 Pro - Gaming USB Condenser Microphone,Black,discount_end,7999,8999,8999,8999,
+2026-12-07T06:17:09Z,hyperx,9024587366557,48797504143517,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1932nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5090, 2.5K, Shadow black",Shadow black aluminum,price_up,419999,499999,499999,499999,19.0
+2026-12-07T06:17:09Z,hyperx,9024587366557,48797504143517,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1932nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5090, 2.5K, Shadow black",Shadow black aluminum,discount_end,419999,499999,499999,499999,
+2026-12-07T06:17:09Z,hyperx,9024587333789,48797504176285,hyperx-omen-oled-34-inch-wqhd-360hz-gaming-monitor-omen-oled-34,HyperX OMEN OLED 34 inch WQHD 360Hz Gaming Monitor - OMEN OLED 34,Black,price_up,89999,109900,109900,109900,22.1
+2026-12-07T06:17:09Z,hyperx,9024587333789,48797504176285,hyperx-omen-oled-34-inch-wqhd-360hz-gaming-monitor-omen-oled-34,HyperX OMEN OLED 34 inch WQHD 360Hz Gaming Monitor - OMEN OLED 34,Black,discount_end,89999,109900,109900,109900,
+2026-12-07T06:17:09Z,hyperx,9024641106077,48797805641885,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1731nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,price_up,319999,399999,399999,399999,25.0
+2026-12-07T06:17:09Z,hyperx,9024641106077,48797805641885,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1731nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,discount_end,319999,399999,399999,399999,
+2026-12-07T06:17:09Z,hyperx,9024640516253,48797805674653,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ak1942nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ AI 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,price_up,359999,439999,439999,439999,22.2
+2026-12-07T06:17:09Z,hyperx,9024640516253,48797805674653,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ak1942nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ AI 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,discount_end,359999,439999,439999,439999,
+2026-12-07T06:17:09Z,hyperx,9026330493085,48811382210717,omen-24-5inch-fhd-360hz-gaming-monitor-omen-25,OMEN 24.5inch FHD 360Hz Gaming Monitor - OMEN 25,Black,price_up,30599,41999,41999,41999,37.3
+2026-12-07T06:17:09Z,hyperx,9026330493085,48811382210717,omen-24-5inch-fhd-360hz-gaming-monitor-omen-25,OMEN 24.5inch FHD 360Hz Gaming Monitor - OMEN 25,Black,discount_end,30599,41999,41999,41999,
+2026-12-07T06:17:09Z,hyperx,9027383099549,48823323525277,hyperx-omen-35l-gaming-desktop-gt18-0732t,"HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal",Shadow black glass,price_up,509999,529999,529999,529999,3.9
+2026-12-07T06:17:09Z,hyperx,9027383099549,48823323525277,hyperx-omen-35l-gaming-desktop-gt18-0732t,"HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal",Shadow black glass,discount_end,509999,529999,529999,529999,
+2026-12-07T06:17:09Z,hyperx,9027383132317,48823323558045,hyperx-omen-35l-gaming-desktop-gt18-0712t,"HyperX OMEN 35L Gaming Desktop GT18-0712t PC, Windows 11 Home, Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, Stealth black",Stealth black metal,price_down,419999,389999,439999,439999,-7.1
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137542813,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Lavender,price_up,12999,17999,17999,17999,38.5
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137542813,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Lavender,discount_end,12999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137575581,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Blue,price_up,12999,17999,17999,17999,38.5
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137575581,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Blue,discount_end,12999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137608349,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White-Pink,price_up,10999,17999,17999,17999,63.6
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137608349,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White-Pink,discount_end,10999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,8637919690909,48826137608349,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White-Pink,out_of_stock,10999,17999,17999,17999,
+2026-12-07T06:17:09Z,hyperx,7764616118429,48826137804957,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White-Blue,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,7764616118429,48826137804957,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White-Blue,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,8744349270173,48826137837725,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,Lavender,price_up,7999,12999,12999,12999,62.5
+2026-12-07T06:17:09Z,hyperx,8744349270173,48826137837725,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,Lavender,discount_end,7999,12999,12999,12999,
+2026-12-07T06:17:09Z,hyperx,7764616118429,48873832611997,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Lavender,price_up,6999,9999,9999,9999,42.9
+2026-12-07T06:17:09Z,hyperx,7764616118429,48873832611997,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Lavender,discount_end,6999,9999,9999,9999,
+2026-12-07T06:17:09Z,hyperx,9062392234141,48998544015517,hyperx-omen-23-8-inch-fhd-144hz-gaming-monitor-omen-24e,HyperX OMEN 23.8 inch FHD 144Hz Gaming Monitor - OMEN 24e,Black,price_up,13999,14399,17999,17999,2.9
+2026-12-07T06:17:09Z,hyperx,9062392266909,48998544048285,hyperx-omen-27-inch-fhd-144hz-gaming-monitor-omen-27e,HyperX OMEN 27 inch FHD 144Hz Gaming Monitor - OMEN 27e,Black,price_up,14999,21999,21999,21999,46.7
+2026-12-07T06:17:09Z,hyperx,9062392266909,48998544048285,hyperx-omen-27-inch-fhd-144hz-gaming-monitor-omen-27e,HyperX OMEN 27 inch FHD 144Hz Gaming Monitor - OMEN 27e,Black,discount_end,14999,21999,21999,21999,
+2026-12-07T06:17:09Z,hyperx,9065513255069,49013495595165,hyperx-omen-27-inch-fhd-240hz-gaming-monitor-omen-27-g3,HyperX OMEN 27 inch FHD 240Hz Gaming Monitor - OMEN 27 G3,Black,price_up,16999,24999,24999,24999,47.1
+2026-12-07T06:17:09Z,hyperx,9065513255069,49013495595165,hyperx-omen-27-inch-fhd-240hz-gaming-monitor-omen-27-g3,HyperX OMEN 27 inch FHD 240Hz Gaming Monitor - OMEN 27 G3,Black,discount_end,16999,24999,24999,24999,
+2026-12-07T06:17:09Z,hyperx,9065513222301,49013495660701,hyperx-omen-23-8-inch-fhd-240hz-gaming-monitor-omen-24-g3,HyperX OMEN 23.8 inch FHD 240Hz Gaming Monitor - OMEN 24 G3,Black,price_up,14999,16799,20999,20999,12.0
+2026-12-07T06:17:09Z,hyperx,9065513353373,49013496053917,hyperx-omen-31-5-inch-qhd-200hz-gaming-monitor-omen-32q-g3,HyperX OMEN 31.5 inch QHD 200Hz Gaming Monitor - OMEN 32q  G3,Black,price_down,31999,25599,31999,31999,-20.0
+2026-12-07T06:17:09Z,hyperx,9065513353373,49013496053917,hyperx-omen-31-5-inch-qhd-200hz-gaming-monitor-omen-32q-g3,HyperX OMEN 31.5 inch QHD 200Hz Gaming Monitor - OMEN 32q  G3,Black,discount_start,31999,25599,31999,31999,
+2026-12-07T06:17:09Z,hyperx,9065513386141,49013496119453,hyperx-omen-27-inch-qhd-240hz-gaming-monitor-omen-27q-g3,HyperX OMEN 27 inch QHD 240Hz Gaming Monitor - OMEN 27q  G3,Black,price_up,19999,26999,26999,26999,35.0
+2026-12-07T06:17:09Z,hyperx,9065513386141,49013496119453,hyperx-omen-27-inch-qhd-240hz-gaming-monitor-omen-27q-g3,HyperX OMEN 27 inch QHD 240Hz Gaming Monitor - OMEN 27q  G3,Black,discount_end,19999,26999,26999,26999,
+2026-12-07T06:17:09Z,hyperx,15423260754077,67732464271517,hyperx-omen-16-inch-gaming-laptop-pc-16-am2715nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,price_up,189999,259999,259999,259999,36.8
+2026-12-07T06:17:09Z,hyperx,15423260754077,67732464271517,hyperx-omen-16-inch-gaming-laptop-pc-16-am2715nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,discount_end,189999,259999,259999,259999,
+2026-12-07T06:17:09Z,hyperx,15423519883421,67733897543837,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,price_up,169999,249999,249999,249999,47.1
+2026-12-07T06:17:09Z,hyperx,15423519883421,67733897543837,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,discount_end,169999,249999,249999,249999,
+2026-12-07T06:17:09Z,hyperx,15435418009757,67803314880669,hyperx-bundle-dual-omen-27-inch-qhd-240hz-gaming-monitors,HyperX Bundle - Dual OMEN 27 Inch QHD 240Hz Gaming Monitors,Default Title,out_of_stock,49998,49998,53998,53998,
+2026-12-07T06:17:09Z,hyperx,15439833825437,67825977196701,hyperx-omen-15-inch-gaming-laptop-pc-15-gb0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,price_up,159999,219999,219999,219999,37.5
+2026-12-07T06:17:09Z,hyperx,15439833825437,67825977196701,hyperx-omen-15-inch-gaming-laptop-pc-15-gb0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,discount_end,159999,219999,219999,219999,
+2026-12-07T06:17:09Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,price_up,239999,329999,329999,329999,37.5
+2026-12-07T06:17:09Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,discount_end,239999,329999,329999,329999,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,4730515816575,44561217552511,supreme-gloss,Supreme Gloss,Phone Home,out_of_stock,2200,2200,,,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,8161139228799,44561217650815,ultimate-abduction-collection,Ultimate Abduction Collection Bundle,Default Title,out_of_stock,15360,15360,19200,19200,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,8161139261567,44561217683583,abduction-supreme-gloss-trio,Abduction Supreme Gloss Trio,Default Title,out_of_stock,5610,5610,6600,6600,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,8161139359871,44561217912959,galactic-glow-bundle,Galactic Glow Bundle,Default Title,out_of_stock,8500,8500,10000,10000,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,8161221673087,44561860165759,limited-stock-winter-stardust-bundle,Limited Stock: Winter Stardust Bundle (SIGNED),Default Title,removed,8900,,21600,,
+2026-12-07T06:17:09Z,jeffree-star-cosmetics,8161221738623,44561860460671,limited-stock-silent-night-owl-holiday-bundle,Limited Stock: Silent Night Owl Holiday Bundle (SIGNED),Default Title,new,,8900,,20800,
+2026-12-07T06:17:09Z,joola,9143026548950,47444136296662,joola-tour-elite-pickleball-bag,JOOLA Tour Elite Pickleball Bag,Blue Breeze,out_of_stock,10995,10995,10995,10995,
+2026-12-07T06:17:09Z,joola,9260575817942,47853553746134,navy-hard-case,Navy Hard Case,Default Title,out_of_stock,2495,2495,2495,2495,
+2026-12-07T06:17:09Z,joola,9347412132054,48384169574614,joola-r4lly-mens-pickleball-shoes,FUNKSH1n_PB: R4LLy,White/Midnight Navy / 13,out_of_stock,17995,17995,17995,17995,
+2026-12-07T06:17:09Z,juvia-s-place,11357404437,48426401749,juvias-9pcs-pro-red-set,9-Piece Pro Red Face & Eye Makeup Brush Set,Default Title,out_of_stock,1200,1200,4000,4000,
+2026-12-07T06:17:09Z,juvia-s-place,4756478591079,33061683134567,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Afrik,out_of_stock,900,900,1500,1500,
+2026-12-07T06:17:09Z,juvia-s-place,6659135406183,39709144547431,nubian-earth-collection,Nubian Earth Collection Bundle,Default Title,out_of_stock,8400,8400,14000,14000,
+2026-12-07T06:17:09Z,juvia-s-place,6737821466727,39992028627047,i-am-magic-powder-foundation,I Am Magic Powder Foundation,D1 Angola,out_of_stock,540,540,1800,1800,
+2026-12-07T06:17:09Z,juvia-s-place,6737821466727,39992030625895,i-am-magic-powder-foundation,I Am Magic Powder Foundation,M4 Bogota,out_of_stock,540,540,1800,1800,
+2026-12-07T06:17:09Z,juvia-s-place,6553069224039,50657848623207,blush-duo-blushed,Blushed Duo,Vol 13,back_in_stock,2000,2000,,,
+2026-12-07T06:17:09Z,kettl,4478880120892,32430822031420,matcha-chocolate-with-sobaa-crunch,Matcha Chocolate with Roasted Soba Crunch,Soba Crunch,out_of_stock,1300,1300,,,
+2026-12-07T06:17:09Z,kettl,8950590243066,68062038753530,class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles,"Class | Los Angeles: Deconstructing The Matcha Latte, A Guided Tasting of Regions and Profiles",12/06 Sun 1:30pm,removed,7000,,,,
+2026-12-07T06:17:09Z,kettl,15452350152954,68371173605626,class-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,Class | The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha,01/09 Sat 1:00pm,out_of_stock,6500,6500,,,
+2026-12-07T06:17:09Z,kettl,9305019547898,68605465264378,class-los-angeles-the-matcha-latte-pouring-technique,"Class | Los Angeles: The Matcha Latte, Pouring & Technique",12/06 Sun @10:00am,removed,7000,,,,
+2026-12-07T06:17:09Z,klean-kanteen,2206653546607,37912546214083,insulated-coffee-tumbler-tkwide-20oz,20oz TKWide with Café Cap,Black,out_of_stock,3695,3695,,,
+2026-12-07T06:17:09Z,klean-kanteen,14740248592756,52347092435316,plastic-free-insulated-water-bottle-16oz-rise-reflect-bamboo-cap,16oz Rise Reflect with Bamboo Cap,Brushed,out_of_stock,3995,3995,,,
+2026-12-07T06:17:09Z,klean-kanteen,14615590535540,52362551066996,16oz-tkwide-insulated-coffee-tumbler-with-cafe-cap-mossy-oak-camo,16oz TKWide with Café Cap - Mossy Oak,Bottomland Original,out_of_stock,3995,3995,,,
+2026-12-07T06:17:09Z,klean-kanteen,14615590830452,53488426549620,20oz-tkwide-insulated-coffee-tumbler-with-cafe-cap-mossy-oak-camo,20oz TKWide with Café Cap - Mossy Oak,Nautical,out_of_stock,4195,4195,,,
+2026-12-07T06:17:09Z,klean-kanteen,14916526539124,53835587682676,slide-lid,Slide Lid,Small,out_of_stock,995,995,,,
+2026-12-07T06:17:09Z,klean-kanteen,3958249848943,54076714156404,tkwide-chug-cap,TKWide Chug Cap,Black,out_of_stock,1495,1495,,,
+2026-12-07T06:17:09Z,klean-kanteen,15044413423988,54553296601460,bring-your-own-party-kit-lowball-tumblers-and-cocktail-shakers,Bring Your Own Party Kit - Tumblers and Cocktails,Brittany Blue,out_of_stock,12495,12495,15970,15970,
+2026-12-07T06:17:09Z,klean-kanteen,15044413423988,54553296634228,bring-your-own-party-kit-lowball-tumblers-and-cocktail-shakers,Bring Your Own Party Kit - Tumblers and Cocktails,Black,out_of_stock,12495,12495,15970,15970,
+2026-12-07T06:17:09Z,klean-kanteen,14769677435252,55622624149876,classic-flip-seal-sport-cap-no-straw,Classic Flip Seal Sport Cap - No Straw,Garnet,out_of_stock,995,995,,,
+2026-12-07T06:17:09Z,klean-kanteen,15314315608436,56151517856116,12oz-rise-classic-with-arch-loop-cap-sale,12oz Rise Classic with Arch Loop Cap - SALE,Pink Lemonade,price_down,1797,1497,2995,2995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15314315608436,56151517888884,12oz-rise-classic-with-arch-loop-cap-sale,12oz Rise Classic with Arch Loop Cap - SALE,Acacia,price_down,1797,1497,2995,2995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15314315608436,56151517954420,12oz-rise-classic-with-arch-loop-cap-sale,12oz Rise Classic with Arch Loop Cap - SALE,Cabbage,price_down,1797,1497,2995,2995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15314319212916,56151609082228,20oz-rise-classic-with-arch-loop-cap-sale,20oz Rise Classic with Arch Loop Cap - SALE,Cabbage,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15314319212916,56151609213300,20oz-rise-classic-with-arch-loop-cap-sale,20oz Rise Classic with Arch Loop Cap - SALE,Acacia,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15059779584372,56512347570548,20oz-classic-insulated-water-bottle-with-loop-cap,20oz Classic with Loop Cap,Lotus,price_down,1995,1295,3495,3495,-35.1
+2026-12-07T06:17:09Z,klean-kanteen,15059779584372,56512347603316,20oz-classic-insulated-water-bottle-with-loop-cap,20oz Classic with Loop Cap,White,removed,1995,,3495,,
+2026-12-07T06:17:09Z,klean-kanteen,15397162353012,56597856387444,26oz-rise-tumbler-with-straw-lid-sale,26oz Rise Tumbler with Straw Lid - SALE,Pink Lemonade Kaleidoscope,price_down,2097,1747,3495,3495,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15397162353012,56597856420212,26oz-rise-tumbler-with-straw-lid-sale,26oz Rise Tumbler with Straw Lid - SALE,Turquoise Kaleidoscope,price_down,2097,1747,3495,3495,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15406276772212,56623416705396,36oz-rise-tumbler-with-straw-lid-sale,36oz Rise Tumbler with Straw Lid - SALE,Pink Lemonade Kaleidoscope,price_down,2397,1997,3995,3995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15406276772212,56623416738164,36oz-rise-tumbler-with-straw-lid-sale,36oz Rise Tumbler with Straw Lid - SALE,Turquoise Kaleidoscope,price_down,2397,1997,3995,3995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15406276772212,56623416770932,36oz-rise-tumbler-with-straw-lid-sale,36oz Rise Tumbler with Straw Lid - SALE,Asphalt,price_down,2397,1997,3995,3995,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436819300724,56706924773748,32oz-tkwide-with-twist-cap-sale,32oz TKWide with Twist Cap - SALE,Tofu,price_down,2817,2347,4695,4695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436819300724,56706924806516,32oz-tkwide-with-twist-cap-sale,32oz TKWide with Twist Cap - SALE,Shadow Lime,price_down,2817,2347,4695,4695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436819300724,56706924872052,32oz-tkwide-with-twist-cap-sale,32oz TKWide with Twist Cap - SALE,Peach Parfait,price_down,2817,2347,4695,4695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436840403316,56706992046452,16oz-tkwide-with-cafe-cap-sale-1,16oz TKWide with Café Cap - SALE,Sunset,price_down,2097,1747,3495,3495,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436840403316,56706992079220,16oz-tkwide-with-cafe-cap-sale-1,16oz TKWide with Café Cap - SALE,Tofu,price_down,2097,1747,3495,3495,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436865208692,56707108962676,20oz-tkwide-with-cafe-cap-sale,20oz TKWide with Café Cap - SALE,Peach Parfait,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436865208692,56707109028212,20oz-tkwide-with-cafe-cap-sale,20oz TKWide with Café Cap - SALE,Sunset,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436865208692,56707109060980,20oz-tkwide-with-cafe-cap-sale,20oz TKWide with Café Cap - SALE,Tofu,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436896076148,56707156574580,20oz-tkwide-with-twist-cap-sale,20oz TKWide with Twist Cap - SALE,Corsair,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436896076148,56707156771188,20oz-tkwide-with-twist-cap-sale,20oz TKWide with Twist Cap - SALE,Shadow Lime,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,klean-kanteen,15436896076148,57029459607924,20oz-tkwide-with-twist-cap-sale,20oz TKWide with Twist Cap - SALE,Tofu,price_down,2217,1847,3695,3695,-16.7
+2026-12-07T06:17:09Z,lady-white-co,4559734866002,32125400580178,our-t-shirt-grindle,OUR T-SHIRT - GRINDLE,M,out_of_stock,7000,7000,,,
+2026-12-07T06:17:09Z,lady-white-co,7083149000786,40365636190290,our-t-shirt-off-white,OUR T-SHIRT - OFF WHITE,L,out_of_stock,7000,7000,,,
+2026-12-07T06:17:09Z,lady-white-co,7486186913874,42147859365970,our-t-shirt-2-pack-heather-grey,OUR T-SHIRT 2-PACK - HEATHER GREY,L,out_of_stock,12000,12000,,,
+2026-12-07T06:17:09Z,lady-white-co,7567438413906,42359055548498,washed-twill-cap-cedar,WASHED TWILL CAP - CEDAR,OS,out_of_stock,16000,16000,,,
+2026-12-07T06:17:09Z,lady-white-co,7577829867602,42394737573970,l-s-wool-carlen-t-shirt-heather-grey,L/S WOOL CARLEN T-SHIRT - HEATHER GREY,L,out_of_stock,27000,27000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578365984850,42396660793426,our-t-shirt-abyss,OUR T-SHIRT - ABYSS,M,out_of_stock,7000,7000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578369917010,42396675342418,municipal-t-shirt-molten,MUNICIPAL T-SHIRT - MOLTEN,M,out_of_stock,8000,8000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578380730450,42396700639314,rugby-t-shirt-abyss,RUGBY T-SHIRT - ABYSS,S,out_of_stock,10000,10000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578382401618,42396705751122,l-s-municipal-t-shirt-abyss,L/S MUNICIPAL T-SHIRT - ABYSS,L,out_of_stock,12000,12000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578392723538,42396922773586,ringer-sweater-abyss,RINGER SWEATER - ABYSS,L,out_of_stock,24000,24000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578392887378,42396923232338,ringer-sweater-anvil,RINGER SWEATER - ANVIL GREY,L,out_of_stock,24000,24000,,,
+2026-12-07T06:17:09Z,lady-white-co,7578393116754,42396923789394,binded-zip-hoodie-abyss,BINDED ZIP HOODIE - ABYSS,XL,out_of_stock,29000,29000,,,
+2026-12-07T06:17:09Z,linksoul,7407104065611,41629443850315,ls4144-huckleberry,Bandon Quarter Snap Layer,huckleberry / l,out_of_stock,7500,7500,15000,15000,
+2026-12-07T06:17:09Z,linksoul,7626843095115,42228520321099,ls1479-ice-blue,The Bloom Icon Tee,ice blue / xl,out_of_stock,3800,3800,3800,3800,
+2026-12-07T06:17:09Z,linksoul,7687551582283,42383373140043,ls4151-agave,Avalon Waffle Hoodie,agave / m,out_of_stock,11800,11800,11800,11800,
+2026-12-07T06:17:09Z,maple-landmark,10472687304843,51444782071947,customized-nametrain,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-07T06:17:09Z,maple-landmark,10472706244747,51444935557259,customized-nametrain-1,Customized NameTrain,Default Title,removed,9100,,,,
+2026-12-07T06:17:09Z,maple-landmark,10472728428683,51445110112395,customized-nametrain-8,Customized NameTrain,Default Title,removed,7000,,,,
+2026-12-07T06:17:09Z,maple-landmark,10472728494219,51445110243467,customized-nametrain-21,Customized NameTrain,Default Title,removed,6820,,,,
+2026-12-07T06:17:09Z,maple-landmark,10473209626763,51449391644811,customized-nametrain-22,Customized NameTrain,Default Title,removed,10290,,,,
+2026-12-07T06:17:09Z,maple-landmark,10473210708107,51449397739659,customized-nametrain-28,Customized NameTrain,Default Title,removed,10290,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474250436747,51458437251211,customized-nametrain-29,Customized NameTrain,Default Title,removed,11210,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474455990411,51459468230795,customized-nametrain-30,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474466148491,51459511484555,customized-nametrain-31,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474735141003,51461017534603,customized-nametrain-34,Customized NameTrain,Default Title,removed,9370,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474876895371,51461350326411,customized-nametrain-35,Customized NameTrain,Default Title,removed,3990,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474981556363,51461551554699,customized-nametrain-36,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-07T06:17:09Z,maple-landmark,10474989191307,51461561122955,customized-nametrain-37,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-07T06:17:09Z,maple-landmark,10475191074955,51462690341003,customized-nametrain-38,Customized NameTrain,Default Title,removed,8520,,,,
+2026-12-07T06:17:09Z,maple-landmark,10475192320139,51462694862987,customized-nametrain-39,Customized NameTrain,Default Title,removed,8520,,,,
+2026-12-07T06:17:09Z,maple-landmark,10475743903883,51466785915019,customized-nametrain-5,Customized NameTrain,Default Title,new,,7000,,,
+2026-12-07T06:17:09Z,maple-landmark,10475765006475,51466852860043,customized-nametrain-6,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-07T06:17:09Z,maple-landmark,10475782799499,51467102945419,customized-nametrain-7,Customized NameTrain,Default Title,new,,7000,,,
+2026-12-07T06:17:09Z,maple-landmark,10475845812363,51468285116555,customized-nametrain-20,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10475866849419,51468392923275,customized-nametrain-23,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-07T06:17:09Z,maple-landmark,10475925209227,51468824379531,customized-nametrain-24,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10475925340299,51468824707211,customized-nametrain-25,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10475943067787,51468945424523,customized-nametrain-26,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-07T06:17:09Z,maple-landmark,10475949883531,51469023936651,customized-nametrain-27,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-07T06:17:09Z,maple-landmark,10476120703115,51470040563851,customized-nametrain-32,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10476253184139,51470662926475,customized-nametrain-33,Customized NameTrain,Default Title,new,,7000,,,
+2026-12-07T06:17:09Z,maple-landmark,10476294209675,51471390900363,customized-nametrain-40,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-07T06:17:09Z,maple-landmark,10476301615243,51471407743115,customized-nametrain-41,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-07T06:17:09Z,maple-landmark,10476338577547,51471651340427,customized-nametrain-42,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10476358303883,51471684698251,customized-nametrain-43,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-07T06:17:09Z,maple-landmark,10476358729867,51471685320843,customized-nametrain-44,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-07T06:17:09Z,maple-landmark,10476358992011,51471686336651,customized-nametrain-45,Customized NameTrain,Default Title,new,,700,,,
+2026-12-07T06:17:09Z,maple-landmark,10476359352459,51471686762635,customized-nametrain-46,Customized NameTrain,Default Title,new,,2100,,,
+2026-12-07T06:17:09Z,maple-landmark,10476633849995,51472851894411,customized-nametrain-47,Customized NameTrain,Default Title,new,,2800,,,
+2026-12-07T06:17:09Z,maple-landmark,10476643188875,51472899702923,customized-nametrain-48,Customized NameTrain,Default Title,new,,9800,,,
+2026-12-07T06:17:09Z,maple-landmark,10476682051723,51473120133259,customized-nametrain,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-07T06:17:09Z,maple-landmark,10476692832395,51473170464907,customized-nametrain-1,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-07T06:17:09Z,maple-landmark,10476714360971,51473302782091,customized-nametrain-8,Customized NameTrain,Default Title,new,,9370,,,
+2026-12-07T06:17:09Z,maple-landmark,10476782878859,51473699176587,customized-nametrain-21,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-07T06:17:09Z,maple-landmark,10476784812171,51473710055563,customized-nametrain-22,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-07T06:17:09Z,maple-landmark,10476830589067,51473981505675,customized-nametrain-28,Customized NameTrain,Default Title,new,,9800,,,
+2026-12-07T06:17:09Z,maple-landmark,10476840124555,51474002313355,customized-nametrain-29,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-07T06:17:09Z,maple-landmark,10476918997131,51474196955275,customized-nametrain-30,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162244559024,45782504669360,conceal-perfect-soft-radiance-serum-under-eye-brightener,Conceal + Perfect Soft Radiance Serum Under Eye Brightener,01 Fair/Light 1,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162244559024,45782504702128,conceal-perfect-soft-radiance-serum-under-eye-brightener,Conceal + Perfect Soft Radiance Serum Under Eye Brightener,02 Medium 1,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162244559024,45782504734896,conceal-perfect-soft-radiance-serum-under-eye-brightener,Conceal + Perfect Soft Radiance Serum Under Eye Brightener,03 Medium Deep,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162244559024,45782561161392,conceal-perfect-soft-radiance-serum-under-eye-brightener,Conceal + Perfect Soft Radiance Serum Under Eye Brightener,04 Deep,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782628237488,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,120 Fair Cool,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782628827312,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,110 Fair Neutral,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782649962672,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,130 Fair-Light Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782649995440,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,140 Fair-Light Cool,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782650028208,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,150 Fair-Light Rosy,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782650060976,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,160 Light Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651764912,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,180 Light Neutral,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651797680,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,02 Medium 1,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651830448,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,200 Medium Olive,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651863216,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,210 Medium-Tan Golden,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651895984,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,220 Tan Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651928752,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,230 Tan Neutral,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651961520,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,240 Tan-Deep Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782651994288,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,250 Tan-Deep Cool,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782652027056,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,260 Deep Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782652059824,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,270 Deep Neutral,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782652092592,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,280 Deep-Rich Neutral,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782652125360,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,290 Rich Warm,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8160923975856,45782652158128,conceal-perfect-soft-radiance-serum-concealer,Conceal + Perfect Soft Radiance Serum Concealer,300 Rich Cool,new,,1599,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687613104,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,01 Loft,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687645872,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,02 Suede,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687678640,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,03 Whisper,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687711408,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,04 Velvet,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687744176,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,05 Rosette,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687776944,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,06 Mulberry,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687809712,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,07 MVP,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162280177840,45782687842480,color-fetish-lip-sculpt-peptide-lip-liner,Color Fetish Lip Sculpt Peptide Lip Liner,08 Headline,new,,1299,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162284372144,45782707962032,conceal-perfect-soft-radiance-serum-primer,Conceal + Perfect Soft Radiance Serum Primer,Default Title,new,,1699,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782730899632,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,01 Sand 1,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782730932400,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,02 Bare,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782730965168,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,03 Nectar,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782730997936,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,04 Hazel,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731030704,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,05 Fawn,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731063472,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,06 Toffee,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731096240,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,07 Clay,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731129008,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,08 Thyme,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731161776,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,09 Smoke,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8162289352880,45782731194544,stay-put-matte-cream-eyeshadow,Stay Put Matte Cream Eyeshadow,10 Stable,new,,1399,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8167640531120,45813347778736,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,01 Black,new,,1099,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8167640531120,45813347811504,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,02 Brown,new,,1099,,,
+2026-12-07T06:17:09Z,milani-cosmetics,8167640531120,45813347844272,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,03 Nude 1,new,,1099,,,
+2026-12-07T06:17:09Z,modkat,5791039941,18362081349,liners-f,Type F Liners,Default Title,out_of_stock,2999,2999,,,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285802177,flip-starter-kit-new,Modkat Flip Starter Kit,White / Gray,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285834945,flip-starter-kit-new,Modkat Flip Starter Kit,White / White,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285867713,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / Gray,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285900481,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / White,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285933249,flip-starter-kit-new,Modkat Flip Starter Kit,Black / Gray,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,modkat,10747082178753,49325285966017,flip-starter-kit-new,Modkat Flip Starter Kit,Black / White,out_of_stock,11623,11623,15197,15197,
+2026-12-07T06:17:09Z,nugget,8352975782088,45251234103496,bugg-airballoon,Bugg™ - Airballoon,Default Title,out_of_stock,7900,7900,,,
+2026-12-07T06:17:09Z,onsen,12297445067,40494396702799,supima-waffle-hand-towels,Supima® Waffle Hand Towels,Cinder Grey / Set of 4,out_of_stock,7990,7990,11800,11800,
+2026-12-07T06:17:09Z,onsen,6974016225359,40586814226511,supima-waffle-12pc-bath-sheet-move-in-bundle,Supima® Waffle 12pc Bath Sheet Move-In Bundle,Cinder Grey,out_of_stock,39990,39990,53200,53200,
+2026-12-07T06:17:09Z,onsen,7624967225423,42257479401551,supima-waffle-4pc-bath-sheet-bundle,Supima® Waffle 4pc Bath Sheet Bundle,Cinder Grey,out_of_stock,19990,19990,23700,23700,
+2026-12-07T06:17:09Z,oofos,7366300827763,41218237562995,mens-oocoozie-thermo-mule-black,Men's OOcoozie Thermo Mule - Black,12 / Black Thermo,out_of_stock,11995,11995,,,
+2026-12-07T06:17:09Z,oofos,7770895712371,42292879818867,mens-oocoozie-thermo-mule-alpine-moss,Men's OOcoozie Thermo Mule - Alpine Moss,12 / Black & Alpine Moss Thermo,out_of_stock,11995,11995,,,
+2026-12-07T06:17:09Z,oofos,7951257010291,42980290822259,womens-oocloog-clog-nomad,Women's OOcloog Clog - Nomad,9 / Nomad,out_of_stock,7995,7995,,,
+2026-12-07T06:17:09Z,oofos,7951299182707,42980332503155,mens-oocloog-clog-nomad,Men's OOcloog Clog - Nomad,7 / Nomad,out_of_stock,7995,7995,,,
+2026-12-07T06:17:09Z,oofos,8009030729843,43110448627827,womens-oomy-zen-black,Women's OOmy Zen - Black,6 / Black,out_of_stock,9995,9995,,,
+2026-12-07T06:17:09Z,oofos,8031248646259,43177759441011,womens-oocloog-stacked-clog-portobello,Women's OOcloog Stacked Clog - Portobello,7 / Nomad & Portobello,out_of_stock,8495,8495,,,
+2026-12-07T06:17:09Z,oofos,8031248646259,43177759473779,womens-oocloog-stacked-clog-portobello,Women's OOcloog Stacked Clog - Portobello,8 / Nomad & Portobello,out_of_stock,8495,8495,,,
+2026-12-07T06:17:09Z,oofos,8037935087731,43200239763571,mens-oocloog-stacked-clog-portobello,Men's OOcloog Stacked Clog - Portobello,5 / Nomad & Portobello,out_of_stock,8495,8495,,,
+2026-12-07T06:17:09Z,oofos,8037935087731,43200239796339,mens-oocloog-stacked-clog-portobello,Men's OOcloog Stacked Clog - Portobello,6 / Nomad & Portobello,out_of_stock,8495,8495,,,
+2026-12-07T06:17:09Z,oofos,8229480071283,44560863920243,womens-limited-edition-ooahh-plus-slide-sandal-project-pink,Women's Limited Edition OOahh PLUS Slide Sandal - Project Pink,5 / Chalk & Pink,out_of_stock,6995,6995,,,
+2026-12-07T06:17:09Z,oofos,8259328016499,44921249398899,bauer-oofos-womens-ooriginal-sport-sandal-moonstone,BAUER/OOFOS Women's OOriginal Sport Sandal – Moonstone,9 / Bauer Moonstone,out_of_stock,6995,6995,,,
+2026-12-07T06:17:09Z,oofos,8259332374643,44921269452915,bauer-oofos-mens-ooriginal-sport-sandal-moonstone,BAUER/OOFOS Men's OOriginal Sport Sandal – Moonstone,7 / Bauer Moonstone,out_of_stock,6995,6995,,,
+2026-12-07T06:17:09Z,oofos,8290104508531,45092083761267,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (SALE),8 / Black & Lavender,out_of_stock,4499,4499,7995,7995,
+2026-12-07T06:17:09Z,oofos,8290104508531,45092083826803,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (SALE),10 / Black & Lavender,out_of_stock,4499,4499,7995,7995,
+2026-12-07T06:17:09Z,oofos,8290201337971,45092413767795,womens-oolala-luxe-sandal-rosewood,Women's OOlala Luxe Sandal - Rosewood (SALE),7 / Black & Rosewood,out_of_stock,4999,4999,7495,7495,
+2026-12-07T06:17:09Z,oofos,8290201337971,45092413800563,womens-oolala-luxe-sandal-rosewood,Women's OOlala Luxe Sandal - Rosewood (SALE),8 / Black & Rosewood,out_of_stock,4999,4999,7495,7495,
+2026-12-07T06:17:09Z,oofos,8295704330355,45112935874675,womens-ooahh-plus-slide-sandal-driftwood,Women's OOahh PLUS Slide Sandal - Driftwood,5 / Driftwood,out_of_stock,6995,6995,,,
+2026-12-07T06:17:09Z,oofos,8295708557427,45112955043955,mens-ooahh-plus-slide-sandal-driftwood,Men's OOahh PLUS Slide Sandal - Driftwood,3 / Driftwood,out_of_stock,6995,6995,,,
+2026-12-07T06:17:09Z,oofos,8360255357043,45355175641203,womens-oocloog-limited-edition-clog-meadow,Women's OOcloog Limited Edition Clog - Meadow,6 / Meadow,out_of_stock,8995,8995,,,
+2026-12-07T06:17:09Z,oofos,8368520495219,45376497451123,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,5 / Nomad,out_of_stock,12995,12995,,,
+2026-12-07T06:17:09Z,oofos,8368520495219,45376497778803,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,11 / Nomad,out_of_stock,12995,12995,,,
+2026-12-07T06:17:09Z,oofos,8368523772019,45376505282675,mens-roam-ripstop-alpine-moss,Men's Roam Ripstop - Alpine Moss,8 / Alpine Moss,out_of_stock,12995,12995,,,
+2026-12-07T06:17:09Z,oofos,8368523772019,45376505479283,mens-roam-ripstop-alpine-moss,Men's Roam Ripstop - Alpine Moss,11.5 / Alpine Moss,out_of_stock,12995,12995,,,
+2026-12-07T06:17:09Z,oofos,8391935459443,45461964783731,womens-oomega-posh-mule-black,Women's OOmega Posh Mule - Black,7 / Black,out_of_stock,13995,13995,,,
+2026-12-07T06:17:09Z,oofos,8391949746291,45462017572979,womens-oomega-posh-mule-truffle,Women's OOmega Posh Mule - Truffle,5 / Truffle,out_of_stock,13995,13995,,,
+2026-12-07T06:17:09Z,oofos,8391949746291,45462017671283,womens-oomega-posh-mule-truffle,Women's OOmega Posh Mule - Truffle,7 / Truffle,out_of_stock,13995,13995,,,
+2026-12-07T06:17:09Z,oofos,8392663924851,45465574637683,womens-oocoozie-sherpa-mule-cafe-spice,Women's OOcoozie Sherpa Mule - Café Spice,7.5 / Café Spice,out_of_stock,12995,12995,,,
+2026-12-07T06:17:09Z,oofos,10440603533427,67242263609459,womens-ooahh-limited-slide-sandal-tartan,Women's OOahh Limited Slide Sandal - Tartan,14 / Black & Tartan,out_of_stock,7995,7995,,,
+2026-12-07T06:17:09Z,oofos,10451577471091,67289764724851,mens-ooahh-limited-slide-sandal-tartan,Men's OOahh Limited Slide Sandal - Tartan,12 / Black & Tartan,out_of_stock,7995,7995,,,
+2026-12-07T06:17:09Z,paddletek,9027955196158,47560786903294,bantam-esq-c,Bantam ESQ-C,Riptide / 14.3 mm,out_of_stock,13999,13999,19999,19999,
+2026-12-07T06:17:09Z,pair-of-thieves,7635346358324,45058812084276,ready-for-everything-supersoft-crew-neck-undershirt-black-shirt-2-pack-100536-0001,Ready For Everything SuperSoft Crew Neck Undershirt (2-Pack),S / BLACK,out_of_stock,2499,2499,,,
+2026-12-07T06:17:09Z,pair-of-thieves,7743770820660,45890075787316,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),M / BROWN,out_of_stock,2499,2499,,,
+2026-12-07T06:17:09Z,pair-of-thieves,8897598881844,48099217047604,off-duty-relxed-pants-grey,Off Duty Relaxed Pants,XL / DARK GREY,out_of_stock,2999,2999,,,
+2026-12-07T06:17:09Z,pair-of-thieves,8898338127924,48102774964276,off-duty-relaxed-shorts-black,Off Duty Relaxed Shorts,M / BLACK,out_of_stock,2499,2499,,,
+2026-12-07T06:17:09Z,pawstruck,6929873371202,40333067878466,roasted-beef-collagen-sticks,Roasted Beef Collagen Sticks,Small - 10 Sticks,out_of_stock,2250,2250,2250,2250,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035704946873,slate-2-memory-card-case,Slate II,Slate Air / Black,new,,4499,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035704979641,slate-2-memory-card-case,Slate II,Slate Air / Ember,new,,4499,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035705012409,slate-2-memory-card-case,Slate II,Slate Air / Hyper,new,,4499,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035705045177,slate-2-memory-card-case,Slate II,Slate Air / Lavender,new,,4499,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035705077945,slate-2-memory-card-case,Slate II,Slate Air / Mint,new,,4499,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035981476025,slate-2-memory-card-case,Slate II,Slate II / Black,new,,5999,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035981508793,slate-2-memory-card-case,Slate II,Slate II / Ember,new,,5999,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035981541561,slate-2-memory-card-case,Slate II,Slate II / Hyper,new,,5999,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035981574329,slate-2-memory-card-case,Slate II,Slate II / Lavender,new,,5999,,,
+2026-12-07T06:17:09Z,polarpro,15469920846009,68035981607097,slate-2-memory-card-case,Slate II,Slate II / Mint,new,,5999,,,
+2026-12-07T06:17:09Z,prodigal,9703152550127,51191412130031,chelbesa-danche,Chelbesa Danche,250 grams / Upcoming Roast,out_of_stock,2400,2400,,,
+2026-12-07T06:17:09Z,prodigal,9703152550127,51192572772591,chelbesa-danche,Chelbesa Danche,1 kilogram / Upcoming Roast,out_of_stock,9000,9000,,,
+2026-12-07T06:17:09Z,prodigal,9703152550127,51192572838127,chelbesa-danche,Chelbesa Danche,2.5 kilograms / Upcoming Roast,out_of_stock,20000,20000,,,
+2026-12-07T06:17:09Z,prodigal,9626995458287,51477707620591,mulu-espresso,Mulu Espresso,250 grams / November 9,out_of_stock,2500,2500,,,
+2026-12-07T06:17:09Z,prodigal,9820342485231,51774437621999,las-perlitas-chiroso,Las Perlitas Chiroso,1 kilogram / Upcoming Roast,price_up,2700,10000,,,270.4
+2026-12-07T06:17:09Z,prodigal,9820342485231,51774437687535,las-perlitas-chiroso,Las Perlitas Chiroso,2.5 kilograms / Upcoming Roast,price_up,2700,22000,,,714.8
+2026-12-07T06:17:09Z,puro-sound-labs,8312081612955,45711319203995,scratch-dent-bt2200-plus-volume-limited-kids-bluetooth-headphones,Scratch & Dent - BT2200-Plus Volume Limited Kids’ Bluetooth Headphones,Teal,out_of_stock,6900,6900,9900,9900,
+2026-12-07T06:17:09Z,schoolhouse,9077998551192,48886529163416,alfred-ada-sconce,Alfred Sconce,Black Satin,out_of_stock,39900,39900,,,
+2026-12-07T06:17:09Z,schoolhouse,9412839604376,49922317615256,winter-summer-sham,Winter + Summer Sham,Navy / Standard,out_of_stock,7900,7900,,,
+2026-12-07T06:17:09Z,schoolhouse,9412840128664,49922319188120,modern-rooftops-sham,Modern Rooftops Sham,Modern Rooftops Multicolor / Standard,out_of_stock,3500,3500,8900,8900,
+2026-12-07T06:17:09Z,schoolhouse,15499468538008,67957791522968,leeward-rug-swatch-1,Leeward Rug Swatch,"Paprika / 12"" x 12""",out_of_stock,1000,1000,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971254424,67968344653976,atwood-pendant,Atwood Pendant,Natural Brass,out_of_stock,59900,59900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971352728,67968344916120,atwood-pendant-1,Atwood Pendant,Black Satin,out_of_stock,69900,69900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971352728,67968344948888,atwood-pendant-1,Atwood Pendant,Natural Brass,out_of_stock,79900,79900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971385496,67968345014424,atwood-pendant-2,Atwood Pendant,Natural Brass,out_of_stock,99900,99900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971451032,67968345079960,atwood-flush-mount,Atwood Flush Mount,Black Satin / SH137686-BK-ST/BO,out_of_stock,49900,49900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971451032,67968345145496,atwood-flush-mount,Atwood Flush Mount,Natural Brass / SH137686-NB/NA,out_of_stock,59900,59900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971483800,67968345276568,atwood-flush-mount-1,Atwood Flush Mount,Natural Brass,out_of_stock,49900,49900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971516568,67968345407640,atwood-flush-mount-2,Atwood Flush Mount,Natural Brass,out_of_stock,69900,69900,,,
+2026-12-07T06:17:09Z,schoolhouse,9077928165528,67968346030232,isaac-floor-lamp,Isaac Floor Lamp,Laurel Gloss,out_of_stock,69900,69900,,,
+2026-12-07T06:17:09Z,schoolhouse,9077928165528,67968346063000,isaac-floor-lamp,Isaac Floor Lamp,White Gloss,out_of_stock,69900,69900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503971844248,67968346456216,otto-pendant,Otto Pendant,Natural Brass,out_of_stock,39900,39900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972171928,67968346783896,otto-pendant-1,Otto Pendant,Natural Brass,out_of_stock,44900,44900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972237464,67968346849432,otto-flush-mount-1,Otto Flush Mount,Natural Brass,out_of_stock,44900,44900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972270232,67968346882200,otto-flush-mount-2,Otto Flush Mount,Natural Brass,out_of_stock,49900,49900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972303000,67968346914968,otto-pendant-2,Otto Pendant,Natural Brass,out_of_stock,49900,49900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972368536,67968347144344,otto-flush-mount-3,Otto Flush Mount,Natural Brass,out_of_stock,59900,59900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972434072,67968347209880,otto-pendant-3,Otto Pendant,Natural Brass,out_of_stock,59900,59900,,,
+2026-12-07T06:17:09Z,schoolhouse,15503972237464,68121827934360,otto-flush-mount-1,Otto Flush Mount,Shell White Gloss,back_in_stock,34900,34900,,,
+2026-12-07T06:17:09Z,scosche,7747528097859,43514086424643,btfm8-wireless-hands-free-car-kit-with-fm-transmitter,BTFreq™,Default Title,price_down,2247,1799,2499,2499,-19.9
+2026-12-07T06:17:09Z,scosche,7747528130627,43514086522947,btfm9-hands-free-car-kit-with-fm-transmitter,BTFreq™ Pro,Default Title,price_down,1999,1799,2499,2499,-10.0
+2026-12-07T06:17:09Z,scosche,7747839426627,43514476134467,btfreq-handsfree-car-kit-bluetooth-fm-transmitter,BTFreq™,Silver,price_down,1999,1499,2999,2999,-25.0
+2026-12-07T06:17:09Z,scotch-porter,9092342094,31762272206,face-care-collection,Face Care Collection,Default Title,back_in_stock,3100,3100,4400,4400,
+2026-12-07T06:17:09Z,scotch-porter,4485249335395,32141319831651,superior-hair-care-collection,Superior Hair Collection,Default Title,back_in_stock,5150,5150,6400,6400,
+2026-12-07T06:17:09Z,sigma-beauty,7642429456537,43062640181401,f83-curved-kabuki,F83 Curved Kabuki™ Brush,Default Title,out_of_stock,2300,2300,3800,3800,
+2026-12-07T06:17:09Z,sigma-beauty,7642430931097,43062642049177,e35-tapered-blending-chrome,E35 Tapered Blending Brush,Default Title,out_of_stock,2600,2600,,,
+2026-12-07T06:17:09Z,sigma-beauty,7642436763801,43062651060377,f78-ultimate-bronze,F78 Ultimate Bronze™ Brush,Default Title,out_of_stock,2500,2500,4200,4200,
+2026-12-07T06:17:09Z,sigma-beauty,8089377276057,44463450456217,mini-sigma-spa-brush-cleaning-mat,Mini Sigma Spa® Brush Cleaning Mat,Default Title,out_of_stock,600,600,1000,1000,
+2026-12-07T06:17:09Z,sigma-beauty,8102998868121,44501631271065,e32-exact-blend-brush,E32 Exact Blend™ Brush - Classic,Default Title,out_of_stock,1700,1700,2400,2400,
+2026-12-07T06:17:09Z,sigma-beauty,8813347078297,48340260946073,glam-by-addie-favorites-set,Glam by Addie Favorites Set,Peach Tea - Peach spiced neutral,out_of_stock,9400,9400,,,
+2026-12-07T06:17:09Z,sigma-beauty,8813347078297,48981909700761,glam-by-addie-favorites-set,Glam by Addie Favorites Set,New Mod - Iconic nude mauve,out_of_stock,9400,9400,,,
+2026-12-07T06:17:09Z,sigma-beauty,8813347078297,48981909733529,glam-by-addie-favorites-set,Glam by Addie Favorites Set,Temptation - Dark mulberry mauve,out_of_stock,9400,9400,,,
+2026-12-07T06:17:09Z,sigma-beauty,8813347078297,48981909766297,glam-by-addie-favorites-set,Glam by Addie Favorites Set,Déjà vu - Soft cognac nude,out_of_stock,9400,9400,,,
+2026-12-07T06:17:09Z,sigma-beauty,8813347078297,48981909799065,glam-by-addie-favorites-set,Glam by Addie Favorites Set,Red Velvet - Deep baked red nude,out_of_stock,9400,9400,,,
+2026-12-07T06:17:09Z,snuggle-me-organic,10356030308409,50671450619961,toddler-armchair-oat-stripe,Toddler Chair | Oat Stripe,Default Title,out_of_stock,15999,15999,15999,15999,
+2026-12-07T06:17:09Z,sunski,6619668775081,43417289031849,astra,Astra,Caramel Midnight,out_of_stock,8400,8400,12000,12000,
+2026-12-07T06:17:09Z,sunski,6620214198441,47104629571753,kiva,Kiva,Tortoise Forest,out_of_stock,4800,4800,4800,4800,
+2026-12-07T06:17:09Z,takeya,8246975889517,45788209873005,actives-water-bottle-with-straw-lid-customized-6,Actives Water Bottle With Straw Lid - customized,18oz / Midnight,removed,3498,,,,
+2026-12-07T06:17:09Z,takeya,8246978216045,45788212232301,actives-water-bottle-with-spout-lid-customized-482,Actives Water Bottle With Spout Lid - customized,18oz / Tart Orange,removed,2628,,2899,,
+2026-12-07T06:17:09Z,takeya,8246985261165,45788224323693,takeya-sport-water-bottle-customized-134,Takeya Sport Water Bottle - customized,22oz / Indigo / Spout,removed,4697,,,,
+2026-12-07T06:17:09Z,takeya,8247199891565,45789592780909,takeya-sport-water-bottle-customized-369,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,removed,4098,,,,
+2026-12-07T06:17:09Z,takeya,8247317463149,45789838671981,actives-water-bottle-with-spout-lid-customized-483,Actives Water Bottle With Spout Lid - customized,18oz / Blush,removed,4097,,,,
+2026-12-07T06:17:09Z,takeya,8247326703725,45790001660013,actives-water-bottle-with-spout-lid-customized-484,Actives Water Bottle With Spout Lid - customized,18oz / Onyx,removed,3498,,,,
+2026-12-07T06:17:09Z,takeya,8247388438637,45790101831789,actives-water-bottle-with-spout-lid-customized-485,Actives Water Bottle With Spout Lid - customized,18oz / Tart Orange,removed,2628,,2899,,
+2026-12-07T06:17:09Z,takeya,8247748362349,45791187763309,traveler-leakproof-coffee-mug-customized-51,Traveler Leakproof Coffee Mug - customized,17oz / Bluestone,removed,3598,,,,
+2026-12-07T06:17:09Z,takeya,8247902240877,45791523438701,traveler-leakproof-coffee-mug-customized-52,Traveler Leakproof Coffee Mug - customized,17oz / Dodgeball,removed,3598,,,,
+2026-12-07T06:17:09Z,takeya,8247919738989,45791543918701,traveler-leakproof-coffee-mug-customized-53,Traveler Leakproof Coffee Mug - customized,25oz / Onyx,removed,4198,,,,
+2026-12-07T06:17:09Z,takeya,15551068012653,68408225169517,takeya-sport-water-bottle-customized-133,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,new,,4697,,,
+2026-12-07T06:17:09Z,takeya,15551069847661,68408236114029,takeya-sport-water-bottle-customized-134,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,new,,4697,,,
+2026-12-07T06:17:09Z,takeya,15551070601325,68408239325293,takeya-sport-water-bottle-customized-245,Takeya Sport Water Bottle - customized,22oz / Moonlight / Spout,new,,4697,,,
+2026-12-07T06:17:09Z,takeya,15551156748397,68408622973037,actives-water-bottle-with-straw-lid-customized-6,Actives Water Bottle With Straw Lid - customized,22oz / Blush,new,,2997,,2999,
+2026-12-07T06:17:09Z,takeya,15551176179821,68408747524205,actives-water-bottle-with-straw-lid-customized-103,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Purple Love,new,,2398,,2999,
+2026-12-07T06:17:09Z,takeya,15551192498285,68408854511725,actives-water-bottle-with-spout-lid-customized-293,Actives Water Bottle With Spout Lid - customized,32oz / Mystic Blue,new,,3048,,3499,
+2026-12-07T06:17:09Z,takeya,15551222448237,68408978014317,actives-water-bottle-with-straw-lid-customized-104,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Purple Love,new,,2398,,2999,
+2026-12-07T06:17:09Z,takeya,15551224840301,68408981127277,actives-water-bottle-with-straw-lid-customized-105,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Purple Love,new,,2398,,2999,
+2026-12-07T06:17:09Z,takeya,15551236046957,68409006293101,actives-water-bottle-with-straw-lid-customized-106,Actives Water Bottle With Straw Lid - customized,22oz / Confetti Purple Love,new,,2398,,2999,
+2026-12-07T06:17:09Z,takeya,15551773573229,68411091550317,traveler-leakproof-coffee-mug-customized,Traveler Leakproof Coffee Mug - customized,17oz / Arctic,new,,3598,,,
+2026-12-07T06:17:09Z,takeya,15551951962221,68412292169837,actives-water-bottle-with-spout-lid-customized-294,Actives Water Bottle With Spout Lid - customized,24oz / Morning Mist,new,,3898,,,
+2026-12-07T06:17:09Z,takeya,15551955042413,68412308848749,actives-water-bottle-with-spout-lid-customized-295,Actives Water Bottle With Spout Lid - customized,24oz / Morning Mist,new,,3898,,,
+2026-12-07T06:17:09Z,takeya,15552028377197,68412899885165,actives-water-bottle-with-spout-lid-customized-296,Actives Water Bottle With Spout Lid - customized,18oz / Bluestone,new,,4097,,,
+2026-12-07T06:17:09Z,takeya,15552063602797,68413284515949,traveler-leakproof-coffee-mug-customized-50,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552104366189,68413342908525,straw-tumbler-with-handle-customized-21,Straw Tumbler With Handle - customized,40oz / Matcha,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552156827757,68413595320429,actives-water-bottle-with-spout-lid-customized-297,Actives Water Bottle With Spout Lid - customized,24oz / Bluestone,new,,4497,,,
+2026-12-07T06:17:09Z,takeya,15552160530541,68413611999341,traveler-leakproof-coffee-mug-customized-51,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552210796653,68414048796781,actives-water-bottle-with-spout-lid-customized-298,Actives Water Bottle With Spout Lid - customized,24oz / Bluestone,new,,4497,,,
+2026-12-07T06:17:09Z,takeya,15552214433901,68414083727469,traveler-leakproof-coffee-mug-customized-52,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552218529901,68414096015469,traveler-leakproof-coffee-mug-customized-53,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552220102765,68414100078701,traveler-leakproof-coffee-mug-customized-108,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552231964781,68414132813933,traveler-leakproof-coffee-mug-customized-109,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552236879981,68414143725677,traveler-leakproof-coffee-mug-customized-110,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552238649453,68414146609261,straw-tumbler-with-handle-customized-22,Straw Tumbler With Handle - customized,40oz / Matcha,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552238780525,68414146969709,traveler-leakproof-coffee-mug-customized-111,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552240287853,68414156898413,traveler-leakproof-coffee-mug-customized-112,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552244613229,68414168498285,traveler-leakproof-coffee-mug-customized-113,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552248807533,68414179967085,straw-tumbler-with-handle-customized-23,Straw Tumbler With Handle - customized,40oz / Vivacity Purple,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552259358829,68414224957549,traveler-leakproof-coffee-mug-customized-114,Traveler Leakproof Coffee Mug - customized,17oz / Onyx,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552306905197,68414628921453,straw-tumbler-with-handle-customized-34,Straw Tumbler With Handle - customized,40oz / Matcha,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552319946861,68414668931181,actives-water-bottle-with-spout-lid-customized-299,Actives Water Bottle With Spout Lid - customized,18oz / Teal,new,,3498,,,
+2026-12-07T06:17:09Z,takeya,15552329875565,68414704582765,actives-water-bottle-with-spout-lid-customized-300,Actives Water Bottle With Spout Lid - customized,32oz / Tart Orange,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552335839341,68414724800621,takeya-sport-water-bottle-customized-246,Takeya Sport Water Bottle - customized,32oz / Crimson / Spout,new,,4598,,,
+2026-12-07T06:17:09Z,takeya,15552355467373,68414788829293,straw-tumbler-with-handle-customized-35,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552361922669,68414808621165,straw-tumbler-with-handle-customized-36,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552394657901,68414951325805,actives-water-bottle-with-straw-lid-customized-107,Actives Water Bottle With Straw Lid - customized,22oz / Tart Orange,new,,2398,,2999,
+2026-12-07T06:17:09Z,takeya,15552396001389,68414956634221,dayrise-coffee-tumbler-customized-47,Dayrise Coffee Tumbler - customized,12oz / Ivory,new,,4197,,,
+2026-12-07T06:17:09Z,takeya,15552412319853,68415131517037,traveler-leakproof-coffee-mug-customized-115,Traveler Leakproof Coffee Mug - customized,17oz / Blush,new,,1799,,2999,
+2026-12-07T06:17:09Z,takeya,15552455901293,68415518834797,straw-tumbler-with-handle-customized-37,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2948,,3499,
+2026-12-07T06:17:09Z,takeya,15552468713581,68415589679213,dayrise-coffee-tumbler-customized-48,Dayrise Coffee Tumbler - customized,12oz / Ivory,new,,3598,,,
+2026-12-07T06:17:09Z,takeya,15552483360877,68415779340397,straw-tumbler-with-handle-customized-38,Straw Tumbler With Handle - customized,40oz / Dragon Fruit,new,,2349,,3499,
+2026-12-07T06:17:09Z,takeya,15552613253229,68416410550381,takeya-sport-water-bottle-customized-247,Takeya Sport Water Bottle - customized,22oz / Obsidian / Spout,new,,4098,,,
+2026-12-07T06:17:09Z,takeya,15552869433453,68418489876589,takeya-sport-water-bottle-customized-248,Takeya Sport Water Bottle - customized,22oz / Peony / Straw,new,,4098,,,
+2026-12-07T06:17:09Z,takeya,15552874184813,68418503442541,actives-water-bottle-with-spout-lid-customized-301,Actives Water Bottle With Spout Lid - customized,18oz / Blush,new,,3498,,,
+2026-12-07T06:17:09Z,takeya,15552891650157,68418608857197,takeya-sport-water-bottle-customized-249,Takeya Sport Water Bottle - customized,32oz / Eucalyptus / Spout,new,,4598,,,
+2026-12-07T06:17:09Z,tom-bihn,5300132935,48302162444477,yeoman-duffel,Yeoman Duffel,Burnt Orange Ballistic / Medium,out_of_stock,14500,14500,,,
+2026-12-07T06:17:09Z,tom-bihn,5300699079,67714163998909,swift,Swift Knitting Bag,Nebulous Ballistic/Cantaloupe 200 Halcyon,out_of_stock,11500,11500,,,
+2026-12-07T06:17:09Z,verve-coffee-roasters,6777136676947,40006387499091,fellow-stagg-pour-over-kettle,Fellow Stagg Pour-Over Kettle - Matte Black,Default Title,out_of_stock,8500,8500,,,
+2026-12-07T06:17:09Z,verve-coffee-roasters,6777140510803,40006410502227,the-fellow-stagg-x-pourover-set,Fellow Stagg [X] Pourover Set,Default Title,out_of_stock,8500,8500,,,
+2026-12-07T06:17:09Z,verve-coffee-roasters,7458134032467,42240819920979,dwell-dripper-kit,Dwell Dripper Kit,Mustard,out_of_stock,3000,3000,,,
+2026-12-07T06:17:09Z,vivo,8353474773268,45319276724500,mount-e-dn55,Motorized Drop Down TV Mount with Remote Control - 32” to 55” Screens,Default Title,price_down,23999,19199,23999,23999,-20.0
+2026-12-07T06:17:09Z,vivo,8353474773268,45319276724500,mount-e-dn55,Motorized Drop Down TV Mount with Remote Control - 32” to 55” Screens,Default Title,discount_start,23999,19199,23999,23999,
+2026-12-07T06:17:09Z,vivo,9442417344788,48979564691732,lf-r1sp,Life Finds by VIVO Sleeping Platform / Storage System Designed for Rivian R1S,Default Title,price_down,39999,29999,39999,39999,-25.0
+2026-12-07T06:17:09Z,vivo,9442417344788,48979564691732,lf-r1sp,Life Finds by VIVO Sleeping Platform / Storage System Designed for Rivian R1S,Default Title,discount_start,39999,29999,39999,39999,
+2026-12-07T06:17:09Z,vivo,9507366174996,49209721258260,chair-cl02b-r,Cross Legged Office Chair with Wheels,Default Title,price_down,9999,7499,9999,9999,-25.0
+2026-12-07T06:17:09Z,vivo,9507366174996,49209721258260,chair-cl02b-r,Cross Legged Office Chair with Wheels,Default Title,discount_start,9999,7499,9999,9999,
+2026-12-07T06:17:09Z,vivo,9577983836436,49475032744212,pp-dk04f,Pegboard Desk Organizer,Default Title,price_down,2999,2249,3999,3999,-25.0
+2026-12-07T06:17:09Z,vivo,8181963489556,49668692967700,desk-kit-e2b7b,"E2 Series - 71"" x 30"" Dual Motor Electric Desk",White Dry Erase / Black,price_down,39999,29999,39999,39999,-25.0
+2026-12-07T06:17:09Z,vivo,8181963489556,49668692967700,desk-kit-e2b7b,"E2 Series - 71"" x 30"" Dual Motor Electric Desk",White Dry Erase / Black,discount_start,39999,29999,39999,39999,
+2026-12-07T06:17:09Z,vivo,9693615685908,49875795738900,mount-v120k,"Pneumatic Arm Dual Ultrawide Monitor Wall Mount - Up to 49"" Screens",Default Title,price_down,13999,11199,13999,13999,-20.0
+2026-12-07T06:17:09Z,vivo,9693615685908,49875795738900,mount-v120k,"Pneumatic Arm Dual Ultrawide Monitor Wall Mount - Up to 49"" Screens",Default Title,discount_start,13999,11199,13999,13999,
+2026-12-07T06:17:09Z,vivo,9693665001748,49875928252692,lf-potc2,Life Finds by VIVO Under Counter Pull Out Dual Trash Can System,Default Title,price_down,14999,11249,14999,14999,-25.0
+2026-12-07T06:17:09Z,vivo,9693665001748,49875928252692,lf-potc2,Life Finds by VIVO Under Counter Pull Out Dual Trash Can System,Default Title,discount_start,14999,11249,14999,14999,
+2026-12-07T06:17:09Z,vivo,9693668770068,49875954565396,pp-cw03g,Large Acoustic Ceiling Oval Sound Absorber,Default Title,price_down,19999,14999,19999,19999,-25.0
+2026-12-07T06:17:09Z,vivo,9693668770068,49875954565396,pp-cw03g,Large Acoustic Ceiling Oval Sound Absorber,Default Title,discount_start,19999,14999,19999,19999,
+2026-12-07T06:17:09Z,vivo,9780634845460,50187187814676,stand-tv65a-s,"Dark Walnut TV Easel Studio Stand with Shelf - 43"" to 65"" Screens",Default Title,price_down,9999,7999,9999,9999,-20.0
+2026-12-07T06:17:09Z,vivo,9780634845460,50187187814676,stand-tv65a-s,"Dark Walnut TV Easel Studio Stand with Shelf - 43"" to 65"" Screens",Default Title,discount_start,9999,7999,9999,9999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097162516,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Black / Black / 83"" x 60""",price_down,74999,56249,74999,74999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097162516,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Black / Black / 83"" x 60""",discount_start,74999,56249,74999,74999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097195284,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Black / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097195284,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Black / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097228052,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Light Wood / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097228052,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Light Wood / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097260820,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Light Wood / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097260820,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Light Wood / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097293588,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Walnut / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097293588,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Walnut / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097326356,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Walnut / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097326356,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Walnut / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097359124,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Gray / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097359124,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Gray / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097391892,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Gray / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097391892,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Dark Gray / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097424660,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Vintage Brown / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097424660,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Vintage Brown / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097457428,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Vintage Brown / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097457428,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Vintage Brown / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097490196,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Reclaimed Wood / Black / 83"" x 60""",price_down,82999,62249,82999,82999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097490196,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Reclaimed Wood / Black / 83"" x 60""",discount_start,82999,62249,82999,82999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097522964,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Reclaimed Wood / White / 83"" x 60""",price_down,82999,62249,82999,82999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097522964,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Reclaimed Wood / White / 83"" x 60""",discount_start,82999,62249,82999,82999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097555732,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097555732,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097588500,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430097588500,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104174868,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Bamboo / Black / 83"" x 60""",price_down,84999,63749,84999,84999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104174868,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Bamboo / Black / 83"" x 60""",discount_start,84999,63749,84999,84999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104338708,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Bamboo / White / 83"" x 60""",price_down,84999,63749,84999,84999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104338708,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"Bamboo / White / 83"" x 60""",discount_start,84999,63749,84999,84999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104469780,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Dry Erase / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104469780,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Dry Erase / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104633620,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Dry Erase / White / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104633620,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Dry Erase / White / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104764692,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Marble Dry Erase / Black / 83"" x 60""",price_down,79999,59999,79999,79999,-25.0
+2026-12-07T06:17:09Z,vivo,9838740373780,50430104764692,desk-kit-3e,3E Series - Triple Motor Corner Electric Desk,"White Marble Dry Erase / Black / 83"" x 60""",discount_start,79999,59999,79999,79999,
+2026-12-07T06:17:09Z,vivo,9840832151828,50436720230676,chair-rest1,Retrofit Footrest,Default Title,price_down,9999,7999,9999,9999,-20.0
+2026-12-07T06:17:09Z,vivo,9840832151828,50436720230676,chair-rest1,Retrofit Footrest,Default Title,discount_start,9999,7999,9999,9999,
+2026-12-07T06:17:09Z,vivo,9950670061844,51253028913428,pp-3-c060g,Full Height Clamp-on Desk Privacy Panels (x3),Default Title,price_down,24999,19999,29999,29999,-20.0
+2026-12-07T06:17:09Z,vivo,9971761021204,51300374413588,mount-kit-fd55w1c,"White Electric Flip Down Drop Ceiling TV Mount - 23"" to 55"" Screens",Default Title,price_down,25999,19499,25999,25999,-25.0
+2026-12-07T06:17:09Z,vivo,9971761021204,51300374413588,mount-kit-fd55w1c,"White Electric Flip Down Drop Ceiling TV Mount - 23"" to 55"" Screens",Default Title,discount_start,25999,19499,25999,25999,
+2026-12-07T06:17:09Z,vivo,10027174428948,51567552495892,lf-rl16,Life Finds by VIVO Red Light Therapy Device,Small,price_down,23999,17999,27999,27999,-25.0
+2026-12-07T06:17:09Z,vivo,10071067296020,51783838302484,stand-ts45c,"Telescoping Dual Ultrawide Monitor Desk Mount - Up to 45"" Screens",Default Title,price_down,7999,6399,7999,7999,-20.0
+2026-12-07T06:17:09Z,vivo,10071067296020,51783838302484,stand-ts45c,"Telescoping Dual Ultrawide Monitor Desk Mount - Up to 45"" Screens",Default Title,discount_start,7999,6399,7999,7999,
+2026-12-07T06:17:09Z,vivo,10336121454868,53620924154132,mount-gtm86,"Strap-On Full Motion Round and Square Column TV Mount - 40"" to 86"" Screens",Default Title,price_down,9999,7499,9999,9999,-25.0
+2026-12-07T06:17:09Z,vivo,10336121454868,53620924154132,mount-gtm86,"Strap-On Full Motion Round and Square Column TV Mount - 40"" to 86"" Screens",Default Title,discount_start,9999,7499,9999,9999,
+2026-12-07T06:17:09Z,vivo,10336150061332,53621111587092,case-kit-eup3wn,"TV Lift Cabinet with Motorized Stand and Storage - 32"" to 55"" Screens",Default Title,price_down,99999,79999,99999,99999,-20.0
+2026-12-07T06:17:09Z,vivo,10336150061332,53621111587092,case-kit-eup3wn,"TV Lift Cabinet with Motorized Stand and Storage - 32"" to 55"" Screens",Default Title,discount_start,99999,79999,99999,99999,
+2026-12-07T06:17:09Z,vivo,9693621059860,67588647747860,case-eup1wn,"TV Lift Cabinet - 32"" to 65"" Screens (Designed for MOUNT-E-UP65A)","Gray / Up to 55"" TVs",price_down,59999,47999,59999,59999,-20.0
+2026-12-07T06:17:09Z,vivo,9693621059860,67588647747860,case-eup1wn,"TV Lift Cabinet - 32"" to 65"" Screens (Designed for MOUNT-E-UP65A)","Gray / Up to 55"" TVs",discount_start,59999,47999,59999,59999,
+2026-12-07T06:17:09Z,wildbird,7573584216130,42544131244098,clementine-ring-sling,Clementine - Ring Sling,"Long 90"" / Bronze",out_of_stock,5440,5440,6800,6800,

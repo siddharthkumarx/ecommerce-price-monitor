@@ -28,8 +28,8 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 6 December 2026, 07:39 UTC, status `ok`, 116 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
-- **Rows in the latest snapshot:** 63,642 product options: 57,933 read by the run of 6 December 2026 from 116 of 117 stores, 5,709 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
+- **Latest run:** 7 December 2026, 06:17 UTC, status `ok`, 116 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
+- **Rows in the latest snapshot:** 63,746 product options: 58,037 read by the run of 7 December 2026 from 116 of 117 stores, 5,709 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
 - **Stores by category:** apparel 8, audio 10, beauty 12, coffee_tea 12, fitness 15, home_kitchen 11, outdoor 10, pet 10, tech_accessories 13, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026).
 
@@ -64,7 +64,8 @@ Field definitions with real examples: the data dictionary in the [README](https:
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
 | `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
 | `last_run.stores_published`, `stores_stale`, `stores_ok_share` | Added with F1-RELIABILITY (D-061): stores whose prices that run published (as `stores_ok`), stores whose live prices come from an earlier run (not updated, held by a check, resting), and the published share (0 to 1) |
-| `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
+| `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`, `quarantined`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
+| `last_run.health` | Listed stores per health state after that run (D-073): `healthy`, `slow` (read at a slower remembered pace or a minimum gap), `stale` (not published in the last 3 runs), `resting`, `quarantined` (not published for 14 days: read once a week, proposed to the owner for retirement); never named |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url` | The GitHub Actions run |
 | `last_run.rows_observed`, `rows_published`, `rows_carried` | Added with D-065: rows that run read, the live rows it read itself (stores it published), and the live rows kept from earlier runs for the stores it did not update (`rows_published` + `rows_carried` = `rows_live`) |
@@ -94,8 +95,8 @@ Field definitions with real examples: the data dictionary in the [README](https:
 ## Quality checks (latest run)
 
 - Second-source check: 116 of 116 sampled products matched the product `.js` feed exactly.
-- Currency proof: 7 stores showed USD on a product page in this run; 109 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,248; stale compare-at prices below the price ignored: 2,571.
+- Currency proof: 17 stores showed USD on a product page in this run; 99 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,248; stale compare-at prices below the price ignored: 2,562.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
