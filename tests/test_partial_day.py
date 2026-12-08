@@ -308,3 +308,20 @@ def test_the_feed_contract_keeps_every_old_field(tmp_path: Path) -> None:
     assert paths(committed) - paths(real) <= {
         p for p in paths(committed) if ".resting[]." in p or "stores_retired[]." in p
     }
+
+
+def test_a_held_day_stays_on_the_dashboard_charts(tmp_path: Path) -> None:
+    cfg, _ = _partial_day(tmp_path)
+    day3 = DAY2 + timedelta(days=1)
+    held = [fetched(i, catalog(3, "45.00"), day3, currency="CAD") for i in IDS[:2]] + [
+        fetched(i, catalog(3, "50.00"), day3) for i in IDS[2:]
+    ]
+    code, _ = process(cfg, held, day3, time.monotonic())
+    assert code == EXIT_HELD
+    page = build(cfg.data, cfg.stores, tmp_path / "site", now=day3 + timedelta(hours=1))
+    text = page.read_text()
+    # Three charts, two halves each: 4 Dec is an empty column, not skipped.
+    assert text.count('title="4 Dec: held: nothing published"') == 6
+    assert text.count("<span>4 Dec</span>") == 3  # the axis ends on the held day
+    # Only the price chart has the rule line, and only when the rule holds.
+    assert text.count('class="rule"') <= 1

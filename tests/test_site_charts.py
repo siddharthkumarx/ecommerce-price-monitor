@@ -1,0 +1,152 @@
+"""The dashboard's daily charts: capped scale, days with nothing published, store
+coverage steps and partial days, and the rule line under the price chart."""
+
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from pricemon.site import HELD, NO_RUN, axis_days, chart, rise_rule, scale, steps
+
+PRICE = ("price_up", "Price rises", "look"), ("price_down", "Price drops", "good")
+KEYS = ("price_up", "price_down", "discount_start", "discount_end", "back_in_stock", "out_of_stock")
+
+
+def day(
+    date: str, up: int = 0, down: int = 0, published: int = 117, total: int = 117, **more: int
+) -> dict[str, Any]:
+    row: dict[str, Any] = dict.fromkeys(KEYS, 0)
+    row.update(
+        date=date, price_up=up, price_down=down, stores_published=published, stores_total=total
+    )
+    row.update(more)
+    return row
+
+
+def _price_chart(rows: list[dict[str, Any]], **kw: Any) -> str:
+    return chart("c-price", "Price drops and rises per day", rows, *PRICE, **kw)
+
+
+def _cols(html: str, direction: str) -> list[str]:
+    half = re.search(rf'<div class="half {direction}".*?</div>', html)
+    assert half
+    return re.findall(r'<span class="col[^"]*" style="[^"]*" title="[^"]*">', half.group(0))
+
+
+# -- 8: the scale stops at the second-busiest day when the busiest is an outlier ----------
+def test_an_outlier_day_is_cut_at_the_second_busiest_day() -> None:
+    rows = [
+        day("2026-12-01", 100, 280),
+        day("2026-12-02", 6115, 351),
+        day("2026-12-03", 1508, 206),
+        day("2026-12-04", 2144, 106),
+    ]
+    assert scale(rows, "price_up", "price_down") == (2144, True)
+    html = _price_chart(rows)
+    up = _cols(html, "up")
+    cut = next(c for c in up if c.startswith('<span class="col" style="--h:100.0%;--i:1"'))
+    assert "2 Dec: 6,115 price rises" in cut
+    assert "bar cut, the scale stops at 2,144" in cut
+    assert 'class="bar look nz cut"' in html  # the break mark (CSS ::after)
+    # Its real number as its label.
+    assert re.search(r'<span class="val[ a-z]*" aria-hidden="true">6,115</span>', html)
+    assert "--h:70.3%" in html  # 1,508 of 2,144: the other days keep their real heights
+    assert "The scale stops at 2,144" in html
+    # The numbers table is unchanged: the real counts, no cut.
+    table = html[html.index("<details>") :]
+    assert ">6,115<" in table
+    assert "cut" not in table
+
+
+def test_no_cap_unless_the_busiest_day_is_more_than_2_5_times_the_second() -> None:
+    rows = [day("2026-12-02", 500, 10), day("2026-12-03", 200, 10)]
+    assert scale(rows, "price_up", "price_down") == (500, False)  # exactly 2.5: not capped
+    html = _price_chart(rows)
+    assert "cut" not in html
+    assert "--h:100.0%" in html
+    assert "--h:40.0%" in html
+    assert scale([day("2026-12-02", 501), day("2026-12-03", 200)], "price_up", "price_down") == (
+        200,
+        True,
+    )
+    assert scale([day("2026-12-02", 9)], "price_up", "price_down") == (9, False)
+
+
+# -- 9: a day with nothing published stays on the axis --------------------------------
+def test_a_held_day_is_an_empty_column_not_skipped() -> None:
+    rows = [day("2026-11-30", 100, 280), day("2026-12-02", 600, 351)]
+    html = _price_chart(rows, gaps={"2026-12-01": HELD})
+    for direction in ("up", "down"):
+        cols = _cols(html, direction)
+        assert len(cols) == 3
+        assert cols[1] == (
+            '<span class="col empty" style="--h:0%;--i:1" title="1 Dec: held: nothing published">'
+        )
+    assert '--n:3"' in html
+    # The numbers table holds the published days only.
+    table = html[html.index("<details>") :]
+    assert "1 Dec" not in table
+    assert "30 Nov" in table
+    assert "2 Dec" in table
+
+
+def test_a_day_without_any_run_and_a_held_day_after_the_last_row() -> None:
+    rows = [day("2026-11-30"), day("2026-12-02")]
+    days = axis_days(rows, {"2026-12-04": HELD, "2026-11-01": HELD})
+    assert [d["date"] for d in days] == [
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+    ]
+    assert [d.get("gap") for d in days] == [None, NO_RUN, None, NO_RUN, HELD]
+
+
+# -- 10: coverage steps and partial days ------------------------------------------------
+def test_store_steps_get_a_divider_and_partial_days_are_lighter() -> None:
+    rows = [
+        day("2026-11-26", 1, 1, 7, 7),
+        day("2026-11-27", 1, 10, 71, 71),
+        day("2026-11-28", 65, 111, 115, 117),
+        day("2026-11-29", 3, 7, 117, 117),
+        day("2026-11-30", 3, 7, 100, 110),  # a step down is no step
+    ]
+    days = axis_days(rows)
+    assert steps(days) == [(1, "71 stores from 27 Nov"), (2, "117 stores from 28 Nov")]
+    html = _price_chart(rows)
+    assert html.count('<span class="step" style="--i:') == 2
+    assert '<span class="step-label" style="--i:1">71 stores from 27 Nov</span>' in html
+    assert '<span class="step-label" style="--i:2">117 stores from 28 Nov</span>' in html
+    up = _cols(html, "up")
+    assert "28 Nov: 65 price rises; partial: 115 of 117 stores" in up[2]
+    assert "partial" not in up[3]  # 117 of 117
+    assert 'class="bar look nz part"' in html
+    assert html.count(' part"') == 4  # 28 and 30 Nov, both halves
+    # Counts are never rescaled or estimated: the partial day's numbers are its own.
+    assert ">65<" in html[html.index("<details>") :]
+
+
+def test_no_divider_when_the_store_list_never_steps_up() -> None:
+    html = _price_chart([day("2026-12-02", 5), day("2026-12-03", 6)])
+    assert 'class="step' not in html
+    assert "part" not in html
+
+
+# -- 11: the rule line under the price chart --------------------------------------------
+def test_the_rule_line_for_the_day_with_the_most_price_rises() -> None:
+    rows = [
+        day("2026-12-02", 6115, 351, discount_end=5824),
+        day("2026-12-08", 2144, 106, discount_end=1980),
+    ]
+    line = "2 Dec: 5,824 sales ended and 6,115 prices rose."
+    assert rise_rule(rows) == line
+    assert f'<p class="rule">{line}</p>' in _price_chart(rows, rule=rise_rule(rows))
+    # Exactly half still counts; fewer does not.
+    assert rise_rule([day("2026-12-02", 100, discount_end=50)]) == (
+        "2 Dec: 50 sales ended and 100 prices rose."
+    )
+    assert rise_rule([day("2026-12-02", 100, discount_end=49)]) == ""
+    assert rise_rule([day("2026-12-02", 0)]) == ""
+    assert rise_rule([]) == ""
+    assert 'class="rule"' not in _price_chart([day("2026-12-02", 100, discount_end=49)])

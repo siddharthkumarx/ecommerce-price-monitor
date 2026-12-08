@@ -16,7 +16,7 @@ import argparse
 import html
 import shutil
 from collections import defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -168,27 +168,95 @@ def tag(text: str, tone: str) -> str:
     )
 
 
+# The shared scale stops at the second-busiest day when the busiest is more than this
+# many times higher; the busiest bar is then drawn cut, with its real number.
+CAP_RATIO = 2.5
+NO_RUN = "no run: nothing published"
+HELD = "held: nothing published"
+
+
+def scale(rows: list[dict[str, Any]], up_key: str, down_key: str) -> tuple[int, bool]:
+    """The bars' shared scale and whether it is capped.
+
+    Normally the busiest day (both halves together). When the busiest day is more than
+    ``CAP_RATIO`` times the second-busiest, the scale is the second-busiest day, so one
+    outlier (2 Dec 2026: 6,115 price rises) does not flatten every other day.
+    """
+    days = sorted((max(int(r[up_key]), int(r[down_key])) for r in rows), reverse=True)
+    top = days[0] if days else 0
+    if len(days) > 1 and days[1] > 0 and top > CAP_RATIO * days[1]:
+        return days[1], True
+    return max(top, 1), False
+
+
+def axis_days(
+    rows: list[dict[str, Any]], gaps: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """Every UTC date from the first daily row to the last day with a row or a gap: a
+    day without a published run stays on the axis as an empty column, titled by
+    ``gaps`` (else "no run")."""
+    if not rows:
+        return []
+    by_date = {str(r["date"]): r for r in rows}
+    first = str(rows[0]["date"])
+    end = max([str(rows[-1]["date"]), *(d for d in gaps or {} if d >= first)])
+    day = datetime.strptime(first, "%Y-%m-%d")
+    last = datetime.strptime(end, "%Y-%m-%d")
+    out: list[dict[str, Any]] = []
+    while day <= last:
+        key = day.strftime("%Y-%m-%d")
+        out.append(by_date.get(key) or {"date": key, "gap": (gaps or {}).get(key, NO_RUN)})
+        day += timedelta(days=1)
+    return out
+
+
+def partial_text(r: dict[str, Any]) -> str:
+    """ "partial: N of M stores" for a day whose last run did not update every store."""
+    published, total = int(r.get("stores_published") or 0), int(r.get("stores_total") or 0)
+    return f"partial: {published} of {total} stores" if total and published < total else ""
+
+
 def _half(
-    rows: list[dict[str, Any]], key: str, label: str, tone: str, top: float, direction: str
+    days: list[dict[str, Any]], key: str, label: str, tone: str, top: float, direction: str
 ) -> str:
-    """One side of a diverging bar chart, with its direct series label and value labels."""
-    values = [int(r[key]) for r in rows]
+    """One side of a diverging bar chart, with its direct series label and value labels.
+
+    ``days`` is the full axis (``axis_days``): an empty column for a day with nothing
+    published. A bar above ``top`` (a capped scale) is drawn full height with a break
+    mark and labelled with its real number; a partial day's bar is drawn lighter.
+    """
+    values = [None if "gap" in r else int(r[key]) for r in days]
     n = len(values)
-    peak = max(range(n), key=lambda i: (values[i], i)) if n else -1
-    labelled = {peak} if n and values[peak] else set()
-    if n and values[-1] and (n - 1 - peak) >= 3:
-        labelled.add(n - 1)
+    real = [i for i, v in enumerate(values) if v is not None]
+    peak = max(real, key=lambda i: (values[i] or 0, i)) if real else -1
+    labelled = {peak} if real and values[peak] else set()
+    if real and values[real[-1]] and (real[-1] - peak) >= 3:
+        labelled.add(real[-1])
+    labelled |= {i for i in real if (values[i] or 0) > top}
     cols = []
-    for i, (r, v) in enumerate(zip(rows, values, strict=True)):
-        h = 0.0 if not top else 100 * v / top
+    for i, (r, v) in enumerate(zip(days, values, strict=True)):
+        if v is None:
+            title = f"{day_label(r['date'])}: {r['gap']}"
+            cols.append(
+                f'<span class="col empty" style="--h:0%;--i:{i}" title="{esc(title)}"></span>'
+            )
+            continue
+        cut = v > top
+        h = 100.0 if cut else (0.0 if not top else 100 * v / top)
         title = f"{day_label(r['date'])}: {v:,} {label.lower()}"
+        part = partial_text(r)
+        if part:
+            title += f"; {part}"
+        if cut:
+            title += f"; bar cut, the scale stops at {int(top):,}"
         val = ""
         if i in labelled:
             edge = " start" if i < 2 else (" end" if i > n - 3 else "")
             val = f'<span class="val{edge}" aria-hidden="true">{v:,}</span>'
+        cls = f"bar {tone}{' nz' if v else ''}{' cut' if cut else ''}{' part' if part else ''}"
         cols.append(
             f'<span class="col" style="--h:{h:.1f}%;--i:{i}" title="{esc(title)}">'
-            f'<span class="bar {tone}{" nz" if v else ""}"></span>{val}</span>'
+            f'<span class="{cls}"></span>{val}</span>'
         )
     arrow = "↑" if direction == "up" else "↓"
     series = (
@@ -198,16 +266,46 @@ def _half(
     return f'<div class="half {direction}" aria-hidden="true">{series}{"".join(cols)}</div>'
 
 
+def steps(days: list[dict[str, Any]]) -> list[tuple[int, str]]:
+    """(axis index, "<n> stores from <day>") wherever the stores covered step up."""
+    out: list[tuple[int, str]] = []
+    prev = 0
+    for i, r in enumerate(days):
+        if "gap" in r:
+            continue
+        total = int(r.get("stores_total") or 0)
+        if prev and total > prev:
+            out.append((i, f"{total} stores from {day_label(r['date'])}"))
+        prev = total or prev
+    return out
+
+
+def rise_rule(rows: list[dict[str, Any]]) -> str:
+    """The website's rule line under the price chart: on the day with the most price
+    rises, when at least half as many sales ended, both counts; else nothing."""
+    if not rows:
+        return ""
+    day = max(rows, key=lambda r: (int(r["price_up"]), r["date"]))
+    up, ended = int(day["price_up"]), int(day["discount_end"])
+    if not up or 2 * ended < up:
+        return ""
+    return f"{day_label(day['date'])}: {ended:,} sales ended and {up:,} prices rose."
+
+
 def chart(
     cid: str,
     title: str,
     rows: list[dict[str, Any]],
     up: tuple[str, str, str],
     down: tuple[str, str, str],
+    gaps: dict[str, str] | None = None,
+    rule: str = "",
 ) -> str:
     """A diverging daily bar chart (HTML and CSS, no script) with its numbers as a table.
 
-    ``up`` and ``down`` are (key, label, tone). Both halves share one scale.
+    ``up`` and ``down`` are (key, label, tone). Both halves share one scale (``scale``).
+    ``gaps`` titles the days with nothing published (``axis_days``); ``rule`` is a
+    line shown under the plot. The numbers table holds the published days only.
     """
     if not rows:
         return (
@@ -215,7 +313,8 @@ def chart(
             f'{esc(title)}</h3><p class="takeaway">Shown from the second run on: the first run '
             "is the starting point.</p></figure>"
         )
-    top = max(max(int(r[up[0]]) for r in rows), max(int(r[down[0]]) for r in rows), 1)
+    top, capped = scale(rows, up[0], down[0])
+    days = axis_days(rows, gaps)
     last = rows[-1]
 
     def busiest(key: str) -> dict[str, Any]:
@@ -235,7 +334,26 @@ def chart(
             f" The last run of {esc(day_label(last['date']))} updated "
             f"{int(last['stores_published'])} of {int(last['stores_total'])} stores."
         )
-    first, final = day_label(rows[0]["date"]), day_label(last["date"])
+    if capped:
+        takeaway += f" The scale stops at {top:,}: a taller day is drawn cut, with its real number."
+    first, final = day_label(days[0]["date"]), day_label(days[-1]["date"])
+    n = len(days)
+    marks = steps(days)
+    dividers = "".join(
+        f'<span class="step" style="--i:{i}" aria-hidden="true"></span>' for i, _ in marks
+    )
+    step_labels = (
+        '<div class="steps">'
+        + "".join(
+            f'<span class="step-label{" end" if 2 * i > n else ""}" style="--i:{i}">'
+            f"{esc(text)}</span>"
+            for i, text in marks
+        )
+        + "</div>"
+        if marks
+        else ""
+    )
+    rule_line = f'<p class="rule">{esc(rule)}</p>' if rule else ""
 
     def coverage(r: dict[str, Any]) -> str:
         total = int(r.get("stores_total") or 0)
@@ -257,12 +375,12 @@ def chart(
         f"{title}: numbers by day",
     )
     return (
-        f'<figure class="card chart" aria-labelledby="{cid}-h">'
+        f'<figure class="card chart" aria-labelledby="{cid}-h" style="--n:{n}">'
         f'<h3 id="{cid}-h">{esc(title)}</h3><p class="takeaway">{takeaway}</p>'
-        f'<div class="plot">{_half(rows, up[0], up[1], up[2], top, "up")}<div class="axis"></div>'
-        f"{_half(rows, down[0], down[1], down[2], top, 'down')}</div>"
+        f'<div class="plot">{_half(days, up[0], up[1], up[2], top, "up")}<div class="axis"></div>'
+        f"{_half(days, down[0], down[1], down[2], top, 'down')}{dividers}</div>"
         f'<div class="xlabels" aria-hidden="true"><span>{esc(first)}</span>'
-        f"<span>{esc(final)}</span></div>"
+        f"<span>{esc(final)}</span></div>{step_labels}{rule_line}"
         f"<details><summary>Numbers by day</summary>{numbers}</details></figure>"
     )
 
@@ -317,6 +435,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # last published run, and the table says so (D-065).
     unpublished = runs[-1]["status"] if runs and last_good and runs[-1] is not last_good else ""
     per_day = last_run_coverage(runs, daily(runs))
+    # A day whose runs published nothing (1 Dec 2026: held) stays on the charts' axis.
+    gaps = {str(r["started_at"])[:10]: HELD for r in runs if r.get("status") not in GOOD_STATUSES}
     states = {s.run_id: s.state for s in slot_states(runs, now) if s.run_id}
 
     variants = sum(int(s["variants"]) for s in summary.values())
@@ -401,6 +521,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 per_day,
                 ("price_up", "Price rises", "look"),
                 ("price_down", "Price drops", "good"),
+                gaps,
+                rise_rule(per_day),
             ),
             chart(
                 "c-sale",
@@ -408,6 +530,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 per_day,
                 ("discount_start", "Sales started", "good"),
                 ("discount_end", "Sales ended", "look"),
+                gaps,
             ),
             chart(
                 "c-stock",
@@ -415,6 +538,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 per_day,
                 ("back_in_stock", "Back in stock", "good"),
                 ("out_of_stock", "Sold out", "look"),
+                gaps,
             ),
         ]
     )

@@ -48,11 +48,11 @@ padding:0;list-style:none}
 section{padding:32px 0}
 .section-lede{margin:0 0 18px;max-width:70ch}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
-.chart{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chart{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0;--gap:2px}
 .takeaway{margin:0;font-size:.9rem}
 .takeaway b{color:var(--ink);font-weight:700}
-.plot{display:flex;flex-direction:column;gap:0;margin-top:4px}
-.half{position:relative;height:96px;display:flex;gap:2px}
+.plot{display:flex;flex-direction:column;gap:0;margin-top:4px;position:relative}
+.half{position:relative;height:96px;display:flex;gap:var(--gap)}
 .half.up{align-items:flex-end;padding-top:34px;height:130px}
 .half.down{align-items:flex-start;padding-bottom:34px;height:130px}
 .col{flex:1 1 0;min-width:0;height:100%;display:flex;position:relative}
@@ -62,6 +62,21 @@ animation:grow .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) *
 .half.down .bar{border-radius:0 0 3px 3px;transform-origin:top}
 .bar.nz{min-height:2px}
 .bar.good{background:var(--good)}.bar.look{background:var(--look)}
+/* A partial day (not every store updated) is drawn lighter; its title says so. */
+.bar.part{opacity:.5}
+/* A bar above a capped scale: full height with a break mark near its end. */
+.bar.cut{position:relative}
+.bar.cut::after{content:"";position:absolute;left:-2px;right:-2px;height:5px;background:var(--card);
+transform:skewY(-14deg)}
+.half.up .bar.cut::after{top:9px}.half.down .bar.cut::after{bottom:9px}
+/* Where the stores covered step up: a thin divider over both halves, labelled below. */
+.step{position:absolute;top:0;bottom:0;width:1px;background:var(--muted);opacity:.7;z-index:2;
+left:calc(var(--i) * (100% + var(--gap)) / var(--n) - var(--gap) / 2 - .5px)}
+.steps{font-size:.75rem;color:var(--muted);line-height:1.4}
+.step-label{display:block;position:relative;width:max-content;max-width:100%;
+left:calc(var(--i) * (100% + var(--gap)) / var(--n) - var(--gap) / 2)}
+.step-label.end{transform:translateX(-100%)}
+.rule{margin:0;font-size:.875rem;color:var(--body)}
 @keyframes grow{from{transform:scaleY(0)}}
 .axis{height:1px;background:var(--ink);opacity:.55}
 .val{position:absolute;left:50%;transform:translateX(-50%);font-size:.75rem;font-weight:700;color:var(--ink);
@@ -111,5 +126,5 @@ footer p{margin:0 0 10px}
 @media (max-width:760px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}td.wrap-cell{min-width:22ch}}
 @media (max-width:480px){.hide-sm{display:none}header.hero{padding-top:26px}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi .value{font-size:1.4rem}
-.kpi .value.small{font-size:1.02rem}.card{padding:14px}th,td{padding:8px 10px}.half{gap:1px}}
+.kpi .value.small{font-size:1.02rem}.card{padding:14px}th,td{padding:8px 10px}.chart{--gap:1px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
