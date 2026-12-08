@@ -22,6 +22,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
+from pricemon.feed import BUDGET_BYTES as FEED_BUDGET_BYTES
 from pricemon.fetch import HOST_OUTSIDE_CONFIG, UNEXPECTED
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
@@ -67,6 +68,10 @@ def needs_alert(
         # The public feed could not be built or written (D-065): never silent.
         if (record.get("feed") or {}).get("error"):
             return True
+        # The feed is over its 25,000-byte budget (still written, up to its 30,000-byte
+        # limit): the owner hears of it before rows have to leave (G-24).
+        if _feed_bytes(record) > FEED_BUDGET_BYTES:
+            return True
         # A shard whose runner was refused left its stores unread (D-064).
         if any(s.get("runner_refused") for s in record.get("shards") or []):
             return True
@@ -82,6 +87,10 @@ def needs_alert(
             return True
         return sum(1 for r in resting if r.get("new")) >= RESTS_STARTED_ALERT
     return False
+
+
+def _feed_bytes(record: dict[str, Any]) -> int:
+    return int((record.get("feed") or {}).get("bytes") or 0)
 
 
 def _log_bytes(record: dict[str, Any]) -> int:
@@ -120,6 +129,12 @@ def render(
             lines.append(
                 f"- public feed not written: `{feed['error']}`; data/public/feed.json still "
                 "holds the last feed written, and the dashboard reads it"
+            )
+        if _feed_bytes(record) > FEED_BUDGET_BYTES:
+            lines.append(
+                f"- public feed: {_feed_bytes(record):,} bytes, over its budget of "
+                f"{FEED_BUDGET_BYTES:,} bytes (written whole; the oldest daily rows leave at "
+                "30,000). The list of resting stores is what grows"
             )
         if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
             lines.append(

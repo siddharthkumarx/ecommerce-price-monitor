@@ -160,8 +160,10 @@ def weekly_text(
     size = int(((last.get("run_log") or {}).get("bytes")) or 0) if last else 0
     lines.append(f"4. Run log: {_size_line(size, week)}")
     lines.append("5. History mirror: checked by every daily run; a missing file raises the alert.")
+    feed_bytes = int(((last.get("feed") or {}).get("bytes")) or 0) if last else 0
+    feed_size = f" Latest: {feed_bytes:,} bytes (budget 25,000)." if feed_bytes else ""
     lines.append(
-        "6. Public feed: written by every published run this week."
+        f"6. Public feed: written by every published run this week.{feed_size}"
         if not feed_missing
         else f"6. Public feed: NOT written by {feed_missing} published runs this week."
     )

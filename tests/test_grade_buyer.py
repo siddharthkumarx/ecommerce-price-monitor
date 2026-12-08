@@ -12,11 +12,13 @@ import csv
 import html as html_lib
 import json
 import re
+import tomllib
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
+import yaml
 
 from pricemon.dictionary import (
     CHANGE_FIELDS,
@@ -320,3 +322,16 @@ def test_no_file_calls_the_generated_pictures_mit() -> None:
     text = (ROOT / "assets" / "LICENSES.md").read_text()
     assert "MIT, like the code" not in text
     assert "PolyForm Noncommercial" in text
+
+
+def test_the_citation_gives_each_thing_its_own_licence() -> None:
+    """G-28, G-35: CITATION.cff listed two licences for the software (in CFF a list
+    means either one) and named no dataset."""
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text())
+    assert cff["license"] == "PolyForm-Noncommercial-1.0.0"
+    (data,) = [r for r in cff["references"] if r["type"] == "data"]
+    assert data["license"] == "CC-BY-NC-4.0"
+    assert data["url"].endswith("/tree/main/data")
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    assert project["license"] == cff["license"]
+    assert project["version"] == cff["version"]

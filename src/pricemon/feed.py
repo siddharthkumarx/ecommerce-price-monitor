@@ -44,6 +44,9 @@ SCHEMA = "steadydata.feed/v1"
 MONITOR_ID = "ecommerce-price-monitor"
 DAILY_DAYS = 60
 MAX_BYTES = 30_000
+# The feed's size budget (grade review of 9 Dec 2026, G-24): a feed over it is still
+# written whole, up to MAX_BYTES, and the run raises the alert.
+BUDGET_BYTES = 25_000
 # The newest retired stores named in the feed; the rest are counted (D-065).
 RETIRED_SHOWN = 20
 # Daily rows kept when the feed must shrink to fit MAX_BYTES (D-065).

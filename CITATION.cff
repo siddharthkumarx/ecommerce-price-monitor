@@ -11,9 +11,8 @@ authors:
     website: "https://steadydata.co"
 repository-code: "https://github.com/siddharthkumarx/ecommerce-price-monitor"
 url: "https://siddharthkumar.com/ecommerce-price-monitor/"
-license:
-  - PolyForm-Noncommercial-1.0.0
-  - CC-BY-NC-4.0
+# The licence of the software. The data under data/ has its own, in the reference below.
+license: PolyForm-Noncommercial-1.0.0
 version: 0.1.0
 date-released: 2026-11-04
 keywords:
@@ -24,3 +23,13 @@ keywords:
   - data pipeline
   - duckdb
   - parquet
+references:
+  - type: data
+    title: "US Shopify store prices, daily"
+    abstract: "The data this software collects: the latest price, \"was\" price and stock of every product option of the monitored stores, and a log of every change, updated by every daily run."
+    authors:
+      - family-names: Kumar
+        given-names: Siddharth
+        affiliation: SteadyData
+    url: "https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data"
+    license: CC-BY-NC-4.0
