@@ -1520,3 +1520,109 @@ nothing under `data/` was edited.
   rebasing `f1-157-ready`; repository settings; `og.png`; one name for the monitor;
   whether a day in part should have a repair by "Re-run failed jobs" again (a
   recorded run is final now); the headline's "checked every day".
+
+## D-079 - The owner's answers to the grade review (2026-12-09, owner decision, through HQ)
+
+The answers to "Decisions for Siddharth" in `docs/reviews/2026-12-09-grade.md`. Built on
+branch `f1-decisions-1209`, each code change with a test (`tests/test_owner_1209.py`,
+`tests/test_grade_budgets.py`, `tests/test_dataset.py`). No pace, schedule or guard
+threshold changed; under `data/` nothing changed (the retire tool wrote nothing there).
+
+- **1. `jones-natural-chews` retired (G-06).** `python -m pricemon.retire --id
+  jones-natural-chews --reason "no priced products" --on 2026-12-09`, then
+  `config/stores.yml`, `docs/sources.md` and `config/terms-read.yml` regenerated: 116
+  stores listed on `main`. Its history stays; the next run closes its open rows (it has
+  none: every variant was $0) and every surface shows "retired on 9 Dec 2026".
+- **2. A `compare_at_change` event and a stock column on events: yes, not now.** The
+  plan below, for after the 157-store batch.
+- **3. A `.js` "was" price difference blocks the store: yes, after 7 runs of the new
+  count.** The switch-on rule below; not switched on.
+- **4. One number for the feed: 25,000 bytes (G-24).** `feed.MAX_BYTES` is 25,000, the
+  code's limit and the budget at once (it was 30,000 with a 25,000 budget, D-065, D-078).
+  Over it the oldest daily rows leave (at least 7 stay), `daily_rows_dropped` says how
+  many, and the run raises the alert; a feed that fits raises none, whatever its size.
+  `last_run.resting` lists the 20 stores that have rested longest (earliest `since`
+  first); `last_run.stores_resting` counts them all. 40 stores resting take no more room
+  than 20.
+- **5. `f1-157-ready` rebased** as `f1-157-ready-1209` (HQ merges it; D-076 there).
+- **6. Repository settings:** HQ sets them (protect `main`, secret scanning with push
+  protection, private vulnerability reporting, Dependabot alerts). Nothing in files.
+- **7. `og.png` with no store count (G-30).** `scripts/render_media.cjs og` renders it
+  (1200 x 630, on the canvas): the name, the home, "US online stores, monitored daily",
+  no number. `scripts/make_media.sh` renders it with the other media. It is no longer a
+  copy of the steadydata.co case-study picture. The social preview was rendered again
+  from the committed data with the new name and "monitored daily" (its "100+" stays).
+- **8. Placeholder prices stay out of the README's "biggest moves" (G-31).** A price
+  move of more than 5 times or under a fifth (`guard.SUSPICIOUS_HIGH`, `SUSPICIOUS_LOW`)
+  is left out of the table, and one sentence says how many; the change log, the
+  snapshot and every other file keep it.
+- **9. One name: "SteadyData Price Monitor", home https://steadydata.co/live-data/
+  (G-37).** `pricemon.NAME` and `pricemon.HOME`, used in the page title (and its
+  `og:title`, `twitter:title`, header), the web manifest, the feed (`monitor.title` is
+  the name; `monitor.home` added), the dataset card, the Hugging Face and Kaggle card,
+  the social preview, `og.png` and `CITATION.cff` (`title`, `url`). The page's
+  structured data names the dataset by it, with the home as its `url` and the page and
+  the repository as `sameAs`. The page's own address (canonical, `og:url`) is
+  unchanged. Not renamed: the repository, the README's heading and its SVG titles.
+- **10.** Outside this repository (steadydata.co/live-data a day behind).
+- **11. A day in part stays in part:** left as it is (D-078).
+- **12. "Monitored daily" instead of "checked every day".** The README's headline, the
+  Hugging Face card ("checked once a day", "read every day"), the stores table of the
+  monthly release and the social preview. The committed `README.md` and
+  `data/README.md` say the new words from the next run on `main`, which renders them.
+
+### The switch-on rule for answer 3
+
+- **What is counted.** `summary.js_compare_at_diffs` in each run-log line (D-078): the
+  shared options whose `.js` "was" price differs from `/products.json`, over the day's
+  `.js` checks. The first run that carries it is the first run on `main` with D-078
+  (9 Dec 2026). The weekly owner check shows the week's total (line 10).
+- **When.** After 7 published runs (ok or partial) on `main` that carry the count, in a
+  row. Switch it on in the change after the 157-store batch (with the plan for answer
+  2), never on a batch day (14 or 16 Dec, D-076 on `f1-157-ready-1209`). A held run
+  does not count and does not break the row.
+- **Before switching.** List every store with a difference in those 7 runs, from the
+  per-store reports (`data/runs/YYYY/<run_id>.json`, `js_compare_at_diffs`), in the
+  commit message: from the switch on, such a store is not published on a day it
+  differs and keeps its last good prices. That is the intended effect; the owner hears
+  of the names before it happens, as with a price mismatch.
+- **What changes.** In `fetch._witness_js` a "was" price difference counts like a price
+  difference: `w.js = "mismatch"` when `js_compare_at_diffs` is not 0. Everything that
+  follows a price mismatch follows it unchanged: the store is not published that day,
+  is listed as "second source disagreed", and the `.js` memory (D-070) is replaced by
+  the mismatch. The count stays in the run log. Tests: a fixture store whose `.js`
+  "was" price differs is a mismatch; one whose "was" prices agree is a match; the
+  existing price-mismatch tests unchanged. `docs/rules.md` ("The 'was' price is
+  compared too") says it blocks.
+
+### The plan for answer 2 (after the 157-store batch)
+
+Start after the last group of the 157-store batch has had its first run (the answer
+said after the 21 Dec batch; group 2 moved to 16 Dec, D-076), and before the first
+monthly Hugging Face release that should carry it. Both parts change the published
+change log, the Releases files and the dataset from their first day, so they go in one
+change, on one day, said in the dataset card and the feed.
+
+- **`compare_at_change`, the ninth event type.** `changes.diff` emits it when a row's
+  "was" price changes and no other event of that version says so: not a sale starting
+  or ending (`discount_start` / `discount_end` already carry both "was" prices). Its
+  columns are those of every event: `old_compare_at_cents`, `new_compare_at_cents`
+  (either may be empty), the prices, no `price_change_pct`. Then every version in the
+  snapshot starts with an event, and `docs/architecture.md` may say again that the
+  change log is the full history. `EVENT_TYPES`, the dictionary, the dataset card, the
+  Releases schema (`releases.EVENT_COLUMNS` holds no event list: the event is a value)
+  and the feed's `daily[]` (a new count `compare_at_change`, added, never renamed) say
+  it; the README's change summary names it. The batch guard is unchanged (it compares
+  rows, not events).
+- **A stock column on events: `available`.** The row's availability after the event
+  (`true`/`false`; for `removed` the last known), so a `new` row says whether it was in
+  stock. Added as the last column of `CHANGE_COLUMNS`: old daily files keep their
+  columns, readers take a missing column as empty, the Parquet of a day before the
+  change has it as null. `releases.EVENT_COLUMNS`, `dataset.py`, the dictionary and the
+  dataset card gain it.
+- **Not rewritten.** Past change logs and Releases files stay as written (D-047); the
+  dataset card says from which day both exist.
+- **Tests.** A "was" price move alone gives one `compare_at_change`; with a sale start
+  or end it gives none; a `new` and a `removed` carry `available`; a day file written
+  before the change still reads; the feed's daily rows count the new event; replaying
+  the committed history from the snapshot gives an event for every version start.

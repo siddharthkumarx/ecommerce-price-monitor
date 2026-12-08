@@ -102,7 +102,9 @@ and D-036.
   to 2 rounds at the end of the shard (INC-014, D-063).
 - **The "was" price is compared too (D-078).** The `.js` check also compares the "was"
   price of every shared option with the catalog's and records the differences; they
-  do not block a store (the owner decides after a week of counts).
+  do not block a store yet. After 7 published runs that carry the count, a difference
+  blocks the store like a price difference (owner, 9 Dec 2026; the switch-on rule is in
+  D-079).
 - **`.js` memory (D-070).** When a store's `.js` answers 429, its exact `.js` match of
   the last 7 days stands in, named with its date, and the store is not asked again
   that day. Only with a valid US-dollar proof and no change signal; a mismatch
@@ -121,9 +123,10 @@ and D-036.
   per-store reports in `data/runs/YYYY/<run_id>.json` (D-066; request detail dropped
   after 60 days; the run alerts when `runs.jsonl` reaches 30 MB), `data/status.json`,
   badges and `data/public/feed.json` (fields only added, never removed or renamed;
-  never over 30,000 bytes: the oldest daily rows leave first, the retired list shows
-  the newest 20; a feed not written raises the alert, D-065; a feed over its budget of
-  25,000 bytes is written whole and raises the alert, D-078).
+  never over 25,000 bytes, one number for the limit and the budget: the oldest daily
+  rows leave first and the run raises the alert; the retired list shows the newest 20,
+  the resting list the 20 that have rested longest, each with its count; a feed not
+  written raises the alert, D-065, D-079).
 - GitHub Releases (D-047): release `history-YYYY-MM` with `events-YYYY-MM-DD.parquet`
   and `snapshot-YYYY-MM.parquet`, built from committed data, uploaded from `main`
   only, once, never replaced or deleted.
@@ -134,7 +137,12 @@ and D-036.
   left out.
 - Google Sheet (optional): tabs `changes_30d` and `runs` (D-048).
 - The dashboard on Pages, deployed from `main` only (INC-011); the README and its
-  visuals, re-rendered by every run.
+  visuals, re-rendered by every run. The README's "biggest moves" leave out a price
+  move of more than 5 times or under a fifth (a placeholder price) and say how many;
+  the data keeps it (D-079).
+- **One name (D-079).** "SteadyData Price Monitor", home https://steadydata.co/live-data/,
+  in the page title, the web manifest, the feed, the cards and `CITATION.cff`
+  (`pricemon.NAME`, `pricemon.HOME`). Pictures show no store count that goes stale.
 - **Holds (D-062, D-067).** A check about one store holds that store only: it keeps
   its last good rows and the others publish. A store is held when its row count
   moves by more than 20 % either way (from 20 rows) or when under half of the smaller

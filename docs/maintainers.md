@@ -162,7 +162,8 @@ Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 mi
    --request checks/request.yml`, then start the checks workflow by hand).
 9. Stores published with no priced row (every product free): retire or keep.
 10. "Was" price differences found by the second-source check (recorded, not
-    blocking; a week of zeros is the evidence for making it blocking).
+    blocking; after 7 published runs of the count it becomes blocking, by the
+    switch-on rule of D-079).
 11. The age of the README's dashboard screenshot (`scripts/make_media.sh` renders it
     and the social preview again; upload the preview in Settings after it changed).
 
@@ -193,9 +194,10 @@ page as a card (radius 14, border `#E2EAE8`) on about 40 px of `#F3F8F7`.
   card, chart on the canvas) and frames the dashboard shot (with reduced motion, so
   the charts show their final state). `scripts/screenshots.cjs` frames its shots
   (`--raw` for the bare page).
-- `src/pricemon/site_assets/og.png` is the steadydata.co case-study picture, copied
-  from `assets/img/og/case-studies-ecommerce-price-monitor.png` there (rendered by
-  its `_dev/render_assets.js`, already on the canvas).
+- `src/pricemon/site_assets/og.png`, the dashboard's share picture, is drawn by
+  `scripts/render_media.cjs og` (run by `scripts/make_media.sh`): the monitor's name
+  and home, no store count (D-079). It is no longer a copy of the steadydata.co
+  case-study picture.
 - Exceptions: the dashboard page itself (`#FFFFFF` with `#F3F8F7` bands), the
   favicon and app-icon tiles in `src/pricemon/site_assets/icons/`, and the Simple
   Icons logos drawn inside the README visuals.

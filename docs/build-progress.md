@@ -1,5 +1,26 @@
 # Build progress
 
+## Continue here (F1-DECISIONS, branch `f1-decisions-1209`)
+
+Status: **ON BRANCH `f1-decisions-1209`, NOT MERGED** (9 Dec 2026). The owner's answers
+to the grade review's decisions (D-079). HQ merges `f1-157-ready-1209` first, then this
+branch rebased on it.
+
+1. **Built** - `done`: `jones-natural-chews` retired (116 stores on `main`); the feed's
+   one limit of 25,000 bytes and the resting list capped at the 20 longest-resting;
+   placeholder moves out of the README's "biggest moves"; one name and home; "monitored
+   daily"; `og.png` with no count. Tests: `tests/test_owner_1209.py`,
+   `tests/test_grade_budgets.py`, `tests/test_dataset.py`.
+2. **Written, not built** - the switch-on rule for a blocking `.js` "was" price
+   difference (after 7 published runs of the count) and the plan for a
+   `compare_at_change` event and a stock column on events, both for after the
+   157-store batch (D-079).
+3. **After the merge** - the first run on `main` renders `README.md` and
+   `data/README.md` with the new words; upload `assets/social-preview.png` in Settings
+   (it changed). When this branch is rebased on `f1-157-ready-1209`,
+   `config/stores.yml`, `docs/sources.md` and `config/terms-read.yml` are regenerated
+   (the commands in `docs/maintainers.md`), not merged by hand.
+
 ## Continue here (F1-GRADE, branch `f1-grade-1209`)
 
 Status: **ON BRANCH `f1-grade-1209`, NOT MERGED** (9 Dec 2026). The owner asked for an
