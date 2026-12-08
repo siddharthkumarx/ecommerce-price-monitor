@@ -73,3 +73,8 @@ retired:
     category: toys_kids
     retired_on: 2026-11-28
     reason: "Terms of Service ban robots, scrapers or reuse of the site's content (terms-001, D-040)"
+  - id: jones-natural-chews
+    name: "Jones Natural Chews"
+    category: pet
+    retired_on: 2026-12-09
+    reason: "no priced products"
