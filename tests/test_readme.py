@@ -189,7 +189,11 @@ def _anchors(path: Path) -> set[str]:
 MARKDOWN = [
     p
     for p in ROOT.rglob("*.md")
-    if not any(part in {".venv", "node_modules", ".git", "results"} for part in p.parts)
+    # Tool caches write a README.md of their own: not this repository's documents.
+    if not any(
+        part in {".venv", "node_modules", ".git", "results"} or part.endswith("_cache")
+        for part in p.parts
+    )
 ]
 
 

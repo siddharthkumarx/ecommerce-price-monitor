@@ -133,7 +133,7 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "pub": pub,
         "repo_url": repo_url,
         "raw": f"https://raw.githubusercontent.com/{pub['repo']}/{pub['branch']}",
-        # A store read for the first time records every option as "new": a starting
+        # A store that joins the data records every option as "new": a starting
         # point, told apart in the README (D-031).
         "change_summary": change_summary(
             {

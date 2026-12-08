@@ -132,7 +132,8 @@ RUN_FIELDS: list[Field] = [
     (
         "stores_added",
         "list of text",
-        "Stores this run published that no published run had read since they were listed",
+        "Stores this run published that no run had published since they were listed "
+        "(new stores, and stores listed again)",
     ),
     ("baseline_rows", "integer", "`new` events of those stores: a starting point, not changes"),
     ("events", "object", "Change events of the run by type"),

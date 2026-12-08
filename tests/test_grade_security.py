@@ -14,6 +14,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import cmarkgfm
 import markdown
 import pytest
 import yaml
@@ -115,7 +116,86 @@ def test_store_text_is_text_in_the_alert_issue_too() -> None:
     assert "](https://evil.example)" not in text
     assert "@someone" not in text  # no mention is sent from an alert
     assert "<b>" not in text
-    assert "`ValueError: bad 'value' \\| here`" in text
+    # Outside a table a "|" needs no escape, and one would show (second review L3).
+    assert "`ValueError: bad 'value' | here`" in text
+
+
+def test_what_a_hold_quotes_from_a_store_is_text_in_the_alert() -> None:
+    """Second review L2: a hold message quotes the currency codes a store's page
+    shows, which are the store's text."""
+    record = {
+        "run_id": "r1",
+        "status": "held",
+        "stores_ok": 0,
+        "stores_total": 2,
+        "guard": {"holds": [{"key": "currency", "message": "currency proof shows ['<B>', '@AB']"}]},
+    }
+    text = render_alert(3, record, None)
+    html = cmarkgfm.github_flavored_markdown_to_html(text)
+    assert "<b>" not in html.lower()
+    assert "@AB" not in text  # no mention
+
+
+# What GitHub's own Markdown engine may make of a store's text, in the three places
+# it is shown: a table cell and a link label on the README, a line of the run alert.
+_BEFORE = ["", " ", "_", "*", "~", "(", "[", '"', "'", "-", ".", ",", ":", "/", "a", "1", "é"]
+_BEFORE += ["<", ">", "|", "`", "\\", "#", "&", "$"]
+_HOSTILE = [
+    "www.evil.example",
+    "WWW.evil.example/x",
+    "http://evil.example",
+    "https://evil.example/a?b=c",
+    "ftp://evil.example",
+    "mailto:a@evil.example",
+    "xmpp:a@evil.example/x",
+    "a@evil.example",
+    "<https://evil.example>",
+    "<a@evil.example>",
+    "[x](https://evil.example)",
+    "![x](https://evil.example/i.png)",
+    "[x]: https://evil.example",
+    "<b>bold</b>",
+    "<img src=x onerror=alert(1)>",
+    "&#x3c;script&#x3e;",
+    "**b**",
+    "__b__",
+    "~~s~~",
+    "`c`",
+    "| a | b |",
+    "# h",
+    "> q",
+]
+_OWN_TAGS = {"table", "thead", "tbody", "tr", "th", "td", "ul", "li", "p", "code", "a"}
+
+
+def test_store_text_stays_text_in_githubs_own_markdown_engine() -> None:
+    """G-02 and the second review's H1: "_www.evil.example" passed a word-boundary
+    rule and GitHub made it a link. Every hostile text, after every character that can
+    stand before it, is rendered with cmark-gfm (the engine GitHub uses): the only
+    link is the monitor's own, there is one cell, and no tag but the page's own."""
+    bad: list[tuple[Any, ...]] = []
+    for before in _BEFORE:
+        for hostile in _HOSTILE:
+            for raw in (f"Gift {before}{hostile}", f"{before}{hostile} tail"):
+                cell = md_text(raw)
+                pages = (
+                    f"| Product |\n|---|\n| {cell} |\n",
+                    f"[{cell}](https://ok.example/p)\n",
+                    f"- not updated `s` (mismatch): {cell}\n",
+                )
+                for page in pages:
+                    html = cmarkgfm.github_flavored_markdown_to_html(page)
+                    links = set(re.findall(r'<a [^>]*href="([^"]*)"', html))
+                    tags = set(re.findall(r"</?([a-zA-Z][a-zA-Z0-9]*)", html))
+                    if links - {"https://ok.example/p"} or tags - _OWN_TAGS:
+                        bad.append((raw, cell, sorted(links), sorted(tags - _OWN_TAGS)))
+                    if page.startswith("|") and html.count("<td") != 1:
+                        bad.append((raw, cell, "cells", html.count("<td")))
+    assert bad == []
+    # The case that was missed, by name.
+    html = cmarkgfm.github_flavored_markdown_to_html(md_text("Gift card _www.evil.example"))
+    assert "<a " not in html
+    assert "www.evil.example" in html  # still readable
 
 
 def test_a_handle_is_percent_encoded_in_links() -> None:

@@ -94,7 +94,9 @@ and D-036.
 - **Resting (D-056).** Rate-limited failures in 3 runs in a row rest a store for 7
   days: not read, last good prices kept, shown and counted as resting everywhere. A
   run is partial only when a non-resting store fails.
-- One product per store is checked against a second source every run (`.js`, D-010).
+- One product per store is checked against a second source every run (`.js`, D-010);
+  when the store answers 429 to that check, a match from the last 7 days stands in
+  (D-070).
   A sampled product missing from the storefront (404) moves the check to the next
   product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
   to 2 rounds at the end of the shard (INC-014, D-063).

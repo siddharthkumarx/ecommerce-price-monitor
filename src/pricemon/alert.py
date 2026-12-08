@@ -124,12 +124,13 @@ def render(
             f"{record.get('stores_total', '?')}",
         ]
         if record.get("error"):
-            lines.append(f"- error: `{md_code(record['error'])}`")
+            lines.append(f"- error: `{md_code(record['error'], cell=False)}`")
         feed = record.get("feed") or {}
         if feed.get("error"):
             lines.append(
-                f"- public feed not written: `{md_code(feed['error'])}`; data/public/feed.json "
-                "still holds the last feed written, and the dashboard reads it"
+                f"- public feed not written: `{md_code(feed['error'], cell=False)}`; "
+                "data/public/feed.json still holds the last feed written, and the dashboard "
+                "reads it"
             )
         if _feed_bytes(record) > FEED_BUDGET_BYTES:
             lines.append(
@@ -151,7 +152,8 @@ def render(
                     "unread stores are not blamed (no slower pace, no rest)"
                 )
         for hold in record.get("guard", {}).get("holds", []):
-            lines.append(f"- hold `{hold['key']}`: {hold['message']}")
+            # A hold can quote what a store's page says (its currency codes): text.
+            lines.append(f"- hold `{hold['key']}`: {md_text(hold['message'])}")
         for s in record.get("stores_not_updated") or []:
             lines.append(
                 # A reason can quote the store's own text (a handle): shown as text.

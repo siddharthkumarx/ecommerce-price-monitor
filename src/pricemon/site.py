@@ -838,8 +838,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <div class="hero">
 <h1>Every price, sale and stock change from {len(stores)} US online stores</h1>
 <p class="lede">{esc(description)} Each run is due to read every store's public catalog, politely;
-a store's prices are published only after one of its products matched a second source, and every
-change is logged.</p>
+a store's prices are published only after one of its products matched a second source, that day
+or in the 7 days before, and every change is logged.</p>
 <p class="status" role="status">{pill}</p>
 </div>
 </div>
@@ -940,8 +940,9 @@ def structured_data(
         "description": (
             f'Daily prices, "was" prices and stock of every product option of {stores} US '
             "direct-to-consumer brands on Shopify, with a log of every change. A store's "
-            "prices are published only after one of its products matched a second source; a "
-            "store that fails a check keeps its last good prices."
+            "prices are published only after one of its products matched a second source, "
+            "that day or in the 7 days before; a store that fails a check keeps its last "
+            "good prices."
         ),
         "url": PAGE_URL,
         "sameAs": REPO_URL,
@@ -985,7 +986,9 @@ def structured_data(
             {
                 "@type": "Dataset",
                 "name": "Daily change logs",
-                "description": "Every change event, one CSV file per UTC day.",
+                "description": (
+                    "Every change event the monitor recorded, in one CSV file per UTC day."
+                ),
                 "encodingFormat": "text/csv",
                 "url": f"{REPO_URL}/tree/main/data/changes",
             },

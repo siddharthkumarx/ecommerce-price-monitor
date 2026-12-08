@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN_LOG_BUDGET = 30 * 1024 * 1024
 FEED_BUDGET = BUDGET_BYTES
 STORES = 157
+BUSY = 99_999  # changes of each kind on each of 60 days
 CATEGORIES = ("audio", "apparel", "beauty", "home_kitchen", "outdoor", "coffee_tea", "fitness")
 
 
@@ -26,8 +27,8 @@ def test_the_committed_files_are_inside_their_budgets() -> None:
     assert FEED_BUDGET == 25_000
     assert (ROOT / "data" / "runs.jsonl").stat().st_size < RUN_LOG_BUDGET
     # The feed is never written over its limit. A feed over the 25 KB budget (about
-    # 20 stores resting at once) is the run's alert to raise, not a red test for the
-    # next person who pushes (review L11).
+    # 50 stores resting at once with today's 33 daily rows, about 20 once it holds 60)
+    # is the run's alert to raise, not a red test for the next person who pushes.
     assert (ROOT / "data" / "public" / "feed.json").stat().st_size <= MAX_BYTES
 
 
@@ -151,10 +152,14 @@ def _feed(tmp_path: Path, resting: int, count: int) -> tuple[int, int, dict[str,
 
 
 def test_the_feed_stays_under_25_kb_at_157_stores(tmp_path: Path) -> None:
-    """60 days each busier than any day so far (9,999 changes of every kind; the
-    committed maximum is 6,115 of one kind), the 20 newest of 40 retired stores, 157
-    stores and 5 resting at once (the committed log has never had more than 1)."""
-    size, dropped, _ = _feed(tmp_path, resting=5, count=9_999)
+    """60 days each busier than any day so far (99,999 changes of every kind; the
+    committed maximum of any kind is checked below), the 20 newest of 40 retired
+    stores, 157 stores and 5 resting at once (the committed log has never had more
+    than 1)."""
+    committed = json.loads((ROOT / "data" / "public" / "feed.json").read_text())["daily"]
+    kinds = ("price_down", "price_up", "discount_start", "discount_end", "new", "removed")
+    assert max(day.get(k, 0) for day in committed for k in kinds) < BUSY
+    size, dropped, _ = _feed(tmp_path, resting=5, count=BUSY)
     assert dropped == 0
     assert size < FEED_BUDGET
     assert size > 20_000  # the margin is small: see the next test
@@ -166,8 +171,8 @@ def test_resting_stores_are_what_can_spend_the_feed_budget(tmp_path: Path) -> No
     the oldest daily rows leave. Between the 25 KB budget and that limit the feed is
     written whole and the run raises the alert, so the owner hears of it; lowering the
     limit or capping the list is his decision (grade review, decision 4)."""
-    none, _, _ = _feed(tmp_path, resting=0, count=9_999)
-    twenty, dropped, last = _feed(tmp_path, resting=20, count=9_999)
+    none, _, _ = _feed(tmp_path, resting=0, count=BUSY)
+    twenty, dropped, last = _feed(tmp_path, resting=20, count=BUSY)
     assert dropped == 0
     assert 180 < (twenty - none) / 20 < 280
     assert FEED_BUDGET < twenty < MAX_BYTES

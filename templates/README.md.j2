@@ -35,7 +35,7 @@ The full table has {{ "{:,}".format(f.snapshot_rows) }} rows{% if f.run and f.ro
 {% if f.first_run -%}
 The run of {{ f.run_date }} was the first one: it recorded {{ "{:,}".format(f.change_counts.get("new", 0)) }} prices as the starting point. From the next run on, this list shows every price drop, price rise, new sale, sale ending, sold-out item and restock.
 {%- elif f.changes -%}
-In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{ q.stores_added }} stores were read for the first time; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.{% endif %} The biggest moves:
+In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.{% endif %} The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
@@ -44,7 +44,7 @@ In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{
 {% endfor %}
 Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
 {%- elif q.baseline_rows -%}
-In the run of {{ f.run_date }}: {{ change_summary }}. {{ q.stores_added }} stores were read for the first time; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.
+In the run of {{ f.run_date }}: {{ change_summary }}. {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.
 {%- else -%}
 No prices, sales or stock changed in the run of {{ f.run_date }}.
 {%- endif %}

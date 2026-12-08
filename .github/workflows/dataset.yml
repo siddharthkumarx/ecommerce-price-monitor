@@ -2,7 +2,8 @@
 # docs/dataset-publishing.md). Off until the repository secrets HF_TOKEN and
 # KAGGLE_KEY exist: each upload is skipped, with a log line saying why, while its
 # secret is missing, and a scheduled run with neither secret builds nothing. Tokens
-# live only in GitHub secrets and reach only the upload step that needs them.
+# live only in GitHub secrets and reach only the upload step that needs them, and the
+# first step, which reads both only to see which is set (SECURITY.md).
 name: dataset
 
 on:

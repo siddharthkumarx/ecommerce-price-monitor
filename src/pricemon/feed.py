@@ -117,7 +117,7 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
     The baseline is the first good run: it records every row as ``new``, which is a
     starting point, not a change. Several good runs on one date are summed;
     ``rows_live`` is that of the date's last good run. ``baseline_rows`` (added with
-    F1-EXPAND) counts the ``new`` rows of stores read for the first time that day: a
+    F1-EXPAND) counts the ``new`` rows of stores that joined the data that day: a
     starting point for those stores, included in ``new``.
     """
     good = [r for r in runs if r.get("status") in GOOD]

@@ -73,7 +73,9 @@ def load_display(stores_path: Path) -> Display:
 # label. A product or option name is the store's text: it is shown as text, whatever
 # it holds (grade review G-02).
 _MD_SPECIAL = re.compile(r"([\\`*_\[\]<>|~$])")
-_WWW = re.compile(r"(?i)\b(www)\.")
+# Every "www.", not only one at a word boundary: GitHub links "_www.x.example" too
+# (grade review, second fresh review H1).
+_WWW = re.compile(r"(?i)(www)\.")
 
 
 def md_text(value: object) -> str:
@@ -87,7 +89,9 @@ def md_text(value: object) -> str:
     return text.replace("@", "@\u2060")
 
 
-def md_code(value: object) -> str:
-    """Text for a code span in a table cell: on one line, no backtick to end the span,
-    no cell border."""
-    return " ".join(str(value).split()).replace("`", "'").replace("|", "\\|")
+def md_code(value: object, cell: bool = True) -> str:
+    """Text for a code span: on one line, no backtick to end the span and, in a table
+    cell (the default), no cell border. Outside a table a ``|`` is left as it is: an
+    escape would show."""
+    text = " ".join(str(value).split()).replace("`", "'")
+    return text.replace("|", "\\|") if cell else text

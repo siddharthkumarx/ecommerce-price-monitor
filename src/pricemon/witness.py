@@ -38,7 +38,9 @@ def price_to_cents(value: str | int | float | None) -> int | None:
         if not dec.is_finite() or abs(dec) * 100 > MAX_INT64:
             return None
         cents = dec * 100
-        if cents != cents.to_integral_value():
+        # Not a whole number of cents, or so small that the product rounds to zero
+        # (1e-999999999): no price, never "free".
+        if cents != cents.to_integral_value() or (cents == 0 and dec != 0):
             return None
     except ArithmeticError:  # not a number, or an exponent the arithmetic cannot hold
         return None

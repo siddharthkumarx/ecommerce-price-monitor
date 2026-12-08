@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import hashlib
 import json
 import math
@@ -604,7 +605,7 @@ def process(
         write_snapshot(con, result.open_versions, snapshot)
         append_changes(data, result.events, run_at)
         events_by_type = event_counts(result.events)
-        # Stores published for the first time since they were listed (or listed again
+        # Stores no run has published since they were listed (or listed again
         # after being retired): every option is "new", a starting point, not a change
         # (D-031). No row in the snapshot is not enough: a store with no priced row
         # never has one, and was "added" again by every run (grade review G-04).
@@ -1034,7 +1035,8 @@ class Undo:
             except OSError:
                 failed.append(path.name)
             finally:
-                tmp.unlink(missing_ok=True)
+                with contextlib.suppress(OSError):
+                    tmp.unlink(missing_ok=True)
         return failed
 
 

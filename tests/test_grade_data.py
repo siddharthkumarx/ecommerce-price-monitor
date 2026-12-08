@@ -19,11 +19,18 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from pricemon import outputs
 from pricemon.changes import Ident, State, diff
 from pricemon.feed import build_feed, daily
 from pricemon.fetch import StoreFetch, fetch_store
 from pricemon.normalize import normalize_products
-from pricemon.outputs import build_status, read_runs, store_summary
+from pricemon.outputs import (
+    build_status,
+    covered_ids,
+    published_since_listed,
+    read_runs,
+    store_summary,
+)
 from pricemon.owner import stores_without_rows, weekly_text
 from pricemon.polite import PoliteConfig
 from pricemon.run import RunConfig, process
@@ -326,6 +333,37 @@ def test_a_store_no_published_run_has_read_is_not_called_read(tmp_path: Path) ->
     text = _text(build(cfg.data, cfg.stores, tmp_path / "site", now=D0 + timedelta(hours=1)))
     assert "Store free Home 0 - - - - read · no priced products" in text
     assert "Store newcomer Home 0 - - - - not read yet" in text
+
+
+def test_a_price_too_small_to_be_cents_is_no_price_not_free() -> None:
+    """Second review L11: 1e-999999999 times 100 rounds to zero, and the option was
+    counted as free."""
+    assert price_to_cents("1e-999999999") is None
+    assert price_to_cents("1e-999999") is None
+    assert price_to_cents("0.001") is None
+    assert price_to_cents("0") == 0
+    assert price_to_cents("0.00") == 0
+
+
+def test_an_old_record_without_store_ids_adds_no_store() -> None:
+    """Second review L5: a run record from before the store ids were kept cannot say
+    whether it published a store, so the store is not counted as new."""
+    old = {"run_id": "r0", "started_at": "2026-11-04T06:17:00Z", "status": "ok"}
+    assert covered_ids(old) is None
+    assert published_since_listed([old], "a") is True
+    assert published_since_listed([], "a") is False
+    # A held or crashed run says nothing either way.
+    held = {**old, "run_id": "r1", "status": "held", "published": ["a"]}
+    assert published_since_listed([held], "a") is False
+
+
+def test_a_file_written_whole_is_readable_like_any_data_file(tmp_path: Path) -> None:
+    """The temporary file of an atomic write is private (0600) by default; the run log,
+    the status and the badges are public data and keep the usual mode (review 1)."""
+    target = tmp_path / "status.json"
+    outputs._write_atomic(target, "{}\n")
+    assert target.stat().st_mode & 0o777 == 0o644
+    assert [p.name for p in tmp_path.iterdir()] == ["status.json"]
 
 
 def test_a_price_with_an_absurd_exponent_is_no_price() -> None:

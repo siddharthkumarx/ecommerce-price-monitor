@@ -250,6 +250,11 @@ def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str)
         in (dataset["description"])
     )
     assert "every day" not in dataset["description"]
+    # The match can be up to 7 days old (D-070), and the description says so.
+    assert "that day or in the 7 days before" in dataset["description"]
+    # Google asks for a description of 50 characters or more (second review L7).
+    assert all(len(p["description"]) >= 50 for p in dataset["hasPart"])
+    assert len(dataset["description"]) >= 50
     code = nodes["SoftwareSourceCode"]
     assert code["codeRepository"] == "https://github.com/siddharthkumarx/ecommerce-price-monitor"
     assert code["programmingLanguage"] == "Python"
@@ -396,4 +401,20 @@ def test_the_social_preview_names_no_count_that_goes_stale() -> None:
     assert "Math.floor(n / 100) * 100" in script
     # Nor a check the run log does not show for every store every day (review M5).
     assert "of every store each day" not in script
-    assert "published only after a second-source check" in script
+    assert "A store is published only after a second-source check" in script
+    # A held day has no bar: the caption counts days with a published run.
+    assert "days with a published run" in script
+
+
+def test_a_store_listed_again_is_not_called_read_for_the_first_time() -> None:
+    """Second review M4: ``stores_added`` also names a store listed again after it was
+    retired, so no page says "for the first time", and the card gives one meaning."""
+    readme = (ROOT / "templates" / "README.md.j2").read_text()
+    card = (ROOT / "templates" / "DATASET_CARD.md.j2").read_text()
+    today = readme.split("### What changed today")[1].split("\n## ")[0]
+    assert "for the first time" not in today
+    assert "joined the data in this run" in today
+    assert "published for the first time" not in card
+    meaning = "no run had published since they were listed"
+    assert meaning in card
+    assert meaning in {name: text for name, _, text in RUN_FIELDS}["stores_added"]
