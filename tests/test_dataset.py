@@ -459,7 +459,9 @@ def test_workflow_runs_monthly_or_by_hand_with_read_only_permissions() -> None:
     on = wf["on" if "on" in wf else True]  # PyYAML reads `on` as True
     assert set(on) == {"schedule", "workflow_dispatch"}
     assert re.fullmatch(r"\d+ \d+ 1 \* \*", on["schedule"][0]["cron"])
-    assert wf["permissions"] == {"contents": "read"}
+    # Nothing for the workflow; its one job reads the repository only (G-19).
+    assert wf["permissions"] == {}
+    assert wf["jobs"]["release"]["permissions"] == {"contents": "read"}
     assert wf["concurrency"] == {"group": "dataset", "cancel-in-progress": False}
 
 

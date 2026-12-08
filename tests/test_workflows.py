@@ -23,7 +23,9 @@ def test_actions_are_pinned_to_commit_shas(path: Path) -> None:
     for job in _load(path)["jobs"].values():
         for step in job["steps"]:
             if "uses" in step:
-                assert re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", step["uses"]), step["uses"]
+                # owner/repo, or owner/repo/path (github/codeql-action/init), at a full SHA.
+                pinned = re.fullmatch(r"[\w.-]+/[\w.-]+(/[\w./-]+)?@[0-9a-f]{40}", step["uses"])
+                assert pinned, step["uses"]
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
@@ -99,7 +101,7 @@ def test_live_checks_start_by_hand_only() -> None:
 
 def test_a_live_check_runs_once_even_when_main_is_fast_forwarded() -> None:
     checks = _load(WORKFLOWS[[p.name for p in WORKFLOWS].index("checks.yml")])
-    assert checks["permissions"]["actions"] == "read"
+    assert checks["jobs"]["run"]["permissions"]["actions"] == "read"
     steps = checks["jobs"]["run"]["steps"]
     names = [s.get("id") or s.get("name") or s.get("uses") for s in steps]
     dup = steps[names.index("dup")]

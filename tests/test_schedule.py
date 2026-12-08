@@ -116,7 +116,13 @@ def test_daily_gate_decides_every_trigger_and_watchdog_is_least_privilege() -> N
     for job in ("fetch", "run"):
         assert "needs.slot.outputs.run == 'true'" in daily["jobs"][job]["if"]
     watchdog = yaml.safe_load((WF / "watchdog.yml").read_text())
-    assert watchdog["permissions"] == {"contents": "read", "actions": "write", "issues": "write"}
+    # Nothing for the workflow as a whole; the one job names what it needs (G-19).
+    assert watchdog["permissions"] == {}
+    assert watchdog["jobs"]["check"]["permissions"] == {
+        "contents": "read",
+        "actions": "write",
+        "issues": "write",
+    }
     steps = watchdog["jobs"]["check"]["steps"]
     rescue = next(s for s in steps if s.get("id") == "rescue")
     assert "gh workflow run daily.yml" in rescue["run"]

@@ -10,11 +10,7 @@ name: checks
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
-  actions: read
-  # A Terms reading that differs from config/stores.yml opens an issue (D-075).
-  issues: write
+permissions: {}
 
 concurrency:
   group: checks-${{ github.ref }}
@@ -25,6 +21,13 @@ jobs:
     runs-on: ubuntu-24.04
     # recon-005 reads about 300 stores at the recon pace (about 3 hours).
     timeout-minutes: 300
+    # Commits checks/results/ and reads the runs of this workflow (the duplicate
+    # guard); a Terms reading that differs from config/stores.yml opens an issue
+    # (D-075).
+    permissions:
+      contents: write
+      actions: read
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,6 +65,7 @@ jobs:
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: steps.dup.outputs.skip == 'false'
         with:
+          version: "0.13.13"
           python-version: "3.12"
           enable-cache: true
 
@@ -87,11 +91,13 @@ jobs:
             exit 0
           fi
           git commit -m "checks: results for ${id}"
-          for i in 1 2 3 4; do
+          # About 4 minutes of tries: a short GitHub incident must not lose the results.
+          for wait in 2 4 8 16 32 60 60 60; do
             if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
               exit 0
             fi
-            sleep $((2 ** i))
+            git rebase --abort 2> /dev/null || true
+            sleep "$wait"
           done
           exit 1
 

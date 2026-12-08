@@ -204,7 +204,7 @@ never the rendered files (the daily run overwrites them). Rules: D-022 in
 ## Commands
 
 ```bash
-uv sync                                   # install (Python 3.12, uv.lock)
+uv sync                                   # install (Python 3.12, uv.lock; CI runs uv 0.13.13)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
 uv run pytest
@@ -226,6 +226,12 @@ scripts/make_media.sh                                # dashboard PNG, social pre
 ```
 
 `UV_SYSTEM_CERTS=1` may be needed in the sandbox for uv to trust the proxy CA.
+
+The workflows install one fixed uv version (`version:` on every `setup-uv` step, the
+same in all of them; a test keeps them equal). To move it: try the new version here
+(`uvx --from uv==<new> uv sync --locked`, then the tests), change the number in the
+workflows, this page and `tests/test_grade_security.py`, and push; CI proves it before
+the next daily run uses it.
 
 ## Layout
 

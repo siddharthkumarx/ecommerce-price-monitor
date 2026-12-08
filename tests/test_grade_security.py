@@ -2,15 +2,21 @@
 
 G-02: a store's own text (product title, option name, handle) never becomes Markdown
 on the README: no link, no heading, no HTML, no broken table.
+G-14, G-15, G-18, G-19, G-20: the workflows (permissions, credentials, the pinned
+tool, code scanning, the secrets SECURITY.md names, retries).
 """
 
 from __future__ import annotations
 
+import re
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import markdown
+import pytest
+import yaml
 
 from pricemon.display import Display
 from pricemon.readme import ROOT, context, md_code, md_text, render
@@ -98,3 +104,122 @@ def test_a_handle_is_percent_encoded_in_links() -> None:
         "https://a.example/products/matcha-%E6%9C%89%E6%A9%9F"
     )
     assert display.product_url("a", "") == ""
+
+
+# --- workflows (G-14, G-15, G-18, G-19, G-20) ---------------------------------------
+
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+UV_VERSION = "0.13.13"
+
+
+def _load(path: Path) -> dict[str, Any]:
+    data = yaml.safe_load(path.read_text())
+    assert isinstance(data, dict)
+    return data
+
+
+def _steps(path: Path) -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
+    return [(name, job, step) for name, job in _load(path)["jobs"].items() for step in job["steps"]]
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_a_workflow_grants_nothing_and_each_job_names_its_permissions(path: Path) -> None:
+    """G-19: no token is wider than its job needs (checks.yml and watchdog.yml gave
+    write permissions to the whole workflow)."""
+    workflow = _load(path)
+    assert workflow["permissions"] == {}, path.name
+    for name, job in workflow["jobs"].items():
+        assert isinstance(job.get("permissions"), dict), f"{path.name}:{name}"
+        assert job["permissions"], f"{path.name}:{name} names no permission"
+
+
+WRITERS = {
+    # The only jobs that write: what they write, and nothing else.
+    ("daily.yml", "run"): {"contents": "write", "issues": "write", "actions": "read"},
+    ("daily.yml", "pages"): {"pages": "write", "id-token": "write"},
+    ("checks.yml", "run"): {"contents": "write", "issues": "write", "actions": "read"},
+    ("watchdog.yml", "check"): {"contents": "read", "actions": "write", "issues": "write"},
+    ("codeql.yml", "analyze"): {"contents": "read", "security-events": "write"},
+}
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_only_the_named_jobs_hold_a_write_permission(path: Path) -> None:
+    for name, job in _load(path)["jobs"].items():
+        expected = WRITERS.get((path.name, name))
+        if expected is None:
+            assert "write" not in job["permissions"].values(), f"{path.name}:{name}"
+        else:
+            assert job["permissions"] == expected, f"{path.name}:{name}"
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_a_job_that_does_not_push_keeps_no_git_credentials(path: Path) -> None:
+    """G-19: the checkout leaves the token on disk only where the job pushes."""
+    for name, job in _load(path)["jobs"].items():
+        pushes = any("git push" in str(s.get("run") or "") for s in job["steps"])
+        for step in job["steps"]:
+            if "actions/checkout" not in str(step.get("uses") or ""):
+                continue
+            kept = (step.get("with") or {}).get("persist-credentials", True)
+            assert kept is pushes, f"{path.name}:{name} persist-credentials"
+
+
+def test_uv_is_pinned_to_one_version_everywhere() -> None:
+    """G-15: the tool that installs and runs the pipeline is a fixed version, the same
+    in every workflow; a new uv release cannot change the 06:17 run."""
+    seen = []
+    for path in WORKFLOWS:
+        for _, _, step in _steps(path):
+            if "astral-sh/setup-uv" in str(step.get("uses") or ""):
+                seen.append((path.name, (step.get("with") or {}).get("version")))
+    assert len(seen) >= 6
+    assert {v for _, v in seen} == {UV_VERSION}, seen
+    # The maintainers' guide names the same version (how to move it is said there).
+    assert f"uv {UV_VERSION}" in (ROOT / "docs" / "maintainers.md").read_text()
+
+
+def test_a_code_scanning_workflow_covers_the_code_and_the_workflows() -> None:
+    """G-18: static analysis (CodeQL) of the Python code and of the workflow files."""
+    path = ROOT / ".github" / "workflows" / "codeql.yml"
+    workflow: dict[Any, Any] = _load(path)
+    job = workflow["jobs"]["analyze"]
+    assert set(job["strategy"]["matrix"]["language"]) == {"python", "actions"}
+    uses = [str(s.get("uses") or "") for s in job["steps"]]
+    assert any(u.startswith("github/codeql-action/init@") for u in uses)
+    assert any(u.startswith("github/codeql-action/analyze@") for u in uses)
+    triggers = workflow["on" if "on" in workflow else True]  # PyYAML reads `on` as True
+    assert {"push", "schedule"} <= set(triggers)
+
+
+def test_security_md_names_every_secret_the_workflows_read() -> None:
+    """G-20: SECURITY.md said the only secret is GOOGLE_SA_JSON; dataset.yml reads two
+    more."""
+    used = set()
+    for path in WORKFLOWS:
+        used |= set(re.findall(r"secrets\.([A-Z][A-Z0-9_]+)", path.read_text()))
+    used.discard("GITHUB_TOKEN")
+    assert {"GOOGLE_SA_JSON", "HF_TOKEN", "KAGGLE_KEY"} <= used
+    text = (ROOT / "SECURITY.md").read_text()
+    assert [s for s in sorted(used) if f"`{s}`" not in text] == []
+    assert "only secret" not in text
+
+
+def _sleeps(run: str) -> list[int]:
+    found = re.search(r"for wait in ([\d ]+); do", run)
+    return [int(x) for x in found.group(1).split()] if found else []
+
+
+def test_the_data_commit_and_the_shard_download_outlast_a_short_outage() -> None:
+    """G-14: the push gave up after 30 seconds and the shard download had one try, so a
+    brief GitHub incident lost a day that had been read."""
+    steps = {s.get("name"): s for _, _, s in _steps(ROOT / ".github" / "workflows" / "daily.yml")}
+    waits = _sleeps(steps["Commit data"]["run"])
+    assert len(waits) >= 8, waits
+    assert sum(waits) >= 180, waits
+    assert max(waits) <= 60, waits
+    download = steps["Download the shards"]["run"]
+    assert len(_sleeps(download)) >= 3
+    assert "gh run download" in download
+    checks = {s.get("name"): s for _, _, s in _steps(ROOT / ".github" / "workflows" / "checks.yml")}
+    assert sum(_sleeps(checks["Commit results"]["run"])) >= 180
