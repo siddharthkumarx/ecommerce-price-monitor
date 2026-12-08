@@ -22,7 +22,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import HOST_OUTSIDE_CONFIG
+from pricemon.fetch import HOST_OUTSIDE_CONFIG, UNEXPECTED
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
 from pricemon.owner import TRIGGER_MISSES, trigger_missed
@@ -54,6 +54,13 @@ def needs_alert(
         # A store answered from a host outside the config: perhaps another shop (D-067).
         if any(
             str(s.get("reason") or "").startswith(HOST_OUTSIDE_CONFIG)
+            for s in record.get("stores_not_updated") or []
+        ):
+            return True
+        # A store failed on an error no rule expects (a value of an unknown shape, a
+        # bug): the owner hears of it even when the run is over 90 % (grade review G-01).
+        if any(
+            str(s.get("reason") or "").startswith(UNEXPECTED)
             for s in record.get("stores_not_updated") or []
         ):
             return True

@@ -66,6 +66,7 @@ from pricemon.fetch import (
     fetch_store,
     give_up_witness,
     resume_witness,
+    unexpected_reason,
 )
 from pricemon.guard import (
     PrevVersion,
@@ -519,7 +520,15 @@ def process(
     for f in fetches:
         if not f.complete:
             continue
-        store_rows, stats = normalize_products(f.store_id, f.products, f.observed_at)
+        try:
+            store_rows, stats = normalize_products(f.store_id, f.products, f.observed_at)
+        except Exception as exc:
+            # One store's catalog broke validation itself: that store keeps its last
+            # good rows and the others publish (grade review G-01).
+            traceback.print_exc()
+            f.status, f.reason = "failed", unexpected_reason(exc, "while validating")
+            f.products = []
+            continue
         per_store[f.store_id] = store_rows
         rows += store_rows
         rejected[f.store_id] = stats.rejected

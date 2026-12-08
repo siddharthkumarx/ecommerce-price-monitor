@@ -25,10 +25,12 @@ from __future__ import annotations
 import hashlib
 import json
 import time
+import traceback
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from typing import Any, Literal
+from urllib.parse import quote
 
 import httpx
 
@@ -96,7 +98,7 @@ def price_moves(products: list[dict[str, Any]], prev: Mapping[int, int]) -> tupl
     moved = matched = 0
     for p in products:
         for v in p.get("variants") or []:
-            old = prev.get(v.get("id")) if isinstance(v.get("id"), int) else None
+            old = prev.get(v["id"]) if _plain_id(v.get("id")) else None
             if old is None:
                 continue
             matched += 1
@@ -235,8 +237,30 @@ def sample_products(
     def key(p: dict[str, Any]) -> str:
         return hashlib.sha256(f"{day.isoformat()}|{store_id}|{p['id']}".encode()).hexdigest()
 
-    eligible = [p for p in products if p.get("variants") and p.get("handle") and p.get("id")]
-    return sorted(eligible, key=key)[:n]
+    return sorted((p for p in products if _sampleable(p)), key=key)[:n]
+
+
+def _plain_id(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _sampleable(product: dict[str, Any]) -> bool:
+    """A product the witness can re-read: an integer id, a text handle and variants
+    (a catalog is input from outside; anything else is left to row validation)."""
+    handle = product.get("handle")
+    return bool(
+        product.get("variants")
+        and _plain_id(product.get("id"))
+        and isinstance(handle, str)
+        and handle.strip()
+    )
+
+
+def product_path(handle: str) -> str:
+    """``/products/<handle>`` with the handle percent-encoded: a handle is the store's
+    text, and no "/" or ".." in it may point the request at another path than the one
+    robots.txt was asked about."""
+    return f"/products/{quote(handle, safe='-_.~')}"
 
 
 def _json(resp: httpx.Response) -> Any:
@@ -263,12 +287,12 @@ async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
 
 
 def _variant_map(product: dict[str, Any]) -> dict[int, dict[str, Any]]:
-    return {int(v["id"]): v for v in product["variants"] if isinstance(v.get("id"), int)}
+    return {int(v["id"]): v for v in product["variants"] if _plain_id(v.get("id"))}
 
 
 async def _witness_js(session: StoreSession, product: dict[str, Any], w: WitnessResult) -> int:
     """Compare the product's .js with the catalog; returns the HTTP status."""
-    resp = await session.get(f"/products/{w.handle}.js")
+    resp = await session.get(f"{product_path(w.handle)}.js")
     data = _json(resp)
     if resp.status_code != 200 or not isinstance(data, dict):
         w.js = "missing"
@@ -291,7 +315,7 @@ async def _witness_js(session: StoreSession, product: dict[str, Any], w: Witness
 
 
 async def _witness_page(session: StoreSession, product: dict[str, Any], w: WitnessResult) -> None:
-    resp = await session.get(f"/products/{w.handle}", expect="html")
+    resp = await session.get(product_path(w.handle), expect="html")
     if resp.status_code != 200:
         w.jsonld = "missing"
         w.page = f"http {resp.status_code}"
@@ -360,8 +384,28 @@ async def fetch_store(
         out.status, out.reason = "failed", f"robots.txt disallows {exc}"
     except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
         out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
+    except Exception as exc:
+        _unexpected(out, exc)
     _account(session, out, started)
     return out
+
+
+def unexpected_reason(exc: BaseException, doing: str = "") -> str:
+    """ "unexpected error: TypeError at fetch.py:512": the error type and the place in
+    this package, never the exception's text (it can quote the store's own content)."""
+    where = ""
+    for frame in reversed(traceback.extract_tb(exc.__traceback__)):
+        if "pricemon" in frame.filename:
+            where = f" at {frame.filename.rsplit('/', 1)[-1]}:{frame.lineno}"
+            break
+    return f"{UNEXPECTED}{' ' + doing if doing else ''}: {type(exc).__name__}{where}"
+
+
+def _unexpected(out: StoreFetch, exc: Exception) -> None:
+    """Anything no rule expects fails this store only; the trace goes to the job log."""
+    traceback.print_exc()
+    out.status, out.reason = "failed", unexpected_reason(exc)
+    out.witness_pending = False
 
 
 def _defer(out: StoreFetch) -> None:
@@ -392,6 +436,10 @@ WITNESS_THROTTLED = "no second-source check: product pages rate-limited"
 # A store not read because the shard's runner was refused for the catalog (R-01,
 # D-064): the runner's limit, not the store's. Its pace and rest count never change.
 RUNNER_REFUSED = "not read: the runner was refused"
+# Reading or validating one store raised something no rule expects (a value of an
+# unexpected type in its catalog, a bug): that store fails alone, with the error type
+# and place in its reason, and the alert names it (grade review G-01).
+UNEXPECTED = "unexpected error"
 # A store served from a host other than its configured one (robots.txt redirected to
 # another domain): perhaps another shop. Not read; its last good prices stay, and the
 # owner sets the new host in config/stores.yml after checking it (D-067).
@@ -438,6 +486,8 @@ async def resume_witness(
         out.status, out.reason = "failed", f"robots.txt disallows {exc}"
     except httpx.HTTPError as exc:  # pragma: no cover - transport errors become StoreStopped
         out.status, out.reason = "failed", f"http error: {type(exc).__name__}"
+    except Exception as exc:
+        _unexpected(out, exc)
     if out.witness_pending:
         if final:
             give_up_witness(out)
@@ -541,7 +591,7 @@ async def _witness_phase(
         out.js_memory = None
         if not await _witness_js_phase(session, store, day, out, remembered):
             return
-    products = {int(p["id"]): p for p in out.products if p.get("id")}
+    products = {int(p["id"]): p for p in out.products if _plain_id(p.get("id"))}
     # products.json and .js come from the same backend: a .js that disagrees blocks the
     # store (D-019); its page is not needed then.
     bad = [f"{w.handle}: .js {w.js}" for w in out.witnesses if w.js != "match"]

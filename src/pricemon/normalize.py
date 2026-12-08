@@ -31,9 +31,10 @@ VARIANT_FIELDS = ("id", "title", "price", "compare_at_price", "available")
 def slim_product(raw: dict[str, Any]) -> dict[str, Any]:
     """Keep only the fields the pipeline uses (no descriptions, no images)."""
     product = {k: raw.get(k) for k in PRODUCT_FIELDS}
+    variants = raw.get("variants")
     product["variants"] = [
         {k: v.get(k) for k in VARIANT_FIELDS}
-        for v in raw.get("variants") or []
+        for v in (variants if isinstance(variants, list) else [])
         if isinstance(v, dict)
     ]
     return product
@@ -57,7 +58,7 @@ class NormalizeStats:
             self.examples.append(message[:200])
 
 
-_AVAILABILITY: dict[object, str] = {True: "in_stock", False: "out_of_stock"}
+_AVAILABILITY: dict[bool, str] = {True: "in_stock", False: "out_of_stock"}
 
 
 def _title(value: Any) -> str:
@@ -72,26 +73,39 @@ def normalize_products(
     seen: set[int] = set()
     listed: set[object] = set()
     for product in products:
-        for variant in product.get("variants") or []:
+        variants = product.get("variants")
+        for variant in variants if isinstance(variants, list) else []:
+            if not isinstance(variant, dict):
+                stats.reject("variant: not an object")
+                continue
             # A variant listed again keeps its first copy, whatever that copy was (D-037).
+            # Only a plain id can be listed twice; any other value is rejected below.
             raw_id = variant.get("id")
-            if raw_id is not None and raw_id in listed:
+            plain_id = isinstance(raw_id, int | str)
+            if plain_id and raw_id in listed:
                 stats.duplicates += 1
                 continue
-            if raw_id is not None:
+            if plain_id:
                 listed.add(raw_id)
             price = price_to_cents(variant.get("price"))
             if price == 0:
                 # Free gifts, samples and add-ons: out of scope (price > 0), not an error.
                 stats.free += 1
                 continue
-            compare_at = price_to_cents(variant.get("compare_at_price"))
+            raw_compare = variant.get("compare_at_price")
+            compare_at = price_to_cents(raw_compare)
+            if compare_at is None and raw_compare not in (None, ""):
+                # A "was" price that is no amount: dropped and counted like a stale one,
+                # so the row and its price stay (D-007).
+                stats.compare_at_ignored += 1
             if compare_at is not None and price is not None and compare_at < price:
                 compare_at = None
                 stats.compare_at_ignored += 1
             if compare_at == 0:
                 compare_at = None
             available = variant.get("available")
+            if isinstance(available, bool):
+                available = _AVAILABILITY[available]
             try:
                 row = VariantRow.model_validate(
                     {
@@ -103,7 +117,7 @@ def normalize_products(
                         "variant_title": _title(variant.get("title")),
                         "price_cents": price,
                         "compare_at_cents": compare_at,
-                        "availability": _AVAILABILITY.get(available, available),
+                        "availability": available,
                         "observed_at": observed_at,
                     }
                 )

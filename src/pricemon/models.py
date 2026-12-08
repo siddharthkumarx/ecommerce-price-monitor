@@ -7,6 +7,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
+MAX_INT64 = 2**63 - 1
 Availability = Literal["in_stock", "out_of_stock"]
 AVAILABILITY_VALUES: tuple[Availability, ...] = ("in_stock", "out_of_stock")
 
@@ -17,13 +18,14 @@ class VariantRow(BaseModel):
     model_config = ConfigDict(frozen=True, strict=True, extra="forbid")
 
     store_id: str = Field(min_length=1, max_length=64)
-    product_id: int = Field(gt=0)
-    variant_id: int = Field(gt=0)
+    # Ids and cents fit the 64-bit columns they are stored in (BIGINT, int64).
+    product_id: int = Field(gt=0, le=MAX_INT64)
+    variant_id: int = Field(gt=0, le=MAX_INT64)
     handle: str = Field(min_length=1, max_length=255)
     product_title: str = Field(max_length=255)
     variant_title: str = Field(max_length=255)
-    price_cents: int = Field(gt=0)
-    compare_at_cents: int | None = Field(default=None, gt=0)
+    price_cents: int = Field(gt=0, le=MAX_INT64)
+    compare_at_cents: int | None = Field(default=None, gt=0, le=MAX_INT64)
     availability: Availability
     observed_at: AwareDatetime
 

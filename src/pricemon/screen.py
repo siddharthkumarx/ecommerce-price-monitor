@@ -274,7 +274,9 @@ def screen_matches(
         }
         around = " | ".join(fields.values())
         tags = product.get("tags")
-        tag_text = _clean(" | ".join(tags) if isinstance(tags, list) else str(tags or ""))
+        tag_text = _clean(
+            " | ".join(str(t) for t in tags) if isinstance(tags, list) else str(tags or "")
+        )
         for cat, pattern in _PATTERNS.items():
             # Tags count for cannabis/CBD only: a CBD seller may say "Hemp" in the
             # title and "CBD" in a tag; colour filters never name cannabis.

@@ -23,13 +23,21 @@ _LD_JSON = re.compile(
 _SHOPIFY_CURRENCY = re.compile(r"Shopify\.currency\s*=\s*\{[^}]*\"active\"\s*:\s*\"([A-Z]{3})\"")
 
 
+# Prices and ids are stored as 64-bit integers (DuckDB BIGINT, Parquet int64).
+MAX_INT64 = 2**63 - 1
+
+
 def price_to_cents(value: str | int | float | None) -> int | None:
-    """Convert a Shopify decimal price string ("19.99") to integer cents."""
-    if value is None or isinstance(value, bool):
+    """Convert a Shopify decimal price string ("19.99") to integer cents; None for
+    anything that is not a finite amount of whole cents that fits 64 bits (a catalog
+    is input from outside: "Infinity", 1e400 or an object must not stop a run)."""
+    if value is None or isinstance(value, bool) or not isinstance(value, str | int | float):
         return None
     try:
         dec = Decimal(str(value))
     except InvalidOperation:
+        return None
+    if not dec.is_finite() or abs(dec) * 100 > MAX_INT64:
         return None
     cents = dec * 100
     if cents != cents.to_integral_value():
