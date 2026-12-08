@@ -178,7 +178,9 @@ def test_a_day_with_several_runs_shows_its_last_run_stores() -> None:
         run("2026-11-27T18:49:00Z", big, 71, 3),
     ]
     summed = daily(runs)[-1]
-    assert (summed["stores_published"], summed["stores_total"]) == (72, 71)  # the bug
+    # The feed's daily row: the 72 different stores the day's runs covered (G-05; it
+    # said 72 of 71 before).
+    assert (summed["stores_published"], summed["stores_total"]) == (72, 72)
     day = last_run_coverage(runs, daily(runs))[-1]
     assert (day["date"], day["stores_published"], day["stores_total"]) == ("2026-11-27", 71, 71)
     assert day["price_down"] == 5  # the day's changes stay added up

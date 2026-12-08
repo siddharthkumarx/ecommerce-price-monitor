@@ -120,6 +120,7 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
     good = [r for r in runs if r.get("status") in GOOD]
     by_date: dict[str, dict[str, Any]] = {}
     published: dict[str, set[str]] = {}
+    covered: dict[str, set[str]] = {}
     for r in good[1:]:
         date = str(r["started_at"])[:10]
         row = by_date.setdefault(
@@ -143,6 +144,7 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
         # Added with D-065: the stores whose changes the day's counts hold (every good
         # run of the day together), of the stores the day's runs covered.
         ids = published_ids(r)
+        row["stores_total"] = max(row["stores_total"], int(r.get("stores_total") or 0))
         if ids is None:  # an old record without per-store states: its own count
             row["stores_published"] = max(
                 row["stores_published"], published_counts(r)["stores_published"]
@@ -150,7 +152,14 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
         else:
             published.setdefault(date, set()).update(ids)
             row["stores_published"] = max(row["stores_published"], len(published[date]))
-        row["stores_total"] = max(row["stores_total"], int(r.get("stores_total") or 0))
+            # The different stores the day's runs covered: on a day whose runs read
+            # two store lists, the largest single run is fewer than the stores published
+            # together (27 Nov 2026 said 72 of 71; grade review G-05).
+            seen = covered.setdefault(date, set())
+            seen.update(ids)
+            for key in ("stores_not_updated", "stores_resting"):
+                seen.update(str(s["store_id"]) for s in r.get(key) or [] if s.get("store_id"))
+            row["stores_total"] = max(row["stores_total"], len(seen))
     return [by_date[d] for d in sorted(by_date)][-days:]
 
 

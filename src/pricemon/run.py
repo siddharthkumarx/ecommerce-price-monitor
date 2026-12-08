@@ -603,9 +603,11 @@ def process(
         write_snapshot(con, result.open_versions, snapshot)
         append_changes(data, result.events, run_at)
         events_by_type = event_counts(result.events)
-        # Stores read for the first time (added to the list): every option is "new",
-        # a starting point, not a change (D-031).
-        stores_added = sorted(set(published) - set(prev))
+        # Stores published for the first time (added to the list): every option is
+        # "new", a starting point, not a change (D-031). The run log knows which stores
+        # were published before; a store with no priced row is never in the snapshot,
+        # and was "added" again by every run (grade review G-04).
+        stores_added = sorted(set(published) - set(prev) - set(last_ok_times(history)))
         baseline_rows = sum(
             1 for e in result.events if e.event == "new" and e.store_id in stores_added
         )

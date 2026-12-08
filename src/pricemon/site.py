@@ -32,6 +32,7 @@ from pricemon.outputs import (
     recent_events,
     rows_split,
     snapshot_summary,
+    store_summary,
 )
 from pricemon.schedule import slot_states
 from pricemon.stores import CATEGORY_TITLES, Store, category_title
@@ -382,6 +383,26 @@ def chart(
         f'<div class="xlabels" aria-hidden="true"><span>{esc(first)}</span>'
         f"<span>{esc(final)}</span></div>{step_labels}{rule_line}"
         f"<details><summary>Numbers by day</summary>{numbers}</details></figure>"
+    )
+
+
+def method_numbers(run: dict[str, Any] | None) -> str:
+    """What the latest published run's checks did, for the method note: from the run
+    record only, never a claim a run has not proven (grade review G-03)."""
+    if not run:
+        return ""
+    s = store_summary(run)
+    shown, reused = s["usd_stores"], s["usd_reused"]
+    js_reused = (
+        f", {s['js_reused']} {'store' if s['js_reused'] == 1 else 'stores'} on a match "
+        "from the last 7 days"
+        if s["js_reused"]
+        else ""
+    )
+    return (
+        f" Latest published run: {s['js_match']} of {s['js_checked']} checked products "
+        f"matched{js_reused}; {shown} {'store' if shown == 1 else 'stores'} showed US dollars "
+        f"on a product page, {reused} more used a proof from the last 7 days."
     )
 
 
@@ -777,8 +798,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 </div>
 <header class="hero">
 <h1>Every price, sale and stock change from {len(stores)} US online stores</h1>
-<p class="lede">{esc(description)} Each run reads every store's public catalog, politely, checks
-the prices against a second source and logs every change.</p>
+<p class="lede">{esc(description)} Each run is due to read every store's public catalog, politely;
+it checks one product per store against a second source and logs every change.</p>
 <p class="status" role="status">{pill}</p>
 </header>
 <main>
@@ -825,8 +846,10 @@ Plans from $99 a month: <a href="{STEADYDATA_PRICING}">{STEADYDATA_PRICING}</a><
 <div class="wrap">
 <p class="note">Method: robots.txt respected, one store request every few seconds with jitter, one pace for
 the whole run, Retry-After honoured, a store stops on any block page. Every day one product per store is
-re-read from two more sources (its product JS and the page's JSON-LD), and every run proves the prices are in
-US dollars; a run that looks wrong is held and the last good data stays live.</p>
+checked against a second source on the same store (its product JS); when a store refuses that check for the
+day, its exact match of the last 7 days stands in. Each store must show US dollars on a product page at least
+once a week. A store without either is not published that day and keeps its last good prices; a run that
+looks wrong is held and the last good data stays live.{esc(method_numbers(last_good))}</p>
 <p class="note">Data: <a href="{REPO_URL}/blob/main/data/latest/snapshot.csv">latest snapshot (CSV)</a>,
 <a href="{REPO_URL}/tree/main/data/changes">daily change logs</a>,
 <a href="{REPO_URL}/releases">monthly history (Parquet)</a>,
