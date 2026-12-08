@@ -70,7 +70,8 @@ run-wide by `EdgeGuard`:
    and, when the store's currency proof is due (step 5), `GET /products/<handle>?country=US`
    (JSON-LD offers: `priceCurrency`, `price`, `availability`;
    `Shopify.currency.active`). The `.js` "was" price is compared too and its
-   differences recorded per check (`js_compare_at_diffs`), without blocking (D-078). A sampled product whose `.js` answers 404/410 is not
+   differences recorded per check (`js_compare_at_diffs`), without blocking (D-078; it
+   blocks after 7 runs of the count, by the switch-on rule of D-079). A sampled product whose `.js` answers 404/410 is not
    on the storefront: the next product of the same order is tried, at most
    `WITNESS_TRIES` (INC-013). A witness 429 defers that store's check to the end of
    the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
@@ -223,7 +224,7 @@ One observation can raise several events (a sale is usually `price_down` +
 | latest snapshot | `data/latest/snapshot.csv` | only open versions |
 | daily change log | `data/changes/YYYY/YYYY-MM-DD.csv` (runs of a day append) | events only |
 | run log | `data/runs.jsonl`, one slim JSON line per run (status, counts, stores not updated, published store ids, holds, `summary`, `run_log` size); each run's per-store reports and reject examples in `data/runs/YYYY/<run_id>.json` (D-066) | lines about 2 to 20 KB at 300 stores; request detail dropped from detail files after 60 days; alert at 30 MB |
-| public feed | `data/public/feed.json` (`steadydata.feed/v1`, fields only added) | under 30,000 bytes: oldest daily rows dropped to fit (`daily_rows_dropped`), newest 20 retired stores; `feed_written` in the run record, alert when not written (D-065) |
+| public feed | `data/public/feed.json` (`steadydata.feed/v1`, fields only added) | at most 25,000 bytes: oldest daily rows dropped to fit (`daily_rows_dropped`) with an alert, newest 20 retired stores, the 20 longest-resting stores; `feed_written` in the run record, alert when not written (D-065, D-079) |
 | status | `data/status.json` and `data/badges/*.json` (shields.io endpoint schema: days running, last run, on time, missed runs, rows today, stores updated; D-061) | small |
 | history | the change log and the snapshot in git; release `history-YYYY-MM`: `events-YYYY-MM-DD.parquet`, `snapshot-YYYY-MM.parquet` | written once, from `main` only (D-047) |
 | Google Sheet | tabs `changes_30d`, `runs` (no `latest` tab, D-048) | only if `GOOGLE_SA_JSON` and `GOOGLE_SHEET_ID` are set |
@@ -259,6 +260,7 @@ hours late or drop it (INC-006, INC-007); the watchdog covers both.
 `0` ok, `2` partial (some stores failed, history updated for the rest), `3` held,
 `1` crashed. The workflow commits outputs for every code and alerts on 0 and 2
 when fewer than 90 % of the stores were published, a store was held, 2 or more
-stores started a rest (D-061, D-062), a store failed on an unexpected error or the
-feed is over its 25,000-byte budget (D-078), and always on 1 and 3. Every store not
+stores started a rest (D-061, D-062), a store failed on an unexpected error (D-078) or
+the feed had to leave out daily rows to stay within 25,000 bytes (D-079), and always
+on 1 and 3. Every store not
 published is listed with `last_ok_at`, when its live prices were read.
