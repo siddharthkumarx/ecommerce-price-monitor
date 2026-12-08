@@ -124,6 +124,7 @@ def test_a_full_record_splits_into_a_slim_line_and_its_detail_file(tmp_path: Pat
     assert line["summary"] == {
         "js_checked": 2,
         "js_match": 1,
+        "js_compare_at_diffs": 0,
         "jsonld_checked": 1,
         "jsonld_match": 1,
         "usd_stores": 1,

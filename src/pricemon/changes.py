@@ -74,7 +74,9 @@ class ChangeEvent:
 
 
 def _pct(old: int, new: int) -> float:
-    return round((new - old) / old * 100, 1)
+    # Rounded to one decimal (half to even on the binary value); "+ 0.0" turns the
+    # -0.0 of a move under a twentieth of a percent into 0.0.
+    return round((new - old) / old * 100, 1) + 0.0
 
 
 def diff(ident: Ident, old: State | None, new: State | None, at: datetime) -> list[ChangeEvent]:

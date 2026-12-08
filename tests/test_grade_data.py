@@ -3,21 +3,32 @@
 G-03: the dashboard states the method the runs follow, with the latest run's numbers.
 G-04: a store is "added" when no earlier run published it, not when it has no row.
 G-05: a day's stores_total is the number of different stores its runs covered.
+G-06: the weekly owner check names a store published with no priced row.
+G-08: the product .js check also compares the "was" price, recorded, not blocking.
+G-31: the feed counts held slots; a tiny price move is 0.0 percent, not -0.0.
 """
 
 from __future__ import annotations
 
+import asyncio
 import html as html_lib
+import json
 import re
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from pricemon.changes import Ident, State, diff
 from pricemon.feed import build_feed, daily
+from pricemon.fetch import StoreFetch, fetch_store
 from pricemon.outputs import build_status, read_runs, store_summary
+from pricemon.owner import stores_without_rows, weekly_text
+from pricemon.polite import PoliteConfig
 from pricemon.run import RunConfig, process
 from pricemon.site import build
+from tests.fakes import session_for
+from tests.test_fetch import DAY, STORE, shop
 from tests.test_outputs import catalog, fetched
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -168,3 +179,92 @@ def test_no_day_of_the_committed_run_log_publishes_more_than_it_covered() -> Non
     rows = daily(read_runs(ROOT / "data"))
     over = [r["date"] for r in rows if r["stores_published"] > r["stores_total"]]
     assert over == []
+
+
+# --- G-08 ---------------------------------------------------------------------------
+
+
+def _was_price_in_js(value: int | None) -> Any:
+    def mutate(path: str, body: str) -> str:
+        if not path.endswith(".js"):
+            return body
+        data = json.loads(body)
+        for v in data["variants"]:
+            v["compare_at_price"] = value
+        return json.dumps(data)
+
+    return mutate
+
+
+def _fetch(mutate: Any = None) -> StoreFetch:
+    session, _, _ = session_for(
+        shop(mutate), base_url=STORE.base_url, config=PoliteConfig(delay_s=1, jitter_s=0)
+    )
+    return asyncio.run(fetch_store(session, STORE, DAY))
+
+
+def test_the_js_check_compares_the_was_price_and_only_records_a_difference() -> None:
+    clean = _fetch()
+    assert clean.status == "ok"
+    assert [w.js_compare_at_diffs for w in clean.witnesses] == [0]
+    # The product .js shows another "was" price than /products.json for every option.
+    out = _fetch(_was_price_in_js(999_999))
+    (w,) = out.witnesses
+    assert w.js_compare_at_diffs == w.js_compared >= 1
+    # Recorded, not blocking (as a JSON-LD price difference since D-019): the price
+    # and the stock matched, so the store publishes.
+    assert (out.status, w.js) == ("ok", "match")
+    assert out.report()["witnesses"][0]["js_compare_at_diffs"] == w.js_compare_at_diffs
+
+
+def test_was_price_differences_reach_the_run_log_and_the_weekly_check(tmp_path: Path) -> None:
+    ids = ["a", "b"]
+    cfg = RunConfig(stores=_stores_yml(tmp_path / "stores.yml", ids), data=tmp_path / "data")
+    fetches = [fetched(i, catalog(3), D0) for i in ids]
+    fetches[0].witnesses[0].js_compare_at_diffs = 2
+    process(cfg, fetches, D0, time.monotonic())
+    (line,) = read_runs(cfg.data)
+    assert line["summary"]["js_compare_at_diffs"] == 2
+    # A line written before this count reads as 0, never as an error.
+    assert store_summary({"summary": {"js_checked": 3}})["js_compare_at_diffs"] == 0
+    text = weekly_text(read_runs(cfg.data), D0.date(), {}, None, None, no_rows=[])
+    assert '"was" price differences in the second-source check this week: 2' in text
+
+
+# --- G-06 ---------------------------------------------------------------------------
+
+
+def test_the_weekly_check_names_a_store_published_with_no_priced_row(tmp_path: Path) -> None:
+    ids = ["a", "free"]
+    cfg = RunConfig(stores=_stores_yml(tmp_path / "stores.yml", ids), data=tmp_path / "data")
+    fetches = [fetched("a", catalog(3), D0), fetched("free", catalog(3, "0.00"), D0)]
+    process(cfg, fetches, D0, time.monotonic())
+    assert stores_without_rows(cfg.data) == ["free"]
+    text = weekly_text(read_runs(cfg.data), D0.date(), {}, None, None, no_rows=["free"])
+    assert "Stores published with no priced row: `free`" in text
+    none = weekly_text(read_runs(cfg.data), D0.date(), {}, None, None, no_rows=[])
+    assert "Stores published with no priced row: none." in none
+    # The committed data: the one store the review found (G-06), until the owner decides.
+    assert stores_without_rows(ROOT / "data") == ["jones-natural-chews"]
+
+
+# --- G-31 ---------------------------------------------------------------------------
+
+
+def test_the_feed_says_how_many_slots_were_held() -> None:
+    runs = read_runs(ROOT / "data")
+    last = datetime.fromisoformat(runs[-1]["finished_at"].replace("Z", "+00:00"))
+    status = build_status(runs, last)
+    feed = build_feed(runs, status, last, ROOT / "config" / "stores.yml")
+    assert feed is not None
+    s = feed["schedule"]
+    assert s["held"] == status["schedule"]["held"]
+    # Every due slot is accounted for inside the feed.
+    assert s["delivered"] + s["held"] + s["missed"] == s["slots"]
+
+
+def test_a_move_of_under_a_twentieth_of_a_percent_is_zero_not_minus_zero() -> None:
+    ident = Ident("s", 1, 2, "h", "P", "V")
+    (event,) = diff(ident, State(11152, None, True), State(11151, None, True), D0)
+    assert event.event == "price_down"
+    assert str(event.price_change_pct) == "0.0"

@@ -179,6 +179,9 @@ def _schedule(sched: dict[str, Any]) -> dict[str, Any]:
         "partial": int(sched.get("partial") or 0),
         "complete_share": sched.get("complete_share"),
         "missed": int(sched.get("missed") or 0),
+        # Added with the grade review of 9 Dec 2026 (G-31): slots whose only runs were
+        # held, so delivered + held + missed = slots inside the feed.
+        "held": int(sched.get("held") or 0),
         "on_time_window_h": int(sched.get("on_time_window_h") or 2),
         "on_time_since": sched.get("on_time_since"),
         "on_time_slots": int(since.get("slots") or 0),

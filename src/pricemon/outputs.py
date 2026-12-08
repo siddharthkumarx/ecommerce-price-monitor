@@ -122,6 +122,9 @@ def store_summary(run: dict[str, Any]) -> dict[str, int]:
         "js_match": sum(1 for w in witnesses if w.get("js") == "match"),
         "jsonld_checked": sum(1 for w in witnesses if w.get("jsonld") in ("match", "mismatch")),
         "jsonld_match": sum(1 for w in witnesses if w.get("jsonld") == "match"),
+        # "Was" prices that differed between the product .js and /products.json:
+        # recorded, not blocking (grade review G-08).
+        "js_compare_at_diffs": sum(int(w.get("js_compare_at_diffs") or 0) for w in witnesses),
         "usd_stores": sum(1 for s in stores if s.get("currencies") == ["USD"]),
         # Stores published on a USD proof from an earlier run of the last 7 days (D-060).
         "usd_reused": sum(
@@ -148,6 +151,7 @@ SUMMARY_KEYS = (
     "js_match",
     "jsonld_checked",
     "jsonld_match",
+    "js_compare_at_diffs",
     "usd_stores",
     "usd_reused",
     "js_reused",

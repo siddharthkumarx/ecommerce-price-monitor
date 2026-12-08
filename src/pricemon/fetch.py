@@ -115,6 +115,9 @@ class WitnessResult:
     js_compared: int = 0
     js_price_diffs: int = 0
     js_stock_diffs: int = 0
+    # Shared variants whose "was" price differs between the .js and /products.json:
+    # recorded, not a mismatch, until the owner makes it one (grade review G-08).
+    js_compare_at_diffs: int = 0
     jsonld: str = "missing"  # match | mismatch | no_offers | missing
     jsonld_compared: int = 0
     jsonld_price_diffs: int = 0
@@ -286,6 +289,11 @@ async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
     return False
 
 
+def _was_cents(value: object) -> int | None:
+    """The .js "was" price: integer cents, or None for none (null or 0)."""
+    return value if isinstance(value, int) and not isinstance(value, bool) and value else None
+
+
 def _variant_map(product: dict[str, Any]) -> dict[int, dict[str, Any]]:
     return {int(v["id"]): v for v in product["variants"] if _plain_id(v.get("id"))}
 
@@ -307,6 +315,10 @@ async def _witness_js(session: StoreSession, product: dict[str, Any], w: Witness
             w.js_price_diffs += 1
         if v.get("available") is not catalog[vid].get("available"):
             w.js_stock_diffs += 1
+        if _was_cents(v.get("compare_at_price")) != (
+            price_to_cents(catalog[vid].get("compare_at_price")) or None
+        ):
+            w.js_compare_at_diffs += 1
     if not w.js_compared or w.js_price_diffs or w.js_stock_diffs:
         w.js = "mismatch"
     else:

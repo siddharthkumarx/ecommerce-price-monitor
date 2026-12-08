@@ -108,8 +108,11 @@ def weekly_text(
     status: Mapping[str, Any] | None = None,
     expires: date | None = None,
     terms_due: int | None = None,
+    no_rows: Sequence[str] | None = None,
 ) -> str:
-    """The weekly owner check: numbers only, from the committed data."""
+    """The weekly owner check: numbers only, from the committed data. ``no_rows``:
+    the stores the last published run published that have no priced row (None: not
+    looked at)."""
     week = _week(runs, today)
     good = [r for r in week if r.get("status") in GOOD_STATUSES]
     complete = sum(1 for r in good if _complete(r))
@@ -172,7 +175,30 @@ def weekly_text(
         "8. Terms re-reads due: "
         + ("not tracked yet." if terms_due is None else f"{terms_due} stores.")
     )
+    # A store read ok whose every product is free has no price in the data, yet counts
+    # as a store updated (grade review G-06): the owner retires it or keeps it.
+    if no_rows is not None:
+        lines.append(
+            "9. Stores published with no priced row: "
+            + (", ".join(f"`{s}`" for s in no_rows) if no_rows else "none.")
+        )
+    # The product .js "was" price against /products.json (G-08): recorded, not
+    # blocking; a week of zeros is the evidence for making it blocking.
+    was_diffs = sum(int((r.get("summary") or {}).get("js_compare_at_diffs") or 0) for r in good)
+    lines.append(f'10. "was" price differences in the second-source check this week: {was_diffs}.')
     return "\n".join(lines) + "\n"
+
+
+def stores_without_rows(data: Path) -> list[str]:
+    """The stores the last published run published that have no row in the snapshot:
+    every product of theirs is free, so they add no price (grade review G-06)."""
+    from pricemon.outputs import published_ids, snapshot_summary
+
+    last = next((r for r in reversed(read_runs(data)) if r.get("status") in GOOD_STATUSES), None)
+    if last is None:
+        return []
+    with_rows = {str(s["store_id"]) for s in snapshot_summary(data / "latest" / "snapshot.csv")}
+    return sorted((published_ids(last) or set()) - with_rows)
 
 
 def _size_line(size: int, week: Sequence[Mapping[str, Any]]) -> str:
@@ -210,7 +236,8 @@ def main(argv: list[str] | None = None) -> int:
     status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     if a.weekly_out is not None:
         due = terms_due_count(a.config / READ_FILE, a.config / "stores.yml", a.today)
-        a.weekly_out.write_text(weekly_text(runs, a.today, status, expires, due), encoding="utf-8")
+        text = weekly_text(runs, a.today, status, expires, due, stores_without_rows(a.data))
+        a.weekly_out.write_text(text, encoding="utf-8")
         print(f"weekly owner check written to {a.weekly_out}")
     if a.token_out is not None and expires is not None and token_due(expires, a.today):
         a.token_out.write_text(token_text(expires, a.today), encoding="utf-8")
