@@ -45,6 +45,7 @@ import duckdb
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from pricemon import HOME, NAME
 from pricemon.releases import EVENT_COLUMNS, SNAPSHOT_COLUMNS, git_month_snapshot
 from pricemon.stores import category_title, load_retired, load_stores
 
@@ -145,7 +146,7 @@ DICTIONARY: dict[str, list[Field]] = {
         ("store_name", "text", "string", 'Store name ("Store #N" when shown under a number)'),
         ("category", "text", "string", "Category id"),
         ("category_title", "text", "string", "Category name"),
-        ("status", "text", "string", "active (read every day) or retired (no longer read)"),
+        ("status", "text", "string", "active (monitored daily) or retired (no longer read)"),
         ("retired_on", "date or empty", "datetime", "Day the store was retired"),
         ("website", "text", "url", "Store website; empty for retired stores"),
     ],
@@ -384,6 +385,8 @@ def _card_context(
         "repo_name": public["repo"],
         "insights": public["insights"],
         "dashboard": public["dashboard"],
+        "name": NAME,
+        "home": HOME,
         "company": public["company"],
         "company_site": public["company_site"],
         "contact": public["contact"],
@@ -412,7 +415,7 @@ def huggingface_card(ctx: dict[str, Any]) -> str:
     """The Hugging Face dataset card: YAML metadata, then the shared description."""
     m = ctx["m"]
     meta = {
-        "pretty_name": "US online store prices, daily (SteadyData)",
+        "pretty_name": NAME,
         "license": "cc-by-nc-4.0",
         "language": ["en"],
         "tags": [

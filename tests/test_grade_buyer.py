@@ -226,7 +226,9 @@ def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str)
     assert dataset["dateModified"] == good[-1]["finished_at"]
     assert dataset["license"] == "https://creativecommons.org/licenses/by-nc/4.0/"
     assert dataset["isAccessibleForFree"] is True
-    assert dataset["url"] == "https://siddharthkumar.com/ecommerce-price-monitor/"
+    # The home of decision 9 (D-079); the page itself is one of its sameAs.
+    assert dataset["url"] == "https://steadydata.co/live-data/"
+    assert "https://siddharthkumar.com/ecommerce-price-monitor/" in dataset["sameAs"]
     for key in ("name", "creator", "publisher", "keywords", "variableMeasured", "sameAs"):
         assert dataset[key], key
     measured = {v["name"] for v in dataset["variableMeasured"]}

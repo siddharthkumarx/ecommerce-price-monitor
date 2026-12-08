@@ -33,6 +33,8 @@ rows = json.load(open('data/public/feed.json'))['daily'][-8:]
 print(','.join(f\"{r['date']}:{r['price_down']}\" for r in rows))
 ")"
 node scripts/render_media.cjs social src/pricemon/site_assets/fonts "$stores" "$drops" assets/social-preview.png
+# The dashboard's og:image: the name and the home, no count (D-079).
+node scripts/render_media.cjs og src/pricemon/site_assets/fonts src/pricemon/site_assets/icons/icon.svg src/pricemon/site_assets/og.png
 uv run python -c "
 from pathlib import Path
 from pricemon.report import collect

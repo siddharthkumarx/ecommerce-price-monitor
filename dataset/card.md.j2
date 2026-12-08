@@ -2,13 +2,14 @@
    (site == "huggingface", after its YAML metadata) and the Kaggle description
    (site == "kaggle"). Rendered by python -m pricemon.dataset; numbers come from the
    release itself. #}
-# US online store prices, daily (SteadyData)
+# {{ name }}
 
-Every price, sale and stock change of {{ stores_active }} US online stores on Shopify, checked once a day, with the list of every product option live at the end of each month. Published by **{{ company }}** ([steadydata.co]({{ company_site }})).
+Every price, sale and stock change of {{ stores_active }} US online stores on Shopify, monitored daily, with the list of every product option live at the end of each month. Published by **{{ company }}** ([steadydata.co]({{ company_site }})).
 
 - **Maintainer:** {{ author }}
 - **Insights and analysis built on this data:** [{{ insights }}]({{ insights }})
 - **Source code and the daily data:** [github.com/{{ repo_name }}]({{ repo }})
+- **Home:** [{{ home }}]({{ home }})
 - **Live dashboard:** [{{ dashboard }}]({{ dashboard }})
 
 ## This release
@@ -18,7 +19,7 @@ Every price, sale and stock change of {{ stores_active }} US online stores on Sh
 | Release | {{ m.release }} ({{ month_title }}) |
 | Change events | {{ "{:,}".format(m.rows.changes) }}, from {{ first_day }} to {{ last_day }} |
 | Snapshot | {{ "{:,}".format(m.rows.snapshot) }} product options live after the last run of {{ month_title }} ({{ snapshot_day }}) |
-| Stores today | {{ stores_active }} read every day, {{ stores_retired }} retired (their history stays) |
+| Stores today | {{ stores_active }} monitored daily, {{ stores_retired }} retired (their history stays) |
 | Licence | CC BY-NC 4.0 (attribution, non-commercial) |
 
 Stores by category:
@@ -109,7 +110,7 @@ A new release on the 1st of each month (UTC), covering everything up to the end 
 
 A compilation of public facts (prices and stock) shared under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free to use with attribution, not for commercial use. Store and product names belong to their owners. For commercial use, contact [{{ email }}](mailto:{{ email }}).
 
-Attribution: "US online store prices, daily, by {{ owner }} ({{ company }}), {{ company_site }}, CC BY-NC 4.0".
+Attribution: "{{ name }}, by {{ owner }} ({{ company }}), {{ company_site }}, CC BY-NC 4.0".
 
 No personal data is collected. Store owners can ask for removal at [{{ email }}](mailto:{{ email }}): the store is removed from the repository within 24 hours, and a new release without it is built at once.
 
@@ -122,7 +123,7 @@ No personal data is collected. Store owners can ask for removal at [{{ email }}]
 ```bibtex
 @misc{steadydata_us_store_prices_{{ year }},
   author = {Kumar, Siddharth},
-  title = {US online store prices, daily},
+  title = {{ "{" }}{{ name }}{{ "}" }},
   publisher = {{ "{" }}{{ company }}{{ "}" }},
   year = {{ "{" }}{{ year }}{{ "}" }},
   howpublished = {\url{{ "{" }}{{ repo }}{{ "}" }}},

@@ -332,6 +332,16 @@ def test_only_a_finished_month_with_data_is_released(repo: dict[str, Path]) -> N
 
 def test_the_huggingface_card_has_the_metadata_and_the_owner_links(repo: dict[str, Path]) -> None:
     meta, body = _card(_build(repo))
+    # One name and one home (owner, 9 Dec 2026, D-079); "monitored daily" (decision 12).
+    assert meta["pretty_name"] == "SteadyData Price Monitor"
+    assert body.lstrip().startswith("# SteadyData Price Monitor\n")
+    assert (
+        "- **Home:** [https://steadydata.co/live-data/](https://steadydata.co/live-data/)" in body
+    )
+    assert "title = {SteadyData Price Monitor}," in body
+    assert "monitored daily" in body
+    assert "checked once a day" not in body
+    assert "read every day" not in body
     assert meta["license"] == "cc-by-nc-4.0"
     assert "steadydata" in meta["tags"]
     assert "e-commerce" in meta["tags"]
@@ -354,7 +364,7 @@ def test_the_huggingface_card_has_the_metadata_and_the_owner_links(repo: dict[st
         'load_dataset("siddharthkumarx/us-online-store-prices", "changes"',
         "| Release | 2026-11 (November 2026) |",
         "| Change events | 5, from 30 October 2026 to 29 November 2026 |",
-        "| Stores today | 2 read every day, 1 retired (their history stays) |",
+        "| Stores today | 2 monitored daily, 1 retired (their history stays) |",
     ):
         assert text in body, text
     for leftover in ("{{", "{%", "{#", "<handle>", "<store"):

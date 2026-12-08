@@ -27,6 +27,7 @@ from typing import Any
 
 import yaml
 
+from pricemon import HOME, NAME
 from pricemon.display import load_display
 from pricemon.outputs import (
     build_status,
@@ -43,10 +44,13 @@ from pricemon.stores import category_title, load_stores
 SCHEMA = "steadydata.feed/v1"
 MONITOR_ID = "ecommerce-price-monitor"
 DAILY_DAYS = 60
-MAX_BYTES = 30_000
-# The feed's size budget (grade review of 9 Dec 2026, G-24): a feed over it is still
-# written whole, up to MAX_BYTES, and the run raises the alert.
-BUDGET_BYTES = 25_000
+# The feed's one size limit, in the code and in the budget (owner, 9 Dec 2026, D-079;
+# was 30,000 with a 25,000 budget): above it the oldest daily rows leave, and the run
+# raises the alert.
+MAX_BYTES = 25_000
+# The resting stores listed in ``last_run.resting``: the 20 that have rested longest;
+# ``last_run.stores_resting`` counts them all (owner, 9 Dec 2026, D-079).
+RESTING_SHOWN = 20
 # The newest retired stores named in the feed; the rest are counted (D-065).
 RETIRED_SHOWN = 20
 # Daily rows kept when the feed must shrink to fit MAX_BYTES (D-065).
@@ -195,8 +199,14 @@ def _schedule(sched: dict[str, Any]) -> dict[str, Any]:
 
 
 def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, Any]]:
+    """The ``RESTING_SHOWN`` stores of ``run`` that have rested longest (earliest
+    ``since`` first), never named; the count of all of them is ``stores_resting``."""
+    longest = sorted(
+        run.get("stores_resting") or [],
+        key=lambda r: (r.get("since") is None, str(r.get("since") or ""), str(r["store_id"])),
+    )
     out = []
-    for r in run.get("stores_resting") or []:
+    for r in longest[:RESTING_SHOWN]:
         cat = categories.get(r["store_id"], "")
         out.append(
             {
@@ -310,7 +320,10 @@ def build_feed(
         "generated_at": iso(now),
         "monitor": {
             "id": MONITOR_ID,
-            "title": f"Daily price monitor, {stores_total} US online stores",
+            # The monitor's one name (D-079; was "Daily price monitor, N US online
+            # stores") and its home, added with D-079.
+            "title": NAME,
+            "home": HOME,
             "repo": f"https://github.com/{repo}",
             "dashboard": pub.get("dashboard", ""),
             "first_run": status.get("first_run") or good[0]["started_at"],
@@ -355,6 +368,7 @@ def build_feed(
             "baseline_rows": int(last.get("baseline_rows") or 0),
             # Added with D-056: stores resting after rate limits in 3 runs in a row, not
             # read until "until"; counted apart from stores_ok, never named here.
+            # "resting" lists the 20 that have rested longest (D-079); the count is all.
             "stores_resting": len(last.get("stores_resting") or []),
             "resting": _resting(last, {s.id: s.category for s in stores}),
             # Added with F1-RELIABILITY (D-061): stores whose prices this run published,
@@ -387,7 +401,7 @@ def build_feed(
 
 
 def dumps(feed: dict[str, Any]) -> str:
-    """Readable JSON with one line per daily row (keeps 60 days well under 30 KB)."""
+    """Readable JSON with one line per daily row (keeps 60 days under 25,000 bytes)."""
     rows = feed.get("daily") or []
     head = json.dumps({**feed, "daily": []}, indent=2, ensure_ascii=False)
     if not rows:
