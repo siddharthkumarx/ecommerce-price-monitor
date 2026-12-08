@@ -7,12 +7,15 @@ audit to industry grade, then the fixes, in one session on one branch. `main` mo
 only by fast-forward, by HQ, on a day after an ok run (never 14 or 21 Dec).
 
 1. **Audit** - `done`. `docs/reviews/2026-12-09-grade.md`: five areas rated, 37
-   findings (4 High, 23 Medium, 7 Low, 3 owner steps), committed before any fix.
+   findings (4 High, 23 Medium, 7 Low, 3 owner steps): 31 committed before any fix,
+   6 in an addendum before any fix of their section.
 2. **Fixes** - `done` (D-078), each with tests in `tests/test_grade_*.py`. Verify:
    `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run
    pytest`; on GitHub the `ci`, `visuals` and `codeql` runs of the branch.
-3. **Fresh review** - see Part 2 of the audit file.
-4. **Owner** - the ten decisions at the end of the audit file. The first run on `main`
+3. **Fresh review** - `done`. No Critical or High; its 6 Medium and 9 of its 11 Low
+   findings fixed, the rest left with a reason (Part 2 of the audit file, which also
+   holds the scores before and after: 3, 3, 3, 4, 3 to 4, 4, 4.5, 4.5, 4).
+4. **Owner** - the twelve decisions in the audit file. The first run on `main`
    with this branch renders `README.md` and `data/README.md` from the new templates
    (the data dictionary, the first-screen line) and writes the feed with
    `schedule.held` and a true `stores_added`; expect `summary.js_compare_at_diffs` in

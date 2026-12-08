@@ -1443,8 +1443,9 @@ The owner chose to prepare the 157-store branch today and merge it only at its g
 
 ## D-078 - Grade review of 9 Dec 2026: what changed (2026-12-09, owner request "industry grade")
 
-The audit is `docs/reviews/2026-12-09-grade.md` (37 findings, G-01 to G-37, written
-and committed before any fix; its Part 2 lists every fix and what was left). Tests:
+The audit is `docs/reviews/2026-12-09-grade.md` (37 findings: G-01 to G-31 committed
+before any fix, G-32 to G-37 in an addendum before any fix of their section; its
+Part 2 lists every fix, the fresh review and what was left). Tests:
 `tests/test_grade_*.py`. No store, pace, schedule or guard threshold changed, and
 nothing under `data/` was edited.
 
@@ -1465,7 +1466,8 @@ nothing under `data/` was edited.
   read has missed one run, not every run since 4 Nov.
 - **Public statements (G-03, G-04, G-05, G-07, G-29, G-31).** The dashboard's method
   note and lede say what D-060 and D-070 do, with the latest published run's counts.
-  `stores_added` names a store only when no earlier run published it. A feed day's
+  `stores_added` names a store only when no published run has read it since it was
+  listed (a store retired and listed again is added again). A feed day's
   `stores_total` is the number of different stores its runs covered. No page calls
   the change log the full history. `compare_at_cents` is described as the data holds
   it. The feed's `schedule` gains `held`; the slot note carries no internal code.
@@ -1479,7 +1481,8 @@ nothing under `data/` was edited.
 - **Workflows (G-14, G-15, G-18, G-19, G-20).** `permissions: {}` at the top of every
   workflow and per-job permissions; no git credentials kept where a job does not
   push; uv pinned (0.13.13) in every `setup-uv` step; `codeql.yml` (Python and the
-  workflows); the data commit tries for about 4 minutes, the shard download 3 times;
+  workflows); the data commit tries 8 times over about 3 minutes, the shard download 3
+  times;
   `SECURITY.md` names the three secrets.
 - **Engineering (G-23, G-24).** CI measures coverage (lines and branches) with a
   floor of 88 %. Tests pin the two size budgets at 157 stores: `runs.jsonl` under
@@ -1494,8 +1497,16 @@ nothing under `data/` was edited.
   rendered again and the screenshot is dated; the whole page is inside landmarks; a
   bar is striped only on a day delivered in part; each licence is named once, where
   it applies.
+- **After the fresh review** (Part 2 of the audit). A store's text is escaped in
+  the run-alert issue too. A listed store no published run has read is "not read
+  yet" on the dashboard. No picture or page says every store is checked every day: a
+  store's prices are published only after one of its products matched a second
+  source. A crash whose undo fails as well is still recorded, names the files not
+  put back and leaves no half copy. A price with an absurd exponent is no price.
 - **Left to the owner** (the review's "Decisions for Siddharth"): retiring
   `jones-natural-chews` (no priced row); an event for a "was" price change and a
   stock column on events; making a `.js` "was" price difference blocking; the feed
   limit (30,000) against its budget (25,000) and a cap on the resting list;
-  rebasing `f1-157-ready`; repository settings; `og.png`; one name for the monitor.
+  rebasing `f1-157-ready`; repository settings; `og.png`; one name for the monitor;
+  whether a day in part should have a repair by "Re-run failed jobs" again (a
+  recorded run is final now); the headline's "checked every day".
