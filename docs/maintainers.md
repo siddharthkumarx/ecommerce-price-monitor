@@ -8,7 +8,7 @@ Working notes for any agent continuing this build. Read this file, then
 A daily price, discount and stock monitor for US direct-to-consumer brands on
 Shopify (the store list is `docs/sources.md`, machine copy `config/stores.yml`).
 It will become the public portfolio repo `ecommerce-price-monitor` of Siddharth
-Kumar (web scraping freelancer, siddharthkumar.com), so it must look and work like
+Kumar, Founder of SteadyData, so it must look and work like
 production-grade expert work, and **every number shown anywhere must come from a
 real run** (recon results, `data/runs.jsonl`, Parquet history). Never type a
 number by hand into docs, README, dashboard or SVGs.
@@ -212,6 +212,19 @@ field needs its line there (`tests/test_grade_buyer.py`). A product or option na
 the store's text: in a template it goes through the `md` filter (or `mdcode` inside
 a code span), never raw (D-078). Rules: D-022 in
 `docs/decisions.md`. Client sections in plain words; every number from a real run.
+
+### Wording rule (owner's permanent rule)
+
+No invented content, and none of these words in any public file (READMEs,
+templates, dataset cards, dashboard copy, visuals, alt text, workflow step names):
+example(s), sample (only "free sample" is allowed), illustrative, synthetic,
+invented, dummy, placeholder, mock data, demo data, fake, lorem. Prose says "such
+as". The data dictionary's value column is "Real value" with the day of the data.
+Visuals name stores by category only and draw no product name; the maintenance loop
+is one real dated incident from `docs/incidents.md` with the real runs around it.
+`pricemon.wording` holds the list; `readme.check_rendered` (template and render,
+store text masked) and `visuals.write_all` refuse a banned word before writing, so
+the daily run fails instead of publishing it (`tests/test_readme.py`).
 
 ## Commands
 
