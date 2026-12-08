@@ -1,5 +1,5 @@
 ---
-pretty_name: US Shopify store prices, daily
+pretty_name: {{ name }}
 license: cc-by-nc-4.0
 language:
 - en
@@ -22,9 +22,9 @@ configs:
   data_files: changes/*/*.csv
 ---
 
-# US Shopify store prices, daily
+# {{ name }}
 
-Daily prices, sale ("compare-at") prices and stock for every product option of {{ stores|length }} US direct-to-consumer brands on Shopify, with a change log and a monthly price history. Collected by [{{ pub.repo }}]({{ repo_url }}); this card is re-rendered after every run.
+Daily prices, sale ("compare-at") prices and stock for every product option of {{ stores|length }} US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [{{ home }}]({{ home }}). Collected by [{{ pub.repo }}]({{ repo_url }}); this card is re-rendered after every run.
 
 ## Dataset summary
 
@@ -60,7 +60,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 |---|---|
 | `schema` | `steadydata.feed/v1` |
 | `generated_at` | UTC time the feed was written |
-| `monitor.id`, `title`, `repo`, `dashboard` | What this monitor is and where to see it |
+| `monitor.id`, `title`, `home`, `repo`, `dashboard` | What this monitor is and where to see it: `title` is its one name, "SteadyData Price Monitor" (it said "Daily price monitor, N US online stores" before 9 Dec 2026), `home` its home page (added on 9 Dec 2026) |
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
 | `monitor.cadence`, `stores_by_category`, `stores_shown_without_name` | When a run is due, in words; stores per category id; always 0 (every listed store is shown by name) |
@@ -68,7 +68,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
 | `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
-| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
+| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. `stores_resting` counts them all; `resting` lists the 20 that have rested longest (earliest `since` first). Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
 | `last_run.stores_published`, `stores_stale`, `stores_ok_share` | Added with F1-RELIABILITY (D-061): stores whose prices that run published (as `stores_ok`), stores whose live prices come from an earlier run (not updated, held by a check, resting), and the published share (0 to 1) |
 | `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`, `quarantined`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
 | `last_run.health` | Listed stores per health state after that run (D-073): `healthy`, `slow` (read at a slower remembered pace or a minimum gap), `stale` (not published in the last 3 runs), `resting`, `quarantined` (not published for 14 days: read once a week, proposed to the owner for retirement); never named |
@@ -92,7 +92,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `schedule.on_time_slots`, `on_time`, `on_time_pct` | Slots from `on_time_since` on, those whose first run (good or held) started within `on_time_window_h` hours (on time is about the schedule only, D-057, so a held slot can also count in `held`), and their share in percent (empty before the first such slot) |
 | `schedule.note` | How the slots before the on-time trigger went, in one sentence |
 | `daily[]` | Up to 60 UTC dates, oldest first: `date`, `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out; on a day a store joins the data (a new store, or one listed again), `new` includes its rows, counted apart in `baseline_rows`. `rows_live` of the days before 27 Nov 2026 is approximate: those runs' totals were reduced by an estimate when 18 stores were withdrawn (the change logs are exact) |
-| `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed under 30,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
+| `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed within 25,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
 
 ## Field reference
 

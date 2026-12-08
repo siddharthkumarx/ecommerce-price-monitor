@@ -23,7 +23,7 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from pricemon import wording
+from pricemon import HOME, NAME, wording
 from pricemon.dataset import SIZE_BUCKETS
 from pricemon.dictionary import (
     CHANGE_FIELDS,
@@ -148,6 +148,9 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "on_time": dict(zip(("label", "value"), on_time_text(f.status["schedule"]), strict=True)),
         "stores": f.stores,
         "pub": pub,
+        # The monitor's one name and its home (D-079), for the dataset card.
+        "name": NAME,
+        "home": HOME,
         "repo_url": repo_url,
         "raw": f"https://raw.githubusercontent.com/{pub['repo']}/{pub['branch']}",
         # A store that joins the data records every option as "new": a starting

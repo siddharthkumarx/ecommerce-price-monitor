@@ -4,7 +4,7 @@
 
 # Shopify price monitor
 
-**Every price, sale and stock change from {{ stores|length }} US online stores, checked every day and delivered as a clean spreadsheet.**
+**Every price, sale and stock change from {{ stores|length }} US online stores, monitored daily and delivered as a clean spreadsheet.**
 {% if f.run %}
 Latest published run: {{ f.run_date }}, {{ f.run_time }}. {{ q.stores_ok }} of {{ q.stores_total }} stores updated, {{ "{:,}".format(f.snapshot_rows) }} prices live, {{ q.js_match }} of {{ q.js_checked }} products checked against a second source matched. Built and run by [{{ pub.company }}]({{ pub.company_site }}) ({{ pub.owner }}, Founder).
 {% endif %}
@@ -34,15 +34,15 @@ The full table has {{ "{:,}".format(f.snapshot_rows) }} rows{% if f.run and f.ro
 
 {% if f.first_run -%}
 The run of {{ f.run_date }} was the first one: it recorded {{ "{:,}".format(f.change_counts.get("new", 0)) }} prices as the starting point. From the next run on, this list shows every price drop, price rise, new sale, sale ending, sold-out item and restock.
-{%- elif f.changes -%}
-In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.{% endif %} The biggest moves:
+{%- elif f.changes or f.changes_left_out -%}
+In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.{% endif %}{% if f.changes %} The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
 {% for c in f.changes[:8] -%}
 | {{ c.store|md }} | {% if c.url %}[{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}]({{ c.url }}){% else %}{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}{% endif %} | {{ c.events|join(", ") }}{% if c.pct is not none %} ({{ "%+.1f"|format(c.pct) }}%){% endif %} | {{ c.old_price }} | {{ c.new_price }} |
 {% endfor %}
-Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
+{% else %} {% endif %}{% if f.changes_left_out %}{{ f.changes_left_out }} price {{ "move" if f.changes_left_out == 1 else "moves" }} of more than 5 times or under a fifth {{ "is" if f.changes_left_out == 1 else "are" }} left out of the biggest moves: most likely a placeholder price, not a real one; the change log keeps {{ "it" if f.changes_left_out == 1 else "them" }}. {% endif %}Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
 {%- elif q.baseline_rows -%}
 In the run of {{ f.run_date }}: {{ change_summary }}. {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.
 {%- else -%}

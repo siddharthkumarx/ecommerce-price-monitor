@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.display import Display, load_display
+from pricemon.guard import SUSPICIOUS_HIGH, SUSPICIOUS_LOW
 from pricemon.outputs import (
     build_status,
     parse_iso,
@@ -93,6 +94,8 @@ class Facts:
     sample: list[SampleRow] = field(default_factory=list)
     changes: list[Change] = field(default_factory=list)
     change_counts: dict[str, int] = field(default_factory=dict)
+    # Price moves left out of ``changes`` as placeholders (D-079); the data keeps them.
+    changes_left_out: int = 0
     first_run: bool = False
     quality: dict[str, Any] = field(default_factory=dict)
     # What the latest published run read itself (D-065): its stores and their live
@@ -208,13 +211,25 @@ def _pick_sample(
     return out
 
 
+def placeholder_move(old_cents: str, new_cents: str) -> bool:
+    """A price move of more than 5 times or under a fifth (what the guard calls
+    suspicious): a placeholder price such as $99,999.00, not a real move. It stays out of
+    the README's "biggest moves" table; the data keeps it (owner, 9 Dec 2026, D-079)."""
+    if not old_cents or not new_cents or int(old_cents) <= 0:
+        return False
+    ratio = int(new_cents) / int(old_cents)
+    return ratio < SUSPICIOUS_LOW or ratio > SUSPICIOUS_HIGH
+
+
 def _changes(
     data: Path, run: dict[str, Any], display: Display
-) -> tuple[list[Change], dict[str, int]]:
+) -> tuple[list[Change], dict[str, int], int]:
+    """The run's changes for the README, biggest price moves first, without placeholder
+    moves (counted apart); and the run's event counts."""
     started = run["started_at"]
     path = data / "changes" / started[:4] / f"{started[:10]}.csv"
     if not path.exists():
-        return [], {}
+        return [], {}, 0
     with path.open(encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["observed_at"] == started]
     counts = Counter(r["event"] for r in rows)
@@ -223,8 +238,12 @@ def _changes(
         if r["event"] != "new":
             grouped[(r["store_id"], r["variant_id"])].append(r)
     changes: list[Change] = []
+    left_out = 0
     for group in grouped.values():
         r = group[0]
+        if any(placeholder_move(g["old_price_cents"], g["new_price_cents"]) for g in group):
+            left_out += 1
+            continue
         sid = r["store_id"]
         pct = next((float(g["price_change_pct"]) for g in group if g["price_change_pct"]), None)
         removed = all(g["event"] == "removed" for g in group)
@@ -243,7 +262,7 @@ def _changes(
         )
     # Biggest price moves first, then sales and stock flips.
     changes.sort(key=lambda c: (-(abs(c.pct) if c.pct is not None else -1), c.store, c.product))
-    return changes, dict(counts)
+    return changes, dict(counts), left_out
 
 
 def _quality(run: dict[str, Any]) -> dict[str, Any]:
@@ -327,7 +346,7 @@ def collect(
         split = rows_split({**run, "rows_live": facts.snapshot_rows})
         facts.rows_published = split["rows_published"]
         facts.rows_carried = split["rows_carried"]
-        facts.changes, facts.change_counts = _changes(data, run, display)
+        facts.changes, facts.change_counts, facts.changes_left_out = _changes(data, run, display)
         events = run.get("events") or {}
         facts.first_run = bool(events) and {k for k, v in events.items() if v} <= {"new"}
         facts.quality = _quality(run)

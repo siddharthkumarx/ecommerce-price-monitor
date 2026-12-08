@@ -29,6 +29,7 @@ from typing import Any
 
 import yaml
 
+from pricemon.feed import MAX_BYTES as FEED_MAX_BYTES
 from pricemon.health import QUARANTINED
 from pricemon.outputs import GOOD_STATUSES, RUN_LOG_ALERT_BYTES, parse_iso, read_runs
 from pricemon.schedule import COMPLETE_SHARE
@@ -162,7 +163,7 @@ def weekly_text(
     lines.append(f"4. Run log: {_size_line(size, week)}")
     lines.append("5. History mirror: checked by every daily run; a missing file raises the alert.")
     feed_bytes = int(((last.get("feed") or {}).get("bytes")) or 0) if last else 0
-    feed_size = f" Latest: {feed_bytes:,} bytes (budget 25,000)." if feed_bytes else ""
+    feed_size = f" Latest: {feed_bytes:,} bytes (limit {FEED_MAX_BYTES:,})." if feed_bytes else ""
     lines.append(
         f"6. Public feed: written by every published run this week.{feed_size}"
         if not feed_missing
@@ -186,7 +187,7 @@ def weekly_text(
             + (", ".join(f"`{s}`" for s in no_rows) if no_rows else "none.")
         )
     # The product .js "was" price against /products.json (G-08): recorded, not
-    # blocking; a week of zeros is the evidence for making it blocking.
+    # blocking until 7 published runs carry the count (the switch-on rule of D-079).
     was_diffs = sum(int((r.get("summary") or {}).get("js_compare_at_diffs") or 0) for r in good)
     lines.append(f'10. "was" price differences in the second-source check this week: {was_diffs}.')
     # The README's dashboard picture is rendered by hand (scripts/make_media.sh): its

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
-title: "Shopify price monitor: daily prices, sales and stock of US D2C brands"
+title: "SteadyData Price Monitor"
 type: software
 abstract: "Daily price, discount and stock monitor for US direct-to-consumer brands on Shopify. Built and maintained by Siddharth Kumar, Founder of SteadyData."
 authors:
@@ -10,7 +10,7 @@ authors:
     email: hello@steadydata.co
     website: "https://steadydata.co"
 repository-code: "https://github.com/siddharthkumarx/ecommerce-price-monitor"
-url: "https://siddharthkumar.com/ecommerce-price-monitor/"
+url: "https://steadydata.co/live-data/"
 # The licence of the software. The data under data/ has its own, in the reference below.
 license: PolyForm-Noncommercial-1.0.0
 version: 0.1.0
@@ -25,7 +25,7 @@ keywords:
   - parquet
 references:
   - type: data
-    title: "US Shopify store prices, daily"
+    title: "SteadyData Price Monitor (data)"
     abstract: "The data this software collects: the latest price, \"was\" price and stock of every product option of the monitored stores, and a log of every change, updated by every daily run."
     authors:
       - family-names: Kumar

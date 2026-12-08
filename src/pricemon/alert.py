@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.display import md_code, md_text
-from pricemon.feed import BUDGET_BYTES as FEED_BUDGET_BYTES
+from pricemon.feed import MAX_BYTES as FEED_MAX_BYTES
 from pricemon.fetch import HOST_OUTSIDE_CONFIG, UNEXPECTED
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
@@ -69,9 +69,9 @@ def needs_alert(
         # The public feed could not be built or written (D-065): never silent.
         if (record.get("feed") or {}).get("error"):
             return True
-        # The feed is over its 25,000-byte budget (still written, up to its 30,000-byte
-        # limit): the owner hears of it before rows have to leave (G-24).
-        if _feed_bytes(record) > FEED_BUDGET_BYTES:
+        # The feed had to leave out its oldest daily rows to stay within its 25,000
+        # bytes (G-24, D-079): the owner hears of it.
+        if _feed_rows_dropped(record):
             return True
         # A shard whose runner was refused left its stores unread (D-064).
         if any(s.get("runner_refused") for s in record.get("shards") or []):
@@ -90,8 +90,8 @@ def needs_alert(
     return False
 
 
-def _feed_bytes(record: dict[str, Any]) -> int:
-    return int((record.get("feed") or {}).get("bytes") or 0)
+def _feed_rows_dropped(record: dict[str, Any]) -> int:
+    return int((record.get("feed") or {}).get("daily_rows_dropped") or 0)
 
 
 def _log_bytes(record: dict[str, Any]) -> int:
@@ -132,11 +132,10 @@ def render(
                 "data/public/feed.json still holds the last feed written, and the dashboard "
                 "reads it"
             )
-        if _feed_bytes(record) > FEED_BUDGET_BYTES:
+        if _feed_rows_dropped(record):
             lines.append(
-                f"- public feed: {_feed_bytes(record):,} bytes, over its budget of "
-                f"{FEED_BUDGET_BYTES:,} bytes (written whole; the oldest daily rows leave at "
-                "30,000). The list of resting stores is what grows"
+                f"- public feed: its {_feed_rows_dropped(record)} oldest daily rows were left "
+                f"out to stay within {FEED_MAX_BYTES:,} bytes (`daily_rows_dropped`)"
             )
         if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
             lines.append(

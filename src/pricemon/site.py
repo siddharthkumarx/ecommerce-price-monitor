@@ -21,7 +21,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon import __version__
+from pricemon import HOME, NAME, __version__
 from pricemon.dictionary import SNAPSHOT_FIELDS
 from pricemon.display import Display, load_display
 from pricemon.feed import daily
@@ -802,7 +802,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shopify price monitor</title>
+<title>{NAME}</title>
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="SteadyData">
 <link rel="canonical" href="{PAGE_URL}">
@@ -812,14 +812,14 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SteadyData">
 <meta property="og:url" content="{PAGE_URL}">
-<meta property="og:title" content="Shopify price monitor">
+<meta property="og:title" content="{NAME}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{PAGE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SteadyData case study: a daily price monitor for US online stores">
+<meta property="og:image:alt" content="{NAME}: US online stores, monitored daily">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shopify price monitor">
+<meta name="twitter:title" content="{NAME}">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{PAGE_URL}og.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -832,7 +832,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <header>
 <div class="wrap">
 <div class="topbar">
-<a class="brand" href="{REPO_URL}">{MARK}<span>Shopify price monitor</span></a>
+<a class="brand" href="{REPO_URL}">{MARK}<span>{NAME}</span></a>
 <span class="by">Built by SteadyData · <a href="{STEADYDATA_CONTACT}">Get a free sample</a></span>
 </div>
 <div class="hero">
@@ -936,7 +936,7 @@ def structured_data(
     dataset: dict[str, Any] = {
         "@type": "Dataset",
         "@id": f"{PAGE_URL}#dataset",
-        "name": "US Shopify store prices, daily",
+        "name": NAME,
         "description": (
             f'Daily prices, "was" prices and stock of every product option of {stores} US '
             "direct-to-consumer brands on Shopify, with a log of every change. A store's "
@@ -944,8 +944,10 @@ def structured_data(
             "that day or in the 7 days before; a store that fails a check keeps its last "
             "good prices."
         ),
-        "url": PAGE_URL,
-        "sameAs": REPO_URL,
+        # The home an AI search engine should attach to the monitor (D-079); this page
+        # and the repository are the same thing.
+        "url": HOME,
+        "sameAs": [PAGE_URL, REPO_URL],
         "isAccessibleForFree": True,
         "license": DATA_LICENCE,
         "creator": org,
