@@ -157,6 +157,11 @@ Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 mi
 7. Days until the on-time token expires.
 8. Terms re-reads due (`uv run python -m pricemon.termsread --due --today <date>
    --request checks/request.yml`, then start the checks workflow by hand).
+9. Stores published with no priced row (every product free): retire or keep.
+10. "Was" price differences found by the second-source check (recorded, not
+    blocking; a week of zeros is the evidence for making it blocking).
+11. The age of the README's dashboard screenshot (`scripts/make_media.sh` renders it
+    and the social preview again; upload the preview in Settings after it changed).
 
 Issues the runs open, each once: `run-alert` (comments), `quarantine` (one per store,
 retire or keep), `token-expiry`, `terms-change` (after a terms check), `weekly-check`.

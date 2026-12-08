@@ -86,7 +86,9 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 3. **Store.** Every change is kept with the time it happened, so you can see what any product cost on any day.
 4. **Deliver.** The latest prices as CSV, a daily change log, a monthly history file, an optional Google Sheet and a [live dashboard]({{ pub.dashboard }}).
 
-<p align="center"><img src="assets/dashboard.png" width="100%" alt="The live dashboard: stores tracked, prices live, share in stock and on sale, recent changes and run history."></p>
+<p align="center"><img src="assets/dashboard.png" width="100%" alt="A screenshot of the dashboard{% if shot_date %} after the run of {{ shot_date }}{% endif %}: the latest run, prices live, the share in stock and on sale, daily runs delivered, and the charts of what changed day by day."></p>
+
+{% if shot_date %}The picture is a screenshot from the run of {{ shot_date }}; the [live dashboard]({{ pub.dashboard }}) shows today.{% endif %}
 
 ## What broke and how I fixed it
 

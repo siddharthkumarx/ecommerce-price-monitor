@@ -13,7 +13,7 @@ import html as html_lib
 import json
 import re
 import tomllib
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +32,8 @@ from pricemon.dictionary import (
 )
 from pricemon.feed import daily
 from pricemon.outputs import parse_iso
-from pricemon.readme import context, render
+from pricemon.owner import screenshot_day, weekly_text
+from pricemon.readme import context, render, screenshot_date
 from pricemon.schedule import COMPLETE_SHARE
 from pricemon.site import build, last_run_coverage, ld_json
 from pricemon.stores import load_stores
@@ -335,3 +336,28 @@ def test_the_citation_gives_each_thing_its_own_licence() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     assert project["license"] == cff["license"]
     assert project["version"] == cff["version"]
+
+
+def test_the_readme_dates_its_dashboard_screenshot(rendered: dict[str, str]) -> None:
+    """G-30: the README showed a screenshot of 27 Nov (71 stores, 38,317 prices) as
+    "the live dashboard" beside text of 8 Dec. The picture is labelled with its run."""
+    note = json.loads((ROOT / "assets" / "dashboard.json").read_text())
+    day = parse_iso(note["started_at"]).strftime("%-d %B %Y")
+    assert screenshot_date(ROOT / "assets") == day
+    readme = rendered["readme"]
+    assert f"The picture is a screenshot from the run of {day}" in readme
+    assert 'alt="The live dashboard' not in readme
+    # The run it shows is in the run log.
+    assert note["run_id"] in {r["run_id"] for r in _runs()}
+    assert screenshot_date(ROOT / "no-such-folder") == ""
+    # The weekly owner check says how old the picture is.
+    shot = screenshot_day(ROOT / "assets")
+    assert shot == parse_iso(note["started_at"]).date()
+    text = weekly_text(_runs(), shot + timedelta(days=9), {}, None, None, screenshot=shot)
+    assert f"README screenshot: from the run of {shot:%-d %b %Y}, 9 days old" in text
+
+
+def test_the_social_preview_names_no_count_that_goes_stale() -> None:
+    script = (ROOT / "scripts" / "render_media.cjs").read_text()
+    assert "${stores} US online stores" not in script
+    assert "Math.floor(n / 100) * 100" in script

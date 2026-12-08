@@ -45,6 +45,10 @@ async function social(fontsDir, stores, drops, out) {
   const label = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const bars = days.map((d) => `<div class="b"><span class="v">${d.n.toLocaleString("en-US")}</span><i style="height:${Math.max(2, (230 * d.n) / top)}px"></i></div>`).join("");
   const caption = days.length ? `Price drops per day, ${label(days[0].date)} to ${label(days[days.length - 1].date)}` : "";
+  // The preview is uploaded once (D-022): no count that goes stale with the next batch
+  // of stores, as the About text ("100+", grade review G-30).
+  const n = Number(stores);
+  const storesLabel = n >= 100 ? `${Math.floor(n / 100) * 100}+` : String(stores);
   const font = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(fontsDir, f)).toString("base64");
   const html = `<!doctype html><html><head><style>
     @font-face{font-family:PJ;font-weight:400;src:url(${font("plus-jakarta-sans-latin-400-normal.woff2")})}
@@ -68,9 +72,9 @@ async function social(fontsDir, stores, drops, out) {
   </style></head><body>
   <div class="bars">${bars}</div><div class="cap">${caption}</div>
   <div class="wrap">
-    <div class="kicker"><span class="dot"></span>${stores} US online stores · every day</div>
+    <div class="kicker"><span class="dot"></span>${storesLabel} US online stores · every day</div>
     <h1>Shopify price monitor</h1>
-    <p>Every price, sale and stock change, checked against a second source and delivered as a clean spreadsheet.</p>
+    <p>Every price, sale and stock change, with a second-source check of every store each day, delivered as a clean spreadsheet.</p>
     <div class="foot"><span>Siddharth Kumar</span><span>·</span><span>SteadyData</span><span>·</span><span class="acc">steadydata.co</span></div>
   </div></body></html>`;
   const browser = await chromium.launch();

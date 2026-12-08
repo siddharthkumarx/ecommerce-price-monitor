@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import re
 from datetime import UTC, datetime
 from pathlib import Path
@@ -31,7 +32,7 @@ from pricemon.dictionary import (
     WITNESS_FIELDS,
     Field,
 )
-from pricemon.outputs import on_time_text, read_runs
+from pricemon.outputs import on_time_text, parse_iso, read_runs
 from pricemon.report import Facts, collect
 from pricemon.schedule import BFCM_2026_END, BFCM_2026_START, past_extra_slots
 
@@ -101,6 +102,17 @@ def size_category(rows: int) -> str:
     return next((label for limit, label in SIZE_BUCKETS if rows < limit), SIZE_BUCKETS[-1][1])
 
 
+def screenshot_date(assets: Path) -> str:
+    """The day of the run ``assets/dashboard.png`` shows ("8 December 2026"), from the
+    note ``scripts/make_media.sh`` writes beside it; "" when there is none. The README
+    says it under the picture: a screenshot is of one day, not live (G-30)."""
+    try:
+        started = json.loads((assets / "dashboard.json").read_text(encoding="utf-8"))["started_at"]
+        return parse_iso(str(started)).strftime("%-d %B %Y")
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+
+
 def _newest_retirement(f: Facts) -> str:
     if not f.retired:
         return ""
@@ -140,6 +152,7 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         ),
         # The newest retirement date, said once above the folded list of retired stores.
         "retired_newest": _newest_retirement(f),
+        "shot_date": screenshot_date(ROOT / "assets"),
     }
 
 

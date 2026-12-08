@@ -109,6 +109,7 @@ def weekly_text(
     expires: date | None = None,
     terms_due: int | None = None,
     no_rows: Sequence[str] | None = None,
+    screenshot: date | None = None,
 ) -> str:
     """The weekly owner check: numbers only, from the committed data. ``no_rows``:
     the stores the last published run published that have no priced row (None: not
@@ -188,7 +189,25 @@ def weekly_text(
     # blocking; a week of zeros is the evidence for making it blocking.
     was_diffs = sum(int((r.get("summary") or {}).get("js_compare_at_diffs") or 0) for r in good)
     lines.append(f'10. "was" price differences in the second-source check this week: {was_diffs}.')
+    # The README's dashboard picture is rendered by hand (scripts/make_media.sh): its
+    # age is said every week, so it is not 11 days and two store batches old again (G-30).
+    if screenshot is not None:
+        lines.append(
+            f"11. README screenshot: from the run of {screenshot:%-d %b %Y}, "
+            f"{(today - screenshot).days} days old (`scripts/make_media.sh` renders it again)."
+        )
     return "\n".join(lines) + "\n"
+
+
+def screenshot_day(assets: Path) -> date | None:
+    """The day of the run the README's dashboard screenshot shows; None when unknown."""
+    import json
+
+    try:
+        note = json.loads((assets / "dashboard.json").read_text(encoding="utf-8"))
+        return parse_iso(str(note["started_at"])).date()
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def stores_without_rows(data: Path) -> list[str]:
@@ -238,7 +257,15 @@ def main(argv: list[str] | None = None) -> int:
     status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     if a.weekly_out is not None:
         due = terms_due_count(a.config / READ_FILE, a.config / "stores.yml", a.today)
-        text = weekly_text(runs, a.today, status, expires, due, stores_without_rows(a.data))
+        text = weekly_text(
+            runs,
+            a.today,
+            status,
+            expires,
+            due,
+            stores_without_rows(a.data),
+            screenshot_day(a.config.parent / "assets"),
+        )
         a.weekly_out.write_text(text, encoding="utf-8")
         print(f"weekly owner check written to {a.weekly_out}")
     if a.token_out is not None and expires is not None and token_due(expires, a.today):

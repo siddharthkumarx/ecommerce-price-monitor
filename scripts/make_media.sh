@@ -14,6 +14,14 @@ uv run python -m pricemon.visuals --data data --stores config/stores.yml --out a
 uv run python -m pricemon.readme
 uv run python -m pricemon.site --data data --stores config/stores.yml --out "$work/site"
 node scripts/render_media.cjs dashboard "$work/site" assets/dashboard.png
+# The run the screenshot shows: the README labels the picture with its date (G-30).
+uv run python -c "
+import json
+from pathlib import Path
+from pricemon.outputs import read_runs
+last = read_runs(Path('data'))[-1]
+Path('assets/dashboard.json').write_text(json.dumps({'run_id': last['run_id'], 'started_at': last['started_at']}) + '\n')
+"
 stores="$(uv run python -c "
 from pathlib import Path
 from pricemon.stores import load_stores
