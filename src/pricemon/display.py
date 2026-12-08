@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import quote
 
 from pricemon.stores import RetiredStore, Store, load_retired, load_stores
 
@@ -54,8 +55,12 @@ class Display:
         return f"https://{host}" if host else ""
 
     def product_url(self, store_id: str, handle: str) -> str:
+        """The product's page. The handle is the store's text: percent-encoded, it can
+        only ever be one path segment of the store's own address (G-02)."""
         host = self.host(store_id)
-        return f"https://{host}/products/{handle}" if host and handle else ""
+        if not (host and handle):
+            return ""
+        return f"https://{host}/products/{quote(handle, safe='-_.~')}"
 
 
 def load_display(stores_path: Path) -> Display:

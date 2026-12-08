@@ -142,14 +142,14 @@ The latest prices, [`data/latest/snapshot.csv`]({{ repo_url }}/blob/{{ pub.branc
 | Field | Type | Meaning | Example |
 |---|---|---|---|
 {% for row in dictionary.snapshot -%}
-| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} | `{{ row.example|md }}` |
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} | `{{ row.example|mdcode }}` |
 {% endfor %}
 The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`]({{ repo_url }}/tree/{{ pub.branch }}/data/changes), one row per change:
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
 {% for row in dictionary.changes -%}
-| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} | `{{ row.example|md }}` |
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} | `{{ row.example|mdcode }}` |
 {% endfor %}
 The history in the [releases]({{ repo_url }}/releases), one release per month: `events-YYYY-MM-DD.parquet` holds every change event of that day (the change-log fields above) and `snapshot-YYYY-MM.parquet` every open row at the end of the month (the snapshot fields above). Each file is written once, after its day or month is over, and never replaced.
 

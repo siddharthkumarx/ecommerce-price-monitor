@@ -59,7 +59,7 @@ strict = true
 files = ["src", "tests", "dataset"]
 
 [[tool.mypy.overrides]]
-module = ["protego", "pyarrow", "pyarrow.*"]
+module = ["protego", "pyarrow", "pyarrow.*", "markdown"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
