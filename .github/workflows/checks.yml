@@ -91,8 +91,8 @@ jobs:
             exit 0
           fi
           git commit -m "checks: results for ${id}"
-          # About 4 minutes of tries: a short GitHub incident must not lose the results.
-          for wait in 2 4 8 16 32 60 60 60; do
+          # About 3 minutes of tries: a short GitHub incident must not lose the results.
+          for wait in 2 4 8 16 32 60 60 0; do
             if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
               exit 0
             fi

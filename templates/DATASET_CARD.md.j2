@@ -44,7 +44,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 | `public/feed.json` | one summary | the public feed: latest good run, its checks, totals, daily change counts |
 | `status.json` | one summary | totals, the slot accounting and the latest run, whatever its status |
 | `badges/*.json` | six small files | the numbers behind the README badges |
-| `currency.json`, `pace.json` | one entry per store | what the monitor remembers between runs: each store's US-dollar proof and latest second-source check; stores read slower or resting |
+| `currency.json`, `pace.json` | one entry per store they hold | what the monitor remembers between runs: each store's US-dollar proof and latest second-source check; stores read slower or resting |
 | `events-YYYY-MM-DD.parquet` (release `history-YYYY-MM`) | one per change event | the day's change log as Parquet, written once after the day |
 | `snapshot-YYYY-MM.parquet` (release `history-YYYY-MM`) | one per product option | the snapshot at the end of the month, written once |
 

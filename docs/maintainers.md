@@ -26,7 +26,7 @@ number by hand into docs, README, dashboard or SVGs.
 - Never open a pull request. Work on `main` and push it.
 - `main` is the repository's default branch, and scheduled runs commit
   `data/` to it too. Always `git pull --rebase` before you push. The workflows'
-  own commits retry their push with `git pull --rebase` (up to 4 times).
+  own commits retry their push with `git pull --rebase` (8 tries over about 3 minutes).
 - A job of a daily run that failed can be started again ("Re-run failed jobs"): a run
   already recorded is not processed twice (D-078). Do not start a fetch shard again
   after its run was recorded: it would read its stores for nothing.

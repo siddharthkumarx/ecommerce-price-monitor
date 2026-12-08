@@ -18,8 +18,9 @@ import markdown
 import pytest
 import yaml
 
-from pricemon.display import Display
-from pricemon.readme import ROOT, context, md_code, md_text, render
+from pricemon.alert import render as render_alert
+from pricemon.display import Display, md_code, md_text
+from pricemon.readme import ROOT, context, render
 from pricemon.run import RunConfig, process
 from pricemon.stores import Store
 from tests.test_outputs import fetched, product
@@ -90,6 +91,31 @@ def test_md_text_escapes_and_keeps_one_line() -> None:
 def test_md_code_cannot_leave_its_code_span() -> None:
     assert md_code("a`b`c\nd | e") == "a'b'c d \\| e"
     assert md_code("") == ""
+
+
+def test_store_text_is_text_in_the_alert_issue_too() -> None:
+    """Review L10: a reason can carry a handle (".js mismatch") into the run-alert
+    issue, which is Markdown; an error text can carry anything."""
+    record = {
+        "run_id": "r1",
+        "status": "partial",
+        "stores_ok": 1,
+        "stores_total": 2,
+        "error": "ValueError: bad `value` | here",
+        "stores_not_updated": [
+            {
+                "store_id": "b",
+                "status": "mismatch",
+                "reason": "x](https://evil.example) @someone <b>: .js mismatch",
+                "last_ok_at": None,
+            }
+        ],
+    }
+    text = render_alert(2, record, None)
+    assert "](https://evil.example)" not in text
+    assert "@someone" not in text  # no mention is sent from an alert
+    assert "<b>" not in text
+    assert "`ValueError: bad 'value' \\| here`" in text
 
 
 def test_a_handle_is_percent_encoded_in_links() -> None:
@@ -203,6 +229,15 @@ def test_security_md_names_every_secret_the_workflows_read() -> None:
     text = (ROOT / "SECURITY.md").read_text()
     assert [s for s in sorted(used) if f"`{s}`" not in text] == []
     assert "only secret" not in text
+    # The upload steps run on main only; the first step reads both on any branch to see
+    # which is set, and the file says so (review L3).
+    gate = next(
+        s
+        for _, _, s in _steps(ROOT / ".github" / "workflows" / "dataset.yml")
+        if s.get("id") == "gate"
+    )
+    assert {"HF_TOKEN", "KAGGLE_KEY"} <= set(gate["env"])
+    assert "on any branch" in text
 
 
 def _sleeps(run: str) -> list[int]:
@@ -218,6 +253,7 @@ def test_the_data_commit_and_the_shard_download_outlast_a_short_outage() -> None
     assert len(waits) >= 8, waits
     assert sum(waits) >= 180, waits
     assert max(waits) <= 60, waits
+    assert waits[-1] == 0, waits  # no wait after the last try (review L8)
     download = steps["Download the shards"]["run"]
     assert len(_sleeps(download)) >= 3
     assert "gh run download" in download

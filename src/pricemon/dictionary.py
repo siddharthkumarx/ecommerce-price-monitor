@@ -129,7 +129,11 @@ RUN_FIELDS: list[Field] = [
     ),
     ("free_variants", "integer", "$0 options (gifts, samples) left out on purpose"),
     ("retired_rows_closed", "integer", "Rows of retired stores taken out of the snapshot"),
-    ("stores_added", "list of text", "Stores published for the first time by this run"),
+    (
+        "stores_added",
+        "list of text",
+        "Stores this run published that no published run had read since they were listed",
+    ),
     ("baseline_rows", "integer", "`new` events of those stores: a starting point, not changes"),
     ("events", "object", "Change events of the run by type"),
     ("requests", "integer", "Requests sent to stores"),
@@ -202,7 +206,7 @@ RUN_FIELDS: list[Field] = [
     (
         "parquet_rows",
         "integer",
-        "Only in runs before 28 Nov 2026: rows of the monthly Parquet file of that time",
+        "Only in runs up to 28 Nov 2026: rows of the monthly Parquet file of that time",
     ),
 ]
 
@@ -289,7 +293,8 @@ DETAIL_FIELDS: list[Field] = [
     (
         "request_log",
         "list",
-        "Each request: seconds since the run's start, kind, answer. Dropped after 60 days",
+        "Each request: seconds since its shard of the run started, kind, answer. "
+        "Dropped after 60 days",
     ),
     ("elapsed_s", "number", "Seconds spent on the store"),
     ("currencies", "list of text", "Currencies its product page showed in this run"),

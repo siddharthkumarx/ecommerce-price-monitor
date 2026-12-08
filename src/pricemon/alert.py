@@ -22,6 +22,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
+from pricemon.display import md_code, md_text
 from pricemon.feed import BUDGET_BYTES as FEED_BUDGET_BYTES
 from pricemon.fetch import HOST_OUTSIDE_CONFIG, UNEXPECTED
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
@@ -123,12 +124,12 @@ def render(
             f"{record.get('stores_total', '?')}",
         ]
         if record.get("error"):
-            lines.append(f"- error: `{record['error']}`")
+            lines.append(f"- error: `{md_code(record['error'])}`")
         feed = record.get("feed") or {}
         if feed.get("error"):
             lines.append(
-                f"- public feed not written: `{feed['error']}`; data/public/feed.json still "
-                "holds the last feed written, and the dashboard reads it"
+                f"- public feed not written: `{md_code(feed['error'])}`; data/public/feed.json "
+                "still holds the last feed written, and the dashboard reads it"
             )
         if _feed_bytes(record) > FEED_BUDGET_BYTES:
             lines.append(
@@ -153,11 +154,14 @@ def render(
             lines.append(f"- hold `{hold['key']}`: {hold['message']}")
         for s in record.get("stores_not_updated") or []:
             lines.append(
-                f"- not updated `{s['store_id']}` ({s['status']}): {s['reason']}{_last_ok(s)}"
+                # A reason can quote the store's own text (a handle): shown as text.
+                f"- not updated `{s['store_id']}` ({s['status']}): "
+                f"{md_text(s.get('reason') or '')}{_last_ok(s)}"
             )
         for r in record.get("stores_resting") or []:
             lines.append(
-                f"- resting `{r['store_id']}` until {r.get('until')}: {r.get('reason')}"
+                f"- resting `{r['store_id']}` until {r.get('until')}: "
+                f"{md_text(r.get('reason') or '')}"
                 f"{_last_ok(r)}"
             )
         health = record.get("health") or {}
@@ -194,7 +198,7 @@ def proposal(record: dict[str, Any], sid: str, category: str | None) -> str:
         {},
     )
     reasons = [
-        f"- {s.get('status')}: {s.get('reason')}"
+        f"- {s.get('status')}: {md_text(s.get('reason') or '')}"
         for s in record.get("stores_not_updated") or []
         if s.get("store_id") == sid
     ]

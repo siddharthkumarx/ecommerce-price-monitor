@@ -9,6 +9,7 @@ number once, when it was retired (``pricemon.retire``, D-044).
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import quote
@@ -66,3 +67,27 @@ class Display:
 def load_display(stores_path: Path) -> Display:
     stores = load_stores(stores_path) if stores_path.exists() else []
     return Display(stores, load_retired(stores_path))
+
+
+# Characters that mean something to GitHub's Markdown inside a table cell or a link
+# label. A product or option name is the store's text: it is shown as text, whatever
+# it holds (grade review G-02).
+_MD_SPECIAL = re.compile(r"([\\`*_\[\]<>|~$])")
+_WWW = re.compile(r"(?i)\b(www)\.")
+
+
+def md_text(value: object) -> str:
+    """Text for a Markdown table cell or link label: on one line, every character
+    Markdown would read (emphasis, links, code, HTML, a cell border, maths) escaped,
+    and a bare web address left as text, not made into a link."""
+    text = _MD_SPECIAL.sub(r"\\\1", " ".join(str(value).split()))
+    text = _WWW.sub(r"\1\\.", text.replace("://", "\\://"))
+    # GitHub links anything shaped like an e-mail address after it has read the
+    # escapes; only an invisible word joiner after the "@" keeps it text.
+    return text.replace("@", "@\u2060")
+
+
+def md_code(value: object) -> str:
+    """Text for a code span in a table cell: on one line, no backtick to end the span,
+    no cell border."""
+    return " ".join(str(value).split()).replace("`", "'").replace("|", "\\|")

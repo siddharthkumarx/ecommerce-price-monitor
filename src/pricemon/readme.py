@@ -13,7 +13,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -32,6 +31,7 @@ from pricemon.dictionary import (
     WITNESS_FIELDS,
     Field,
 )
+from pricemon.display import md_code, md_text
 from pricemon.outputs import on_time_text, parse_iso, read_runs
 from pricemon.report import Facts, collect
 from pricemon.schedule import BFCM_2026_END, BFCM_2026_START, past_extra_slots
@@ -154,30 +154,6 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "retired_newest": _newest_retirement(f),
         "shot_date": screenshot_date(ROOT / "assets"),
     }
-
-
-# Characters that mean something to GitHub's Markdown inside a table cell or a link
-# label. A product or option name is the store's text: it is shown as text, whatever
-# it holds (grade review G-02).
-_MD_SPECIAL = re.compile(r"([\\`*_\[\]<>|~$])")
-_WWW = re.compile(r"(?i)\b(www)\.")
-
-
-def md_text(value: object) -> str:
-    """Text for a Markdown table cell or link label: on one line, every character
-    Markdown would read (emphasis, links, code, HTML, a cell border, maths) escaped,
-    and a bare web address left as text, not made into a link."""
-    text = _MD_SPECIAL.sub(r"\\\1", " ".join(str(value).split()))
-    text = _WWW.sub(r"\1\\.", text.replace("://", "\\://"))
-    # GitHub links anything shaped like an e-mail address after it has read the
-    # escapes; only an invisible word joiner after the "@" keeps it text.
-    return text.replace("@", "@\u2060")
-
-
-def md_code(value: object) -> str:
-    """Text for a code span in a table cell: on one line, no backtick to end the span,
-    no cell border."""
-    return " ".join(str(value).split()).replace("`", "'").replace("|", "\\|")
 
 
 def render(template: Path, ctx: dict[str, Any]) -> str:

@@ -25,7 +25,10 @@ CATEGORIES = ("audio", "apparel", "beauty", "home_kitchen", "outdoor", "coffee_t
 def test_the_committed_files_are_inside_their_budgets() -> None:
     assert FEED_BUDGET == 25_000
     assert (ROOT / "data" / "runs.jsonl").stat().st_size < RUN_LOG_BUDGET
-    assert (ROOT / "data" / "public" / "feed.json").stat().st_size < FEED_BUDGET
+    # The feed is never written over its limit. A feed over the 25 KB budget (about
+    # 20 stores resting at once) is the run's alert to raise, not a red test for the
+    # next person who pushes (review L11).
+    assert (ROOT / "data" / "public" / "feed.json").stat().st_size <= MAX_BYTES
 
 
 def test_ten_years_at_157_stores_keep_the_run_log_under_30_mb() -> None:

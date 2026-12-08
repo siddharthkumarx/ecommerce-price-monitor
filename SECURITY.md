@@ -5,12 +5,13 @@ hello@steadydata.co, not in a public issue. You will get an answer within
 48 hours.
 
 This repository holds no credentials. The secrets its workflows can read live in
-GitHub Actions secrets, are masked in the logs, and each reaches only the step that
-needs it, on `main` only:
+GitHub Actions secrets, are masked in the logs, and each reaches only the steps
+named here:
 
-- `GOOGLE_SA_JSON`: publishes the optional Google Sheet (`daily.yml`).
+- `GOOGLE_SA_JSON`: publishes the optional Google Sheet (`daily.yml`), on `main` only.
 - `HF_TOKEN` and `KAGGLE_KEY`: upload the monthly dataset release to Hugging Face and
-  Kaggle (`dataset.yml`).
+  Kaggle (`dataset.yml`), on `main` only. The first step of that workflow also reads
+  both, on any branch, only to see whether each is set; it sends them nowhere.
 
 The daily run is started on time by a fine-grained token (Actions read and write on
 this repository only, 90 days) that lives on the owner's server, never in this
