@@ -368,6 +368,41 @@ def test_a_crash_after_the_snapshot_write_leaves_the_data_as_it_was(
     assert {p: p.read_bytes() for p in watched} == before
 
 
+def test_a_crash_whose_undo_fails_too_is_still_recorded(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Review L6: the disk is still full when the run puts its files back. The crash is
+    recorded all the same, names what was not put back, and leaves no half-written
+    copy for the data commit to pick up."""
+    ids = ["a", "b"]
+    cfg = RunConfig(stores=_stores_yml(tmp_path / "stores.yml", ids), data=tmp_path / "data")
+    process(cfg, [fetched(i, catalog(3, "40.00"), D0) for i in ids], D0, time.monotonic())
+    later = D0 + timedelta(hours=6)
+
+    def boom(*_: Any, **__: Any) -> None:
+        raise OSError("disk full")
+
+    replace = Path.replace
+
+    def full(self: Path, target: Any) -> Path:
+        if self.name.endswith(".undo"):
+            raise OSError("disk full")
+        return replace(self, target)
+
+    monkeypatch.setattr(run_mod, "save_currency", boom)
+    monkeypatch.setattr(Path, "replace", full)
+    shard = _shard_file(
+        tmp_path / "fetch-1.json", later, [fetched(i, catalog(3, "45.00"), later) for i in ids]
+    )
+    crashed = RunConfig(stores=cfg.stores, data=cfg.data, fetch_in=[shard], run_at=later)
+    assert run_mod.run(crashed) == EXIT_CRASHED
+    last = read_runs(cfg.data)[-1]
+    assert last["status"] == "crashed"
+    assert "OSError: disk full" in last["error"]
+    assert "not put back: snapshot.csv" in last["error"]
+    assert [p.name for p in cfg.data.rglob("*.undo")] == []
+
+
 # --- G-13 ---------------------------------------------------------------------------
 
 

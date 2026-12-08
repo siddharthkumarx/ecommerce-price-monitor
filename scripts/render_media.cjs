@@ -74,7 +74,7 @@ async function social(fontsDir, stores, drops, out) {
   <div class="wrap">
     <div class="kicker"><span class="dot"></span>${storesLabel} US online stores · every day</div>
     <h1>Shopify price monitor</h1>
-    <p>Every price, sale and stock change, with a second-source check of every store each day, delivered as a clean spreadsheet.</p>
+    <p>Every price, sale and stock change, published only after a second-source check, delivered as a clean spreadsheet.</p>
     <div class="foot"><span>Siddharth Kumar</span><span>·</span><span>SteadyData</span><span>·</span><span class="acc">steadydata.co</span></div>
   </div></body></html>`;
   const browser = await chromium.launch();

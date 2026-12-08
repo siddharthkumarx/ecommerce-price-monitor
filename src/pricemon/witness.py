@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterator
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import Any
 
 _LD_JSON = re.compile(
@@ -35,12 +35,12 @@ def price_to_cents(value: str | int | float | None) -> int | None:
         return None
     try:
         dec = Decimal(str(value))
-    except InvalidOperation:
-        return None
-    if not dec.is_finite() or abs(dec) * 100 > MAX_INT64:
-        return None
-    cents = dec * 100
-    if cents != cents.to_integral_value():
+        if not dec.is_finite() or abs(dec) * 100 > MAX_INT64:
+            return None
+        cents = dec * 100
+        if cents != cents.to_integral_value():
+            return None
+    except ArithmeticError:  # not a number, or an exponent the arithmetic cannot hold
         return None
     return int(cents)
 

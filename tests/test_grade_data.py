@@ -22,11 +22,13 @@ from typing import Any
 from pricemon.changes import Ident, State, diff
 from pricemon.feed import build_feed, daily
 from pricemon.fetch import StoreFetch, fetch_store
+from pricemon.normalize import normalize_products
 from pricemon.outputs import build_status, read_runs, store_summary
 from pricemon.owner import stores_without_rows, weekly_text
 from pricemon.polite import PoliteConfig
 from pricemon.run import RunConfig, process
 from pricemon.site import build
+from pricemon.witness import price_to_cents
 from tests.fakes import session_for
 from tests.test_fetch import DAY, STORE, shop
 from tests.test_outputs import catalog, fetched
@@ -94,7 +96,8 @@ def test_the_dashboard_method_numbers_are_those_of_the_committed_run_log(tmp_pat
     for claim in FALSE_CLAIMS:
         assert claim not in text, claim
     assert f"{s['js_match']} of {s['js_checked']} checked products matched" in text
-    assert f"{s['usd_stores']} stores showed US dollars on a product page" in text
+    shown = f"{s['usd_stores']} {'store' if s['usd_stores'] == 1 else 'stores'} showed US dollars"
+    assert f"{shown} on a product page" in text
     assert f"{s['usd_reused']} more used a proof from the last 7 days" in text
 
 
@@ -244,8 +247,14 @@ def test_the_weekly_check_names_a_store_published_with_no_priced_row(tmp_path: P
     assert "Stores published with no priced row: `free`" in text
     none = weekly_text(read_runs(cfg.data), D0.date(), {}, None, None, no_rows=[])
     assert "Stores published with no priced row: none." in none
-    # The committed data: the one store the review found (G-06), until the owner decides.
-    assert stores_without_rows(ROOT / "data") == ["jones-natural-chews"]
+    # The committed data, whatever it holds on the day: every store named was
+    # published by the last good run and has no row in the snapshot.
+    named = stores_without_rows(ROOT / "data")
+    last = next(r for r in reversed(read_runs(ROOT / "data")) if r["status"] in ("ok", "partial"))
+    with (ROOT / "data" / "latest" / "snapshot.csv").open(encoding="utf-8") as fh:
+        with_rows = {line.split(",", 1)[0] for line in fh}
+    assert set(named) <= set(last["published"])
+    assert not set(named) & with_rows
 
 
 # --- G-31 ---------------------------------------------------------------------------
@@ -268,3 +277,72 @@ def test_a_move_of_under_a_twentieth_of_a_percent_is_zero_not_minus_zero() -> No
     (event,) = diff(ident, State(11152, None, True), State(11151, None, True), D0)
     assert event.event == "price_down"
     assert str(event.price_change_pct) == "0.0"
+
+
+# --- fresh review of the branch (M1, L1, L5) -----------------------------------------
+
+
+def _relist_yml(path: Path, listed: list[str], retired: list[str]) -> Path:
+    _stores_yml(path, listed)
+    if retired:
+        with path.open("a") as fh:
+            fh.write("retired:\n")
+            for sid in retired:
+                fh.write(
+                    f"  - {{id: {sid}, name: Store {sid}, category: home, "
+                    "retired_on: 2026-12-02}\n"
+                )
+    return path
+
+
+def test_a_store_listed_again_is_added_again(tmp_path: Path) -> None:
+    """Review M1: a store retired and listed again (retire --restore, D-055) has no row
+    left; its rows are a starting point once more, not thousands of "new" changes."""
+    stores = tmp_path / "stores.yml"
+    cfg = RunConfig(stores=_relist_yml(stores, ["a", "b"], []), data=tmp_path / "data")
+    process(cfg, [fetched(i, catalog(4), D0) for i in "ab"], D0, time.monotonic())
+    day1, day2, day3 = (D0 + timedelta(days=n) for n in (1, 2, 3))
+    _relist_yml(stores, ["a"], ["b"])
+    _, rec = process(cfg, [fetched("a", catalog(4), day1)], day1, time.monotonic())
+    assert rec["retired_rows_closed"] == 4
+    _relist_yml(stores, ["a", "b"], [])
+    # Back on the list: its first read fails, the next one publishes it.
+    fetches = [fetched("a", catalog(4), day2), fetched("b", [], day2, status="failed")]
+    _, rec = process(cfg, fetches, day2, time.monotonic())
+    assert rec["stores_added"] == []
+    fetches = [fetched("a", catalog(4), day3), fetched("b", catalog(4), day3)]
+    _, rec = process(cfg, fetches, day3, time.monotonic())
+    assert (rec["stores_added"], rec["baseline_rows"], rec["events"]["new"]) == (["b"], 4, 4)
+
+
+def test_a_store_no_published_run_has_read_is_not_called_read(tmp_path: Path) -> None:
+    """Review L1: a store listed after the last published run (a new store on a day
+    whose run was held) has no row; the Stores table must not say it was read."""
+    stores = _stores_yml(tmp_path / "stores.yml", ["a", "free"])
+    cfg = RunConfig(stores=stores, data=tmp_path / "data")
+    fetches = [fetched("a", catalog(3), D0), fetched("free", catalog(3, "0.00"), D0)]
+    process(cfg, fetches, D0, time.monotonic())
+    _stores_yml(tmp_path / "stores.yml", ["a", "free", "newcomer"])
+    text = _text(build(cfg.data, cfg.stores, tmp_path / "site", now=D0 + timedelta(hours=1)))
+    assert "Store free Home 0 - - - - read · no priced products" in text
+    assert "Store newcomer Home 0 - - - - not read yet" in text
+
+
+def test_a_price_with_an_absurd_exponent_is_no_price() -> None:
+    """Review L5: "1e999999" overflowed the decimal arithmetic itself."""
+    assert price_to_cents("1e999999") is None
+    assert price_to_cents("-1e999999") is None
+    assert price_to_cents("1e-999999") is None
+    rows, stats = normalize_products(
+        "s",
+        [
+            {
+                "id": 1,
+                "handle": "h",
+                "title": "T",
+                "variants": [{"id": 2, "title": "V", "price": "1e999999", "available": True}],
+            }
+        ],
+        D0,
+    )
+    assert (rows, stats.rejected) == ([], 1)

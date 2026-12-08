@@ -103,6 +103,7 @@ from pricemon.outputs import (
     iso,
     last_ok_times,
     parse_iso,
+    published_since_listed,
     read_runs,
     recorded_run,
     write_status,
@@ -603,11 +604,13 @@ def process(
         write_snapshot(con, result.open_versions, snapshot)
         append_changes(data, result.events, run_at)
         events_by_type = event_counts(result.events)
-        # Stores published for the first time (added to the list): every option is
-        # "new", a starting point, not a change (D-031). The run log knows which stores
-        # were published before; a store with no priced row is never in the snapshot,
-        # and was "added" again by every run (grade review G-04).
-        stores_added = sorted(set(published) - set(prev) - set(last_ok_times(history)))
+        # Stores published for the first time since they were listed (or listed again
+        # after being retired): every option is "new", a starting point, not a change
+        # (D-031). No row in the snapshot is not enough: a store with no priced row
+        # never has one, and was "added" again by every run (grade review G-04).
+        stores_added = sorted(
+            sid for sid in set(published) - set(prev) if not published_since_listed(history, sid)
+        )
         baseline_rows = sum(
             1 for e in result.events if e.event == "new" and e.store_id in stores_added
         )
@@ -1016,14 +1019,23 @@ class Undo:
         ]
         return cls({p: p.read_bytes() if p.exists() else None for p in paths})
 
-    def restore(self) -> None:
+    def restore(self) -> list[str]:
+        """Put every file back; the names of those that could not be (the disk is
+        still full, say). Never raises and never leaves a half-written copy."""
+        failed: list[str] = []
         for path, content in self.saved.items():
-            if content is None:
-                path.unlink(missing_ok=True)
-            elif not path.exists() or path.read_bytes() != content:
-                tmp = path.with_name(path.name + ".undo")
-                tmp.write_bytes(content)
-                tmp.replace(path)
+            tmp = path.with_name(path.name + ".undo")
+            try:
+                if content is None:
+                    path.unlink(missing_ok=True)
+                elif not path.exists() or path.read_bytes() != content:
+                    tmp.write_bytes(content)
+                    tmp.replace(path)
+            except OSError:
+                failed.append(path.name)
+            finally:
+                tmp.unlink(missing_ok=True)
+        return failed
 
 
 def run(cfg: RunConfig, now: datetime | None = None) -> int:
@@ -1064,11 +1076,12 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
             fetches = [resting.get(s.id) or read[s.id] for s in stores]
         code, record = process(cfg, fetches, run_at, started, edge, shards)
     except Exception as exc:
+        not_restored: list[str] = []
         if recorded_run(cfg.data, run_id) is None:
             # It crashed before its record was written: the snapshot, the day's change
             # log and the memories go back as they were, so the crashed record below is
             # committed with data that an earlier run explains (review R-13, G-12).
-            undo.restore()
+            not_restored = undo.restore()
         append_run(
             cfg.data,
             {
@@ -1078,7 +1091,10 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
                 "duration_s": round(time.monotonic() - started, 1),
                 "status": "crashed",
                 **_env_run_meta(),
-                "error": f"{type(exc).__name__}: {exc}"[:500],
+                "error": (
+                    f"{type(exc).__name__}: {exc}"[:500]
+                    + (f"; not put back: {', '.join(not_restored)}" if not_restored else "")
+                ),
             },
         )
         write_status(cfg.data, build_status(read_runs(cfg.data), datetime.now(UTC)))

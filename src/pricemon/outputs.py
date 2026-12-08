@@ -200,6 +200,7 @@ def _write_atomic(path: Path, text: str) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(text)
+        Path(tmp).chmod(0o644)  # mkstemp makes it 0600; the file is public data
         Path(tmp).replace(path)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
@@ -368,6 +369,36 @@ def published_ids(run: dict[str, Any]) -> set[str] | None:
         for s in run.get("stores") or []
         if s.get("status") == "ok" and s.get("store_id")
     }
+
+
+def covered_ids(run: dict[str, Any]) -> set[str] | None:
+    """The stores a good run covered: published, not updated or resting. None when the
+    record does not name the stores it published."""
+    ids = published_ids(run)
+    if ids is None:
+        return None
+    out = set(ids)
+    for key in ("stores_not_updated", "stores_resting"):
+        out |= {str(s["store_id"]) for s in run.get(key) or [] if s.get("store_id")}
+    return out
+
+
+def published_since_listed(runs: list[dict[str, Any]], store_id: str) -> bool:
+    """Whether a good run has published the store since it last joined the list. Walking
+    back from the newest good run: a run that published it says yes; a run that did not
+    cover it at all is from before it was listed (or listed again after being retired),
+    so no. A store that was only ever not updated or resting has not been published."""
+    for run in reversed(runs):
+        if run.get("status") not in GOOD_STATUSES:
+            continue
+        ids, covered = published_ids(run), covered_ids(run)
+        if ids is None or covered is None:
+            return True  # an old record without store ids: not counted as new
+        if store_id in ids:
+            return True
+        if store_id not in covered:
+            return False
+    return False
 
 
 def last_ok_times(runs: list[dict[str, Any]]) -> dict[str, str]:

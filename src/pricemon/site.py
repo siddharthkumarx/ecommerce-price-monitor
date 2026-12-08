@@ -28,6 +28,7 @@ from pricemon.feed import daily
 from pricemon.outputs import (
     GOOD_STATUSES,
     build_status,
+    covered_ids,
     on_time_text,
     parse_iso,
     published_counts,
@@ -534,7 +535,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             _kpi(
                 "Daily runs complete",
                 f"{schedule.get('delivered_complete', 0)} of {slots_n}" if slots_n else "-",
-                (f"{partial_n} more in part · " if partial_n else "")
+                "90 % of the stores or more · "
+                + (f"{partial_n} more in part · " if partial_n else "")
                 + (f"{held_n} held · " if held_n else "")
                 + (f"{missed_n} missed · " if missed_n else "")
                 + "{}: {}".format(*on_time_text(schedule)),
@@ -593,6 +595,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # run changed no store's data, and its record may list no store at all.
     not_updated = {s["store_id"]: s for s in (last_good or {}).get("stores_not_updated") or []}
     resting = {r["store_id"]: r for r in (last_good or {}).get("stores_resting") or []}
+    # The stores that run covered; a store listed since then (a new store on a day
+    # whose run was held) has not been read by any published run.
+    covered = covered_ids(last_good) if last_good else None
     store_rows: list[list[str]] = []
     cats = [c for c in CATEGORY_TITLES if c in by_cat] + sorted(set(by_cat) - set(CATEGORY_TITLES))
     for cat in cats:
@@ -635,6 +640,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         if rest
                         else tag(_not_updated(state), "look")
                         if state
+                        else tag("not read yet", "")
+                        if covered is not None and s.id not in covered
                         # Read, yet no priced row: every product of the store is free (G-06).
                         else tag("read · no priced products", "look")
                         if last_good and not v
@@ -831,7 +838,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <div class="hero">
 <h1>Every price, sale and stock change from {len(stores)} US online stores</h1>
 <p class="lede">{esc(description)} Each run is due to read every store's public catalog, politely;
-it checks one product per store against a second source and logs every change.</p>
+a store's prices are published only after one of its products matched a second source, and every
+change is logged.</p>
 <p class="status" role="status">{pill}</p>
 </div>
 </div>
@@ -931,9 +939,9 @@ def structured_data(
         "name": "US Shopify store prices, daily",
         "description": (
             f'Daily prices, "was" prices and stock of every product option of {stores} US '
-            "direct-to-consumer brands on Shopify, with a log of every change. One product "
-            "per store is checked against a second source every day; a store that fails a "
-            "check keeps its last good prices."
+            "direct-to-consumer brands on Shopify, with a log of every change. A store's "
+            "prices are published only after one of its products matched a second source; a "
+            "store that fails a check keeps its last good prices."
         ),
         "url": PAGE_URL,
         "sameAs": REPO_URL,
@@ -971,17 +979,22 @@ def structured_data(
                 "encodingFormat": "application/json",
                 "contentUrl": f"{RAW_URL}/data/public/feed.json",
             },
+        ],
+        # Folders of files, not one download each: parts of the dataset, with their format.
+        "hasPart": [
             {
-                "@type": "DataDownload",
+                "@type": "Dataset",
                 "name": "Daily change logs",
+                "description": "Every change event, one CSV file per UTC day.",
                 "encodingFormat": "text/csv",
-                "contentUrl": f"{REPO_URL}/tree/main/data/changes",
+                "url": f"{REPO_URL}/tree/main/data/changes",
             },
             {
-                "@type": "DataDownload",
+                "@type": "Dataset",
                 "name": "Daily history",
+                "description": "The change events and month-end snapshots as Parquet files.",
                 "encodingFormat": "application/vnd.apache.parquet",
-                "contentUrl": f"{REPO_URL}/releases",
+                "url": f"{REPO_URL}/releases",
             },
         ],
     }

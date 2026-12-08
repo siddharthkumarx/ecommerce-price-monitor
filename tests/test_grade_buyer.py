@@ -30,12 +30,10 @@ from pricemon.dictionary import (
     WITNESS_FIELDS,
     names,
 )
-from pricemon.feed import daily
 from pricemon.outputs import parse_iso
 from pricemon.owner import screenshot_day, weekly_text
 from pricemon.readme import context, render, screenshot_date
-from pricemon.schedule import COMPLETE_SHARE
-from pricemon.site import build, last_run_coverage, ld_json
+from pricemon.site import IN_PART_NOTE, build, chart, in_part, ld_json
 from pricemon.stores import load_stores
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,9 +217,8 @@ def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str)
     nodes = _ld(page)
     runs = _runs()
     good = [r for r in runs if r["status"] in ("ok", "partial")]
-    stores = load_stores(
-        ROOT / "config" / "stores.yml", on=parse_iso(good[-1]["started_at"]).date()
-    )
+    # The page names the stores listed on the day it is built (load_stores, today).
+    stores = load_stores(ROOT / "config" / "stores.yml")
     dataset = nodes["Dataset"]
     assert f"{len(stores)} US" in dataset["description"]
     first, last = good[0]["started_at"][:10], good[-1]["started_at"][:10]
@@ -234,14 +231,25 @@ def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str)
         assert dataset[key], key
     measured = {v["name"] for v in dataset["variableMeasured"]}
     assert {"price_cents", "compare_at_cents", "available"} <= measured
-    # Every download named exists in the repository, in the format it says.
-    formats = {d["encodingFormat"] for d in dataset["distribution"]}
-    assert {"text/csv", "application/json", "application/vnd.apache.parquet"} <= formats
+    # Every download named is one file that exists in the repository, in the format it
+    # says; the folders of files are parts of the dataset, not downloads (review L7).
     raw = "https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/"
-    local = [d["contentUrl"] for d in dataset["distribution"] if d["contentUrl"].startswith(raw)]
-    assert len(local) >= 2
-    for url in local:
-        assert (ROOT / url.removeprefix(raw)).is_file(), url
+    assert {d["encodingFormat"] for d in dataset["distribution"]} == {
+        "text/csv",
+        "application/json",
+    }
+    for download in dataset["distribution"]:
+        assert download["contentUrl"].startswith(raw)
+        assert (ROOT / download["contentUrl"].removeprefix(raw)).is_file()
+    parts = {p["encodingFormat"]: p["url"] for p in dataset["hasPart"]}
+    assert parts["application/vnd.apache.parquet"].endswith("/releases")
+    assert parts["text/csv"].endswith("/tree/main/data/changes")
+    # The second-source sentence is true on a day a store was not checked (review M5).
+    assert (
+        "published only after one of its products matched a second source"
+        in (dataset["description"])
+    )
+    assert "every day" not in dataset["description"]
     code = nodes["SoftwareSourceCode"]
     assert code["codeRepository"] == "https://github.com/siddharthkumarx/ecommerce-price-monitor"
     assert code["programmingLanguage"] == "Python"
@@ -278,25 +286,50 @@ def test_the_tinted_band_has_room_above_and_below() -> None:
     assert re.search(r"\.band\s*>\s*\.wrap\{[^}]*padding-block:32px", css)
 
 
-def test_only_a_day_delivered_in_part_is_marked_and_the_chart_says_so(page: str) -> None:
-    """G-34: every day with one resting store was drawn at half strength, with the
-    reason only in a tooltip."""
-    assert (
-        ".bar.part{opacity"
-        not in (ROOT / "src" / "pricemon" / "site_assets" / "style.css").read_text()
+def _day(date: str, published: int, total: int) -> dict[str, Any]:
+    counts = dict.fromkeys(
+        (
+            "price_up",
+            "price_down",
+            "discount_start",
+            "discount_end",
+            "out_of_stock",
+            "back_in_stock",
+        ),
+        5,
     )
-    days = last_run_coverage(_runs(), daily(_runs()))
-    in_part = [d for d in days if d["stores_published"] < COMPLETE_SHARE * d["stores_total"]]
-    assert in_part  # 3 and 5 Dec 2026, among others
-    striped = re.findall(r'<span class="bar [^"]*\bpart"', page)
-    assert len(striped) == 6 * len(in_part)  # three charts, two halves each
-    assert "Striped bars: days delivered in part (under 90 % of the stores updated)." in page
-    # 8 Dec: 115 of 117 is a complete day; its bars are not marked.
-    last = re.findall(r'<span class="col"[^>]*title="8 Dec:[^"]*">.*?</span>', page)
-    assert last
-    assert all('part"></span>' not in c for c in last)
-    assert all("115 of 117 stores updated" in c for c in last)
-    assert all("delivered in part" not in c for c in last)
+    return {"date": date, **counts, "stores_published": published, "stores_total": total}
+
+
+def test_only_a_day_delivered_in_part_is_marked_and_the_chart_says_so() -> None:
+    """G-34: every day with one resting store was drawn at half strength, with the
+    reason only in a tooltip. Made-up days: the committed ones leave the 60-day window."""
+    css = (ROOT / "src" / "pricemon" / "site_assets" / "style.css").read_text()
+    assert ".bar.part{opacity" not in css
+    rows = [
+        _day("2026-12-03", 59, 117),  # half the stores: delivered in part
+        _day("2026-12-04", 116, 117),  # one store resting: a complete day
+        _day("2026-12-05", 105, 117),  # 89.7 %: in part
+        _day("2026-12-06", 106, 117),  # 90.6 %: complete
+        _day("2026-12-07", 117, 117),
+    ]
+    assert [in_part(r) for r in rows] == [True, False, True, False, False]
+    up, down = ("price_up", "Price rises", "look"), ("price_down", "Price drops", "good")
+    html = chart("c", "Price drops and rises per day", rows, up, down)
+    cols = re.findall(r'<span class="col"[^>]*title="([^"]*)"><span class="([^"]*)"', html)
+    assert len(cols) == 10  # five days, two halves
+    for title, cls in cols:
+        marked = "part" in cls.split()
+        assert marked == title.startswith(("3 Dec", "5 Dec")), title
+        assert marked == title.endswith("delivered in part"), title
+    assert any("116 of 117 stores updated" in title for title, _ in cols)
+    assert not any("stores updated" in title for title, _ in cols if title.startswith("7 Dec"))
+    assert IN_PART_NOTE in html
+    assert (
+        IN_PART_NOTE == "Striped bars: days delivered in part (under 90 % of the stores updated)."
+    )
+    # No day in part, no note.
+    assert "Striped" not in chart("c", "Price drops and rises per day", rows[3:], up, down)
 
 
 def test_the_key_figure_accounts_for_every_slot(page: str) -> None:
@@ -361,3 +394,6 @@ def test_the_social_preview_names_no_count_that_goes_stale() -> None:
     script = (ROOT / "scripts" / "render_media.cjs").read_text()
     assert "${stores} US online stores" not in script
     assert "Math.floor(n / 100) * 100" in script
+    # Nor a check the run log does not show for every store every day (review M5).
+    assert "of every store each day" not in script
+    assert "published only after a second-source check" in script
