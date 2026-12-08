@@ -1,6 +1,11 @@
 """Grade review of 9 Dec 2026 (docs/reviews/2026-12-09-grade.md), run reliability.
 
 G-01: one malformed product must fail one store, never a shard or the run.
+G-10: a run already recorded is not processed a second time.
+G-11: every step of a run lists the stores of the run's own start date.
+G-12: a run that crashes before its record is written leaves the data as it was.
+G-13: a new store's missed runs are counted from the run that first listed it.
+G-16: the run log and the status are written whole or not at all.
 """
 
 from __future__ import annotations
@@ -9,18 +14,23 @@ import asyncio
 import json
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from pricemon import outputs
+from pricemon import run as run_mod
 from pricemon.alert import needs_alert, render
-from pricemon.fetch import UNEXPECTED, fetch_store
+from pricemon.fetch import UNEXPECTED, StoreFetch, fetch_store
+from pricemon.health import store_health
 from pricemon.history import connect, load_snapshot, merge
 from pricemon.normalize import normalize_products, slim_product
+from pricemon.outputs import append_run, read_runs, write_status
 from pricemon.polite import PoliteConfig
-from pricemon.run import EXIT_PARTIAL, RunConfig, process
+from pricemon.run import EXIT_CRASHED, EXIT_OK, EXIT_PARTIAL, RunConfig, process, write_shard
+from pricemon.stores import load_stores
 from pricemon.witness import price_to_cents
 from tests.fakes import session_for
 from tests.test_fetch import DAY, SHOP, STORE, shop
@@ -179,3 +189,240 @@ def test_a_store_that_breaks_validation_fails_alone_and_is_alerted(
     # 11 of 12 is over 90 %, yet the owner hears of it: it is a bug, not a bad day.
     assert needs_alert(code, rec)
     assert "s3" in render(code, rec, None)
+
+
+# --- G-10 ---------------------------------------------------------------------------
+
+
+def _shard_file(path: Path, run_at: datetime, fetches: list[StoreFetch]) -> Path:
+    payload = {
+        "run_at": outputs.iso(run_at),
+        "shard": [1, 1],
+        "stores": [f.store_id for f in fetches],
+        "duration_s": 1.0,
+        "edge": {
+            "runner_refused": False,
+            "throttle_events": 0,
+            "witness_pauses": 0,
+            "class_throttles": {},
+            "cooldown_s": 0.0,
+            "final_interval_s": 3.0,
+            "halted_reason": None,
+        },
+        "fetches": [f.to_json() for f in fetches],
+    }
+    path.write_text(json.dumps(payload))
+    return path
+
+
+def test_a_run_already_recorded_is_not_processed_again(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    ids = ["a", "b", "c"]
+    stores = _stores_yml(tmp_path / "stores.yml", ids)
+    day1 = D0 + timedelta(days=1)
+
+    def run_once(at: datetime, price: str) -> int:
+        shard = _shard_file(
+            tmp_path / "fetch-1.json", at, [fetched(i, catalog(3, price), at) for i in ids]
+        )
+        cfg = RunConfig(stores=stores, data=tmp_path / "data", fetch_in=[shard], run_at=at)
+        return run_mod.run(cfg)
+
+    assert run_once(D0, "40.00") == EXIT_OK
+    assert run_once(day1, "45.00") == EXIT_OK
+    before = (tmp_path / "data" / "runs.jsonl").read_bytes()
+    snapshot = (tmp_path / "data" / "latest" / "snapshot.csv").read_bytes()
+    capsys.readouterr()
+    # "Re-run failed jobs" on the run job: the same shard files, the same run.
+    assert run_once(day1, "45.00") == EXIT_OK
+    assert "already recorded" in capsys.readouterr().out
+    assert (tmp_path / "data" / "runs.jsonl").read_bytes() == before
+    assert (tmp_path / "data" / "latest" / "snapshot.csv").read_bytes() == snapshot
+    runs = read_runs(tmp_path / "data")
+    assert [r["run_id"] for r in runs] == ["20261201T061700Z", "20261202T061700Z"]
+    assert sum(runs[-1]["events"].values()) == 9
+
+
+def test_a_crashed_run_can_be_processed_again(tmp_path: Path) -> None:
+    ids = ["a", "b"]
+    stores = _stores_yml(tmp_path / "stores.yml", ids)
+    data = tmp_path / "data"
+    append_run(
+        data,
+        {"run_id": "20261201T061700Z", "started_at": outputs.iso(D0), "status": "crashed"},
+    )
+    shard = _shard_file(
+        tmp_path / "fetch-1.json", D0, [fetched(i, catalog(2, "40.00"), D0) for i in ids]
+    )
+    cfg = RunConfig(stores=stores, data=data, fetch_in=[shard], run_at=D0)
+    assert run_mod.run(cfg) == EXIT_OK
+    assert [r["status"] for r in read_runs(data)] == ["crashed", "ok"]
+
+
+# --- G-11 ---------------------------------------------------------------------------
+
+
+def _start_yml(tmp_path: Path) -> Path:
+    ids = [f"s{i:02d}" for i in range(30)]
+    stores = _stores_yml(tmp_path / "stores.yml", ids)
+    (tmp_path / "store-start.yml").write_text(
+        "start_on:\n  2026-12-14:\n" + "".join(f"    - {i}\n" for i in ids[20:])
+    )
+    return stores
+
+
+def test_every_shard_of_a_run_splits_the_store_list_of_its_start_date(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run started on 13 Dec whose later shards run after midnight UTC still reads
+    the 13 Dec list: no store twice, none left out (D-033, D-076)."""
+    stores = _start_yml(tmp_path)
+    run_at = datetime(2026, 12, 13, 23, 40, tzinfo=UTC)
+    seen: dict[int, list[str]] = {}
+
+    async def fake_fetch_all(
+        to_read: list[Any], cfg: RunConfig, day: Any, edge: Any = None, client: Any = None
+    ) -> list[StoreFetch]:
+        return [fetched(s.id, catalog(1), run_at) for s in to_read]
+
+    monkeypatch.setattr(run_mod, "fetch_all", fake_fetch_all)
+
+    class Clock(datetime):
+        current = run_at
+
+        @classmethod
+        def now(cls, tz: Any = None) -> Clock:
+            return cls.fromtimestamp(cls.current.timestamp(), tz or UTC)
+
+    monkeypatch.setattr("pricemon.stores.datetime", Clock)
+    for k, wall in ((1, run_at), (2, run_at + timedelta(minutes=40))):
+        Clock.current = wall  # shard 2 starts at 00:20 UTC on 14 Dec
+        cfg = RunConfig(
+            stores=stores, data=tmp_path / "data", shard=(k, 2), fetch_out=tmp_path / f"f{k}.json"
+        )
+        assert write_shard(cfg, run_at) == EXIT_OK
+        seen[k] = json.loads((tmp_path / f"f{k}.json").read_text())["stores"]
+    assert len(seen[1]) == len(seen[2]) == 10
+    assert not set(seen[1]) & set(seen[2])
+    listed_13 = {s.id for s in load_stores(stores, on=date(2026, 12, 13))}
+    assert set(seen[1]) | set(seen[2]) == listed_13
+
+    # The process step, also after midnight, lists the same 20 stores.
+    Clock.current = run_at + timedelta(minutes=80)
+    cfg = RunConfig(
+        stores=stores,
+        data=tmp_path / "data",
+        fetch_in=[tmp_path / "f1.json", tmp_path / "f2.json"],
+        run_at=run_at,
+    )
+    assert run_mod.run(cfg) == EXIT_OK
+    (rec,) = read_runs(tmp_path / "data")
+    assert (rec["stores_total"], rec["stores_ok"]) == (20, 20)
+    assert rec["stores_not_updated"] == []
+
+
+# --- G-12 ---------------------------------------------------------------------------
+
+
+def test_a_crash_after_the_snapshot_write_leaves_the_data_as_it_was(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ids = ["a", "b"]
+    cfg = RunConfig(stores=_stores_yml(tmp_path / "stores.yml", ids), data=tmp_path / "data")
+    process(cfg, [fetched(i, catalog(3, "40.00"), D0) for i in ids], D0, time.monotonic())
+    data = cfg.data
+    watched = [
+        data / "latest" / "snapshot.csv",
+        data / "changes" / "2026" / "2026-12-01.csv",
+        data / "pace.json",
+        data / "currency.json",
+    ]
+    before = {p: p.read_bytes() for p in watched}
+    later = D0 + timedelta(hours=6)  # the same UTC day: its change log already exists
+
+    def boom(*_: Any, **__: Any) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(run_mod, "save_currency", boom)
+    shard = _shard_file(
+        tmp_path / "fetch-1.json", later, [fetched(i, catalog(3, "45.00"), later) for i in ids]
+    )
+    crashed = RunConfig(stores=cfg.stores, data=data, fetch_in=[shard], run_at=later)
+    assert run_mod.run(crashed) == EXIT_CRASHED
+    assert {p: p.read_bytes() for p in watched} == before
+    runs = read_runs(data)
+    assert [r["status"] for r in runs] == ["ok", "crashed"]
+    assert "OSError" in runs[-1]["error"]
+
+    # A crash on a day with no change log yet removes the file the run started.
+    next_day = D0 + timedelta(days=1)
+    shard = _shard_file(
+        tmp_path / "fetch-1.json",
+        next_day,
+        [fetched(i, catalog(3, "45.00"), next_day) for i in ids],
+    )
+    crashed = RunConfig(stores=cfg.stores, data=data, fetch_in=[shard], run_at=next_day)
+    assert run_mod.run(crashed) == EXIT_CRASHED
+    assert not (data / "changes" / "2026" / "2026-12-02.csv").exists()
+    assert {p: p.read_bytes() for p in watched} == before
+
+
+# --- G-13 ---------------------------------------------------------------------------
+
+
+def _record(day: int, published: list[str], missing: tuple[str, ...] = ()) -> dict[str, Any]:
+    return {
+        "run_id": f"r{day:02d}",
+        "started_at": outputs.iso(D0 + timedelta(days=day)),
+        "status": "partial" if missing else "ok",
+        "published": published,
+        "stores_not_updated": [{"store_id": s} for s in missing],
+        "stores_resting": [],
+    }
+
+
+def test_a_new_store_that_fails_its_first_read_is_not_stale() -> None:
+    old = ["a", "b", "c"]
+    runs = [_record(d, old) for d in range(10)]
+    runs.append(_record(10, old, missing=("new",)))
+    health = store_health(runs, [*old, "new"])
+    assert (health["new"].state, health["new"].missed_runs) == ("healthy", 1)
+    # Three runs in a row from its first listing make it stale, as for any store.
+    runs += [_record(d, old, missing=("new",)) for d in (11, 12)]
+    health = store_health(runs, [*old, "new"])
+    assert (health["new"].state, health["new"].missed_runs) == ("stale", 3)
+    # A store the log has never seen has missed nothing yet.
+    assert store_health(runs, [*old, "unseen"])["unseen"].missed_runs == 0
+
+
+# --- G-16 ---------------------------------------------------------------------------
+
+
+def test_the_run_log_and_status_are_written_whole_or_not_at_all(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"
+    first = {"run_id": "r1", "started_at": outputs.iso(D0), "status": "ok", "stores_total": 1}
+    append_run(data, dict(first))
+    write_status(data, outputs.build_status(read_runs(data), D0))
+    log, status = data / "runs.jsonl", data / "status.json"
+    before = (log.read_bytes(), status.read_bytes())
+    real_replace = Path.replace
+
+    def torn(self: Path, target: Any) -> Any:
+        raise OSError("no space left on device")
+
+    monkeypatch.setattr(Path, "replace", torn)
+    second = {"run_id": "r2", "started_at": outputs.iso(D0), "status": "ok", "stores_total": 1}
+    with pytest.raises(OSError, match="no space"):
+        append_run(data, dict(second))
+    with pytest.raises(OSError, match="no space"):
+        outputs.amend_last_run(data, {"feed_written": False})
+    with pytest.raises(OSError, match="no space"):
+        write_status(data, outputs.build_status(read_runs(data), D0 + timedelta(days=1)))
+    assert (log.read_bytes(), status.read_bytes()) == before
+    assert [p.name for p in data.iterdir() if p.name.startswith(".")] == []
+    monkeypatch.setattr(Path, "replace", real_replace)
+    append_run(data, dict(second))
+    assert [r["run_id"] for r in read_runs(data)] == ["r1", "r2"]

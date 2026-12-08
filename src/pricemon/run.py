@@ -97,11 +97,14 @@ from pricemon.outputs import (
     append_changes,
     append_run,
     build_status,
+    change_log_path,
+    detail_path,
     event_counts,
     iso,
     last_ok_times,
     parse_iso,
     read_runs,
+    recorded_run,
     write_status,
 )
 from pricemon.pace import (
@@ -623,7 +626,7 @@ def process(
     proofs = load_currency(data)
     update_currency(proofs, fetches, run_at)
     if cfg.stores.exists():
-        listed = {s.id for s in load_stores(cfg.stores)}
+        listed = {s.id for s in load_stores(cfg.stores, on=run_at.date())}
         pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
         keep_listed(proofs, listed)
     # When each store's data was last published (shown for stores not updated, D-061).
@@ -831,11 +834,12 @@ def split_resting(
     return [s for s in stores if s.id not in skipped], skipped
 
 
-def load_quarantined(cfg: RunConfig) -> set[str]:
+def load_quarantined(cfg: RunConfig, run_at: datetime) -> set[str]:
     """The stores quarantined after the last committed run (D-073)."""
     if not cfg.stores.exists():
         return set()
-    return quarantined_ids(read_runs(cfg.data), [s.id for s in load_stores(cfg.stores)])
+    listed = load_stores(cfg.stores, on=run_at.date())
+    return quarantined_ids(read_runs(cfg.data), [s.id for s in listed])
 
 
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
@@ -883,10 +887,12 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     assert cfg.fetch_out is not None
     k, n = cfg.shard
     started = time.monotonic()
-    stores = shard_stores(load_stores(cfg.stores), run_at.date(), k, n)
+    # The stores of the run's own start date, whenever this shard's job starts: every
+    # shard and the process step split and list the same stores (D-033, D-076, G-11).
+    stores = shard_stores(load_stores(cfg.stores, on=run_at.date()), run_at.date(), k, n)
     pace = load_pace(cfg.data)
     load_memories(cfg)
-    to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg))
+    to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg, run_at))
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(
         interval_s=cfg.edge_interval_s,
@@ -990,17 +996,53 @@ def read_shards(
     return fetches, edge, sorted(shards, key=lambda x: int(x["shard"][0]))
 
 
+@dataclass
+class Undo:
+    """The files a run rewrites before it writes its record, as they were before it."""
+
+    saved: dict[Path, bytes | None]
+
+    @classmethod
+    def of(cls, data: Path, run_at: datetime) -> Undo:
+        run_id = run_at.strftime("%Y%m%dT%H%M%SZ")
+        paths = [
+            data / "latest" / "snapshot.csv",
+            change_log_path(data, run_at),
+            data / "pace.json",
+            data / "currency.json",
+            detail_path(data, {"run_id": run_id, "started_at": iso(run_at)}),
+        ]
+        return cls({p: p.read_bytes() if p.exists() else None for p in paths})
+
+    def restore(self) -> None:
+        for path, content in self.saved.items():
+            if content is None:
+                path.unlink(missing_ok=True)
+            elif not path.exists() or path.read_bytes() != content:
+                tmp = path.with_name(path.name + ".undo")
+                tmp.write_bytes(content)
+                tmp.replace(path)
+
+
 def run(cfg: RunConfig, now: datetime | None = None) -> int:
     started = time.monotonic()
     run_at = (cfg.run_at or now or datetime.now(UTC)).replace(microsecond=0)
     if cfg.shard is not None:
         return write_shard(cfg, run_at)
+    run_id = run_at.strftime("%Y%m%dT%H%M%SZ")
+    done = recorded_run(cfg.data, run_id)
+    if done is not None:
+        # The same run a second time (its job started again): nothing is written, so
+        # the run log keeps one record per run and its counts stay true (G-10).
+        print(f"run {run_id} is already recorded as {done['status']}: not processed again")
+        return {"ok": EXIT_OK, "partial": EXIT_PARTIAL}.get(str(done["status"]), EXIT_HELD)
     if cfg.fetch_in:
         # The run started with its first shard: duration and record time from there.
         started -= max(0.0, (datetime.now(UTC) - run_at).total_seconds())
-    stores = load_stores(cfg.stores)
+    stores = load_stores(cfg.stores, on=run_at.date())
     if cfg.only:
         stores = [s for s in stores if s.id in cfg.only]
+    undo = Undo.of(cfg.data, run_at)
     try:
         edge = EdgeGuard(
             interval_s=cfg.edge_interval_s,
@@ -1013,17 +1055,22 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         else:
             pace = load_pace(cfg.data)
             load_memories(cfg)
-            to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg))
+            to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg, run_at))
             read = {
                 f.store_id: f for f in asyncio.run(fetch_all(to_read, cfg, run_at.date(), edge))
             }
             fetches = [resting.get(s.id) or read[s.id] for s in stores]
         code, record = process(cfg, fetches, run_at, started, edge, shards)
     except Exception as exc:
+        if recorded_run(cfg.data, run_id) is None:
+            # It crashed before its record was written: the snapshot, the day's change
+            # log and the memories go back as they were, so the crashed record below is
+            # committed with data that an earlier run explains (review R-13, G-12).
+            undo.restore()
         append_run(
             cfg.data,
             {
-                "run_id": run_at.strftime("%Y%m%dT%H%M%SZ"),
+                "run_id": run_id,
                 "started_at": iso(run_at),
                 "finished_at": iso(datetime.now(UTC)),
                 "duration_s": round(time.monotonic() - started, 1),

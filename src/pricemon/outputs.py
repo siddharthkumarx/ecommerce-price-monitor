@@ -20,6 +20,7 @@ from pricemon.schedule import COMPLETE_SHARE, accounting
 TEAL = "0E8A7D"  # SteadyData good (D-029)
 AMBER = "D98E14"  # SteadyData look here (D-029)
 GOOD_STATUSES = ("ok", "partial")
+FINISHED_STATUSES = (*GOOD_STATUSES, "held")
 # The run log (D-066): data/runs.jsonl holds one slim line per run, every field the
 # status, feed, badges, README, alert and the next run read; the per-store reports and
 # reject examples of each run are in its detail file, data/runs/YYYY/<run_id>.json.
@@ -63,7 +64,7 @@ def append_changes(data: Path, events: list[ChangeEvent], run_at: datetime) -> P
     """Append the run's events to ``data/changes/YYYY/YYYY-MM-DD.csv``."""
     if not events:
         return None
-    path = data / "changes" / f"{run_at:%Y}" / f"{run_at:%Y-%m-%d}.csv"
+    path = change_log_path(data, run_at)
     path.parent.mkdir(parents=True, exist_ok=True)
     new_file = not path.exists()
     with path.open("a", newline="", encoding="utf-8") as fh:
@@ -182,7 +183,14 @@ def split_record(
     return line, detail
 
 
+def change_log_path(data: Path, run_at: datetime) -> Path:
+    """The change log of the UTC day of ``run_at``."""
+    return data / "changes" / f"{run_at:%Y}" / f"{run_at:%Y-%m-%d}.csv"
+
+
 def _write_atomic(path: Path, text: str) -> None:
+    """Write ``text`` to a temporary file beside ``path`` and rename it: the file is
+    the old one or the new one, never a part of either."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}-", dir=path.parent)
     try:
@@ -275,9 +283,25 @@ def append_run(data: Path, record: dict[str, Any]) -> dict[str, Any]:
             break
         log = {**log, "bytes": size}
     record["run_log"] = line["run_log"]
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(text)
+    # The whole log is written to a temporary file and renamed: an error in the middle
+    # of the write can never leave a torn line for every later run to fail on.
+    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    if existing and not existing.endswith("\n"):
+        existing += "\n"
+    _write_atomic(path, existing + text)
     return line
+
+
+def recorded_run(data: Path, run_id: str) -> dict[str, Any] | None:
+    """The run log's record of ``run_id`` when that run finished (ok, partial or held);
+    None when the log has no such record or only a crashed one. A run is processed
+    once: a second pass over the same shard files (a job started again) would add a
+    second record with no changes in it (grade review G-10)."""
+    found: dict[str, Any] | None = None
+    for record in read_runs(data):
+        if record.get("run_id") == run_id and record.get("status") in FINISHED_STATUSES:
+            found = record
+    return found
 
 
 def rewrite_run_log(
@@ -322,7 +346,7 @@ def amend_last_run(data: Path, fields: dict[str, Any]) -> None:
         lines.pop()
     record = {**json.loads(lines[-1]), **fields}
     lines[-1] = json.dumps(record, sort_keys=True, separators=(",", ":"))
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    _write_atomic(path, "\n".join(lines) + "\n")
 
 
 def published_ids(run: dict[str, Any]) -> set[str] | None:
@@ -497,9 +521,8 @@ def _stores_badge(status: dict[str, Any]) -> dict[str, Any]:
 
 def write_status(data: Path, status: dict[str, Any]) -> None:
     """status.json plus one shields.io endpoint file per badge."""
-    (data / "status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    _write_atomic(data / "status.json", json.dumps(status, indent=2) + "\n")
     badges = data / "badges"
-    badges.mkdir(parents=True, exist_ok=True)
     last = status["last_run"]
     if last:
         when = parse_iso(last["started_at"]).strftime("%Y-%m-%d %H:%M UTC")
@@ -526,7 +549,7 @@ def write_status(data: Path, status: dict[str, Any]) -> None:
         "stores-updated.json": _stores_badge(status),
     }
     for name, body in files.items():
-        (badges / name).write_text(json.dumps(body) + "\n", encoding="utf-8")
+        _write_atomic(badges / name, json.dumps(body) + "\n")
 
 
 _SUMMARY_SQL = """

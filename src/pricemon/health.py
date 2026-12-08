@@ -90,7 +90,15 @@ def store_health(
     resting_now = _resting_ids(last) if last else set()
     current_good = bool(good) and last is good[-1]
     for sid in sorted(set(listed)):
-        missed = len(good) - 1 - last_index[sid] if sid in last_index else len(good)
+        if sid in last_index:
+            missed = len(good) - 1 - last_index[sid]
+        elif sid in first:
+            # Never published: only the good runs since the log first listed it count.
+            # A store added today has missed one run at most, not the whole history
+            # (grade review G-13).
+            missed = sum(1 for r in good if str(r["started_at"]) >= first[sid])
+        else:
+            missed = 0  # listed now, in no run yet
         since = last_ok.get(sid) or first.get(sid)
         days = (now - parse_iso(since).date()).days if now and since else 0
         published_now = current_good and missed == 0
