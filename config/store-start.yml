@@ -1,7 +1,8 @@
-# First-read dates for the 40 stores added by D-068 (D-076): two groups of 20, a
-# week apart, so their first-day product pages are spread. The dates assume the
-# earliest merge (7 green runs from 7 Dec): if main is fast-forwarded later, move both
-# dates so group 1 starts on the merge day and group 2 seven days after it.
+# First-read dates for the 40 stores added by D-068 (D-076): two groups of 20, so their
+# first-day product pages are spread. Group 2 starts two days after group 1 (owner, 9 Dec
+# 2026: 16 Dec, was 21 Dec). The dates assume the earliest merge (7 green runs from 7 Dec,
+# so after the 13 Dec run): if main is fast-forwarded later, move both dates so group 1
+# starts on the merge day and group 2 two days after it.
 start_on:
   2026-12-14:
     - autodromo
@@ -24,7 +25,7 @@ start_on:
     - dustin-s-fishtanks
     - k-h-pet-products
     - clckr
-  2026-12-21:
+  2026-12-16:
     - bad-birdie
     - myles-apparel
     - railcar-fine-goods

@@ -51,7 +51,7 @@ and D-036.
   retirement and a replacement. The owner decides; nothing is retired automatically.
 - **New stores in groups (D-076).** `config/store-start.yml` can give listed stores a
   first-read date; a store is not listed before it. A large addition enters in groups
-  of about 20, a week apart.
+  of about 20, a few days apart (the 157-store batch: 14 and 16 Dec 2026).
 
 ## How the stores are read
 

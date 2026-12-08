@@ -1332,7 +1332,8 @@ the 10 categories, thinnest first.
   `main` until 7 green runs in a row: each started on time, at least 95 % of the
   stores published that are not resting or quarantined, no run-wide hold, the feed
   written, the mirror step green. The 40 new stores then enter in two groups of 20,
-  a week apart (`config/store-start.yml`), so their first-day product pages are spread.
+  on 14 and 16 Dec 2026 (`config/store-start.yml`; a week apart until the owner's
+  change of 9 Dec, D-076), so their first-day product pages are spread.
 
 ## D-069 - Exempt list for the commit-message check (2026-12-06, owner decision)
 
@@ -1469,6 +1470,14 @@ The owner chose to prepare the 157-store branch today and merge it only at its g
   quarantined, no run-wide hold, the feed written, the mirror step green.
 - The branch (`popo/magical-curie-bhb3f4`) is rebased on `main` as `f1-157-ready`;
   its decision is D-068.
+- **Group 2 on 16 Dec (2026-12-09, owner decision).** Group 2 moves from 21 Dec to
+  16 Dec 2026; group 1 stays on 14 Dec. `load_stores` gives 117 stores until 13 Dec,
+  137 from 14 Dec and 157 from 16 Dec (`tests/test_store_start.py`). The gate stays:
+  7 green runs counted from the 7 Dec run, so the earliest merge is after the 13 Dec
+  run. The branch is rebased on `main` (with the grade review, D-078) as
+  `f1-157-ready-1209`. HQ fast-forwards `main` on a day after an ok run, never on 14
+  or 16 Dec; merged later than 13 Dec, both dates move first (group 1 the merge day,
+  group 2 two days after it).
 
 ## D-077 - Review lows (2026-12-06, owner request "all today")
 
