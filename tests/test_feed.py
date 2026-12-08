@@ -12,7 +12,7 @@ from typing import Any
 import pytest
 
 from pricemon.feed import MAX_BYTES, SCHEMA, build_feed, daily, dumps, publish, write_feed
-from pricemon.outputs import build_status, read_runs
+from pricemon.outputs import build_status, parse_iso, read_runs
 from pricemon.run import EXIT_HELD, EXIT_OK, RunConfig, process
 from pricemon.schedule import trigger_since
 from tests.test_outputs import DAY1, DAY2, catalog, fetched
@@ -267,4 +267,12 @@ def test_feed_counts_on_time_only_from_the_trigger_in_the_committed_run_log() ->
         assert sched["on_time_since"] == since.strftime("%Y-%m-%dT%H:%M:%SZ")
         assert sched["on_time_since"] >= "2026-11-22"
         assert sched["on_time_pct"] is not None
-    assert sched["note"].endswith("(INC-009).")
+    # The committed feed is as its run wrote it; a feed built now from the same run log
+    # carries the note in plain words, with no internal code (grade review G-36).
+    assert "every day was still delivered" in sched["note"]
+    now = parse_iso(runs[-1]["finished_at"])
+    built = build_feed(runs, build_status(runs, now), now)
+    assert built is not None
+    note = built["schedule"]["note"]
+    assert note.endswith("every day was still delivered.")
+    assert "INC-" not in note

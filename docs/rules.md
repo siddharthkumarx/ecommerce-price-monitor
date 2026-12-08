@@ -104,7 +104,7 @@ and D-036.
 ## What is published
 
 - Git: `data/latest/snapshot.csv` (open versions), `data/changes/` (every change
-  event: the full history), `data/runs.jsonl` (one slim line per run) with each run's
+  event; with the snapshots, the history), `data/runs.jsonl` (one slim line per run) with each run's
   per-store reports in `data/runs/YYYY/<run_id>.json` (D-066; request detail dropped
   after 60 days; the run alerts when `runs.jsonl` reaches 30 MB), `data/status.json`,
   badges and `data/public/feed.json` (fields only added, never removed or renamed;

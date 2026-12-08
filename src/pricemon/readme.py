@@ -20,36 +20,23 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from pricemon.outputs import on_time_text
-from pricemon.report import EVENT_WORDS, Facts, collect
+from pricemon.dataset import SIZE_BUCKETS
+from pricemon.dictionary import (
+    CHANGE_FIELDS,
+    DETAIL_FIELDS,
+    RUN_FIELDS,
+    SNAPSHOT_FIELDS,
+    STATE_FILES,
+    STATUS_FIELDS,
+    WITNESS_FIELDS,
+    Field,
+)
+from pricemon.outputs import on_time_text, read_runs
+from pricemon.report import Facts, collect
 from pricemon.schedule import BFCM_2026_END, BFCM_2026_START, past_extra_slots
 
 ROOT = Path(__file__).resolve().parents[2]
 
-SNAPSHOT_FIELDS = [
-    ("store_id", "text", "Store, as listed in `config/stores.yml`"),
-    ("product_id", "integer", "The store's product id"),
-    ("variant_id", "integer", "The store's id for this option (size, colour); unique per store"),
-    ("handle", "text", "Product address: `https://<store>/products/<handle>`"),
-    ("product_title", "text", "Product name as shown by the store"),
-    ("variant_title", "text", "Option name (`Default Title` when there is only one)"),
-    ("price_cents", "integer", "Current price in US cents"),
-    ("compare_at_cents", "integer or empty", '"Was" price in US cents when on sale, else empty'),
-    ("available", "true/false", "In stock"),
-    ("valid_from", "UTC time", "When this price and stock state was first seen"),
-]
-CHANGE_FIELDS = [
-    ("observed_at", "UTC time", "Run that saw the change"),
-    ("store_id", "text", "Store"),
-    ("variant_id", "integer", "Product option"),
-    ("product_title", "text", "Product name"),
-    ("event", "text", "One of: " + ", ".join(f"`{k}`" for k in EVENT_WORDS)),
-    ("old_price_cents", "integer or empty", "Price before, US cents"),
-    ("new_price_cents", "integer or empty", "Price after, US cents"),
-    ("old_compare_at_cents", "integer or empty", '"Was" price before'),
-    ("new_compare_at_cents", "integer or empty", '"Was" price after'),
-    ("price_change_pct", "number or empty", "Price change in percent, for price events"),
-]
 PLURAL = {
     "price_down": ("price drop", "price drops"),
     "price_up": ("price rise", "price rises"),
@@ -86,18 +73,32 @@ def dictionary(f: Facts, data: Path) -> dict[str, list[dict[str, str]]]:
     snap = f.sample[0].raw if f.sample else {}
     change = _latest_change_row(data, {s.id for s in f.stores})
 
-    def table(fields: list[tuple[str, str, str]], example: dict[str, str]) -> list[dict[str, str]]:
+    def table(fields: list[Field], example: dict[str, str] | None = None) -> list[dict[str, str]]:
         return [
             {
                 "field": name,
                 "type": typ,
                 "meaning": meaning,
-                "example": example.get(name) or "(empty)",
+                "example": (example or {}).get(name) or "(empty)",
             }
             for name, typ, meaning in fields
         ]
 
-    return {"snapshot": table(SNAPSHOT_FIELDS, snap), "changes": table(CHANGE_FIELDS, change)}
+    return {
+        "snapshot": table(SNAPSHOT_FIELDS, snap),
+        "changes": table(CHANGE_FIELDS, change),
+        # The files a reader of the data meets beside the two tables (dataset card).
+        "runs": table(RUN_FIELDS),
+        "status": table(STATUS_FIELDS),
+        "detail": table(DETAIL_FIELDS),
+        "witness": table(WITNESS_FIELDS),
+        "state": table(STATE_FILES),
+    }
+
+
+def size_category(rows: int) -> str:
+    """The Hugging Face size bucket of ``rows`` rows."""
+    return next((label for limit, label in SIZE_BUCKETS if rows < limit), SIZE_BUCKETS[-1][1])
 
 
 def _newest_retirement(f: Facts) -> str:
@@ -131,6 +132,12 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "dictionary": dictionary(f, data),
         "categories": f.categories,
         "bfcm_extra": len(past_extra_slots(BFCM_2026_START, BFCM_2026_END)),
+        # Runs beyond one per due slot: started by hand, or again after a failed run.
+        "extra_runs": max(0, int(f.status["runs_total"]) - int(f.status["schedule"]["slots"])),
+        # The card's size bucket counts the snapshot and every change event.
+        "size_category": size_category(
+            f.snapshot_rows + sum(sum((r.get("events") or {}).values()) for r in read_runs(data))
+        ),
         # The newest retirement date, said once above the folded list of retired stores.
         "retired_newest": _newest_retirement(f),
     }

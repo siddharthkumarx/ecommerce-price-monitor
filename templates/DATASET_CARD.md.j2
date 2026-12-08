@@ -11,7 +11,7 @@ tags:
 - time-series
 - web-scraping
 size_categories:
-- {{ "1K<n<10K" if f.snapshot_rows < 10000 else "10K<n<100K" }}
+- {{ size_category }}
 task_categories:
 - tabular-classification
 - time-series-forecasting
@@ -31,7 +31,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 - **Latest run:** {{ f.run_date }}, {{ f.run_time }}, status `{{ q.status }}`, {{ q.stores_ok }} of {{ q.stores_total }} stores updated{% if q.resting %}, {{ q.resting|length }} resting (rate-limited): {% for r in q.resting %}{{ r.name }} until {{ r.until }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}.
 - **Rows in the latest snapshot:** {{ "{:,}".format(f.snapshot_rows) }} product options{% if f.run and f.rows_carried %}: {{ "{:,}".format(f.rows_published) }} read by the run of {{ f.run_date }} from {{ f.stores_published }} of {{ f.stores_covered }} stores, {{ "{:,}".format(f.rows_carried) }} kept from earlier runs for the stores it did not update (each row's store shows when it was last read){% elif f.run %}, all read by the run of {{ f.run_date }}{% endif %}.
 - **Stores by category:** {% for cat, n in categories|dictsort %}{{ cat }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}. The list and the evidence for every included and excluded store: [docs/sources.md]({{ repo_url }}/blob/{{ pub.branch }}/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus {{ bfcm_extra }} extra runs for Black Friday on 26 and 27 Nov 2026).
+- **Cadence:** one run a day at 06:17 UTC (plus {{ bfcm_extra }} extra runs for Black Friday on 26 and 27 Nov 2026){% if extra_runs %}; {{ extra_runs }} more runs were started on top, by hand or again after a failed one ({{ f.status.runs_total }} runs for {{ sched.slots }} due slots){% endif %}.
 
 ## Files
 
@@ -42,10 +42,15 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 | `runs.jsonl` | one per run | run status, stores updated and published (`published`), live rows read and kept (`rows_published`, `rows_carried`), quality counts, request counts |
 | `runs/YYYY/<run_id>.json` | one file per run | that run's per-store reports (status, reason, rows, second-source results; request detail kept 60 days) and reject examples |
 | `public/feed.json` | one summary | the public feed: latest good run, its checks, totals, daily change counts |
+| `status.json` | one summary | totals, the slot accounting and the latest run, whatever its status |
+| `badges/*.json` | six small files | the numbers behind the README badges |
+| `currency.json`, `pace.json` | one entry per store | what the monitor remembers between runs: each store's US-dollar proof and latest second-source check; stores read slower or resting |
 | `events-YYYY-MM-DD.parquet` (release `history-YYYY-MM`) | one per change event | the day's change log as Parquet, written once after the day |
 | `snapshot-YYYY-MM.parquet` (release `history-YYYY-MM`) | one per product option | the snapshot at the end of the month, written once |
 
-Field definitions with real examples: the data dictionary in the [README]({{ repo_url }}#data-dictionary).
+Field definitions of `latest/snapshot.csv` and the change logs, with real examples: the data dictionary in the [README]({{ repo_url }}#data-dictionary). Every other file: [Field reference](#field-reference) below.
+
+What an event is: a price move, a sale starting or ending, a stock flip, an option seen for the first time or no longer listed. A change of only the "was" price that starts or ends no sale writes no event, and a `new` event does not say whether the option was in stock: the snapshot holds the "was" price and the stock of every live row, and each month-end snapshot keeps them for that day. The rows of a retired store leave the snapshot without `removed` events.
 
 ## Public feed
 
@@ -58,7 +63,8 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `monitor.id`, `title`, `repo`, `dashboard` | What this monitor is and where to see it |
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
-| `monitor.stores_retired`, `stores_retired_total` | The newest 20 retired stores, newest first (capped with D-065 so the feed cannot outgrow its limit), and how many stores are retired in all |
+| `monitor.cadence`, `stores_by_category`, `stores_shown_without_name` | When a run is due, in words; stores per category id; always 0 (every listed store is shown by name) |
+| `monitor.stores_retired`, `stores_retired_total` | The newest 20 retired stores, newest first (capped so the feed cannot outgrow its limit), each with `name`, `category`, `category_id`, `retired_on` and `label`, and how many stores are retired in all |
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
 | `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
@@ -67,7 +73,8 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`, `quarantined`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
 | `last_run.health` | Listed stores per health state after that run (D-073): `healthy`, `slow` (read at a slower remembered pace or a minimum gap), `stale` (not published in the last 3 runs), `resting`, `quarantined` (not published for 14 days: read once a week, proposed to the owner for retirement); never named |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
-| `last_run.run_url` | The GitHub Actions run |
+| `last_run.run_url`, `requests`, `duration_s` | The GitHub Actions run, the requests it sent to stores, and its length in seconds |
+| `last_run.stores_added`, `baseline_rows` | Stores that run published for the first time, and their rows: `new` events that are a starting point, not changes |
 | `last_run.rows_observed`, `rows_published`, `rows_carried` | Added with D-065: rows that run read, the live rows it read itself (stores it published), and the live rows kept from earlier runs for the stores it did not update (`rows_published` + `rows_carried` = `rows_live`) |
 | `last_run.oldest_live_price_days` | Added with D-065: days between that run and the oldest read among the live prices (0 when every store with prices was updated) |
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
@@ -75,17 +82,55 @@ Field definitions with real examples: the data dictionary in the [README]({{ rep
 | `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json` or that a store check held (D-062), plus every row of a held run (so 0 or those stores' rows in a published feed) |
 | `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source`. A store whose `.js` was refused (HTTP 429) is not counted here: it was published on its exact `.js` match of the last 7 days, counted in `checks.second_source.js_reused` (D-070) |
 | `checks.second_source_matches` | Those comparisons that agreed exactly |
+| `checks.second_source` | The same split by source: `js_checked`, `js_matches`, `js_reused`, `jsonld_checked`, `jsonld_matches` |
 | `checks.rows_compared_with_last_run`, `suspicious_price_moves`, `guard_holds` | The batch guard: rows matched with the last good data, prices that moved below 0.2x or above 5x, hold reasons raised |
 | `totals.days_running` | Days from the first good run to today, inclusive |
 | `totals.runs_total`, `runs_good`, `runs_held` | All runs, ok or partial runs, held runs |
-| `schedule.slots`, `delivered`, `missed` | Due run slots so far, those that got a good (ok or partial) run, late or not, and those with no run |
+| `schedule.slots`, `delivered`, `missed`, `schedule.held` | Due run slots so far, those that got a good (ok or partial) run, late or not, those with no run, and those whose only runs were held (`delivered` + `held` + `missed` = `slots`) |
 | `schedule.delivered_complete`, `partial`, `complete_share` | Added with D-065: delivered slots whose run published at least `complete_share` (0.9) of the stores it covered, and delivered slots below it (`delivered_complete` + `partial` = `delivered`) |
 | `schedule.on_time_since` | The first slot started by the on-time trigger (UTC), or empty before it; on-time counts start there |
 | `schedule.on_time_slots`, `on_time`, `on_time_pct` | Slots from `on_time_since` on, those whose first run (good or held) started within `on_time_window_h` hours (on time is about the schedule only, D-057, so a held slot can also count in `held`), and their share in percent (empty before the first such slot) |
-| `schedule.note` | How the earlier slots went, in one sentence (INC-009) |
-| `daily[]` | Up to 60 UTC dates, oldest first: `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out |
+| `schedule.note` | How the slots before the on-time trigger went, in one sentence |
+| `daily[]` | Up to 60 UTC dates, oldest first: `date`, `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out; on a day a store is published for the first time, `new` includes its rows, counted apart in `baseline_rows`. `rows_live` of the days before 27 Nov 2026 is approximate: those runs' totals were reduced by an estimate when 18 stores were withdrawn (the change logs are exact) |
 | `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed under 30,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
 
+## Field reference
+
+`runs.jsonl`, one line per run. `runs/YYYY/<run_id>.json` holds that run's `run_id`, `started_at`, `stores` (one report per store, below) and `reject_examples`, and `request_detail_dropped` once its request detail was dropped after 60 days.
+
+| Field | Type | Meaning |
+|---|---|---|
+{% for row in dictionary.runs -%}
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} |
+{% endfor %}
+`status.json`, rewritten by every run:
+
+| Field | Type | Meaning |
+|---|---|---|
+{% for row in dictionary.status -%}
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} |
+{% endfor %}
+A store's report in a run's detail file (`stores[]`):
+
+| Field | Type | Meaning |
+|---|---|---|
+{% for row in dictionary.detail -%}
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} |
+{% endfor %}
+Its second-source check (`witnesses[]`):
+
+| Field | Type | Meaning |
+|---|---|---|
+{% for row in dictionary.witness -%}
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} |
+{% endfor %}
+The state files:
+
+| File | Type | Content |
+|---|---|---|
+{% for row in dictionary.state -%}
+| `{{ row.field }}` | {{ row.type }} | {{ row.meaning }} |
+{% endfor %}
 ## Collection
 
 - Public catalog endpoints only (`/products.json`, `/products/<handle>.js`, product pages), requested with `country=US`.

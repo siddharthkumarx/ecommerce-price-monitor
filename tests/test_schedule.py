@@ -318,8 +318,7 @@ def test_before_the_trigger_every_slot_is_kept_but_no_on_time_count_is_shown() -
     assert acc["on_time_since"] is None  # a watchdog dispatch is not the on-time trigger
     assert acc["on_time_pct"] is None
     assert acc["note"] == (
-        "So far GitHub started the scheduled run 7-9 h late; "
-        "every day was still delivered (INC-009)."
+        "So far GitHub started the scheduled run 7-9 h late; every day was still delivered."
     )
 
 
@@ -339,14 +338,14 @@ def test_on_time_count_and_percentage_start_at_the_first_dispatched_slot() -> No
     assert (acc["slots"], acc["delivered"], acc["on_time"], acc["late"]) == (6, 6, 2, 4)
     assert acc["note"] == (
         "Before 22 Nov 2026, GitHub started the scheduled run 7-9 h late; "
-        "every day was still delivered (INC-009)."
+        "every day was still delivered."
     )
 
 
 def test_note_says_how_many_were_delivered_when_a_day_was_missed() -> None:
     runs = [HISTORY[0], HISTORY[2], dispatched("2026-11-22T06:18:00Z", "2026-11-22T06:17Z")]
     acc = accounting(runs, at(22, 9), active_crons())
-    assert str(acc["note"]).endswith("; 2 of 3 due runs were still delivered (INC-009).")
+    assert str(acc["note"]).endswith("; 2 of 3 due runs were still delivered.")
 
 
 def test_dispatch_slot_is_normalised_and_check_is_not_a_slot() -> None:

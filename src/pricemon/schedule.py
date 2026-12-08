@@ -296,9 +296,11 @@ def schedule_note(
         kept = "every day was still delivered"
     else:
         kept = f"{delivered} of {len(before)} due runs were still delivered"
+    # Plain words for readers of the README, the dashboard and the feed: the incident's
+    # number (INC-009) stays in the docs, not in client text (D-022, grade review G-36).
     if since is None:
-        return f"So far {late}; {kept} (INC-009)."
-    return f"Before {_day(since)}, {late}; {kept} (INC-009)."
+        return f"So far {late}; {kept}."
+    return f"Before {_day(since)}, {late}; {kept}."
 
 
 def accounting(

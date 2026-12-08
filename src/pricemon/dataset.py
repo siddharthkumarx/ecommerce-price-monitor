@@ -129,14 +129,15 @@ DICTIONARY: dict[str, list[Field]] = {
             "compare_at_cents",
             "integer or empty",
             "integer",
-            '"Was" price in US cents when on sale, else empty',
+            'The store\'s "was" (compare-at) price in US cents, when it gives one; on sale '
+            "only when above the price (a value equal to the price is not a sale)",
         ),
         ("available", "true/false", "boolean", "In stock"),
         (
             "valid_from",
             "UTC timestamp",
             "datetime",
-            "When this price and stock state was first seen",
+            'Start of the run that first saw this price, "was" price and stock state',
         ),
     ],
     "stores": [

@@ -387,9 +387,9 @@ def pipeline(width: int = 1000, height: int = 340) -> Visual:
                 f"{start + 13:g}%,100%{{stroke-dasharray:400 0}}}}" + animate(f".c{i}", f"kc{i}")
             )
     desc = (
-        "Five steps: read public store catalogs, collect politely once a day, check every "
-        "price against a second source, keep the full history, deliver CSV, Parquet, a Google "
-        "Sheet and a dashboard."
+        "Five steps: read public store catalogs, collect politely once a day, check the "
+        "prices and compare one product per store with a second source, keep every change, "
+        "deliver CSV, Parquet, an optional Google Sheet and a dashboard."
     )
     final = ".lit{opacity:1}.conn{stroke-dasharray:none}"
     return Visual(

@@ -176,8 +176,13 @@ writes:
 
 - the new snapshot CSV and the run's change events (`data/changes/YYYY/YYYY-MM-DD.csv`).
 
-The change log is the full history: every version starts with an event (`new`,
-a price, compare-at or stock change) and ends with the next one. After the data
+The change log holds every event: an option seen for the first time or no longer
+listed, a price move, a sale starting or ending, a stock flip. It is not the whole
+history on its own (grade review of 9 Dec 2026, G-07): a change of only the "was"
+price that starts or ends no sale opens a new version with no event, and a `new`
+event carries no stock state. The snapshot, and each month-end snapshot in the
+Releases, hold both; an event for the first and a stock column for the second are
+the owner's decision. After the data
 commit, a run on `main` mirrors it to GitHub Releases (`pricemon.releases`, D-047):
 release `history-YYYY-MM` gets `events-YYYY-MM-DD.parquet` for every day that is over
 and `snapshot-YYYY-MM.parquet` (the committed snapshot at the end of the month, read
@@ -209,12 +214,12 @@ One observation can raise several events (a sale is usually `price_down` +
 
 | output | where | size control |
 |---|---|---|
-| latest snapshot | `data/latest/snapshot.csv` (+ `snapshot.json` summary for the site) | only open versions |
+| latest snapshot | `data/latest/snapshot.csv` | only open versions |
 | daily change log | `data/changes/YYYY/YYYY-MM-DD.csv` (runs of a day append) | events only |
 | run log | `data/runs.jsonl`, one slim JSON line per run (status, counts, stores not updated, published store ids, holds, `summary`, `run_log` size); each run's per-store reports and reject examples in `data/runs/YYYY/<run_id>.json` (D-066) | lines about 2 to 20 KB at 300 stores; request detail dropped from detail files after 60 days; alert at 30 MB |
 | public feed | `data/public/feed.json` (`steadydata.feed/v1`, fields only added) | under 30,000 bytes: oldest daily rows dropped to fit (`daily_rows_dropped`), newest 20 retired stores; `feed_written` in the run record, alert when not written (D-065) |
 | status | `data/status.json` and `data/badges/*.json` (shields.io endpoint schema: days running, last run, on time, missed runs, rows today, stores updated; D-061) | small |
-| full history | the change log in git; release `history-YYYY-MM`: `events-YYYY-MM-DD.parquet`, `snapshot-YYYY-MM.parquet` | written once, from `main` only (D-047) |
+| history | the change log and the snapshot in git; release `history-YYYY-MM`: `events-YYYY-MM-DD.parquet`, `snapshot-YYYY-MM.parquet` | written once, from `main` only (D-047) |
 | Google Sheet | tabs `changes_30d`, `runs` (no `latest` tab, D-048) | only if `GOOGLE_SA_JSON` and `GOOGLE_SHEET_ID` are set |
 | dashboard | `site/` (static, Pages after publish) | built from `data/` |
 
