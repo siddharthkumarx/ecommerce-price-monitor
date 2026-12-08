@@ -4,7 +4,7 @@
 
 **Description** (under 350 characters):
 
-> Daily price, sale and stock monitor for 117 US Shopify stores: polite web scraping, prices checked against a second source, full history in Parquet, CSV, Google Sheets and a live dashboard. Python, DuckDB, GitHub Actions. By Siddharth Kumar, web scraping and data freelancer.
+> Daily price, sale and stock monitor for 100+ US online stores: polite web scraping, prices checked against a second source, full history in CSV and Parquet, and a live dashboard. Python, DuckDB, GitHub Actions. By SteadyData. Built and maintained by Siddharth Kumar, Founder of SteadyData.
 
 **Website:** https://siddharthkumar.com/ecommerce-price-monitor/
 

@@ -72,8 +72,18 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
     assert "From the next run on, each run is started on time" in text
     assert "## Want this for your own stores?" in text
     assert "**[Get a free sample](https://steadydata.co/contact/)**" in text
+    # The offer is steadydata.co's own offer (no other sample size, no freelancer line).
+    offer = (
+        "Send 1-3 competitor links and get up to 1,000 rows and a sample change report "
+        "within 48 hours"
+    )
+    assert f"- **Free sample first:** {offer}." in text
+    assert "Plans from $99 a month: https://steadydata.co/pricing/" in text
+    for stale in ("20-50", "20\u201350", "freelancer", "Freelancer"):
+        assert stale not in text, stale
+    assert "founder of SteadyData" not in text  # capital F
     assert text.rstrip().endswith(
-        "Built and maintained by Siddharth Kumar, founder of SteadyData · "
+        "Built and maintained by Siddharth Kumar, Founder of SteadyData · "
         "[steadydata.co](https://steadydata.co) · [siddharthkumar.com](https://siddharthkumar.com)"
     )
 
@@ -96,6 +106,29 @@ def test_first_run_says_so(tmp_path: Path) -> None:
         context(cfg.data, stores, ROOT / "config" / "public.yml"),
     )
     assert "was the first one: it recorded 3 prices" in text
+
+
+def test_retired_stores_are_one_sentence_and_a_folded_list(tmp_path: Path) -> None:
+    stores = _stores(tmp_path / "stores.yml")
+    with stores.open("a") as fh:
+        fh.write(
+            "retired:\n"
+            "  - {id: old1, name: Old One, category: audio, retired_on: 2026-11-27}\n"
+            "  - {id: old2, name: Old Two, category: audio, retired_on: 2026-12-02}\n"
+        )
+    cfg = RunConfig(stores=stores, data=tmp_path / "data")
+    process(cfg, [fetched("a", catalog(3), DAY1)], DAY1, time.monotonic())
+    text = render(
+        ROOT / "templates" / "README.md.j2",
+        context(cfg.data, stores, ROOT / "config" / "public.yml"),
+    )
+    section = text[text.index("## Stores in the monitor") : text.index("## Why you can trust")]
+    assert "2 stores have been retired, the newest on 2 Dec 2026; their history stays" in section
+    folded = section[section.index("<details>") : section.index("</details>")]
+    assert "- Old One (retired on 27 Nov 2026)" in folded
+    assert "- Old Two (retired on 2 Dec 2026)" in folded
+    assert section.count("Old One") == 1  # named only inside the folded list
+    assert "is no longer read" not in section
 
 
 # -- visuals --------------------------------------------------------------------------

@@ -67,6 +67,28 @@ def test_pages_deploy_is_gated_and_least_privilege() -> None:
     assert "vars.PAGES_ENABLED == 'true'" in upload["if"]
 
 
+def test_only_the_run_job_can_write() -> None:
+    """The jobs that read stores hold a read-only token and keep no git credentials."""
+    daily = _load(WORKFLOWS[[p.name for p in WORKFLOWS].index("daily.yml")])
+    assert daily["permissions"] == {}  # nothing by default: every job names its own
+    jobs = daily["jobs"]
+    for name in ("slot", "fetch"):
+        assert jobs[name]["permissions"] == {"contents": "read", "actions": "read"}, name
+        assert "write" not in jobs[name]["permissions"].values(), name
+        checkouts = [s for s in jobs[name]["steps"] if "actions/checkout" in s.get("uses", "")]
+        assert checkouts, name
+        for step in checkouts:
+            assert step["with"]["persist-credentials"] is False, name
+    assert jobs["run"]["permissions"] == {
+        "contents": "write",
+        "issues": "write",
+        "actions": "read",
+    }
+    assert jobs["pages"]["permissions"] == {"pages": "write", "id-token": "write"}
+    # Every job of the workflow names its permissions (no job inherits a write token).
+    assert all("permissions" in job for job in jobs.values())
+
+
 def test_live_checks_start_by_hand_only() -> None:
     checks = _load(WORKFLOWS[[p.name for p in WORKFLOWS].index("checks.yml")])
     triggers: dict[Any, Any] = checks

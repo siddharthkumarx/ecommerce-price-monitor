@@ -23,6 +23,7 @@ from typing import Any
 from pricemon.display import Display, load_display
 from pricemon.feed import daily
 from pricemon.outputs import (
+    GOOD_STATUSES,
     build_status,
     on_time_text,
     parse_iso,
@@ -61,6 +62,7 @@ EVENT_TONE = {
 REPO_URL = "https://github.com/siddharthkumarx/ecommerce-price-monitor"
 PAGE_URL = "https://siddharthkumar.com/ecommerce-price-monitor/"
 STEADYDATA_CONTACT = "https://steadydata.co/contact/"
+STEADYDATA_PRICING = "https://steadydata.co/pricing/"
 AUTHOR_LINKS = (
     ("steadydata.co", "https://steadydata.co"),
     ("siddharthkumar.com", "https://siddharthkumar.com"),
@@ -230,8 +232,8 @@ def chart(
     # day (D-065).
     if int(last.get("stores_published") or 0) < int(last.get("stores_total") or 0):
         takeaway += (
-            f" {esc(day_label(last['date']))} counts {int(last['stores_published'])} of "
-            f"{int(last['stores_total'])} stores, the ones updated that day."
+            f" The last run of {esc(day_label(last['date']))} updated "
+            f"{int(last['stores_published'])} of {int(last['stores_total'])} stores."
         )
     first, final = day_label(rows[0]["date"]), day_label(last["date"])
 
@@ -249,7 +251,7 @@ def chart(
         for r in reversed(rows)
     ]
     numbers = _table(
-        f"{title}, newest first. Stores updated: the stores whose changes the day counts.",
+        f"{title}, newest first. Stores updated: by the day's last run.",
         [("Day (UTC)", False), (up[1], True), (down[1], True), ("Stores updated", True)],
         table_rows,
         f"{title}: numbers by day",
@@ -263,6 +265,36 @@ def chart(
         f"<span>{esc(final)}</span></div>"
         f"<details><summary>Numbers by day</summary>{numbers}</details></figure>"
     )
+
+
+def last_run_coverage(
+    runs: list[dict[str, Any]], rows: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """The daily rows with each day's stores updated taken from the day's LAST good run.
+
+    ``feed.daily`` adds a day's good runs up. A day whose runs read two store lists
+    (27 Nov 2026: 7 stores, then 71) then showed more stores updated than listed
+    ("72/71"); the dashboard shows the day's last run instead. The change counts stay
+    the day's sum: each run's changes are different changes.
+    """
+    last: dict[str, dict[str, Any]] = {}
+    for r in runs:
+        if r.get("status") in GOOD_STATUSES:
+            last[str(r["started_at"])[:10]] = r
+    out = []
+    for row in rows:
+        run = last.get(str(row["date"]))
+        if run is None:
+            out.append(row)
+            continue
+        out.append(
+            {
+                **row,
+                "stores_published": published_counts(run)["stores_published"],
+                "stores_total": int(run.get("stores_total") or 0),
+            }
+        )
+    return out
 
 
 def render(data: Path, stores: list[Store], now: datetime, display: Display | None = None) -> str:
@@ -284,7 +316,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # The latest run published nothing (held or crashed): the store tags are those of the
     # last published run, and the table says so (D-065).
     unpublished = runs[-1]["status"] if runs and last_good and runs[-1] is not last_good else ""
-    per_day = daily(runs)
+    per_day = last_run_coverage(runs, daily(runs))
     states = {s.run_id: s.state for s in slot_states(runs, now) if s.run_id}
 
     variants = sum(int(s["variants"]) for s in summary.values())
@@ -659,7 +691,8 @@ starting point and is not counted.</p>
 <section aria-labelledby="cta-h">
 <div class="card cta">
 <div><h2 id="cta-h">Want this for your own stores?</h2>
-<p>A free sample from your target sites first, then a fixed monthly price.</p></div>
+<p>Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours.
+Plans from $99 a month: <a href="{STEADYDATA_PRICING}">{STEADYDATA_PRICING}</a></p></div>
 <a class="button" href="{STEADYDATA_CONTACT}">Get a free sample</a>
 </div>
 </section>
@@ -676,7 +709,7 @@ US dollars; a run that looks wrong is held and the last good data stays live.</p
 <a href="{REPO_URL}/blob/main/data/public/feed.json">public feed (JSON)</a>. Built {esc(now.strftime("%Y-%m-%d %H:%M UTC"))}.</p>
 <p class="note">Store owners can opt out: email <a href="mailto:hello@steadydata.co">hello@steadydata.co</a>
 and the store is removed within 24 hours.</p>
-<p class="author">Built and maintained by Siddharth Kumar, founder of SteadyData · {author}</p>
+<p class="author">Built and maintained by Siddharth Kumar, Founder of SteadyData · {author}</p>
 </div>
 </footer>
 </body>

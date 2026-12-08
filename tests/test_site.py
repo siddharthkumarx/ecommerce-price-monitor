@@ -64,7 +64,16 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
         'Built by SteadyData · <a href="https://steadydata.co/contact/">Get a free sample</a>'
         in text
     )
-    assert "Built and maintained by Siddharth Kumar, founder of SteadyData" in text
+    assert "Built and maintained by Siddharth Kumar, Founder of SteadyData" in text
+    assert "founder of SteadyData" not in text  # capital F
+    # The offer is steadydata.co's own offer (no other sample size, no freelancer line).
+    assert (
+        "Send 1-3 competitor links and get up to 1,000 rows and a sample change report "
+        "within 48 hours" in text
+    )
+    assert 'Plans from $99 a month: <a href="https://steadydata.co/pricing/">' in text
+    for stale in ("20-50", "20\u201350", "freelancer", "Freelancer"):
+        assert stale not in text, stale
     assert 'Store owners can opt out: email <a href="mailto:hello@steadydata.co">' in text
     # The daily charts: the second run's 30 drops and 30 sale starts, numbers also in a table.
     assert "5 Nov: <b>0 price rises</b>, <b>30 price drops</b>" in text
@@ -142,3 +151,34 @@ def test_text_colours_meet_wcag_aa_on_white_and_alt() -> None:
         for bg in ("#FFFFFF", "#F3F8F7", "#E3F3F0"):
             assert ratio(text, bg) >= 4.5, (text, bg)
     assert ratio("#FFFFFF", "#0B7468") >= 4.5  # button text
+
+
+def test_a_day_with_several_runs_shows_its_last_run_stores() -> None:
+    """27 Nov 2026: a run over 7 stores, then one over 71. The day's changes are added
+    up, but "stores updated" is the last run's own count, never "72/71"."""
+    from pricemon.feed import daily
+    from pricemon.site import last_run_coverage
+
+    def run(at: str, ids: list[str], total: int, drops: int) -> dict[str, object]:
+        return {
+            "run_id": at,
+            "started_at": at,
+            "status": "ok",
+            "stores_total": total,
+            "stores_ok": len(ids),
+            "published": ids,
+            "events": {"price_down": drops},
+        }
+
+    small = [f"s{i}" for i in range(7)]
+    big = [f"s{i}" for i in range(1, 72)]  # 71 stores; s0 retired in between
+    runs = [
+        run("2026-11-26T06:17:00Z", small, 7, 1),  # the baseline, left out
+        run("2026-11-27T06:17:00Z", small, 7, 2),
+        run("2026-11-27T18:49:00Z", big, 71, 3),
+    ]
+    summed = daily(runs)[-1]
+    assert (summed["stores_published"], summed["stores_total"]) == (72, 71)  # the bug
+    day = last_run_coverage(runs, daily(runs))[-1]
+    assert (day["date"], day["stores_published"], day["stores_total"]) == ("2026-11-27", 71, 71)
+    assert day["price_down"] == 5  # the day's changes stay added up

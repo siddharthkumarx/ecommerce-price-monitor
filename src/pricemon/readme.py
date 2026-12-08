@@ -99,6 +99,13 @@ def dictionary(f: Facts, data: Path) -> dict[str, list[dict[str, str]]]:
     return {"snapshot": table(SNAPSHOT_FIELDS, snap), "changes": table(CHANGE_FIELDS, change)}
 
 
+def _newest_retirement(f: Facts) -> str:
+    if not f.retired:
+        return ""
+    on = max(r.retired_on for r in f.retired)
+    return f"{on.day} {on:%b %Y}"
+
+
 def context(data: Path, stores: Path, public: Path, now: datetime | None = None) -> dict[str, Any]:
     f = collect(data, stores, now or datetime.now(UTC))
     pub = yaml.safe_load(public.read_text(encoding="utf-8"))
@@ -123,6 +130,8 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "dictionary": dictionary(f, data),
         "categories": f.categories,
         "bfcm_extra": len(past_extra_slots(BFCM_2026_START, BFCM_2026_END)),
+        # The newest retirement date, said once above the folded list of retired stores.
+        "retired_newest": _newest_retirement(f),
     }
 
 

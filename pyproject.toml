@@ -1,7 +1,7 @@
 [project]
 name = "ecommerce-price-monitor"
 version = "0.1.0"
-description = "Daily price, discount and stock monitor for US direct-to-consumer brands on Shopify."
+description = "Daily price, discount and stock monitor for US direct-to-consumer brands on Shopify. Built and maintained by Siddharth Kumar, Founder of SteadyData."
 requires-python = ">=3.12,<3.13"
 authors = [{ name = "Siddharth Kumar (SteadyData)", email = "hello@steadydata.co" }]
 dependencies = [

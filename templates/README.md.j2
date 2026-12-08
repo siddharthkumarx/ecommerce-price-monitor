@@ -57,7 +57,14 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 | {{ c.title|md }} | {{ c.count }} | {{ c.names|join(", ")|md }} |
 {% endfor %}
 {% if f.retired -%}
-{% for r in f.retired %}{{ r.name|md }} ({{ r.label }}) is no longer read; its history stays in the data.{% if not loop.last %} {% endif %}{% endfor %}
+{{ f.retired|length }} {{ "store has" if f.retired|length == 1 else "stores have" }} been retired, the newest on {{ retired_newest }}; {{ "its" if f.retired|length == 1 else "their" }} history stays in the data.
+
+<details>
+<summary>Retired stores</summary>
+
+{% for r in f.retired %}- {{ r.name|md }} ({{ r.label }})
+{% endfor %}
+</details>
 
 {% endif -%}
 ## Why you can trust this data
@@ -102,8 +109,8 @@ Real problems from building this monitor, with the fix for each. The full write-
 
 {{ pub.company }} builds and runs monitors like this one for any set of online stores or websites.
 
-- **Free sample first:** 20-50 real rows from your target sites before you pay anything.
-- **Fixed price:** a fixed monthly fee for a running monitor, or a one-time price for a single collection.
+- **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours.
+- **Fixed price:** Plans from $99 a month: {{ pub.pricing }}
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample]({{ pub.contact }})** · [{{ pub.email }}](mailto:{{ pub.email }})
@@ -126,7 +133,7 @@ Yes, if the information is public, such as prices, sales and stock on product pa
 It reads only public pages, follows each site's robots.txt, goes slowly, stops when a site asks, and collects no personal data. Site owners can ask for removal at any time (see [Data use and compliance](#data-use-and-compliance)).
 
 **How does pricing work?**
-After the free sample, you get a quote: a fixed monthly price for a running monitor, or a one-time price for a single collection. No hourly billing.
+Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours, free. Plans from $99 a month: {{ pub.pricing }}
 
 ## Data dictionary
 
@@ -219,4 +226,4 @@ Store register with every dropped candidate and its evidence: [docs/sources.md](
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). Everything under `data/` is a compilation of public facts (prices and stock) shared under [CC BY-NC 4.0](data/LICENSE): free to use with attribution, not for commercial use; store and product names belong to their owners. Earlier commits were MIT (code) and CC BY 4.0 (data): see [LICENSE-HISTORY.md](LICENSE-HISTORY.md) and the [dataset card](data/README.md). For commercial use, contact [{{ pub.email }}](mailto:{{ pub.email }}).
 
-Built and maintained by {{ pub.owner }}, founder of {{ pub.company }} · [steadydata.co]({{ pub.company_site }}) · [siddharthkumar.com]({{ pub.site }})
+Built and maintained by {{ pub.owner }}, Founder of {{ pub.company }} · [steadydata.co]({{ pub.company_site }}) · [siddharthkumar.com]({{ pub.site }})

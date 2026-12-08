@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
 title: "Shopify price monitor: daily prices, sales and stock of US D2C brands"
 type: software
+abstract: "Daily price, discount and stock monitor for US direct-to-consumer brands on Shopify. Built and maintained by Siddharth Kumar, Founder of SteadyData."
 authors:
   - family-names: Kumar
     given-names: Siddharth

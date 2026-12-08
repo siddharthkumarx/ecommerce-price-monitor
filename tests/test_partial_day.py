@@ -151,7 +151,7 @@ def test_the_dashboard_says_complete_and_partial_apart(tmp_path: Path) -> None:
     assert "1 more in part" in page
     assert "12 read 3 Dec · 18 kept from earlier runs" in page
     assert "partial · 4 of 10 stores published" in page
-    assert "3 Dec counts 4 of 10 stores, the ones updated that day." in page
+    assert "The last run of 3 Dec updated 4 of 10 stores." in page
     assert ">4/10<" in page
     assert "Daily runs delivered" not in page
 

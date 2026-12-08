@@ -11,6 +11,8 @@ site: https://siddharthkumar.com
 company: SteadyData
 company_site: https://steadydata.co
 contact: https://steadydata.co/contact/
+# SteadyData's plans, linked from the offer in the README.
+pricing: https://steadydata.co/pricing/
 email: hello@steadydata.co
 # SteadyData's insights page, linked from the dataset cards.
 insights: https://steadydata.co/insights/
