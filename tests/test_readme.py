@@ -4,14 +4,28 @@ from __future__ import annotations
 
 import re
 import time
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from pricemon.readme import ROOT, context, render
+from pricemon import wording
+from pricemon.outputs import parse_iso, read_runs
+from pricemon.readme import ROOT, check_rendered, context, render
+from pricemon.readme import main as readme_main
 from pricemon.report import collect
 from pricemon.run import RunConfig, process
-from pricemon.visuals import hero, hero_square, maintenance, pipeline
+from pricemon.visuals import (
+    Incident,
+    hero,
+    hero_square,
+    loop_facts,
+    maintenance,
+    pipeline,
+    read_incident,
+    visible_text,
+)
+from pricemon.wording import banned_words
 from tests.test_outputs import DAY1, DAY2, catalog, fetched
 
 SECTIONS = [
@@ -74,7 +88,7 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
     assert "**[Get a free sample](https://steadydata.co/contact/)**" in text
     # The offer is steadydata.co's own offer (no other sample size, no freelancer line).
     offer = (
-        "Send 1-3 competitor links and get up to 1,000 rows and a sample change report "
+        "Send 1-3 competitor links and get up to 1,000 rows and a first change report "
         "within 48 hours"
     )
     assert f"- **Free sample first:** {offer}." in text
@@ -153,25 +167,183 @@ def test_visuals_follow_the_rules(two_runs: tuple[Path, Path]) -> None:
         assert "prefers-reduced-motion" in animated
         assert "!important" in animated.split("prefers-reduced-motion", 1)[1]  # final state forced
         assert "@keyframes" not in still
-    # Phone-readable: headings >= 36 px, everything else >= 30 px (EXAMPLE label excepted).
+    # Phone-readable: headings >= 36 px, everything else >= 30 px.
     for name, v in visuals.items():
-        sizes = [
-            float(size)
-            for size, text in re.findall(r'font-size="([\d.]+)"[^>]*>([^<]*)<', v.render())
-            if text != "EXAMPLE"
-        ]
+        sizes = [float(size) for size in re.findall(r'font-size="([\d.]+)"', v.render())]
         assert min(sizes) >= 30, name
         assert max(sizes) >= 36, name
     assert min(_font_sizes(square.render())) >= 40
-    assert "EXAMPLE" in visuals["maintenance"].render()  # drawn timeline is labelled
+    for v in [*visuals.values(), square]:
+        assert "EXAMPLE" not in v.render()  # nothing is drawn from made-up data
+        assert not banned_words(visible_text(v.render()))
+
+
+def test_hero_names_stores_by_category_only(two_runs: tuple[Path, Path]) -> None:
+    data, stores = two_runs
+    f = collect(data, stores)
+    assert f.sample
+    for v in (hero(f), hero_square(f)):
+        text = visible_text(v.render())
+        for r in f.sample:
+            assert r.store not in text  # "Alpha | Co", "Beta": never a store's name
+            assert r.product not in text  # nor a product's name
+            assert r.category in text
 
 
 def test_row_labels_are_short() -> None:
+    from pricemon.report import SampleRow
     from pricemon.visuals import row_label
 
-    assert row_label("Big Agnes", "Fly Creek HV 1 Carbon Footprint", 21) == "Big Agnes · Fly Creek"
-    assert len(row_label("A very long store name indeed", "Product", 20)) <= 20
-    assert row_label("Year & Day", "All Day & Night Dip Dishes", 22) == "Year & Day · All Day"
+    def row(category: str, was: str) -> SampleRow:
+        return SampleRow(
+            "Store", category, "Product", "", "$40.00", was, 20 if was else None, True, "", {}
+        )
+
+    assert row_label(row("Audio", "$50.00"), 30) == "Audio · was $50.00"
+    assert row_label(row("Audio", ""), 30) == "Audio store"
+    assert row_label(row("Home & kitchen", "$150.00"), 20) == "Home & kitchen store"
+    assert len(row_label(row("Tech accessories", "$1,250.00"), 12)) <= 12
+
+
+# -- maintenance loop: one real dated incident ----------------------------------------
+def test_maintenance_loop_is_built_from_a_real_incident_and_real_runs() -> None:
+    """The committed run log and docs/incidents.md: INC-015 names the run of 3 Dec
+    (20261203T061709Z), which published 59 of 117 stores; the fix's first complete day
+    is 6 Dec. Every dot is a real day with a run, none is drawn for a day to come."""
+    incident = read_incident()
+    assert incident == Incident("INC-015", date(2026, 12, 5), "20261203T061709Z")
+    f = collect(ROOT / "data", ROOT / "config" / "stores.yml")
+    runs = read_runs(ROOT / "data")
+    lf = loop_facts(f, runs, incident)
+    run_days = {parse_iso(r["started_at"]).date() for r in runs}
+    assert [d.day for d in lf.days] == sorted(d for d in run_days if lf.start <= d <= lf.end)
+    assert lf.start == date(2026, 11, 28)
+    assert lf.hit is not None
+    assert lf.hit.day == date(2026, 12, 3)
+    assert (lf.hit.published, lf.hit.total, lf.hit.complete) == (59, 117, False)
+    assert lf.fixed is not None
+    assert lf.fixed.day == date(2026, 12, 6)
+    svg = maintenance(f, runs).render(animated=False)
+    text = visible_text(svg)
+    assert "3 Dec: 59 of 117 stores updated." in text
+    assert "Fix (INC-015): a refusal now slows only that store." in text
+    assert "amber: fewer than 90 % of the stores updated" in text
+    assert "Real incident INC-015: on 3 Dec 59 of 117 stores were updated" in text
+    assert svg.count('class="dot ') == len(lf.days)
+    assert "EXAMPLE" not in svg
+    assert not banned_words(text)
+
+
+def test_maintenance_loop_without_the_incident_run_draws_no_incident(
+    two_runs: tuple[Path, Path],
+) -> None:
+    data, stores = two_runs
+    f = collect(data, stores)
+    v = maintenance(f, read_runs(data), Incident("INC-015", date(2026, 12, 5), "none"))
+    text = visible_text(v.render())
+    assert "stores updated." not in text
+    assert "Fix (" not in text
+    assert v.desc.startswith("Due daily runs delivered complete so far:")
+
+
+# -- the owner's wording rule ---------------------------------------------------------
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Example",
+        "examples",
+        "for example",
+        "A sample from",
+        "sampled products",
+        "Samples",
+        "illustrative",
+        "synthetic data",
+        "invented",
+        "dummy",
+        "a placeholder",
+        "mock data",
+        "demo data",
+        "fake",
+        "Lorem ipsum",
+    ],
+)
+def test_wording_rule_bans(text: str) -> None:
+    assert banned_words(f"Rows: {text}.")
+    with pytest.raises(ValueError, match="banned word"):
+        wording.check(text, "README.md")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Get a free sample",
+        "Free samples first",
+        "Real value (8 Dec 2026)",
+        "such as",
+        "`reject_examples`",
+        "Real values are from the run of 8 December 2026",
+    ],
+)
+def test_wording_rule_allows(text: str) -> None:
+    assert banned_words(text) == []
+
+
+def test_committed_templates_pass_the_wording_guard(two_runs: tuple[Path, Path]) -> None:
+    data, stores = two_runs
+    ctx = context(data, stores, ROOT / "config" / "public.yml")
+    for name in ("README.md.j2", "DATASET_CARD.md.j2"):
+        check_rendered(ROOT / "templates" / name, ctx)
+
+
+def test_a_banned_word_fails_the_render_and_writes_nothing(
+    two_runs: tuple[Path, Path], tmp_path: Path
+) -> None:
+    data, stores = two_runs
+    templates = tmp_path / "templates"
+    templates.mkdir()
+    for name in ("README.md.j2", "DATASET_CARD.md.j2"):
+        (templates / name).write_text((ROOT / "templates" / name).read_text())
+    card = templates / "DATASET_CARD.md.j2"
+    card.write_text(card.read_text() + "\nExamples are from the latest run.\n")
+    out = tmp_path / "out"
+    with pytest.raises(ValueError, match=r"DATASET_CARD\.md\.j2: banned word\(s\) .*Examples"):
+        readme_main(
+            [
+                "--data",
+                str(data),
+                "--stores",
+                str(stores),
+                "--templates",
+                str(templates),
+                "--out",
+                str(out),
+            ]
+        )
+    assert not (out / "README.md").exists()  # checked before anything is written
+
+
+def test_store_text_is_the_stores_own_and_not_checked(tmp_path: Path) -> None:
+    template = tmp_path / "t.md.j2"
+    template.write_text("| {{ name|md }} | [{{ title|md }}]({{ url }}) | `{{ v|mdcode }}` |\n")
+    ctx = {
+        "name": "Sample Shop",
+        "title": "Free Example Kit",
+        "url": "https://x.test/products/sample-pack",
+        "v": "Sample Size",
+    }
+    check_rendered(template, ctx)  # no error: the store's own words
+    template.write_text("A sample row: {{ name|md }}\n")
+    with pytest.raises(ValueError, match="banned word"):
+        check_rendered(template, ctx)
+
+
+def test_committed_visuals_and_workflow_step_names_pass_the_wording_rule() -> None:
+    for svg in sorted((ROOT / "assets").glob("*.svg")):
+        assert not banned_words(visible_text(svg.read_text(encoding="utf-8"))), svg.name
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+        names = re.findall(r"^\s*-?\s*name:\s*(.+)$", wf.read_text(encoding="utf-8"), re.M)
+        assert names, wf.name
+        assert not banned_words("\n".join(names)), wf.name
 
 
 # -- internal links -------------------------------------------------------------------

@@ -878,7 +878,7 @@ starting point and is not counted.</p>
 <section aria-labelledby="cta-h">
 <div class="card cta">
 <div><h2 id="cta-h">Want this for your own stores?</h2>
-<p>Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours.
+<p>Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
 Plans from $99 a month: <a href="{STEADYDATA_PRICING}">{STEADYDATA_PRICING}</a></p></div>
 <a class="button" href="{STEADYDATA_CONTACT}">Get a free sample</a>
 </div>

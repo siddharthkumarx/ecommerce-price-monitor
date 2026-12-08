@@ -18,10 +18,13 @@ copy of each (``*-still.svg``, the final frame, no animation). Rules
   the viewer's motion preference into an SVG loaded as ``<img>``, so the README
   also switches to the still copy with ``<picture><source media=...>``.
 * Text readable on a phone: in the 1000 px viewBox, headings at least 36 px and
-  row text at least 30 px (the small EXAMPLE label excepted). At most three lines
-  of text per beat.
-* Every number and row comes from the latest real run. A drawn illustration
-  carries a small EXAMPLE label.
+  row text at least 30 px. At most three lines of text per beat.
+* Every number, row and day comes from real runs (``data/runs.jsonl``, the latest
+  snapshot) and the maintenance loop from one real dated incident in
+  ``docs/incidents.md``: nothing is drawn from made-up data. Stores are shown by
+  category only, never by name, and no product name is drawn.
+* Words follow the owner's wording rule (``pricemon.wording``): ``write_all``
+  refuses a visual whose title, description or text breaks it.
 """
 
 from __future__ import annotations
@@ -31,14 +34,17 @@ import base64
 import html
 import re
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
-from pricemon.outputs import parse_iso
-from pricemon.report import Facts, collect
+from pricemon import wording
+from pricemon.outputs import GOOD_STATUSES, parse_iso, published_counts, read_runs
+from pricemon.report import Facts, SampleRow, collect
 
 ASSETS = Path(__file__).parent / "site_assets"
 ICONS = Path(__file__).resolve().parents[2] / "assets" / "icons"
+INCIDENTS = Path(__file__).resolve().parents[2] / "docs" / "incidents.md"
 
 # SteadyData light system (D-029). GOOD and AMBER are marks only: below 4.5:1 as text.
 BG, PANEL, BORDER = "#F3F8F7", "#FFFFFF", "#E2EAE8"
@@ -145,25 +151,13 @@ def clip(text: str, n: int) -> str:
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
-def short(text: str, n: int) -> str:
-    """The first whole words of ``text`` that fit in ``n`` characters."""
-    words = text.split()
-    kept: list[str] = []
-    for word in words:
-        if len(" ".join([*kept, word])) > n:
-            break
-        kept.append(word)
-    # Never end on a connector ("All Day &", "Cup with").
-    while kept and kept[-1].lower() in {"&", "-", "+", "·", "and", "with", "of", "for", "the"}:
-        kept.pop()
-    return " ".join(kept) or clip(text, n)
-
-
-def row_label(store: str, product: str, chars: int) -> str:
-    """'Store · short product' in at most ``chars`` characters."""
-    store = clip(store, max(6, chars // 2))
-    room = chars - len(store) - 3
-    return f"{store} · {short(product, room)}" if room >= 4 else store
+def row_label(r: SampleRow, chars: int) -> str:
+    """A real row named by its store's category only (never the store's or the
+    product's name): 'Audio · was $49.99' on sale, else 'Audio store', in at most
+    ``chars`` characters."""
+    label = f"{r.category} store"
+    was = f"{r.category} · was {r.compare_at}" if r.compare_at else label
+    return was if len(was) <= chars else clip(label, chars)
 
 
 HERO_ANIMATION = (
@@ -226,7 +220,7 @@ def hero(f: Facts, width: int = 1000, height: int = 460) -> Visual:
     chars = int((tw - 48) / (fs * 0.55))  # Plus Jakarta Sans: about 0.55 em a character
     for i, r in enumerate(f.sample[:3]):
         y = 96 + i * 82
-        label = row_label(r.store, r.product, chars - len(r.price) - 2)
+        label = row_label(r, chars - len(r.price) - 2)
         beat2.append(
             f'<g class="r{i + 1}"><rect x="{tx}" y="{y}" width="{tw}" height="68" rx="12" '
             f'fill="{PANEL}" stroke="{BORDER}" stroke-width="2"/>'
@@ -296,8 +290,10 @@ def hero_square(f: Facts, size: int = 1080) -> Visual:
                 if r.discount_pct
                 else ""
             )
-            + f'<text class="sans t w6" x="76" y="{y + 50}" font-size="{fs}">{esc(clip(r.store, 34))}</text>'
-            f'<text class="sans b" x="76" y="{y + 96}" font-size="{fs}">{esc(short(r.product, 22))}</text>'
+            + f'<text class="sans t w6" x="76" y="{y + 50}" font-size="{fs}">'
+            f"{esc(clip(f'{r.category} store', 34))}</text>"
+            f'<text class="sans b" x="76" y="{y + 96}" font-size="{fs}">'
+            f"{esc(f'was {r.compare_at}' if r.compare_at else 'in stock')}</text>"
             f'<text class="num t" x="{size - 70}" y="{y + 96}" '
             f'font-size="{fs}" text-anchor="end">{esc(r.price)}</text></g>'
         )
@@ -398,66 +394,218 @@ def pipeline(width: int = 1000, height: int = 340) -> Visual:
 
 
 # -- maintenance loop -----------------------------------------------------------------
-def maintenance(f: Facts, width: int = 1000, height: int = 390) -> Visual:
-    """Daily runs, one real incident (INC-004), the fix, data keeps arriving."""
+# The one real incident the loop shows (docs/incidents.md), and its fix in plain words.
+LOOP_INCIDENT = "INC-015"
+LOOP_FIX = "a refusal now slows only that store"
+LOOP_DAYS_BEFORE, LOOP_DAYS_AFTER = 7, 6  # the window around the incident's date: 14 days
+
+
+@dataclass(frozen=True)
+class Incident:
+    id: str
+    day: date  # the date of its write-up (the heading)
+    run_id: str  # the first run it names
+
+
+@dataclass(frozen=True)
+class LoopDay:
+    day: date
+    published: int
+    total: int
+    complete: bool  # at least the complete share of the stores updated (D-065)
+
+
+@dataclass(frozen=True)
+class LoopFacts:
+    days: list[LoopDay]
+    start: date
+    end: date
+    incident: Incident | None
+    hit: LoopDay | None  # the day of the incident's run
+    hit_run: dict[str, Any] | None
+    fixed: LoopDay | None  # the first complete day after the incident's date
+
+
+def read_incident(incident_id: str = LOOP_INCIDENT, path: Path = INCIDENTS) -> Incident | None:
+    """The incident's date and the first run id it names, from its write-up."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    head = re.search(
+        rf"^## {re.escape(incident_id)} - .*\((\d{{4}}-\d{{2}}-\d{{2}})\)\s*$", text, re.M
+    )
+    if not head:
+        return None
+    section = text[head.end() :].split("\n## ", 1)[0]
+    run = re.search(r"\b(\d{8}T\d{6}Z)\b", section)
+    return Incident(incident_id, date.fromisoformat(head.group(1)), run.group(1) if run else "")
+
+
+def loop_facts(f: Facts, runs: list[dict[str, Any]], incident: Incident | None) -> LoopFacts:
+    """One dot per day of the window that has a run: its best share of stores updated."""
+    share = float((f.status.get("schedule") or {}).get("complete_share") or 0.9)
+    anchor = incident.day if incident else f.now.date()
+    start = anchor - timedelta(days=LOOP_DAYS_BEFORE)
+    end = anchor + timedelta(days=LOOP_DAYS_AFTER)
+    best: dict[date, tuple[float, int, int]] = {}
+    for r in runs:
+        day = parse_iso(r["started_at"]).date()
+        if not start <= day <= end:
+            continue
+        total = int(r.get("stores_total") or 0)
+        done = published_counts(r)["stores_published"] if r.get("status") in GOOD_STATUSES else 0
+        ratio = done / total if total else 0.0
+        if day not in best or ratio > best[day][0]:
+            best[day] = (ratio, done, total)
+    days = [LoopDay(d, n, t, ratio >= share) for d, (ratio, n, t) in sorted(best.items())]
+    hit_run = next((r for r in runs if incident and r.get("run_id") == incident.run_id), None)
+    hit = None
+    if hit_run:
+        hit_day = parse_iso(hit_run["started_at"]).date()
+        hit = next((d for d in days if d.day == hit_day), None)
+    fixed = None
+    if incident:
+        fixed = next((d for d in days if d.day > incident.day and d.complete), None)
+    return LoopFacts(days, start, end, incident, hit, hit_run, fixed)
+
+
+def short_day(d: date) -> str:
+    return f"{d.day} {d:%b}"
+
+
+def maintenance_desc(f: Facts, runs: list[dict[str, Any]], incident: Incident | None = None) -> str:
+    """The loop's description, also the README's alt text: real days, real counts."""
+    lf = loop_facts(f, runs, incident if incident is not None else read_incident())
     sched = f.status.get("schedule") or {}
-    # Due runs delivered complete (90 % or more of the stores updated) and in part
-    # (D-065): a half run is not counted as a delivered day.
     complete = int(sched.get("delivered_complete") or 0)
     partial = int(sched.get("partial") or 0)
     slots = int(sched.get("slots") or 0)
-    total = 14
+    parts = []
+    if lf.days:
+        parts.append(
+            f"Daily runs from {short_day(lf.days[0].day)} to {short_day(lf.days[-1].day)} "
+            f"{lf.days[-1].day.year}: a teal dot when at least 90 % of the stores were "
+            "updated, an amber dot when fewer."
+        )
+    if lf.incident and lf.hit and lf.hit_run:
+        parts.append(
+            f"Real incident {lf.incident.id}: on {short_day(lf.hit.day)} "
+            f"{published_counts(lf.hit_run)['stores_published']} of "
+            f"{int(lf.hit_run.get('stores_total') or 0)} stores were updated; "
+            f"the fix: {LOOP_FIX}."
+        )
+    parts.append(
+        f"Due daily runs delivered complete so far: {complete} of {slots}"
+        + (f", {partial} more in part." if partial else ".")
+    )
+    return " ".join(parts)
+
+
+def maintenance(
+    f: Facts,
+    runs: list[dict[str, Any]] | None = None,
+    incident: Incident | None = None,
+    width: int = 1000,
+    height: int = 430,
+) -> Visual:
+    """Real daily runs around one real incident (LOOP_INCIDENT), its fix, and the days
+    after it: every dot is a day with a run, coloured by its real share of stores
+    updated; days still to come are not drawn."""
+    runs = list(runs or [])
+    incident = incident if incident is not None else read_incident()
+    lf = loop_facts(f, runs, incident)
+    sched = f.status.get("schedule") or {}
+    complete = int(sched.get("delivered_complete") or 0)
+    slots = int(sched.get("slots") or 0)
+    total = LOOP_DAYS_BEFORE + LOOP_DAYS_AFTER + 1
     xs = [80 + i * (width - 160) / (total - 1) for i in range(total)]
-    y = 226
-    incident = 5
+    y = 214
+
+    def x_of(d: date) -> float:
+        return xs[(d - lf.start).days]
+
     body = [
-        f'<text class="sans q" x="{width - 40}" y="48" font-size="22" text-anchor="end">EXAMPLE</text>',
         f'<path d="M{xs[0]:g} {y} H{xs[-1]:g}" stroke="{BORDER}" stroke-width="4"/>',
-    ]
-    for i, x in enumerate(xs):
-        cls = "amber" if i == incident else "good"
-        body.append(f'<circle class="dot d{i} {cls}" cx="{x:g}" cy="{y}" r="13"/>')
-    ix = xs[incident]
-    body += [
-        f'<g class="inc"><path d="M{ix:g} {y - 22} V{y - 50}" stroke="{AMBER}" stroke-width="3"/>'
-        f'<text class="sans t" x="40" y="{y - 64}" font-size="32">'
-        "Shopify asked the whole run to slow down.</text></g>",
-        f'<g class="fix"><path d="M{xs[incident + 1]:g} {y + 22} V{y + 52}" stroke="{TEAL}" '
-        f'stroke-width="3"/><text class="sans t" x="40" y="{y + 94}" font-size="32">'
-        "Fixed: every store pauses together, then a gentler pace.</text></g>",
         f'<g class="num"><text class="num acc" x="40" y="88" font-size="52">'
         f"{complete:,} of {slots:,} daily runs complete</text></g>",
     ]
+    for i, d in enumerate(lf.days):
+        cls = "good" if d.complete else "amber"
+        body.append(f'<circle class="dot d{i} {cls}" cx="{x_of(d.day):g}" cy="{y}" r="13"/>')
+    # Day labels under the first, the incident's and the last dot, never crowded.
+    labelled: list[float] = []
+    for d in [x for x in (lf.days[:1] + ([lf.hit] if lf.hit else []) + lf.days[-1:]) if x]:
+        x = x_of(d.day)
+        if all(abs(x - other) >= 120 for other in labelled):
+            labelled.append(x)
+            body.append(
+                f'<text class="sans q" x="{x:g}" y="{y + 56}" font-size="{MIN_TEXT_PX}" '
+                f'text-anchor="middle">{esc(short_day(d.day))}</text>'
+            )
+    if lf.hit and lf.hit_run:
+        hx = x_of(lf.hit.day)
+        done = published_counts(lf.hit_run)["stores_published"]
+        body.append(
+            f'<g class="inc"><path d="M{hx:g} {y - 22} V{y - 46}" stroke="{AMBER}" '
+            f'stroke-width="3"/><text class="sans t" x="40" y="{y - 62}" font-size="32">'
+            f"{esc(short_day(lf.hit.day))}: {done} of "
+            f"{int(lf.hit_run.get('stores_total') or 0)} stores updated.</text></g>"
+        )
+    if lf.fixed and lf.incident:
+        fx = x_of(lf.fixed.day)
+        body.append(
+            f'<g class="fix"><path d="M{fx:g} {y + 22} V{y + 76}" stroke="{TEAL}" '
+            f'stroke-width="3"/><text class="sans t" x="40" y="{y + 118}" font-size="32">'
+            f"Fix ({esc(lf.incident.id)}): {esc(LOOP_FIX)}.</text></g>"
+        )
+    # The amber mark's direct label (marks only, never text colour).
+    body.append(
+        f'<g class="leg"><rect class="amber" x="40" y="{height - 58}" width="6" height="28" '
+        f'rx="3"/><text class="sans q" x="58" y="{height - 34}" font-size="{MIN_TEXT_PX}">'
+        "amber: fewer than 90 % of the stores updated</text></g>"
+    )
     animation = []
-    for i in range(total):
+    for i in range(len(lf.days)):
         start = 4 + i * 4.2
         animation.append(keyframes(f"kd{i}", start, None, 2) + animate(f".d{i}", f"kd{i}"))
-    inc_start = 4 + incident * 4.2
+    hit_i = lf.days.index(lf.hit) if lf.hit else 0
+    inc_start = 4 + hit_i * 4.2
+    fix_i = lf.days.index(lf.fixed) if lf.fixed else hit_i
     animation.append(keyframes("kinc", inc_start + 1, None, 3) + animate(".inc", "kinc"))
-    animation.append(keyframes("kfix", inc_start + 9, None, 3) + animate(".fix", "kfix"))
+    animation.append(keyframes("kfix", 4 + fix_i * 4.2 + 1, None, 3) + animate(".fix", "kfix"))
     animation.append(keyframes("knum", 70, None, 4) + animate(".num", "knum"))
-    desc = (
-        "Example timeline of daily runs. One real incident: Shopify asked the whole run to slow "
-        "down; the fix pauses every store together. Due daily runs delivered complete so far: "
-        f"{complete} of {slots}" + (f", {partial} more in part." if partial else ".")
-    )
-    final = ".dot{opacity:1}.inc{opacity:1}.fix{opacity:1}.num{opacity:1}"
+    animation.append(keyframes("kleg", 60, None, 4) + animate(".leg", "kleg"))
+    final = ".dot{opacity:1}.inc{opacity:1}.fix{opacity:1}.num{opacity:1}.leg{opacity:1}"
     return Visual(
         width,
         height,
         "What broke and how it was fixed",
-        desc,
+        maintenance_desc(f, runs, incident),
         "".join(body),
         "".join(animation),
         final,
     )
 
 
+def visible_text(svg: str) -> str:
+    """The words a reader or a screen reader gets from an SVG: title, desc, texts."""
+    body = re.sub(r"<style>.*?</style>", " ", svg, flags=re.S)
+    return html.unescape(" ".join(re.findall(r">([^<>]+)<", body)))
+
+
 def write_all(data: Path, stores: Path, out: Path, now: datetime | None = None) -> list[Path]:
     """Write each visual animated (``name.svg``) and as its final frame (``name-still.svg``)."""
     f = collect(data, stores, now or datetime.now(UTC))
     out.mkdir(parents=True, exist_ok=True)
-    visuals = {"hero": hero(f), "pipeline": pipeline(), "maintenance-loop": maintenance(f)}
+    visuals = {
+        "hero": hero(f),
+        "pipeline": pipeline(),
+        "maintenance-loop": maintenance(f, read_runs(data)),
+    }
+    # The owner's wording rule: a banned word stops the run before any file is written.
+    for name, visual in visuals.items():
+        wording.check(visible_text(visual.render(animated=False)), f"{name}.svg")
     written = []
     for name, visual in visuals.items():
         for suffix, animated in (("", True), ("-still", False)):

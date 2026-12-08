@@ -69,7 +69,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     assert "founder of SteadyData" not in text  # capital F
     # The offer is steadydata.co's own offer (no other sample size, no freelancer line).
     assert (
-        "Send 1-3 competitor links and get up to 1,000 rows and a sample change report "
+        "Send 1-3 competitor links and get up to 1,000 rows and a first change report "
         "within 48 hours" in text
     )
     assert 'Plans from $99 a month: <a href="https://steadydata.co/pricing/">' in text

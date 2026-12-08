@@ -40,7 +40,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 | `latest/snapshot.csv` | one per product option | current price, compare-at price, stock, and since when |
 | `changes/YYYY/YYYY-MM-DD.csv` | one per change | price up/down, sale start/end, sold out, back in stock, new, removed |
 | `runs.jsonl` | one per run | run status, stores updated and published (`published`), live rows read and kept (`rows_published`, `rows_carried`), quality counts, request counts |
-| `runs/YYYY/<run_id>.json` | one file per run | that run's per-store reports (status, reason, rows, second-source results; request detail kept 60 days) and reject examples |
+| `runs/YYYY/<run_id>.json` | one file per run | that run's per-store reports (status, reason, rows, second-source results; request detail kept 60 days) and the first rejected rows (`reject_examples`) |
 | `public/feed.json` | one summary | the public feed: latest good run, its checks, totals, daily change counts |
 | `status.json` | one summary | totals, the slot accounting and the latest run, whatever its status |
 | `badges/*.json` | six small files | the numbers behind the README badges |
@@ -48,7 +48,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of {
 | `events-YYYY-MM-DD.parquet` (release `history-YYYY-MM`) | one per change event | the day's change log as Parquet, written once after the day |
 | `snapshot-YYYY-MM.parquet` (release `history-YYYY-MM`) | one per product option | the snapshot at the end of the month, written once |
 
-Field definitions of `latest/snapshot.csv` and the change logs, with real examples: the data dictionary in the [README]({{ repo_url }}#data-dictionary). Every other file: [Field reference](#field-reference) below.
+Field definitions of `latest/snapshot.csv` and the change logs, with real values from the latest run: the data dictionary in the [README]({{ repo_url }}#data-dictionary). Every other file: [Field reference](#field-reference) below.
 
 What an event is: a price move, a sale starting or ending, a stock flip, an option seen for the first time or no longer listed. A change of only the "was" price that starts or ends no sale writes no event, and a `new` event does not say whether the option was in stock: the snapshot holds the "was" price and the stock of every live row, and each month-end snapshot keeps them for that day. The rows of a retired store leave the snapshot without `removed` events.
 
@@ -80,7 +80,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `checks.rows_validated` | Catalog rows checked by row validation in that run (accepted plus rejected) |
 | `checks.rows_rejected` | Rows that broke a validation rule and were set aside |
 | `checks.held_back` | Rows read but not published because a check stopped them: stores whose `.js` re-read disagreed with `/products.json` or that a store check held (D-062), plus every row of a held run (so 0 or those stores' rows in a published feed) |
-| `checks.second_source_checks` | Second-source re-reads of the daily sample product that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source`. A store whose `.js` was refused (HTTP 429) is not counted here: it was published on its exact `.js` match of the last 7 days, counted in `checks.second_source.js_reused` (D-070) |
+| `checks.second_source_checks` | Second-source re-reads of the product picked for the day that were compared: one `.js` re-read per store every run, and one product-page JSON-LD re-read for a store whose US-dollar proof was due (at least weekly, D-060; a page without offers is not counted); split in `checks.second_source`. A store whose `.js` was refused (HTTP 429) is not counted here: it was published on its exact `.js` match of the last 7 days, counted in `checks.second_source.js_reused` (D-070) |
 | `checks.second_source_matches` | Those comparisons that agreed exactly |
 | `checks.second_source` | The same split by source: `js_checked`, `js_matches`, `js_reused`, `jsonld_checked`, `jsonld_matches` |
 | `checks.rows_compared_with_last_run`, `suspicious_price_moves`, `guard_holds` | The batch guard: rows matched with the last good data, prices that moved below 0.2x or above 5x, hold reasons raised |
@@ -139,9 +139,9 @@ The state files:
 
 ## Quality checks (latest run)
 
-- Second-source check: {{ q.js_match }} of {{ q.js_checked }} sampled products matched the product `.js` feed exactly{% if q.js_reused %}; {{ q.js_reused }} more {{ "store was" if q.js_reused == 1 else "stores were" }} refused the `.js` this run and published on an exact match from the last 7 days (D-070){% endif %}.
+- Second-source check: {{ q.js_match }} of {{ q.js_checked }} checked products matched the product `.js` feed exactly{% if q.js_reused %}; {{ q.js_reused }} more {{ "store was" if q.js_reused == 1 else "stores were" }} refused the `.js` this run and published on an exact match from the last 7 days (D-070){% endif %}.
 - Currency proof: {{ q.usd_stores }} stores showed USD on a product page in this run; {{ q.usd_reused }} more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, samples) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
+- Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, $0 items) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations

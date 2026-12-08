@@ -19,7 +19,7 @@ Latest published run: 9 December 2026, 06:17 UTC. 115 of 117 stores updated, 63,
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 9 December 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. Real rows from the run of 9 December 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
@@ -91,7 +91,7 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 115 of 115 checked products matched exactly.
 - **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 13 stores showed US dollars on their page, 102 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,249 free gifts and samples left out on purpose, not held.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (such as a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,249 free gifts and $0 items left out on purpose, not held.
 - **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 115 of 117 stores updated; 1 kept its previous prices; 1 resting (rate-limited).
 - **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 405 page requests in 34.9 minutes, and no store blocked us.
 
@@ -110,12 +110,12 @@ The picture is a screenshot from the run of 8 December 2026; the [live dashboard
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 33 of 42, 8 more in part."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Daily runs from 28 Nov to 9 Dec 2026: a teal dot when at least 90 % of the stores were updated, an amber dot when fewer. Real incident INC-015: on 3 Dec 59 of 117 stores were updated; the fix: a refusal now slows only that store. Due daily runs delivered complete so far: 33 of 42, 8 more in part."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
 - **Too fast for a shared host.** Each store was read slowly, but all these stores run on Shopify's servers, and together the requests were too fast. Fix: one pace for the whole run, plus an automatic stop if several stores push back at once.
-- **Free gifts looked like errors.** Free samples have a price of zero, and the checks treated them as broken data and held a whole run. Fix: free items are now left out on purpose and counted separately.
+- **Free gifts looked like errors.** Free gifts have a price of zero, and the checks treated them as broken data and held a whole run. Fix: free items are now left out on purpose and counted separately.
 - **"Slow down" was obeyed by one store only.** When Shopify asked us to wait a minute, only that store waited while the others carried on. Fix: when Shopify asks, every store pauses together, and the pace eases back only after a run of clean answers.
 - **Testing hit Shopify's rate limit.** Fix: the run stops politely instead of retrying, the store list was trimmed, and test runs are rationed.
 - **A few stores kept saying "slow down".** One or two stores ran out of retries on most days, so most runs were only partly updated. Fix: a store that asked to slow down is read more slowly and later the next day, gets one more try after a pause at the end of the run, and after 3 such days in a row rests for 7 days, shown as resting, with its last good prices kept.
@@ -131,7 +131,7 @@ Real problems from building this monitor, with the fix for each. The full write-
 
 SteadyData builds and runs monitors like this one for any set of online stores or websites.
 
-- **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours.
+- **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
 - **Fixed price:** Plans from $99 a month: https://steadydata.co/pricing/
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
@@ -155,13 +155,13 @@ Yes, if the information is public, such as prices, sales and stock on product pa
 It reads only public pages, follows each site's robots.txt, goes slowly, stops when a site asks, and collects no personal data. Site owners can ask for removal at any time (see [Data use and compliance](#data-use-and-compliance)).
 
 **How does pricing work?**
-Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours, free. Plans from $99 a month: https://steadydata.co/pricing/
+Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours, free. Plans from $99 a month: https://steadydata.co/pricing/
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 9 December 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Real values are from the run of 9 December 2026.
 
-| Field | Type | Meaning | Example |
+| Field | Type | Meaning | Real value (9 Dec 2026) |
 |---|---|---|---|
 | `store_id` | text | Store, as listed in `config/stores.yml` | `altec-lansing` |
 | `product_id` | integer | The store's product id | `8213590180122` |
@@ -176,7 +176,7 @@ The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkuma
 
 The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes), one row per change:
 
-| Field | Type | Meaning | Example |
+| Field | Type | Meaning | Real value (9 Dec 2026) |
 |---|---|---|---|
 | `observed_at` | UTC time | Start of the run that saw the change | `2026-12-09T06:17:09Z` |
 | `store_id` | text | Store | `barebones-living` |

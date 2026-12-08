@@ -2,10 +2,12 @@
 
     python -m pricemon.readme [--data data] [--stores config/stores.yml]
 
-Run by the daily workflow after every run, so the README's numbers, sample rows
+Run by the daily workflow after every run, so the README's numbers, real rows
 and "What changed today" always match the newest data. Templates live in
-``templates/``; the rendered files must never contain template syntax, HTML
-comments or placeholders (tests/test_readme.py).
+``templates/``; the rendered files must never contain template syntax or HTML
+comments (tests/test_readme.py), and never a word the owner's wording rule bans
+(``pricemon.wording``): ``check_rendered`` stops the render before anything is
+written.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -20,6 +23,7 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from pricemon import wording
 from pricemon.dataset import SIZE_BUCKETS
 from pricemon.dictionary import (
     CHANGE_FIELDS,
@@ -35,6 +39,7 @@ from pricemon.display import md_code, md_text
 from pricemon.outputs import on_time_text, parse_iso, read_runs
 from pricemon.report import Facts, collect
 from pricemon.schedule import BFCM_2026_END, BFCM_2026_START, past_extra_slots
+from pricemon.visuals import maintenance_desc
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -59,28 +64,40 @@ def change_summary(counts: dict[str, int]) -> str:
     return ", ".join(parts) if parts else "no changes"
 
 
-def _latest_change_row(data: Path, listed: set[str]) -> dict[str, str]:
-    """An example change row of a listed store (never of a retired one)."""
+def _latest_change_row(data: Path, listed: set[str]) -> tuple[dict[str, str], str]:
+    """A real change row of a listed store (never of a retired one) from the newest
+    change log, and that log's day ("8 Dec 2026"; "" when there is none)."""
     files = sorted((data / "changes").glob("*/*.csv"))
     if not files:
-        return {}
+        return {}, ""
     with files[-1].open(encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r["store_id"] in listed]
     preferred = [r for r in rows if r["event"] in ("price_down", "discount_start")]
-    return (preferred or rows or [{}])[0]
+    return (preferred or rows or [{}])[0], _short_day(files[-1].stem)
+
+
+def _short_day(iso_day: str) -> str:
+    """'2026-12-08' as '8 Dec 2026'; '' when it is not a date."""
+    try:
+        day = datetime.strptime(iso_day, "%Y-%m-%d")
+    except ValueError:
+        return ""
+    return f"{day.day} {day:%b %Y}"
 
 
 def dictionary(f: Facts, data: Path) -> dict[str, list[dict[str, str]]]:
     snap = f.sample[0].raw if f.sample else {}
-    change = _latest_change_row(data, {s.id for s in f.stores})
+    change, _ = _latest_change_row(data, {s.id for s in f.stores})
 
-    def table(fields: list[Field], example: dict[str, str] | None = None) -> list[dict[str, str]]:
+    def table(fields: list[Field], real: dict[str, str] | None = None) -> list[dict[str, str]]:
+        # "real_value": the field's value in a real row of the latest data (README
+        # column "Real value", with the day of that data).
         return [
             {
                 "field": name,
                 "type": typ,
                 "meaning": meaning,
-                "example": (example or {}).get(name) or "(empty)",
+                "real_value": (real or {}).get(name) or "(empty)",
             }
             for name, typ, meaning in fields
         ]
@@ -142,6 +159,15 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
             }
         ),
         "dictionary": dictionary(f, data),
+        # The real rows of "What you get", and the day each data dictionary table's
+        # "Real value" column comes from.
+        "today_rows": f.sample,
+        "dictionary_days": {
+            "snapshot": _short_day(f.run["started_at"][:10]) if f.run else "",
+            "changes": _latest_change_row(data, {s.id for s in f.stores})[1],
+        },
+        # The maintenance-loop picture's alt text: the same words as its <desc>.
+        "loop_alt": maintenance_desc(f, read_runs(data)),
         "categories": f.categories,
         "bfcm_extra": len(past_extra_slots(BFCM_2026_START, BFCM_2026_END)),
         # Runs beyond one per due slot: started by hand, or again after a failed run.
@@ -156,19 +182,31 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
     }
 
 
-def render(template: Path, ctx: dict[str, Any]) -> str:
+def render(template: Path, ctx: dict[str, Any], *, mask_store_text: bool = False) -> str:
     # Markdown output, not HTML: autoescaping would corrupt it. Table cells are
-    # escaped with the `md` filter.
+    # escaped with the `md` filter. ``mask_store_text`` blanks every store text (the
+    # `md` and `mdcode` filters carry all of it, D-078) for ``check_rendered``.
     env = Environment(
         loader=FileSystemLoader(str(template.parent)),
         undefined=StrictUndefined,
         keep_trailing_newline=True,
         autoescape=False,  # noqa: S701  (Markdown, see above)
     )
-    env.filters["md"] = md_text
-    env.filters["mdcode"] = md_code
+    env.filters["md"] = (lambda _v: "") if mask_store_text else md_text
+    env.filters["mdcode"] = (lambda _v: "") if mask_store_text else md_code
     text = env.get_template(template.name).render(**ctx)
     return "\n".join(line.rstrip() for line in text.splitlines()).strip() + "\n"
+
+
+def check_rendered(template: Path, ctx: dict[str, Any]) -> None:
+    """Raise ``ValueError`` when the template's own words or its rendered text use a
+    word the owner's wording rule bans (``pricemon.wording``). The store's own text
+    (names through `md`/`mdcode`, product links) is the store's and is left out; the
+    template source is read whole, so a branch this run did not take is checked too."""
+    wording.check(template.read_text(encoding="utf-8"), str(template.name))
+    text = render(template, ctx, mask_store_text=True)
+    text = re.sub(r"\]\([^)\s]*\)", "]()", text)  # link targets: product handles
+    wording.check(text, f"rendered {template.name}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -181,6 +219,10 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     ctx = context(a.data, a.stores, a.public)
     targets = {"README.md.j2": a.out / "README.md", "DATASET_CARD.md.j2": a.data / "README.md"}
+    # Every template is checked before any file is written: a banned word fails the run.
+    for name in targets:
+        if (a.templates / name).exists():
+            check_rendered(a.templates / name, ctx)
     for name, target in targets.items():
         source = a.templates / name
         if source.exists():

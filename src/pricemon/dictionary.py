@@ -127,7 +127,7 @@ RUN_FIELDS: list[Field] = [
         "integer",
         '"Was" prices below the price, or not an amount, dropped (the row stays)',
     ),
-    ("free_variants", "integer", "$0 options (gifts, samples) left out on purpose"),
+    ("free_variants", "integer", "$0 options (free gifts) left out on purpose"),
     ("retired_rows_closed", "integer", "Rows of retired stores taken out of the snapshot"),
     (
         "stores_added",
@@ -302,12 +302,17 @@ DETAIL_FIELDS: list[Field] = [
     (
         "witnesses",
         "list of objects",
-        "The second-source check of the sampled product (fields below). Dropped after 60 days",
+        "The second-source check of the product picked for the day (fields below). "
+        "Dropped after 60 days",
     ),
     ("content_flags", "object", "Excluded categories the content screen found, with titles"),
     ("jsonld_disagrees", "list of text", "JSON-LD price differences (recorded, not blocking)"),
     ("late_retry", "text", "Outcome of the late retry, when there was one"),
-    ("witness_skipped", "list of text", "Sampled products that were not on the storefront"),
+    (
+        "witness_skipped",
+        "list of text",
+        "Products picked for the check that were not on the storefront",
+    ),
     ("witness_deferred", "text", "Outcome of a check put off to the end of the shard"),
     ("currency_check", "text", "How US dollars were proven: `proven today`, `proven <date>`"),
     ("currency_signal", "text", "A change signal that asked for a new proof"),
@@ -316,7 +321,7 @@ DETAIL_FIELDS: list[Field] = [
 ]
 
 WITNESS_FIELDS: list[Field] = [
-    ("product_id", "integer", "The sampled product"),
+    ("product_id", "integer", "The product picked for the check"),
     ("handle", "text", "Its handle"),
     ("js", "text", "Product `.js` against the catalog: `match`, `mismatch`, `missing`"),
     ("js_compared", "integer", "Options compared"),
