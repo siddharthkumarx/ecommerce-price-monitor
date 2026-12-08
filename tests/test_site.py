@@ -37,7 +37,8 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     page = build(cfg.data, stores, tmp_path / "site", now=datetime(2026, 11, 5, 7, 0, tzinfo=UTC))
     text = page.read_text()
 
-    assert "<script" not in text  # no JavaScript at all
+    # No JavaScript at all: the one script element is a JSON-LD data block (G-26).
+    assert re.findall(r"<script(?![^>]*application/ld\+json)", text) == []
     # The SteadyData icon set, served next to the page (no /favicon.ico 404).
     assert '<link rel="icon" href="favicon.ico" sizes="32x32">' in text
     assert '<link rel="manifest" href="site.webmanifest">' in text

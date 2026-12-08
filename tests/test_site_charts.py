@@ -104,13 +104,13 @@ def test_a_day_without_any_run_and_a_held_day_after_the_last_row() -> None:
 
 
 # -- 10: coverage steps and partial days ------------------------------------------------
-def test_store_steps_get_a_divider_and_partial_days_are_lighter() -> None:
+def test_store_steps_get_a_divider_and_days_in_part_are_striped() -> None:
     rows = [
         day("2026-11-26", 1, 1, 7, 7),
         day("2026-11-27", 1, 10, 71, 71),
         day("2026-11-28", 65, 111, 115, 117),
         day("2026-11-29", 3, 7, 117, 117),
-        day("2026-11-30", 3, 7, 100, 110),  # a step down is no step
+        day("2026-11-30", 3, 7, 60, 110),  # a step down is no step; under 90 %: in part
     ]
     days = axis_days(rows)
     assert steps(days) == [(1, "71 stores from 27 Nov"), (2, "117 stores from 28 Nov")]
@@ -119,10 +119,14 @@ def test_store_steps_get_a_divider_and_partial_days_are_lighter() -> None:
     assert '<span class="step-label" style="--i:1">71 stores from 27 Nov</span>' in html
     assert '<span class="step-label" style="--i:2">117 stores from 28 Nov</span>' in html
     up = _cols(html, "up")
-    assert "28 Nov: 65 price rises; partial: 115 of 117 stores" in up[2]
-    assert "partial" not in up[3]  # 117 of 117
+    # 115 of 117 is said, and is a complete day (90 % or more): not marked (G-34).
+    assert "28 Nov: 65 price rises; 115 of 117 stores updated" in up[2]
+    assert "in part" not in up[2]
+    assert "stores updated" not in up[3]  # 117 of 117
+    assert "30 Nov: 3 price rises; 60 of 110 stores updated, delivered in part" in up[4]
     assert 'class="bar look nz part"' in html
-    assert html.count(' part"') == 4  # 28 and 30 Nov, both halves
+    assert html.count('part"></span>') == 2  # 30 Nov, both halves
+    assert "Striped bars: days delivered in part" in html
     # Counts are never rescaled or estimated: the partial day's numbers are its own.
     assert ">65<" in html[html.index("<details>") :]
 
@@ -130,7 +134,7 @@ def test_store_steps_get_a_divider_and_partial_days_are_lighter() -> None:
 def test_no_divider_when_the_store_list_never_steps_up() -> None:
     html = _price_chart([day("2026-12-02", 5), day("2026-12-03", 6)])
     assert 'class="step' not in html
-    assert "part" not in html
+    assert "part" not in html  # no striped bar, no note about one
 
 
 # -- 11: the rule line under the price chart --------------------------------------------

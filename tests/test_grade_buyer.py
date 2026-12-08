@@ -2,12 +2,16 @@
 
 G-27, G-29: every published column and field is in the data dictionary, and the
 dictionary is true of the committed data.
+G-26, G-33, G-34, G-35: the dashboard's structured data, landmarks, chart marks and
+licence line.
 """
 
 from __future__ import annotations
 
 import csv
+import html as html_lib
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -24,7 +28,12 @@ from pricemon.dictionary import (
     WITNESS_FIELDS,
     names,
 )
+from pricemon.feed import daily
+from pricemon.outputs import parse_iso
 from pricemon.readme import context, render
+from pricemon.schedule import COMPLETE_SHARE
+from pricemon.site import build, last_run_coverage, ld_json
+from pricemon.stores import load_stores
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -181,3 +190,133 @@ def test_the_pages_say_what_the_change_log_does_not_hold(rendered: dict[str, str
     assert "newest 10" in rendered["card"]  # the capped slot lists (G-09)
     architecture = (ROOT / "docs" / "architecture.md").read_text()
     assert "every version starts with an event" not in architecture
+
+
+# --- the dashboard (G-26, G-33, G-34, G-35) ------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def page(tmp_path_factory: pytest.TempPathFactory) -> str:
+    """The dashboard built from the committed data, at the end of its latest run."""
+    last = _runs()[-1]
+    now = datetime.fromisoformat(last["finished_at"].replace("Z", "+00:00"))
+    out = tmp_path_factory.mktemp("site")
+    return build(DATA, ROOT / "config" / "stores.yml", out, now=now).read_text()
+
+
+def _ld(page: str) -> dict[str, dict[str, Any]]:
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+    assert len(blocks) == 1
+    graph = json.loads(blocks[0])["@graph"]
+    return {node["@type"]: node for node in graph}
+
+
+def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str) -> None:
+    """G-26: schema.org Dataset and SoftwareSourceCode, every value from the data."""
+    nodes = _ld(page)
+    runs = _runs()
+    good = [r for r in runs if r["status"] in ("ok", "partial")]
+    stores = load_stores(
+        ROOT / "config" / "stores.yml", on=parse_iso(good[-1]["started_at"]).date()
+    )
+    dataset = nodes["Dataset"]
+    assert f"{len(stores)} US" in dataset["description"]
+    first, last = good[0]["started_at"][:10], good[-1]["started_at"][:10]
+    assert dataset["temporalCoverage"] == f"{first}/{last}"
+    assert dataset["dateModified"] == good[-1]["finished_at"]
+    assert dataset["license"] == "https://creativecommons.org/licenses/by-nc/4.0/"
+    assert dataset["isAccessibleForFree"] is True
+    assert dataset["url"] == "https://siddharthkumar.com/ecommerce-price-monitor/"
+    for key in ("name", "creator", "publisher", "keywords", "variableMeasured", "sameAs"):
+        assert dataset[key], key
+    measured = {v["name"] for v in dataset["variableMeasured"]}
+    assert {"price_cents", "compare_at_cents", "available"} <= measured
+    # Every download named exists in the repository, in the format it says.
+    formats = {d["encodingFormat"] for d in dataset["distribution"]}
+    assert {"text/csv", "application/json", "application/vnd.apache.parquet"} <= formats
+    raw = "https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/"
+    local = [d["contentUrl"] for d in dataset["distribution"] if d["contentUrl"].startswith(raw)]
+    assert len(local) >= 2
+    for url in local:
+        assert (ROOT / url.removeprefix(raw)).is_file(), url
+    code = nodes["SoftwareSourceCode"]
+    assert code["codeRepository"] == "https://github.com/siddharthkumarx/ecommerce-price-monitor"
+    assert code["programmingLanguage"] == "Python"
+    assert code["license"] == "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+    assert nodes["Organization"]["name"] == "SteadyData"
+    # A data block, not a script that runs: the page still has no JavaScript.
+    assert re.findall(r"<script(?![^>]*application/ld\+json)", page) == []
+
+
+def test_store_text_cannot_leave_the_structured_data_block() -> None:
+    assert ld_json({"name": "</script><script>alert(1)</script>"}).count("</script>") == 0
+
+
+def test_the_whole_page_is_inside_landmarks(page: str) -> None:
+    """G-33: main held only the six key figures, and the top bar was in no landmark."""
+    body = page[page.index("<body>") :]
+    assert body.count("<main") == 1
+    main = body[body.index("<main") : body.index("</main>")]
+    for anchor in ('id="trend-h"', 'id="stores-h"', 'id="recent-h"', 'id="runs-h"', 'id="cta-h"'):
+        assert anchor in main, anchor
+    header = body[body.index("<header") : body.index("</header>")]
+    assert 'class="topbar"' in header
+    assert "<h1>" in header
+    # Nothing but the skip link sits outside header, main and footer.
+    outside = re.sub(r"<(header|main|footer)\b.*?</\1>", "", body, flags=re.S)
+    assert re.sub(r"<[^>]+>|\s", "", outside) == "Skiptothefigures"
+    assert '<a class="skip" href="#main">' in body
+
+
+def test_the_tinted_band_has_room_above_and_below() -> None:
+    """G-33: ``.wrap{padding:0 16px}`` took the vertical padding from the one tinted
+    section; the charts sat 1 px from its edges."""
+    css = (ROOT / "src" / "pricemon" / "site_assets" / "style.css").read_text()
+    assert re.search(r"\.band\s*>\s*\.wrap\{[^}]*padding-block:32px", css)
+
+
+def test_only_a_day_delivered_in_part_is_marked_and_the_chart_says_so(page: str) -> None:
+    """G-34: every day with one resting store was drawn at half strength, with the
+    reason only in a tooltip."""
+    assert (
+        ".bar.part{opacity"
+        not in (ROOT / "src" / "pricemon" / "site_assets" / "style.css").read_text()
+    )
+    days = last_run_coverage(_runs(), daily(_runs()))
+    in_part = [d for d in days if d["stores_published"] < COMPLETE_SHARE * d["stores_total"]]
+    assert in_part  # 3 and 5 Dec 2026, among others
+    striped = re.findall(r'<span class="bar [^"]*\bpart"', page)
+    assert len(striped) == 6 * len(in_part)  # three charts, two halves each
+    assert "Striped bars: days delivered in part (under 90 % of the stores updated)." in page
+    # 8 Dec: 115 of 117 is a complete day; its bars are not marked.
+    last = re.findall(r'<span class="col"[^>]*title="8 Dec:[^"]*">.*?</span>', page)
+    assert last
+    assert all('part"></span>' not in c for c in last)
+    assert all("115 of 117 stores updated" in c for c in last)
+    assert all("delivered in part" not in c for c in last)
+
+
+def test_the_key_figure_accounts_for_every_slot(page: str) -> None:
+    """G-34: "32 of 41 · 8 more in part" left one slot unexplained (held on 1 Dec)."""
+    status = json.loads((DATA / "status.json").read_text())["schedule"]
+    text = " ".join(html_lib.unescape(re.sub(r"<[^>]+>", " ", page)).split())
+    assert f"{status['delivered_complete']} of {status['slots']}" in text
+    assert f"{status['partial']} more in part · {status['held']} held" in text
+    total = status["delivered_complete"] + status["partial"] + status["held"] + status["missed"]
+    assert total == status["slots"]
+
+
+def test_the_dashboard_names_the_licences_of_what_it_links(page: str) -> None:
+    """G-35: the footer linked every data file and named no licence."""
+    footer = page[page.index("<footer") :]
+    assert "CC BY-NC 4.0" in footer
+    assert "PolyForm Noncommercial 1.0.0" in footer
+    assert "/blob/main/data/LICENSE" in footer
+
+
+def test_no_file_calls_the_generated_pictures_mit() -> None:
+    """G-35: assets/LICENSES.md said "MIT, like the code" eleven days after the code
+    moved to PolyForm Noncommercial (D-032)."""
+    text = (ROOT / "assets" / "LICENSES.md").read_text()
+    assert "MIT, like the code" not in text
+    assert "PolyForm Noncommercial" in text

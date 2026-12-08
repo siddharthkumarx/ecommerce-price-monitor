@@ -14,12 +14,15 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import shutil
 from collections import defaultdict
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from pricemon import __version__
+from pricemon.dictionary import SNAPSHOT_FIELDS
 from pricemon.display import Display, load_display
 from pricemon.feed import daily
 from pricemon.outputs import (
@@ -34,7 +37,7 @@ from pricemon.outputs import (
     snapshot_summary,
     store_summary,
 )
-from pricemon.schedule import slot_states
+from pricemon.schedule import COMPLETE_SHARE, slot_states
 from pricemon.stores import CATEGORY_TITLES, Store, category_title
 
 ASSETS = Path(__file__).parent / "site_assets"
@@ -211,10 +214,21 @@ def axis_days(
     return out
 
 
-def partial_text(r: dict[str, Any]) -> str:
-    """ "partial: N of M stores" for a day whose last run did not update every store."""
+def coverage_text(r: dict[str, Any]) -> str:
+    """ "N of M stores updated" for a day whose last run did not update every store."""
     published, total = int(r.get("stores_published") or 0), int(r.get("stores_total") or 0)
-    return f"partial: {published} of {total} stores" if total and published < total else ""
+    return f"{published} of {total} stores updated" if total and published < total else ""
+
+
+def in_part(r: dict[str, Any]) -> bool:
+    """The day's last run updated under 90 % of its stores: the day was delivered in
+    part, by the same rule as the slot count (D-065). A day with one store resting is
+    complete, and its bars are not marked (grade review G-34)."""
+    published, total = int(r.get("stores_published") or 0), int(r.get("stores_total") or 0)
+    return bool(total) and published < COMPLETE_SHARE * total
+
+
+IN_PART_NOTE = "Striped bars: days delivered in part (under 90 % of the stores updated)."
 
 
 def _half(
@@ -224,7 +238,8 @@ def _half(
 
     ``days`` is the full axis (``axis_days``): an empty column for a day with nothing
     published. A bar above ``top`` (a capped scale) is drawn full height with a break
-    mark and labelled with its real number; a partial day's bar is drawn lighter.
+    mark and labelled with its real number; the bar of a day delivered in part is
+    striped (``in_part``).
     """
     values = [None if "gap" in r else int(r[key]) for r in days]
     n = len(values)
@@ -245,9 +260,9 @@ def _half(
         cut = v > top
         h = 100.0 if cut else (0.0 if not top else 100 * v / top)
         title = f"{day_label(r['date'])}: {v:,} {label.lower()}"
-        part = partial_text(r)
-        if part:
-            title += f"; {part}"
+        part = in_part(r)
+        if coverage_text(r):
+            title += f"; {coverage_text(r)}" + (", delivered in part" if part else "")
         if cut:
             title += f"; bar cut, the scale stops at {int(top):,}"
         val = ""
@@ -355,6 +370,8 @@ def chart(
         else ""
     )
     rule_line = f'<p class="rule">{esc(rule)}</p>' if rule else ""
+    if any(in_part(r) for r in rows):
+        rule_line += f'<p class="rule muted">{esc(IN_PART_NOTE)}</p>'
 
     def coverage(r: dict[str, Any]) -> str:
         total = int(r.get("stores_total") or 0)
@@ -479,6 +496,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     first_run = status.get("first_run")
     slots_n = int(schedule.get("slots", 0))
     partial_n = int(schedule.get("partial") or 0)
+    # The slots that delivered nothing are said too: complete + in part + held + missed
+    # is every due slot (grade review G-34).
+    held_n, missed_n = int(schedule.get("held") or 0), int(schedule.get("missed") or 0)
     # Live prices: those the last published run read itself, and those kept from earlier
     # runs for the stores it did not update (D-065).
     split = rows_split({**last_good, "rows_live": variants}) if last_good else None
@@ -515,6 +535,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 "Daily runs complete",
                 f"{schedule.get('delivered_complete', 0)} of {slots_n}" if slots_n else "-",
                 (f"{partial_n} more in part · " if partial_n else "")
+                + (f"{held_n} held · " if held_n else "")
+                + (f"{missed_n} missed · " if missed_n else "")
                 + "{}: {}".format(*on_time_text(schedule)),
             ),
             _kpi(
@@ -601,7 +623,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         else "-",
                         num=True,
                     ),
-                    td(usd(agg.get("median_price_cents")), num=True),
+                    td(usd(agg.get("median_price_cents")) or "-", num=True),
                     "<td>"
                     + (
                         tag(
@@ -613,6 +635,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         if rest
                         else tag(_not_updated(state), "look")
                         if state
+                        # Read, yet no priced row: every product of the store is free (G-06).
+                        else tag("read · no priced products", "look")
+                        if last_good and not v
                         else (tag("updated", "good") if last_good else "-")
                     )
                     + "</td>",
@@ -763,6 +788,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         f"Daily price, sale and stock monitor for {len(stores)} US direct-to-consumer brands "
         "on Shopify."
     )
+    first_good = good_runs[0] if good_runs else None
+    structured = ld_json(structured_data(len(stores), first_good, last_good, description))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -770,7 +797,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shopify price monitor</title>
 <meta name="description" content="{esc(description)}">
+<meta name="author" content="SteadyData">
 <link rel="canonical" href="{PAGE_URL}">
+<link rel="alternate" type="application/json" title="Public feed" href="{RAW_URL}/data/public/feed.json">
 <meta name="theme-color" content="#FFFFFF">
 {ICON_LINKS}
 <meta property="og:type" content="website">
@@ -781,31 +810,36 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <meta property="og:image" content="{PAGE_URL}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SteadyData case study: a daily price monitor for {len(stores)} US online stores">
+<meta property="og:image:alt" content="SteadyData case study: a daily price monitor for US online stores">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shopify price monitor">
 <meta name="twitter:description" content="{esc(description)}">
 <meta name="twitter:image" content="{PAGE_URL}og.png">
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{structured}</script>
 <style>{CSS}</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the figures</a>
+<header>
 <div class="wrap">
 <div class="topbar">
 <a class="brand" href="{REPO_URL}">{MARK}<span>Shopify price monitor</span></a>
 <span class="by">Built by SteadyData · <a href="{STEADYDATA_CONTACT}">Get a free sample</a></span>
 </div>
-<header class="hero">
+<div class="hero">
 <h1>Every price, sale and stock change from {len(stores)} US online stores</h1>
 <p class="lede">{esc(description)} Each run is due to read every store's public catalog, politely;
 it checks one product per store against a second source and logs every change.</p>
 <p class="status" role="status">{pill}</p>
+</div>
+</div>
 </header>
-<main>
+<main id="main">
+<div class="wrap">
 <h2 class="sr-only">Key figures</h2>
 <ul class="kpis">{kpis}</ul>
-</main>
 </div>
 <div class="band">
 <section class="wrap" aria-labelledby="trend-h">
@@ -842,6 +876,7 @@ Plans from $99 a month: <a href="{STEADYDATA_PRICING}">{STEADYDATA_PRICING}</a><
 </div>
 </section>
 </div>
+</main>
 <footer>
 <div class="wrap">
 <p class="note">Method: robots.txt respected, one store request every few seconds with jitter, one pace for
@@ -850,10 +885,15 @@ checked against a second source on the same store (its product JS); when a store
 day, its exact match of the last 7 days stands in. Each store must show US dollars on a product page at least
 once a week. A store without either is not published that day and keeps its last good prices; a run that
 looks wrong is held and the last good data stays live.{esc(method_numbers(last_good))}</p>
-<p class="note">Data: <a href="{REPO_URL}/blob/main/data/latest/snapshot.csv">latest snapshot (CSV)</a>,
+<p class="note">Data: <a href="{RAW_URL}/data/latest/snapshot.csv">latest snapshot (CSV)</a>,
 <a href="{REPO_URL}/tree/main/data/changes">daily change logs</a>,
-<a href="{REPO_URL}/releases">monthly history (Parquet)</a>,
-<a href="{REPO_URL}/blob/main/data/public/feed.json">public feed (JSON)</a>. Built {esc(now.strftime("%Y-%m-%d %H:%M UTC"))}.</p>
+<a href="{REPO_URL}/releases">daily history (Parquet)</a>,
+<a href="{REPO_URL}/blob/main/data/public/feed.json">public feed (JSON)</a>,
+<a href="{REPO_URL}/blob/main/data/README.md">every field explained</a>. Built {esc(now.strftime("%Y-%m-%d %H:%M UTC"))}.</p>
+<p class="note">Licences: the data is shared under <a href="{REPO_URL}/blob/main/data/LICENSE">CC BY-NC 4.0</a>
+(free to use with attribution, not for commercial use), the code under the
+<a href="{REPO_URL}/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> licence. Commercial use:
+<a href="mailto:hello@steadydata.co">hello@steadydata.co</a>.</p>
 <p class="note">Store owners can opt out: email <a href="mailto:hello@steadydata.co">hello@steadydata.co</a>
 and the store is removed within 24 hours.</p>
 <p class="author">Built and maintained by Siddharth Kumar, Founder of SteadyData · {author}</p>
@@ -862,6 +902,124 @@ and the store is removed within 24 hours.</p>
 </body>
 </html>
 """
+
+
+RAW_URL = "https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main"
+DATA_LICENCE = "https://creativecommons.org/licenses/by-nc/4.0/"
+CODE_LICENCE = "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+
+
+def ld_json(data: dict[str, Any]) -> str:
+    """``data`` as the text of a JSON-LD block: "<" is written as an escape, so no value
+    can close the block or open a tag."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def structured_data(
+    stores: int,
+    first: dict[str, Any] | None,
+    last: dict[str, Any] | None,
+    description: str,
+) -> dict[str, Any]:
+    """schema.org Dataset and SoftwareSourceCode for crawlers and AI search (grade
+    review G-26). Every value is a fixed address or comes from the run log: the stores
+    count, the first and the latest published run. A data block, not a script."""
+    org = {"@id": "https://steadydata.co/#organization"}
+    dataset: dict[str, Any] = {
+        "@type": "Dataset",
+        "@id": f"{PAGE_URL}#dataset",
+        "name": "US Shopify store prices, daily",
+        "description": (
+            f'Daily prices, "was" prices and stock of every product option of {stores} US '
+            "direct-to-consumer brands on Shopify, with a log of every change. One product "
+            "per store is checked against a second source every day; a store that fails a "
+            "check keeps its last good prices."
+        ),
+        "url": PAGE_URL,
+        "sameAs": REPO_URL,
+        "isAccessibleForFree": True,
+        "license": DATA_LICENCE,
+        "creator": org,
+        "publisher": org,
+        "keywords": [
+            "e-commerce prices",
+            "price monitoring",
+            "Shopify",
+            "discounts",
+            "stock availability",
+            "daily time series",
+        ],
+        "spatialCoverage": {"@type": "Place", "name": "United States"},
+        "measurementTechnique": (
+            "Public store catalogs read once a day at a polite pace, robots.txt respected; "
+            "integer US cents; one product per store compared with a second source."
+        ),
+        "variableMeasured": [
+            {"@type": "PropertyValue", "name": name, "description": meaning.replace("`", "")}
+            for name, _, meaning in SNAPSHOT_FIELDS
+        ],
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "name": "Latest prices",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{RAW_URL}/data/latest/snapshot.csv",
+            },
+            {
+                "@type": "DataDownload",
+                "name": "Summary feed",
+                "encodingFormat": "application/json",
+                "contentUrl": f"{RAW_URL}/data/public/feed.json",
+            },
+            {
+                "@type": "DataDownload",
+                "name": "Daily change logs",
+                "encodingFormat": "text/csv",
+                "contentUrl": f"{REPO_URL}/tree/main/data/changes",
+            },
+            {
+                "@type": "DataDownload",
+                "name": "Daily history",
+                "encodingFormat": "application/vnd.apache.parquet",
+                "contentUrl": f"{REPO_URL}/releases",
+            },
+        ],
+    }
+    if first and last:
+        dataset["temporalCoverage"] = f"{first['started_at'][:10]}/{last['started_at'][:10]}"
+        dataset["datePublished"] = first["started_at"][:10]
+        dataset["dateModified"] = last.get("finished_at") or last["started_at"]
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                **org,
+                "name": "SteadyData",
+                "url": "https://steadydata.co",
+                "email": "hello@steadydata.co",
+                "founder": {
+                    "@type": "Person",
+                    "name": "Siddharth Kumar",
+                    "url": "https://siddharthkumar.com",
+                },
+            },
+            dataset,
+            {
+                "@type": "SoftwareSourceCode",
+                "@id": f"{REPO_URL}#code",
+                "name": "ecommerce-price-monitor",
+                "description": description,
+                "codeRepository": REPO_URL,
+                "url": REPO_URL,
+                "programmingLanguage": "Python",
+                "runtimePlatform": "Python 3.12",
+                "version": __version__,
+                "license": CODE_LICENCE,
+                "author": org,
+            },
+        ],
+    }
 
 
 def build(data: Path, stores_path: Path, out: Path, now: datetime | None = None) -> Path:
