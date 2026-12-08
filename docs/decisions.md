@@ -1497,12 +1497,22 @@ nothing under `data/` was edited.
   rendered again and the screenshot is dated; the whole page is inside landmarks; a
   bar is striped only on a day delivered in part; each licence is named once, where
   it applies.
-- **After the fresh review** (Part 2 of the audit). A store's text is escaped in
-  the run-alert issue too. A listed store no published run has read is "not read
-  yet" on the dashboard. No picture or page says every store is checked every day: a
-  store's prices are published only after one of its products matched a second
-  source. A crash whose undo fails as well is still recorded, names the files not
-  put back and leaves no half copy. A price with an absurd exponent is no price.
+- **After the first fresh review** (Part 2 of the audit). A store's text is escaped
+  in the run-alert issue too. A listed store no published run has read is "not read
+  yet" on the dashboard. The social preview, the dashboard's lede and its structured
+  data no longer say every store gets a second-source check every day: a store's
+  prices are published only after one of its products matched a second source, that
+  day or in the 7 days before (D-070). The README's headline still says "checked
+  every day" (decision 12 of the review). A crash whose undo fails as well is still
+  recorded, names the files not put back and leaves no half copy. A price with an
+  absurd exponent is no price.
+- **After the second fresh review.** Every "www." in a store's text is escaped, not
+  only one at a word boundary ("_www.evil.example" became a link), and the escaping
+  is tested with cmark-gfm, the engine GitHub renders with (dev dependency
+  `cmarkgfm`). A hold's message is escaped in the alert. `stores_added` has one
+  meaning everywhere: stores a run published that no run had published since they
+  were listed; no page says "for the first time". A price too small to be cents is
+  no price, not "free".
 - **Left to the owner** (the review's "Decisions for Siddharth"): retiring
   `jones-natural-chews` (no priced row); an event for a "was" price change and a
   stock column on events; making a `.js` "was" price difference blocking; the feed

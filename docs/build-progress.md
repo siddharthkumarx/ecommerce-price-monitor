@@ -12,9 +12,12 @@ only by fast-forward, by HQ, on a day after an ok run (never 14 or 21 Dec).
 2. **Fixes** - `done` (D-078), each with tests in `tests/test_grade_*.py`. Verify:
    `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run
    pytest`; on GitHub the `ci`, `visuals` and `codeql` runs of the branch.
-3. **Fresh review** - `done`. No Critical or High; its 6 Medium and 9 of its 11 Low
-   findings fixed, the rest left with a reason (Part 2 of the audit file, which also
-   holds the scores before and after: 3, 3, 3, 4, 3 to 4, 4, 4.5, 4.5, 4).
+3. **Fresh reviews** - `done`, two. The first (of the whole branch): no Critical or
+   High; its 6 Medium fixed. The second (of the fixes after the first): one High (a
+   store's text could still become a link through "_www."), 5 Medium; all fixed. The
+   Low findings left are listed with their reason in Part 2 of the audit file, which
+   also holds the scores before and after: 3, 3, 3, 4, 3 to 4, 4, 4, 4.5, 4. No third
+   reviewer has read the last fixes (`13c39fb`).
 4. **Owner** - the twelve decisions in the audit file. The first run on `main`
    with this branch renders `README.md` and `data/README.md` from the new templates
    (the data dictionary, the first-screen line) and writes the feed with
