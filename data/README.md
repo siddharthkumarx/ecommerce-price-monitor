@@ -28,8 +28,8 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 7 December 2026, 06:17 UTC, status `ok`, 116 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
-- **Rows in the latest snapshot:** 63,746 product options: 58,037 read by the run of 7 December 2026 from 116 of 117 stores, 5,709 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
+- **Latest run:** 8 December 2026, 06:17 UTC, status `partial`, 115 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
+- **Rows in the latest snapshot:** 63,671 product options: 56,544 read by the run of 8 December 2026 from 115 of 117 stores, 7,127 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
 - **Stores by category:** apparel 8, audio 10, beauty 12, coffee_tea 12, fitness 15, home_kitchen 11, outdoor 10, pet 10, tech_accessories 13, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026).
 
@@ -94,9 +94,9 @@ Field definitions with real examples: the data dictionary in the [README](https:
 
 ## Quality checks (latest run)
 
-- Second-source check: 116 of 116 sampled products matched the product `.js` feed exactly.
-- Currency proof: 17 stores showed USD on a product page in this run; 99 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,248; stale compare-at prices below the price ignored: 2,562.
+- Second-source check: 115 of 115 sampled products matched the product `.js` feed exactly.
+- Currency proof: 17 stores showed USD on a product page in this run; 98 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, samples) left out: 1,248; stale compare-at prices below the price ignored: 2,552.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations

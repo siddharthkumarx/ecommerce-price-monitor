@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-07T06:43:38Z",
+  "generated_at": "2026-12-08T06:51:27Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 34,
-  "runs_total": 48,
-  "runs_good": 46,
+  "days_running": 35,
+  "runs_total": 49,
+  "runs_good": 47,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 39,
+    "delivered": 40,
     "complete_share": 0.9,
-    "delivered_complete": 31,
+    "delivered_complete": 32,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 22,
-      "on_time": 22,
+      "slots": 23,
+      "on_time": 23,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).",
-    "slots": 40,
-    "on_time": 22,
+    "slots": 41,
+    "on_time": 23,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,21 +54,28 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261207T061709Z",
-    "started_at": "2026-12-07T06:17:09Z",
-    "status": "ok",
-    "duration_s": 1589.5,
-    "stores_ok": 116,
+    "run_id": "20261208T061709Z",
+    "started_at": "2026-12-08T06:17:09Z",
+    "status": "partial",
+    "duration_s": 2058.4,
+    "stores_ok": 115,
     "stores_total": 117,
-    "stores_published": 116,
-    "stores_stale": 1,
-    "stores_ok_share": 0.991,
-    "rows_live": 63746,
-    "rows_observed": 58037,
-    "rows_published": 58037,
-    "rows_carried": 5709,
+    "stores_published": 115,
+    "stores_stale": 2,
+    "stores_ok_share": 0.983,
+    "rows_live": 63671,
+    "rows_observed": 56544,
+    "rows_published": 56544,
+    "rows_carried": 7127,
     "hold_reasons": [],
-    "stores_not_updated": [],
+    "stores_not_updated": [
+      {
+        "last_ok_at": "2026-12-07T06:17:09Z",
+        "reason": "retries exhausted: http 429",
+        "status": "failed",
+        "store_id": "takeya"
+      }
+    ],
     "stores_resting": 1,
     "resting": [
       {
@@ -78,7 +85,7 @@
       }
     ]
   },
-  "rows_today": 58037,
-  "stores_read_today": 116,
+  "rows_today": 56544,
+  "stores_read_today": 115,
   "stores_listed": 117
 }
