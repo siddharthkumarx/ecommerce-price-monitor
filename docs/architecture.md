@@ -40,7 +40,8 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `health.py` | Store health states after each run (healthy, slow, stale, resting, quarantined) from the run log; quarantined stores are read on their weekday only (D-073). |
 | `owner.py` | Owner signals: the weekly owner check, the on-time token warning, the trigger-missed rule (D-074). |
 | `termsread.py` | Terms reading dates (`config/terms-read.yml`), the 90-day due list and its check request, changed readings after a check (D-075). |
-| `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). |
+| `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). The run log and the status are written to a temporary file and renamed (D-078). |
+| `dictionary.py` | The data dictionary: every column and field of the files under `data/`, rendered into the README and the dataset card and tested against the committed files (D-078). |
 | `schedule.py` | The cron slots of `daily.yml` and `watchdog.yml` as data (tests keep them equal), the gate that decides every daily trigger (on-time dispatch with `slot`, late schedule events, the watchdog; INC-007, INC-009), and the on-time / late / missed slot accounting. |
 | `feed.py` | The public feed `data/public/feed.json` (`steadydata.feed/v1`), rewritten atomically after every ok or partial run. |
 | `alert.py` | Whether a run needs an alert, and the alert text. |
@@ -48,8 +49,8 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `readme.py` | Renders `README.md` and `data/README.md` from `templates/` (D-022). |
 | `visuals.py` | Generates `assets/hero.svg`, `pipeline.svg`, `maintenance-loop.svg` (D-022). |
 | `sheets.py` | Google Sheet publish with `GOOGLE_SA_JSON` (skips cleanly without it). |
-| `site.py` | Static dashboard build into `site/`. |
-| `run.py` | The daily pipeline entry point and exit codes. |
+| `site.py` | Static dashboard build into `site/`, with schema.org `Dataset` and `SoftwareSourceCode` as JSON-LD (D-078). |
+| `run.py` | The daily pipeline entry point and exit codes. A run already recorded is not processed again; a run that crashes before its record is written puts the snapshot, the day's change log and the memories back (D-078). |
 
 ## Fetch and witnesses
 
@@ -68,7 +69,8 @@ run-wide by `EdgeGuard`:
    price and availability must match `/products.json` for every shared variant)
    and, when the store's currency proof is due (step 5), `GET /products/<handle>?country=US`
    (JSON-LD offers: `priceCurrency`, `price`, `availability`;
-   `Shopify.currency.active`). A sampled product whose `.js` answers 404/410 is not
+   `Shopify.currency.active`). The `.js` "was" price is compared too and its
+   differences recorded per check (`js_compare_at_diffs`), without blocking (D-078). A sampled product whose `.js` answers 404/410 is not
    on the storefront: the next product of the same order is tried, at most
    `WITNESS_TRIES` (INC-013). A witness 429 defers that store's check to the end of
    the shard (`run._witness_pass`: up to 2 rounds after 180 s and 360 s, 2 tries a
@@ -98,7 +100,11 @@ run-wide by `EdgeGuard`:
 6. A witness mismatch (`.js` or JSON-LD price differs from `/products.json`) marks
    the store `mismatch`; mismatched stores do not update history in that run.
 
-Only parsed fields are kept in memory; raw bodies are never written to disk.
+Only parsed fields are kept in memory; raw bodies are never written to disk. A
+catalog is input from outside: a value of an unexpected shape is rejected as a row,
+and any other error while reading or validating one store fails that store only
+("unexpected error: `<type>` at `<file>:<line>`"), so no store can stop a shard or
+the run (D-078).
 
 ## Validation and batch guard
 
@@ -239,7 +245,8 @@ with no `runs.jsonl` entry of status `ok`/`partial` within 3 hours after the slo
 
 | workflow | trigger | notes |
 |---|---|---|
-| `ci.yml` | every push | commit-message check, ruff, mypy, pytest, gitleaks, pip-audit, file-size check |
+| `ci.yml` | every push | commit-message check, ruff, mypy, pytest with a coverage floor, gitleaks, pip-audit, file-size check |
+| `codeql.yml` | every push; weekly | CodeQL static analysis of the Python code and the workflow files (D-078) |
 | `checks.yml` | `workflow_dispatch` only (D-051) | live checks; commits `checks/results/<id>/` |
 | `daily.yml` | `17 6 * * *` (the Black Friday extra runs ended on 27 Nov 2026, D-031); `workflow_dispatch` | job `timeout-minutes: 45` (D-020), no request after 38 minutes, a `pages` job that deploys `site/` when `vars.PAGES_ENABLED` is `true` (D-026), `concurrency: daily` (no cancel), commits `data/`, uploads Parquet, publishes Sheet, builds `site/`. A failed or held run opens or updates a GitHub issue labelled `run-alert` and fails the job (GitHub's failure email). A `slot` gate job skips a scheduled run whose slot is already filled (D-027) and runs an on-time dispatch (`slot` time, or `auto` from the owner's own cron) once per slot (D-028, D-030). |
 | `watchdog.yml` | `47 8 * * *`, `47 16 * * *`; `workflow_dispatch` | if no ok, partial or held run started since the latest daily slot and none is queued or running: starts `daily.yml`, opens or updates a `run-alert` issue, fails (INC-007, D-027) |
@@ -251,6 +258,7 @@ hours late or drop it (INC-006, INC-007); the watchdog covers both.
 
 `0` ok, `2` partial (some stores failed, history updated for the rest), `3` held,
 `1` crashed. The workflow commits outputs for every code and alerts on 0 and 2
-when fewer than 90 % of the stores were published, a store was held or 2 or more
-stores started a rest (D-061, D-062), and always on 1 and 3. Every store not
+when fewer than 90 % of the stores were published, a store was held, 2 or more
+stores started a rest (D-061, D-062), a store failed on an unexpected error or the
+feed is over its 25,000-byte budget (D-078), and always on 1 and 3. Every store not
 published is listed with `last_ok_at`, when its live prices were read.

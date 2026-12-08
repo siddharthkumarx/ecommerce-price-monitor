@@ -76,6 +76,14 @@ and D-036.
   shard stops at once, its unread stores are "not read: the runner was refused", no
   store is blamed (no slower pace, no rest), and the next shard (a new runner)
   reads as normal. The alert names the shard.
+- **One store's surprise is one store's (D-078).** A catalog value of an unexpected
+  shape is rejected as a row; any other error while reading or validating one store
+  fails that store alone ("unexpected error: ..."), the others publish, and the alert
+  names it.
+- **One list, one record per run (D-078).** Every shard and the process step list the
+  stores of the run's own start date. A run already recorded as ok, partial or held
+  is not processed again; a run that crashes before its record is written leaves the
+  data as it was.
 - **The configured host only (D-067).** A store served from any other host (a
   robots.txt redirect, even to `www.`) is not read: "not read: host outside config";
   the alert names it and the owner changes `host` in `config/stores.yml` after a look.
@@ -90,6 +98,9 @@ and D-036.
   A sampled product missing from the storefront (404) moves the check to the next
   product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
   to 2 rounds at the end of the shard (INC-014, D-063).
+- **The "was" price is compared too (D-078).** The `.js` check also compares the "was"
+  price of every shared option with the catalog's and records the differences; they
+  do not block a store (the owner decides after a week of counts).
 - **`.js` memory (D-070).** When a store's `.js` answers 429, its exact `.js` match of
   the last 7 days stands in, named with its date, and the store is not asked again
   that day. Only with a valid US-dollar proof and no change signal; a mismatch
@@ -109,7 +120,8 @@ and D-036.
   after 60 days; the run alerts when `runs.jsonl` reaches 30 MB), `data/status.json`,
   badges and `data/public/feed.json` (fields only added, never removed or renamed;
   never over 30,000 bytes: the oldest daily rows leave first, the retired list shows
-  the newest 20; a feed not written raises the alert, D-065).
+  the newest 20; a feed not written raises the alert, D-065; a feed over its budget of
+  25,000 bytes is written whole and raises the alert, D-078).
 - GitHub Releases (D-047): release `history-YYYY-MM` with `events-YYYY-MM-DD.parquet`
   and `snapshot-YYYY-MM.parquet`, built from committed data, uploaded from `main`
   only, once, never replaced or deleted.
@@ -143,6 +155,11 @@ and D-036.
   Terms reading; a store is due again after 90 days (counted in the weekly check).
   The re-read is a terms check started by hand (D-051); a store read differently
   opens one `terms-change` issue for the owner (as D-055).
+- **Every field is described (D-078).** `pricemon.dictionary` describes every column
+  and field under `data/`; the README and the dataset card render it, and a test
+  fails on a field a run writes that it does not name. A store's own text (a product
+  name, an option name, a handle) is shown as text on every page: escaped on the
+  README and the dashboard, percent-encoded in links.
 - **Public numbers from real fields (D-065).** No surface says a run "recorded" the
   whole live table: it says how many prices are live, how many the run read itself
   and from how many stores, and how many were kept from earlier runs. The README

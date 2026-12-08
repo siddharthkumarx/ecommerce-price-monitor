@@ -1440,3 +1440,62 @@ The owner chose to prepare the 157-store branch today and merge it only at its g
   re-reading the run log: the log is 122 KB after D-066), R-18 (repository growth,
   measured at 300).
 
+
+## D-078 - Grade review of 9 Dec 2026: what changed (2026-12-09, owner request "industry grade")
+
+The audit is `docs/reviews/2026-12-09-grade.md` (37 findings, G-01 to G-37, written
+and committed before any fix; its Part 2 lists every fix and what was left). Tests:
+`tests/test_grade_*.py`. No store, pace, schedule or guard threshold changed, and
+nothing under `data/` was edited.
+
+- **One store's surprise stays one store's (G-01).** A catalog value of an unexpected
+  shape (an id that is text or a list, a price of `Infinity`, an id over 63 bits)
+  stopped a whole shard, or crashed the run for every store. Prices and ids are
+  bounded to 64 bits and rejected where they are read; any other error while reading
+  or validating one store fails that store alone ("unexpected error: `<type>` at
+  `<file>:<line>`", never the store's own text) and raises the alert even above 90 %.
+- **A run is one record (G-10, G-11, G-12, G-16).** A run already recorded as ok,
+  partial or held is not processed again (a job started a second time wrote a second
+  record). Every shard and the process step list the stores of the run's start date,
+  whatever the clock says when their job starts (D-033, D-076). A run that crashes
+  before its record is written puts the snapshot, the day's change log, the two
+  memories and its detail file back (review R-13, open since D-077). The run log, an
+  amended last line, `status.json` and the badges are written whole or not at all.
+- **Health counts from the first listing (G-13).** A new store that fails its first
+  read has missed one run, not every run since 4 Nov.
+- **Public statements (G-03, G-04, G-05, G-07, G-29, G-31).** The dashboard's method
+  note and lede say what D-060 and D-070 do, with the latest published run's counts.
+  `stores_added` names a store only when no earlier run published it. A feed day's
+  `stores_total` is the number of different stores its runs covered. No page calls
+  the change log the full history. `compare_at_cents` is described as the data holds
+  it. The feed's `schedule` gains `held`; the slot note carries no internal code.
+- **The "was" price in the second source (G-08).** The product `.js` check compares
+  it too and records the differences (`js_compare_at_diffs` per check, summed in the
+  run-log `summary` and in the weekly owner check). Not blocking: amends nothing of
+  D-019; whether it blocks is decision 3 of the review.
+- **Store text is text (G-02, G-21).** Product and option names are escaped for
+  Markdown on the README, handles are percent-encoded in links and in the request
+  path; a store could put a link or a heading on the README by naming a product.
+- **Workflows (G-14, G-15, G-18, G-19, G-20).** `permissions: {}` at the top of every
+  workflow and per-job permissions; no git credentials kept where a job does not
+  push; uv pinned (0.13.13) in every `setup-uv` step; `codeql.yml` (Python and the
+  workflows); the data commit tries for about 4 minutes, the shard download 3 times;
+  `SECURITY.md` names the three secrets.
+- **Engineering (G-23, G-24).** CI measures coverage (lines and branches) with a
+  floor of 88 %. Tests pin the two size budgets at 157 stores: `runs.jsonl` under
+  30 MB for ten years, the feed under 25,000 bytes after 60 busy days with 5 stores
+  resting. The feed's limit stays 30,000 bytes (D-065); between the two the feed is
+  written whole and the alert is raised.
+- **Buyer surface (G-26, G-27, G-30, G-32 to G-36).** JSON-LD `Dataset` and
+  `SoftwareSourceCode` on the dashboard; `pricemon.dictionary` describes every
+  published column and field, rendered into the README and the dataset card and
+  tested against the committed files; the README's first screen says when the latest
+  run was, how it checked and who runs it; the screenshot and the social preview are
+  rendered again and the screenshot is dated; the whole page is inside landmarks; a
+  bar is striped only on a day delivered in part; each licence is named once, where
+  it applies.
+- **Left to the owner** (the review's "Decisions for Siddharth"): retiring
+  `jones-natural-chews` (no priced row); an event for a "was" price change and a
+  stock column on events; making a `.js` "was" price difference blocking; the feed
+  limit (30,000) against its budget (25,000) and a cap on the resting list;
+  rebasing `f1-157-ready`; repository settings; `og.png`; one name for the monitor.

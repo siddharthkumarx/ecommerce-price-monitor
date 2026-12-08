@@ -27,6 +27,9 @@ number by hand into docs, README, dashboard or SVGs.
 - `main` is the repository's default branch, and scheduled runs commit
   `data/` to it too. Always `git pull --rebase` before you push. The workflows'
   own commits retry their push with `git pull --rebase` (up to 4 times).
+- A job of a daily run that failed can be started again ("Re-run failed jobs"): a run
+  already recorded is not processed twice (D-078). Do not start a fetch shard again
+  after its run was recorded: it would read its stores for nothing.
 - Small, meaningful commits (`area: what and why`). Update
   `docs/build-progress.md` after every item.
 - Every file in git stays under 50 MB. The history is the change log in git
@@ -203,7 +206,11 @@ page as a card (radius 14, border `#E2EAE8`) on about 40 px of `#F3F8F7`.
 ### README
 
 `README.md` and `data/README.md` are **generated**: edit `templates/*.md.j2`,
-never the rendered files (the daily run overwrites them). Rules: D-022 in
+never the rendered files (the daily run overwrites them). The meaning of every
+column and field is in `src/pricemon/dictionary.py`: a run that starts writing a new
+field needs its line there (`tests/test_grade_buyer.py`). A product or option name is
+the store's text: in a template it goes through the `md` filter (or `mdcode` inside
+a code span), never raw (D-078). Rules: D-022 in
 `docs/decisions.md`. Client sections in plain words; every number from a real run.
 
 ## Commands
@@ -212,7 +219,7 @@ never the rendered files (the daily run overwrites them). Rules: D-022 in
 uv sync                                   # install (Python 3.12, uv.lock; CI runs uv 0.13.13)
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
-uv run pytest
+uv run pytest                             # CI adds --cov (floor in pyproject.toml)
 uv run python -m pricemon.sources --out docs/sources.md checks/results/recon-0*/recon.json checks/results/terms-0*/terms.json
 uv run python -m pricemon.sources --stores-yml --out config/stores.yml checks/results/recon-0*/recon.json checks/results/terms-0*/terms.json
 uv run python -m pricemon.retire --id <id> --reason "<why>" [--hide-name | --withdraw]
@@ -222,6 +229,8 @@ uv run python -m pricemon.run --out data             # the daily pipeline (runne
 uv run python -m pricemon.site --data data --out site # build the dashboard (offline)
 uv run python -m pricemon.visuals                     # README visuals from data/ (offline)
 uv run python -m pricemon.readme                      # README.md + data/README.md from templates/
+                                                      # (to look only: --data <a copy of data/> --out <dir>;
+                                                      # the card is written to --data, never to --out)
 uv run python -m pricemon.feed                        # data/public/feed.json from runs.jsonl + status.json
 uv run python -m pricemon.termsread --seed            # config/terms-read.yml from checks/results (D-075)
 uv run python -m pricemon.termsread --due --today YYYY-MM-DD [--request checks/request.yml]
