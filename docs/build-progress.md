@@ -4,7 +4,7 @@
 
 Status: **ON BRANCH `f1-grade-1209`, NOT MERGED** (9 Dec 2026). The owner asked for an
 audit to industry grade, then the fixes, in one session on one branch. `main` moves
-only by fast-forward, by HQ, on a day after an ok run (never 14 or 21 Dec).
+only by fast-forward, by HQ, on a day after an ok run (never 14 or 16 Dec).
 
 1. **Audit** - `done`. `docs/reviews/2026-12-09-grade.md`: five areas rated, 37
    findings (4 High, 23 Medium, 7 Low, 3 owner steps): 31 committed before any fix,
@@ -44,8 +44,8 @@ mypy clean.
    90-day due list and its request; `terms-change` issue after a check.
 4. **S-4, prepared (D-076).** `config/store-start.yml` start dates; the gate defined.
    Branch `f1-157-ready` (rebased `popo/magical-curie-bhb3f4`, its D-060 is D-068,
-   `config/store-start.yml` with two groups of 20 on 14 and 21 Dec, the earliest
-   merge). Not merged.
+   `config/store-start.yml` with two groups of 20 on 14 and 16 Dec since the owner's
+   change of 9 Dec (was 21 Dec), the earliest merge). Not merged.
 5. **Lows (D-077).** R-15 (no repeat at 0 rows), R-17. Open: R-12, R-13, R-14, R-16,
    R-18.
 
@@ -60,8 +60,8 @@ of the same day: a retry runner, the `.js` memory only after it, darc-sport reti
 its own D-073 to D-077). The answers on `main` stand (D-070 to D-072); do not merge it.
 
 At the S-4 gate: on `f1-157-ready`, move the two dates in `config/store-start.yml`
-if the merge day is later than 14 Dec (group 1 the merge day, group 2 seven days
-later), rebase on `main`, fast-forward.
+if the merge day is later than 14 Dec (group 1 the merge day, group 2 two days
+later, owner 9 Dec), rebase on `main`, fast-forward. Never merge on 14 or 16 Dec.
 
 ## Continue here (F1-JSMEM, on `main`)
 
@@ -248,8 +248,9 @@ under the current rules (`docs/rules.md`).
 3. Store list: 157 stores (135 `no_ban`, 22 `none_found`), 40 new, none dropped,
    regenerated with `python -m pricemon.sources --stores-yml`; 3 shards - `done`.
 4. Next, when the gate is met: set the two start dates in `config/store-start.yml`
-   (group 1 on the merge day, group 2 seven days later), fast-forward `main`; the
-   first run reads 137 stores, the run a week later 157, in 3 shards. Optional: the one
+   (group 1 on the merge day, group 2 two days later: 14 and 16 Dec, owner 9 Dec),
+   fast-forward `main`; the first run reads 137 stores, the run two days later 157, in
+   3 shards. Optional: the one
    D-052 retry of the 15 stores dropped for 429s, from 5 Dec.
 
 ## Continue here (f1-expand)

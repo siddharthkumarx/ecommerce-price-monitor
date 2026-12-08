@@ -1,6 +1,6 @@
 """Grade review of 9 Dec 2026 (docs/reviews/2026-12-09-grade.md), G-24: the two size
 budgets, 30 MB for ``data/runs.jsonl`` and 25 KB for ``data/public/feed.json``, hold
-today and at 157 stores (the list after the batches of 14 and 21 Dec 2026).
+today and at 157 stores (the list after the batches of 14 and 16 Dec 2026).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def test_the_committed_files_are_inside_their_budgets() -> None:
 
 def test_ten_years_at_157_stores_keep_the_run_log_under_30_mb() -> None:
     """One slim line per run (D-066). A year with a half run every tenth day, as the
-    simulation of the lifetime review, at the 157 stores of 21 Dec 2026."""
+    simulation of the lifetime review, at the 157 stores of 16 Dec 2026."""
     year = 0
     for n in range(365):
         line, _ = split_record(Path("data"), _day(n, stores=STORES))
