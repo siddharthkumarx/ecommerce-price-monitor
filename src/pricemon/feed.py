@@ -39,6 +39,7 @@ from pricemon.outputs import (
     rows_split,
     store_summary,
 )
+from pricemon.pace import NEW_GROUP
 from pricemon.stores import category_title, load_stores
 
 SCHEMA = "steadydata.feed/v1"
@@ -211,7 +212,7 @@ def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, 
         out.append(
             {
                 "status": "resting",
-                "reason": "rate-limited",
+                "reason": _rest_word(r),
                 "category": category_title(cat) if cat else "",
                 "category_id": cat,
                 "since": r.get("since"),
@@ -219,6 +220,12 @@ def _resting(run: dict[str, Any], categories: dict[str, str]) -> list[dict[str, 
             }
         )
     return out
+
+
+def _rest_word(entry: dict[str, Any]) -> str:
+    """Why a store rests: rate limits (D-056), or its new store group's weak first day
+    (D-080)."""
+    return NEW_GROUP if NEW_GROUP in str(entry.get("reason") or "") else "rate-limited"
 
 
 # Why a store's live prices are older than the run, in plain words (no store names).
@@ -240,7 +247,7 @@ _STALE_REASONS: tuple[tuple[str, str], ...] = (
 
 def _stale_reason(entry: dict[str, Any]) -> str:
     if entry.get("status") == "resting":
-        return "resting (rate-limited)"
+        return f"resting ({_rest_word(entry)})"
     if entry.get("status") == "quarantined" or entry.get("health") == "quarantined":
         return "quarantined"  # D-073
     if entry.get("status") == "mismatch":

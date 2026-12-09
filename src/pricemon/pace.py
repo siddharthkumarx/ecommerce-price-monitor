@@ -17,6 +17,11 @@ days: it is not read, keeps its last good prices, and every surface shows it as
 rest it is read again; a clean read ends the count, another rate-limited failure
 sends it back to rest at once.
 
+A new-store group can be rested too (D-080): when the run on a group's first day
+reads under ``GROUP_FLOOR`` of its stores that are not resting or quarantined, that
+group rests for ``REST_DAYS`` days from the next run (``rest_group``), labelled
+``GROUP_REST``, so a bad first day never turns into a retry storm on new stores.
+
 The state is read by every shard (from the commit the run started on) and written
 by the process step, which commits it with the rest of ``data/``.
 """
@@ -42,6 +47,10 @@ CLEAN_RUNS_TO_DECAY = 3
 REST_AFTER = 3
 REST_DAYS = 7
 RESTING = "resting (rate-limited)"
+# The newest group of a store addition, rested after a weak first day (D-080).
+NEW_GROUP = "new store group"
+GROUP_REST = f"resting ({NEW_GROUP})"
+GROUP_FLOOR = 0.95
 RATE_LIMIT_CAUSES = frozenset({"http 429", "http 503"})
 _RATE_LIMIT_REASON = re.compile(r"\bhttp (429|503)\b")
 _EXHAUSTED = re.compile(r"retries exhausted: http (429|503)$")
@@ -62,6 +71,8 @@ class StorePace:
     # The current or last rest (UTC ISO), until a clean read clears it.
     resting_since: str | None = None
     resting_until: str | None = None
+    # Why it rests, when not for rate limits: GROUP_REST (D-080). None: rate-limited.
+    rest_reason: str | None = None
 
     def empty(self) -> bool:
         return self.delay_s is None and not self.rate_limited_runs and not self.resting_until
@@ -90,6 +101,11 @@ class PaceState:
         entry = self.stores.get(store_id)
         return entry.resting_since if entry else None
 
+    def rest_label(self, store_id: str) -> str:
+        """How a resting store is shown: rate-limited, or its group's rest (D-080)."""
+        entry = self.stores.get(store_id)
+        return entry.rest_reason if entry and entry.rest_reason else RESTING
+
     def resting_ids(self, at: datetime) -> set[str]:
         return {sid for sid in self.stores if self.resting_until(sid, at)}
 
@@ -97,7 +113,12 @@ class PaceState:
         return {sid: e.delay_s for sid, e in sorted(self.stores.items()) if e.delay_s}
 
     def to_json(self) -> dict[str, Any]:
-        return {sid: asdict(e) for sid, e in sorted(self.stores.items())}
+        # ``rest_reason`` is written only when set (D-080): the file is unchanged for
+        # every store resting for rate limits or read slower.
+        return {
+            sid: {k: v for k, v in asdict(e).items() if k != "rest_reason" or v}
+            for sid, e in sorted(self.stores.items())
+        }
 
 
 def _is_halt(reason: str) -> bool:
@@ -177,10 +198,11 @@ def update_pace(
             if entry.rate_limited_runs >= REST_AFTER:
                 entry.resting_since = stamp
                 entry.resting_until = _iso(run_at + timedelta(days=REST_DAYS))
+                entry.rest_reason = None
                 started_rest.append(f.store_id)
         elif _read(f):
             entry.rate_limited_runs = 0
-            entry.resting_since = entry.resting_until = None
+            entry.resting_since = entry.resting_until = entry.rest_reason = None
         elif not _is_halt(f.reason or ""):
             # Read, but failed for another reason (block, network, mismatch): the
             # rate-limited runs are no longer in a row.
@@ -200,6 +222,21 @@ def update_pace(
         else:
             state.stores[f.store_id] = entry
     return started_rest
+
+
+def rest_group(state: PaceState, store_ids: Iterable[str], run_at: datetime) -> list[str]:
+    """Rest a new-store group for ``REST_DAYS`` days from the next run (D-080), in
+    place: its stores are not read, keep the prices this run published, and show as
+    ``GROUP_REST``. A clean read after the rest ends it, as for any rest. Returns the
+    stores rested, sorted."""
+    stamp = _iso(run_at)
+    until = _iso(run_at + timedelta(days=REST_DAYS))
+    rested = sorted(set(store_ids))
+    for sid in rested:
+        entry = state.stores.get(sid) or StorePace()
+        entry.resting_since, entry.resting_until, entry.rest_reason = stamp, until, GROUP_REST
+        state.stores[sid] = entry
+    return rested
 
 
 def _iso(t: datetime) -> str:

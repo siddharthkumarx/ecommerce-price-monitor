@@ -104,7 +104,8 @@ RUN_FIELDS: list[Field] = [
     (
         "stores_resting",
         "list of objects",
-        "Stores not read because they rest after rate limits in 3 runs in a row: `store_id`, "
+        "Stores not read because they rest after rate limits in 3 runs in a row (or with "
+        "their new store group, D-080): `store_id`, "
         "`status`, `reason`, `since`, `until`, `new` (the rest started with this run), "
         "`last_ok_at`",
     ),
@@ -175,6 +176,13 @@ RUN_FIELDS: list[Field] = [
         "`unexplained`, `suspicious`",
     ),
     ("notes", "list of text", "Plain notes, such as an accepted catalog shrink"),
+    (
+        "group_first_day",
+        "object",
+        "Only on a new store group's first day (D-080): `first_day`, `stores` (the group), "
+        "`read` of `counted` stores that were not resting or quarantined, `share`, `rested` "
+        "(the group, when under 95 % were read: it rests 7 days), `note`",
+    ),
     ("pace", "object", "`slower_next_run`: stores read slower next run, with their delay (s)"),
     (
         "feed",
@@ -363,7 +371,7 @@ STATE_FILES: list[Field] = [
         "object",
         "`updated_at`, `note`; `stores.<id>`: a store read slower or resting (`delay_s`, "
         "`clean_runs`, `last_rate_limited`, `rate_limited_runs`, `resting_since`, "
-        "`resting_until`)",
+        "`resting_until`, and `rest_reason` when a new store group rests, D-080)",
     ),
 ]
 

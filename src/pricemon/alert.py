@@ -82,6 +82,9 @@ def needs_alert(
         # look long before GitHub's 100 MB file limit stops the data commit.
         if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
             return True
+        # A new store group read under 95 % on its first day rests (D-080).
+        if (record.get("group_first_day") or {}).get("rested"):
+            return True
         # A store became stale or quarantined with this run (D-073): once, on entry.
         health = record.get("health") or {}
         if health.get("entered_stale") or health.get("entered_quarantine"):
@@ -142,6 +145,14 @@ def render(
                 f"- run log data/runs.jsonl is {_log_bytes(record) / 1024 / 1024:.1f} MB, at or "
                 f"over the {RUN_LOG_ALERT_BYTES // 1024 // 1024} MB alert (GitHub refuses a file "
                 "over 100 MB); this run was committed"
+            )
+        group = record.get("group_first_day") or {}
+        if group.get("rested"):
+            lines.append(
+                f"- new store group: {group['read']} of {group['counted']} stores read on its "
+                f"first day ({group['share']:.1%}, under 95 %); its {len(group['rested'])} "
+                "stores rest for 7 days from the next run, no retry before (D-080): "
+                + ", ".join(f"`{sid}`" for sid in group["rested"])
             )
         for shard in record.get("shards") or []:
             if shard.get("runner_refused"):

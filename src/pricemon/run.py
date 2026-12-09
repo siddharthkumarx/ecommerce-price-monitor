@@ -41,7 +41,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -110,12 +110,15 @@ from pricemon.outputs import (
     write_status,
 )
 from pricemon.pace import (
+    GROUP_FLOOR,
     MAX_DELAY_S,
     REST_AFTER,
+    REST_DAYS,
     RESTING,
     PaceState,
     late_retry_eligible,
     load_pace,
+    rest_group,
     save_pace,
     update_pace,
 )
@@ -131,9 +134,11 @@ from pricemon.polite import (
 from pricemon.schedule import dispatch_slot
 from pricemon.stores import (
     STORE_PACE_FILE,
+    STORE_START_FILE,
     Store,
     load_min_delays,
     load_retired,
+    load_start_dates,
     load_stores,
     unlisted_ids,
 )
@@ -641,6 +646,10 @@ def process(
     resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
     resting_ids = {f.store_id for f in resting}
     unpublished = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
+    # A new-store group's first day (D-080): under 95 % read, the group rests.
+    group = group_first_day(cfg, fetches, run_at, resting_ids, pace)
+    if group and group["rested"]:
+        notes.append(group["note"])
     # Store health after this run (D-073): a quarantined store is listed as not updated
     # but never makes the run partial.
     slow = set(pace.delays()) | set(load_min_delays(cfg.stores.parent / STORE_PACE_FILE))
@@ -748,6 +757,7 @@ def process(
         "stores": [f.report() for f in fetches],
         # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
         "notes": notes,
+        **({"group_first_day": group} if group else {}),
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
@@ -791,6 +801,47 @@ def process(
     return code, record
 
 
+def group_first_day(
+    cfg: RunConfig,
+    fetches: list[StoreFetch],
+    run_at: datetime,
+    resting_ids: set[str],
+    pace: PaceState,
+) -> dict[str, Any] | None:
+    """The fallback of D-080 on a run that is a new-store group's first day
+    (``config/store-start.yml``): when it reads under ``GROUP_FLOOR`` of its stores that
+    are not resting or quarantined, the group (the stores whose first day this is)
+    rests for ``REST_DAYS`` days from the next run, in ``pace``. No retry storm on new
+    stores: they are not read again until the rest ends, and the owner hears of it
+    (the alert names it). None on any other day."""
+    if not cfg.stores.exists():
+        return None
+    every = {s.id for s in load_stores(cfg.stores, date.max)}
+    fetched = {f.store_id for f in fetches}
+    starts = load_start_dates(cfg.stores.parent / STORE_START_FILE, every)
+    newest = sorted(sid for sid, on in starts.items() if on == run_at.date() and sid in fetched)
+    if not newest:
+        return None
+    counted = [f for f in fetches if f.store_id not in resting_ids and f.status != "quarantined"]
+    read = sum(1 for f in counted if f.complete or f.status == "held")
+    share = read / len(counted) if counted else 1.0
+    rested = rest_group(pace, newest, run_at) if share < GROUP_FLOOR else []
+    note = (
+        f"new store group of {run_at:%-d %b %Y}: {read} of {len(counted)} stores read "
+        f"({share:.1%}), under {GROUP_FLOOR:.0%}; its {len(rested)} stores rest for "
+        f"{REST_DAYS} days from the next run (D-080)"
+    )
+    return {
+        "first_day": run_at.date().isoformat(),
+        "stores": newest,
+        "read": read,
+        "counted": len(counted),
+        "share": round(share, 4),
+        "rested": rested,
+        "note": note if rested else "",
+    }
+
+
 def _resting_json(f: StoreFetch, pace: PaceState, new: bool) -> dict[str, Any]:
     entry = pace.stores.get(f.store_id)
     reason = (
@@ -806,11 +857,14 @@ def _resting_json(f: StoreFetch, pace: PaceState, new: bool) -> dict[str, Any]:
     }
 
 
-def resting_fetch(store: Store, run_at: datetime, until: datetime) -> StoreFetch:
-    """A store not read in this run because it rests (D-056)."""
+def resting_fetch(
+    store: Store, run_at: datetime, until: datetime, label: str = RESTING
+) -> StoreFetch:
+    """A store not read in this run because it rests (D-056), for rate limits or with
+    its new-store group (``GROUP_REST``, D-080)."""
     f = StoreFetch(store_id=store.id, host=store.host, observed_at=run_at)
     f.status = "resting"
-    f.reason = f"{RESTING} until {until:%-d %b %Y}"
+    f.reason = f"{label} until {until:%-d %b %Y}"
     return f
 
 
@@ -834,7 +888,7 @@ def split_resting(
     for s in stores:
         until = pace.resting_until(s.id, run_at)
         if until is not None:
-            skipped[s.id] = resting_fetch(s, run_at, until)
+            skipped[s.id] = resting_fetch(s, run_at, until, pace.rest_label(s.id))
         elif s.id in quarantined and not weekly_read_due(s.id, run_at.date()):
             skipped[s.id] = quarantined_fetch(s, run_at)
     return [s for s in stores if s.id not in skipped], skipped

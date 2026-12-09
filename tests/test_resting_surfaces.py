@@ -140,7 +140,7 @@ def test_readme_names_the_resting_store_and_counts_it_apart(
         "Resting after repeated rate limits: Takeya (not read until 11 Dec 2026); "
         "its last good prices stay live." in text
     )
-    assert "Latest run: 1 of 2 stores updated; 1 resting (rate-limited)." in text
+    assert "Latest run: 1 of 2 stores updated; 1 resting." in text
     assert "all read every day" not in text
 
 
@@ -150,7 +150,7 @@ def test_dataset_card_says_resting(resting_run: tuple[Path, Path, dict[str, Any]
         ROOT / "templates" / "DATASET_CARD.md.j2",
         context(data, stores, ROOT / "config" / "public.yml"),
     )
-    assert "1 of 2 stores updated, 1 resting (rate-limited)" in card
+    assert "1 of 2 stores updated, 1 resting" in card
     assert "`last_run.stores_resting`, `resting`" in card
 
 
