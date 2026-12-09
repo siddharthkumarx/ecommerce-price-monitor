@@ -47,19 +47,49 @@ def test_an_unset_date_or_an_unknown_store_is_refused(tmp_path: Path) -> None:
         load_stores(stores, date(2026, 12, 6))
 
 
-def test_the_157_store_batch_enters_on_14_and_16_dec() -> None:
-    """The committed config (owner, 9 Dec 2026: group 2 on 16 Dec, was 21 Dec):
-    117 stores until 13 Dec, 137 from 14 Dec, 157 from 16 Dec. A store retired from
-    9 Dec on (for example jones-natural-chews, owner answer 1) still counts here, so
-    a later retirement does not move the batch dates."""
-    retired_since = sum(1 for r in load_retired(CONFIG) if r.retired_on >= date(2026, 12, 9))
+def test_the_batch_enters_on_10_and_11_dec_at_154_stores() -> None:
+    """The committed config (owner, 9 Dec 2026, D-080: 150+ now, lifetime-working stores
+    only): jones-natural-chews (D-079), takeya and darc-sport (chronic 429s) retired on
+    9 Dec; 114 stores until 9 Dec, group 1 (19) from 10 Dec, group 2 (21) from 11 Dec:
+    154 stores, the public list at 150 or more."""
+    retired = {r.id: r.retired_on for r in load_retired(CONFIG)}
+    for sid in ("jones-natural-chews", "takeya", "darc-sport"):
+        assert retired[sid] == date(2026, 12, 9)
 
     def listed(on: date) -> int:
-        return len(load_stores(CONFIG, on)) + retired_since
+        return len(load_stores(CONFIG, on))
 
-    assert listed(date(2026, 12, 9)) == 117
-    assert listed(date(2026, 12, 13)) == 117
-    assert listed(date(2026, 12, 14)) == 137
-    assert listed(date(2026, 12, 15)) == 137
-    assert listed(date(2026, 12, 16)) == 157
-    assert listed(date(2026, 12, 21)) == 157
+    assert listed(date(2026, 12, 8)) == 114
+    assert listed(date(2026, 12, 9)) == 114
+    assert listed(date(2026, 12, 10)) == 133
+    assert listed(date(2026, 12, 11)) == 154
+    assert listed(date(2026, 12, 12)) == 154
+    assert listed(date(2027, 1, 1)) == 154
+    assert listed(date(2026, 12, 11)) >= 150
+    # broadsheet-coffee (Terms not found) waits for group 2.
+    ids10 = {s.id for s in load_stores(CONFIG, date(2026, 12, 10))}
+    assert "broadsheet-coffee" not in ids10
+    assert "autodromo" in ids10
+
+
+def test_no_public_text_claims_150_plus_before_the_claim_rule() -> None:
+    """D-080: nothing says "150+" until 3 runs in a row read at least 95 % of the listed
+    stores; counts come from the feed. The social preview rounds down to hundreds, so
+    154 stores still show "100+"."""
+    root = Path(__file__).resolve().parents[1]
+    public = [
+        root / "README.md",
+        root / "data" / "README.md",
+        root / "CITATION.cff",
+        root / "scripts" / "render_media.cjs",
+        *sorted((root / "templates").glob("*.j2")),
+        *sorted((root / "dataset").glob("*.j2")),
+        *sorted((root / "src" / "pricemon").glob("*.py")),
+        *sorted((root / "assets").glob("*.svg")),
+    ]
+    for path in public:
+        text = path.read_text(encoding="utf-8")
+        assert "150+" not in text, path
+        assert "150 +" not in text, path
+    media = (root / "scripts" / "render_media.cjs").read_text(encoding="utf-8")
+    assert "Math.floor(n / 100) * 100" in media

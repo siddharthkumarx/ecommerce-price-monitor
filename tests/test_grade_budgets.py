@@ -1,6 +1,8 @@
 """Grade review of 9 Dec 2026 (docs/reviews/2026-12-09-grade.md), G-24: the two size
 budgets, 30 MB for ``data/runs.jsonl`` and 25 KB for ``data/public/feed.json``, hold
-today and at 157 stores (the list after the batches of 14 and 16 Dec 2026).
+today and at 154 stores (the list from 11 Dec 2026, D-080: the 40 new stores of D-068,
+three stores retired). The time budget (D-020: no new store request after 38 minutes)
+holds at that list too: its heaviest shard is lighter than the heaviest shard read now.
 """
 
 from __future__ import annotations
@@ -10,15 +12,20 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from pricemon.alert import needs_alert, render
 from pricemon.feed import MAX_BYTES, RESTING_SHOWN, _resting, build_feed, fit
 from pricemon.outputs import build_status, split_record
+from pricemon.run import shard_stores
+from pricemon.schedule import shard_plan
+from pricemon.stores import load_stores
 from tests.test_run_log import _day
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN_LOG_BUDGET = 30 * 1024 * 1024
 FEED_BUDGET = MAX_BYTES
-STORES = 157
+STORES = 154  # the final list of D-080, from 11 Dec 2026
 BUSY = 99_999  # changes of each kind on each of 60 days
 CATEGORIES = ("audio", "apparel", "beauty", "home_kitchen", "outdoor", "coffee_tea", "fitness")
 
@@ -31,9 +38,9 @@ def test_the_committed_files_are_inside_their_budgets() -> None:
     assert (ROOT / "data" / "public" / "feed.json").stat().st_size <= MAX_BYTES
 
 
-def test_ten_years_at_157_stores_keep_the_run_log_under_30_mb() -> None:
+def test_ten_years_at_the_final_list_keep_the_run_log_under_30_mb() -> None:
     """One slim line per run (D-066). A year with a half run every tenth day, as the
-    simulation of the lifetime review, at the 157 stores of 16 Dec 2026."""
+    simulation of the lifetime review, at the 154 stores of 11 Dec 2026."""
     year = 0
     for n in range(365):
         line, _ = split_record(Path("data"), _day(n, stores=STORES))
@@ -65,7 +72,7 @@ def _stores_yml(path: Path, retired: int) -> Path:
 
 
 def _busy_run(at: datetime, resting: int, count: int) -> dict[str, Any]:
-    """A run of 157 stores with ``count`` changes of every kind, ``resting`` stores
+    """A run of the final 154 stores with ``count`` changes of every kind, ``resting`` stores
     resting and 10 not updated."""
     ids = [f"store-{i:03d}" for i in range(STORES)]
     rest, missed, published = ids[:resting], ids[resting : resting + 10], ids[resting + 10 :]
@@ -136,7 +143,7 @@ def _busy_run(at: datetime, resting: int, count: int) -> dict[str, Any]:
 
 def _feed(tmp_path: Path, resting: int, count: int) -> tuple[int, int, dict[str, Any]]:
     """(bytes, daily rows dropped to fit, the last run record) of the feed after 70 days
-    at 157 stores, with 40 stores retired."""
+    at the final 154 stores, with 40 stores retired."""
     stores = _stores_yml(tmp_path / "stores.yml", retired=40)
     start = datetime(2027, 1, 1, 6, 17, 9, tzinfo=UTC)
     runs = [_busy_run(start + timedelta(days=d), resting, count) for d in range(70)]
@@ -151,10 +158,10 @@ def _feed(tmp_path: Path, resting: int, count: int) -> tuple[int, int, dict[str,
     return len(text.encode("utf-8")), dropped, runs[-1]
 
 
-def test_the_feed_stays_under_25_kb_at_157_stores(tmp_path: Path) -> None:
+def test_the_feed_stays_under_25_kb_at_the_final_list(tmp_path: Path) -> None:
     """60 days each busier than any day so far (99,999 changes of every kind; the
     committed maximum of any kind is checked below), the 20 newest of 40 retired
-    stores, 157 stores and 5 resting at once (the committed log has never had more
+    stores, the final 154 stores and 5 resting at once (the committed log has never had more
     than 1)."""
     committed = json.loads((ROOT / "data" / "public" / "feed.json").read_text())["daily"]
     kinds = ("price_down", "price_up", "discount_start", "discount_end", "new", "removed")
@@ -212,3 +219,58 @@ def test_resting_stores_cannot_push_the_feed_past_its_limit(tmp_path: Path) -> N
     size, dropped, _ = _feed(tmp_path, resting=40, count=123_456)
     assert size <= MAX_BYTES
     assert dropped > 0
+
+
+def _catalog_pages() -> dict[str, int]:
+    """Requests a store needs on a plain day, from its recon product count: robots.txt,
+    the catalog pages (250 products a page, the last one short or empty), one ``.js``
+    check and one product page (the US-dollar proof, due on a store's first day and
+    once a week, D-060: counted every day, the heavier case)."""
+    raw = yaml.safe_load((ROOT / "config" / "stores.yml").read_text(encoding="utf-8"))
+    return {str(s["id"]): 1 + int(s["recon_products"]) // 250 + 1 + 2 for s in raw["stores"]}
+
+
+def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
+    """(stores, requests): the most stores and the most requests of one shard over
+    ``days`` daily orders from ``on``."""
+    need = _catalog_pages()
+    most, load = 0, 0
+    for n in range(days):
+        day = on + timedelta(days=n)
+        listed = load_stores(ROOT / "config" / "stores.yml", day)
+        shards = len(shard_plan(len(load_stores(ROOT / "config" / "stores.yml", date.max))))
+        for k in range(1, shards + 1):
+            part = shard_stores(listed, day, k, shards)
+            most = max(most, len(part))
+            load = max(load, sum(need[s.id] for s in part))
+    return most, load
+
+
+def test_the_final_list_is_the_one_the_budgets_are_pinned_at() -> None:
+    """D-080: 154 stores from 11 Dec 2026 (40 new, three retired); the budgets above use
+    that count."""
+    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 11))) == STORES
+    assert STORES >= 150
+
+
+def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today() -> None:
+    """Time budget (D-020, D-033): one shard per 60 stores, read one after another; no
+    new store request after 38 minutes. The 2-shard runs of 7 to 9 Dec 2026 (58 or 59
+    stores a shard, about 200 requests) took 12 to 22 minutes. The final list reads in 3
+    shards; over the next 30 daily orders, its heaviest shard (from 10 Dec, group 1 in,
+    and from 11 Dec, the whole list) has fewer stores and needs fewer requests than the
+    heaviest of today's 2-shard list on the same model."""
+    stores_now, load_now = 0, 0
+    need = _catalog_pages()
+    base = load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 9))
+    for n in range(30):
+        day = date(2026, 12, 9) + timedelta(days=n)
+        for k in (1, 2):
+            part = shard_stores(base, day, k, 2)
+            stores_now = max(stores_now, len(part))
+            load_now = max(load_now, sum(need[s.id] for s in part))
+    assert len(shard_plan(len(load_stores(ROOT / "config" / "stores.yml", date.max)))) == 3
+    for on in (date(2026, 12, 10), date(2026, 12, 11)):
+        stores, load = _heaviest_shard(on, 30)
+        assert stores <= 52 < stores_now
+        assert load < load_now
