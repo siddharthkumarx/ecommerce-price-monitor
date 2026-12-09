@@ -189,6 +189,18 @@ and D-036.
   sample comes only from stores the run published. A due run is "complete" when its
   run published at least 90 % of the stores, else "in part"; both are shown apart.
 
+## The weekly battle (D-081)
+
+- Once a week F1's own collector code reads the battle store list (1,000+ Shopify stores in
+  five tiers is the goal; 160 on 9 Dec 2026) in dry run, only to find bugs: no feed, no
+  `data/`, no `runs.jsonl`. Saturday 20:23 UTC or by hand (`battle.yml`), shards in
+  parallel on their own runners at the daily pace, each job under 30 minutes.
+- Only stores read `no_ban` by F1's Terms pipeline, each with its date. A 429 or a block is
+  a result: no retry storm, no proxy, no faster pace.
+- Per-store data only in the private vault (`f1/`, deploy key `BATTLE_VAULT_KEY`; without it
+  nothing is read or published); the public repository gets `proof/` (aggregates), and the
+  leak check stops a public file that names a battle store. Method: `docs/battle.md`.
+
 ## Live checks
 
 - Described in `checks/request.yml`, started by hand only (`workflow_dispatch`,

@@ -331,3 +331,13 @@ def test_flags_for_wrong_decisions() -> None:
         "currency_suspect"
     ]
     assert outcomes.flags(g, "ok", 5, {"meta_currency": "USD"}) == []
+
+
+def test_stores_known_to_answer_429_are_spread_over_the_shards() -> None:
+    stores = _stores(100)
+    for s in stores[:12]:
+        s.features["rate_limited"] = True
+    shards = runner.plan_shards(stores, 4)
+    per_shard = [sum(1 for s in sh if s.features.get("rate_limited")) for sh in shards]
+    assert per_shard == [3, 3, 3, 3]
+    assert sorted(s.id for sh in shards for s in sh) == sorted(s.id for s in stores)

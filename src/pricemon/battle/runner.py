@@ -7,7 +7,9 @@ The read is the daily run's own code path: ``run.fetch_all`` (robots.txt, the ca
 pages of 250, the product ``.js`` and, when the currency proof is due, the product page;
 the deferred check pass, the late retry pass and the refused-runner rule), at the daily
 pace (``RunConfig``'s defaults: concurrency 5, 4 s + 3 s jitter per store, 3 s + 1.5 s
-run-wide), with an empty currency memory (every store is read as on its first day, D-060).
+run-wide), with empty memories: every store is read as on its first day (no US-dollar
+proof, D-060; no slower pace, D-056). Stores with 429 evidence are spread over the shards
+(``plan_shards``), so no shard holds many of them.
 Then the process step's per-store checks: ``normalize_products`` and ``check_batch``'s
 store holds. Nothing is written to ``data/``, the feed or ``runs.jsonl``: the shard's
 results go to ``--out`` only, and from there the workflow pushes them to the vault.
@@ -70,14 +72,25 @@ def expected_requests(s: storelist.BattleStore) -> int:
 
 def plan_shards(stores: list[storelist.BattleStore], n: int) -> list[list[storelist.BattleStore]]:
     """``n`` shards of about equal expected requests (largest stores first, each to the
-    lightest shard); the same list gives the same shards."""
+    lightest shard), the stores known to answer 429 spread first, so no shard holds them
+    all; the same list gives the same shards."""
     shards: list[list[storelist.BattleStore]] = [[] for _ in range(n)]
     load = [0] * n
-    for s in sorted(stores, key=lambda s: (-expected_requests(s), s.id)):
-        k = min(range(n), key=lambda i: (load[i], i))
+    slow = [0] * n
+    order = sorted(stores, key=lambda s: (not _slow(s), -expected_requests(s), s.id))
+    for s in order:
+        if _slow(s):
+            k = min(range(n), key=lambda i: (slow[i], load[i], i))
+            slow[k] += 1
+        else:
+            k = min(range(n), key=lambda i: (load[i], i))
         shards[k].append(s)
         load[k] += expected_requests(s)
     return shards
+
+
+def _slow(s: storelist.BattleStore) -> bool:
+    return bool(s.features.get("rate_limited"))
 
 
 def shard_count(stores: list[storelist.BattleStore], per_shard: int = SHARD_REQUESTS) -> int:

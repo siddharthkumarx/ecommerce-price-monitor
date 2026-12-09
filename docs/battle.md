@@ -74,12 +74,14 @@ a catalog to T5.
 `python -m pricemon.battle.runner --shard k/n` reads one shard of the list with the daily
 run's own code: `run.fetch_all` (robots.txt, `/products.json` in pages of 250 up to 40, the
 product `.js`, the product page for the US-dollar proof, the deferred check pass, the late
-retry pass and the refused-runner rule), with an empty currency memory (every store is read
-as on its first day, D-060). Then the process step's per-store checks:
+retry pass and the refused-runner rule), with empty memories: every store is read as on its
+first day (no US-dollar proof, D-060; no slower pace, D-056). Then the process step's
+per-store checks:
 `normalize_products` and `check_batch`'s store holds (no earlier rows: a first read). The
 run-wide holds are counted, not applied. Shards are planned on expected requests (robots.txt,
 catalog pages from the product count, `.js`, page): about 150 per shard, so the daily run's
-end-of-shard passes still fit in the 24-minute budget.
+end-of-shard passes still fit in the 24-minute budget. Stores with 429 evidence are spread
+over the shards first, so no shard holds many of them.
 
 Per store the battle records the outcome, rows read, time, requests, retries and their
 causes, the answers per request kind (no URL), the currency check, and its flags.
