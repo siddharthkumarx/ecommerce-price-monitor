@@ -1,5 +1,27 @@
 # Build progress
 
+## Continue here (F1 150+, branch `f1-150-1210`)
+
+Status: **ON BRANCH `f1-150-1210`, NOT MERGED** (9 Dec 2026). The owner's decision D-080:
+150+ stores from 10 Dec, lifetime-working stores only. The branch is `main` with
+`f1-157-ready-1209` (D-068, D-076) and then `f1-decisions-1209` (D-079) replayed on it,
+and the pick on top. HQ fast-forwards `main` after review, before the 10 Dec 06:17 UTC
+run.
+
+1. **Built** - `done`: `docs/reviews/2026-12-09-store-pick.md` (the evidence); `takeya`
+   and `darc-sport` retired with `jones-natural-chews` (154 stores from 11 Dec);
+   `broadsheet-coffee` to group 2; groups on 10 and 11 Dec; the first-day fallback
+   (`group_first_day`); budgets at 154. Tests: `tests/test_store_start.py`,
+   `tests/test_grade_budgets.py`, `tests/test_group_first_day.py`, `tests/test_store_pace.py`.
+2. **Watch** - the 10 and 11 Dec runs: `group_first_day.share` in `data/runs.jsonl`. Under
+   95 % the newest group rests 7 days and the alert names it; the owner decides next.
+3. **The claim rule** - after 3 runs in a row each reading at least 95 % of the listed
+   stores, HQ may change the About text (`docs/repo-settings.md`) to the new count; until
+   then nothing says "150+".
+4. **Not merged here** - `f1-157-ready-1209` and `f1-decisions-1209` are in this branch;
+   if `main` takes this branch, those two are done. The D-079 sentence on left-out price
+   moves follows the wording rule of `main` ("most likely not a real selling price").
+
 ## Continue here (F1-DECISIONS, branch `f1-decisions-1209`)
 
 Status: **ON BRANCH `f1-decisions-1209`, NOT MERGED** (9 Dec 2026). The owner's answers

@@ -49,9 +49,21 @@ and D-036.
   clean read makes it healthy again. Entering stale or quarantine is named once in
   the alert; entering quarantine opens one `quarantine` issue that proposes
   retirement and a replacement. The owner decides; nothing is retired automatically.
-- **New stores in groups (D-076).** `config/store-start.yml` can give listed stores a
-  first-read date; a store is not listed before it. A large addition enters in groups
-  of about 20, a few days apart (the 157-store batch: 14 and 16 Dec 2026).
+- **New stores in groups (D-076, D-080).** `config/store-start.yml` can give listed
+  stores a first-read date; a store is not listed before it. A large addition enters in
+  groups of about 20, a day or more apart: the D-068 batch, 19 stores on 10 Dec and 21
+  on 11 Dec 2026, 154 stores in all (no 7-green-run gate since D-080).
+- **Lifetime-working stores only (D-080).** A store chosen for the public list works at
+  our pace: no 429, retry or crawl-delay slower than our pace in its recon, Terms read
+  where possible. A listed store that keeps answering 429 at our pace is retired, not
+  read faster or through a proxy (`takeya`, `darc-sport`, 9 Dec 2026).
+- **A group's first day (D-080).** A run on the day a group starts that reads under
+  95 % of its stores that are not resting or quarantined rests that group for 7 days
+  from the next run ("resting (new store group)"), and says so in the run record
+  (`group_first_day`), a note and the alert. No retry storm on new stores.
+- **The claim rule (D-080).** No public text says "150+" (or any rounded store count
+  above the last one claimed) until 3 runs in a row each read at least 95 % of the
+  listed stores. Counts shown come from the feed and the run record.
 
 ## How the stores are read
 
@@ -110,7 +122,8 @@ and D-036.
   that day. Only with a valid US-dollar proof and no change signal; a mismatch
   replaces the match; no recent match, no publish.
 - **Per-store minimum gap (D-071).** `config/store-pace.yml` names stores read with a
-  longer gap between requests (darc-sport: 75 s). Slower only, never faster.
+  longer gap between requests. Slower only, never faster. Empty since 9 Dec 2026
+  (darc-sport, 75 s, retired, D-080).
 - **US-dollar proof (D-060).** Each store's product page proves US dollars once a
   week (its own weekday), and at once on a change signal (another host, most matched
   prices moved together) or a page that showed another currency; the proof is kept

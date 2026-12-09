@@ -1478,6 +1478,8 @@ The owner chose to prepare the 157-store branch today and merge it only at its g
   `f1-157-ready-1209`. HQ fast-forwards `main` on a day after an ok run, never on 14
   or 16 Dec; merged later than 13 Dec, both dates move first (group 1 the merge day,
   group 2 two days after it).
+- **Replaced by D-080 (2026-12-09, owner decision).** No 7-green-run gate: the batch
+  enters on 10 and 11 Dec 2026, with three stores retired and a first-day fallback.
 
 ## D-077 - Review lows (2026-12-06, owner request "all today")
 
@@ -1679,3 +1681,59 @@ change, on one day, said in the dataset card and the feed.
   or end it gives none; a `new` and a `removed` carry `available`; a day file written
   before the change still reads; the feed's daily rows count the new event; replaying
   the committed history from the snapshot gives an event for every version start.
+
+## D-080 - 150+ stores from 10 Dec, lifetime-working stores only (2026-12-09, owner decision, through HQ)
+
+Siddharth, 9 Dec 2026 16:56 IST: grow the public monitor to 150+ stores now instead of
+after the 13 Dec run, keeping only stores that work for a lifetime: "choose best
+lifetime working sites". It replaces the gate of D-076 (7 green runs counted from 7 Dec,
+so a merge after the 13 Dec run) and its dates (14 and 16 Dec).
+
+**The reason.** The gate was there to prove the daily run steady at 117 stores before it
+grew. Since the INC-015 fix (6 Dec) the runs read 115 or 116 of 117, and every store
+that failed on its own since 7 Dec is one of two stores that answer 429 at our pace. The
+risk the gate guarded against is those stores and a bad first day of new ones; this
+decision takes the first out (they are retired) and gives the second a fallback, instead
+of waiting four more days.
+
+- **Evidence first.** `docs/reviews/2026-12-09-store-pick.md`: every store of the
+  157-store list with its counts over the 11 on-time runs from 29 Nov to 9 Dec (read,
+  failed, resting, 429 responses), the run-wide incident days 3, 5 and 6 Dec (INC-014,
+  INC-015) counted apart, and for the 40 new stores their recon (429s and retries,
+  crawl-delay, products, variants, `.js` check) and Terms verdict.
+- **Three retirements, 9 Dec 2026** (`python -m pricemon.retire`, each with its reason
+  in `config/retired.yml`): `jones-natural-chews` (no priced products, D-079); `takeya`
+  (6 of 11 runs read; 429 with `Retry-After: 60` on its catalog on 2, 6, 8 and 9 Dec);
+  `darc-sport` (2 of 11 read; 429 on its catalog on 30 Nov and 1, 2, 4 and 5 Dec,
+  resting since 6 Dec). No proxy, no faster pace: a store that refuses our pace does not
+  work for a lifetime. `darc-sport`'s 75 s gap leaves `config/store-pace.yml` (the file
+  stays, empty).
+- **The 40 new stores.** None had a 429, a retry, a crawl-delay or a stop in recon; all
+  stay. `broadsheet-coffee` (Terms not found, the thinnest evidence of group 1) moves to
+  group 2, with the four other `none_found` stores.
+- **Dates** (`config/store-start.yml`): group 1 (19 stores) from 10 Dec 2026, group 2 (21)
+  from 11 Dec 2026. Two groups still spread the first-day product pages (a new store has
+  no US-dollar proof yet, D-060). `load_stores`: 114 stores until 9 Dec, 133 on 10 Dec,
+  154 from 11 Dec (`tests/test_store_start.py`). **The public list is 154 stores.**
+- **Budgets at 154** (`tests/test_grade_budgets.py`): the run log under 30 MB for ten
+  years; the feed under 25,000 bytes after 60 busy days, the final count in the fixture;
+  time: 3 shards of at most 52 stores, the heaviest needing fewer requests (on the
+  recon product counts) than the heaviest of today's 2 shards of 58 or 59 stores, which
+  took 12 to 22 minutes of the 38-minute budget (D-020).
+- **The fallback** (`run.group_first_day`, `pace.rest_group`). The run on a group's
+  first day (10 and 11 Dec) that reads under 95 % of its stores that are not resting or
+  quarantined rests the newest group (the stores whose first day it is) for 7 days from
+  the next run: not read, the prices that run published kept, shown as "resting (new
+  store group)", never as rate-limited. The run says so: `group_first_day` in the run
+  record (on every first day, with the share read), a note, and the alert naming the
+  stores. No retry storm on new stores; after the rest a clean read ends it, as any
+  rest. The owner decides what comes next (retire, or let them in again).
+- **Public text.** Every count on the README, dashboard, feed and cards comes from the
+  feed and the run record, as now. Nothing says "150+" until the claim rule is met: 3
+  runs in a row, each reading at least 95 % of the listed stores (resting and
+  quarantined ones counted as not read). The social preview rounds down to hundreds
+  ("100+") and the About text stays "100+" until then; HQ changes them after the third
+  such run.
+- **Merge.** HQ fast-forwards `main` after review, before the 10 Dec 06:17 UTC run (the
+  owner's yes given in advance). Merged later than that, the dates move first (group 1
+  the merge day, group 2 the day after).
