@@ -1,0 +1,175 @@
+# Fixture stores for the battle's dry run and tests (docs/battle.md, "Fixtures").
+# Each one is a spec of recorded features, never a page body: the product counts,
+# currencies and answers come from F1's committed evidence (checks/results/recon-*,
+# data/runs/*), named in `models` by kind of evidence only. Hosts are reserved
+# (.example), never a real store.
+stores:
+  - host: plain-coffee.example
+    tier: T1
+    category: coffee_tea
+    models: "recon: a small store, 40 products, 1 variant each, USD"
+    products: 40
+  - host: plain-audio-crawl-delay.example
+    tier: T1
+    category: audio
+    models: "recon: a store whose robots.txt sets a Crawl-delay of 10 s"
+    products: 25
+    crawl_delay: 10
+  - host: plain-robots-404.example
+    tier: T1
+    category: pet
+    models: "recon: robots.txt answers 404 (no file: everything allowed, RFC 9309)"
+    products: 12
+    robots: "404"
+  - host: big-outdoor.example
+    tier: T2
+    category: outdoor
+    models: "recon: 2,147 products (the largest recon catalog), deep paging"
+    products: 2147
+  - host: huge-catalog.example
+    tier: T2
+    category: home_kitchen
+    models: "a catalog past the collector's 40-page cap (10,250 products)"
+    products: 10250
+  - host: variants-apparel.example
+    tier: T3
+    category: apparel
+    models: "recon: 12 variants per product; snapshot: 60 % of variants on sale"
+    products: 80
+    variants_per_product: 12
+    sale_share: 0.6
+  - host: sale-beauty.example
+    tier: T3
+    category: beauty
+    models: "snapshot: every variant on sale"
+    products: 60
+    variants_per_product: 3
+    sale_share: 1.0
+  - host: cad-store.example
+    tier: T4
+    category: outdoor
+    models: "recon: a Canadian shop, page and /meta.json in CAD"
+    products: 30
+    meta_country: CA
+    meta_currency: CAD
+    page_currency: CAD
+    catalog_factor: 1.36
+  - host: eur-store.example
+    tier: T4
+    category: beauty
+    models: "recon: a French shop, /meta.json in EUR, page in EUR"
+    products: 30
+    meta_country: FR
+    meta_currency: EUR
+    page_currency: EUR
+    catalog_factor: 0.95
+  - host: markets-usd-page.example
+    tier: T4
+    category: apparel
+    # Not seen: the one recorded shop with a EUR /meta.json and USD pages had JSON-LD prices
+    # equal to its catalog on all 10 runs that read its page. This spec is the case the
+    # currency_suspect review flag watches for.
+    models: "the case the currency_suspect flag watches for: a GBP shop, USD page, other prices"
+    products: 30
+    meta_country: GB
+    meta_currency: GBP
+    page_currency: USD
+    catalog_factor: 0.79
+    page_factor: 1.27
+  - host: catalog-429.example
+    tier: T5
+    category: home_kitchen
+    models: "daily runs: catalog 429 with Retry-After 60 on every try (a retired store)"
+    products: 300
+    catalog: "429"
+    retry_after: 60
+  - host: catalog-429-page3.example
+    tier: T5
+    category: fitness
+    models: "daily runs: 429 on a later catalog page, Retry-After 60 (D-071)"
+    products: 1200
+    catalog: "429-from:3"
+    retry_after: 60
+  - host: retry-after-long.example
+    tier: T5
+    category: toys_kids
+    models: "a 429 asking for more than our longest wait (Retry-After 3600)"
+    products: 40
+    catalog: "429"
+    retry_after: 3600
+  - host: password-store.example
+    tier: T5
+    category: pet
+    models: "recon: robots.txt redirects to the storefront password page"
+    robots: password
+  - host: closed-402.example
+    tier: T5
+    category: fitness
+    models: "recon: a frozen store answering 402"
+    robots: "402"
+  - host: headless-404.example
+    tier: T5
+    category: tech_accessories
+    models: "recon: /products.json answers 404 (switched off, a headless front)"
+    catalog: "404"
+  - host: headless-html.example
+    tier: T5
+    category: tech_accessories
+    models: "recon: /products.json answers 200 with an app shell (a headless front)"
+    catalog: html
+  - host: broken-page2.example
+    tier: T2
+    category: home_kitchen
+    models: "a catalog whose page 2 answers 200 with cut-off JSON"
+    products: 400
+    catalog: "bad-json:2"
+  - host: challenge.example
+    tier: T5
+    category: audio
+    models: "recon-001: a Cloudflare challenge page with 403"
+    robots: challenge
+  - host: redirect-loop.example
+    tier: T5
+    category: outdoor
+    models: "recon-007: robots.txt redirects to itself (TooManyRedirects)"
+    robots: loop
+  - host: moved-host.example
+    tier: T5
+    category: coffee_tea
+    models: "D-067: robots.txt redirects to another domain"
+    robots: other-host
+  - host: robots-503.example
+    tier: T5
+    category: beauty
+    models: "recon: robots.txt answers 503 on every try"
+    robots: "503"
+  - host: js-404.example
+    tier: T1
+    category: apparel
+    models: "INC-013: the sampled products answer 404 on .js (not on the storefront)"
+    products: 10
+    js: "404"
+  - host: js-mismatch.example
+    tier: T3
+    category: audio
+    models: "D-019: the product .js price differs from /products.json"
+    products: 10
+    js: mismatch
+  - host: page-no-currency.example
+    tier: T1
+    category: home_kitchen
+    models: "INC-013/D-060: a product page with no currency on it"
+    products: 10
+    page: no-currency
+  - host: js-429.example
+    tier: T5
+    category: coffee_tea
+    models: "INC-015: product .js answers 429 (Retry-After 60) while the catalog answers"
+    products: 20
+    js: "429"
+  - host: odd-values.example
+    tier: T3
+    category: toys_kids
+    models: "grade review G-01: a price of Infinity and an id that is text"
+    products: 20
+    catalog: odd-values

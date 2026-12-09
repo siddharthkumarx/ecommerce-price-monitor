@@ -1,19 +1,32 @@
-# The F1 weekly battle (docs/battle.md): F1's own collector code on 1,000+ real Shopify
-# stores in five tiers, once a week, to find and fix bugs. Dry run: it never writes the
-# feed, data/ or runs.jsonl.
+# The F1 weekly battle (docs/battle.md, D-081): F1's own collector code on 1,000+ real
+# Shopify stores in five tiers, once a week, to find and fix bugs. A dry run: it never
+# writes the feed, data/ or runs.jsonl, and never starts the daily run.
 #
-# Per-store data is private: the store list, per-store results and logs live in the
-# private vault repository, folder f1/, read and written over SSH with the deploy key in
-# the secret BATTLE_VAULT_KEY. Without it the run says "BATTLE_VAULT_KEY missing", reads
-# no store and publishes nothing. Logs print counts only; no job uploads an artifact.
+# Per-store data is private. The store list, per-store results and the collector's logs
+# live in the private vault repository, folder f1/, read and written over SSH with the
+# deploy key in the secret BATTLE_VAULT_KEY. Without it every job says "BATTLE_VAULT_KEY
+# missing" and stops before reading a store; nothing is published. Job logs print counts
+# only, and no job uploads an artifact: shards hand their files over through the vault.
+# This repository gets the aggregates only: proof/ (counts and rates with 95% intervals
+# per tier and category, history.csv, the trend picture), after the leak check.
+#
+# Modes: battle (the weekly read of the store list) and survey (F1's Terms check and
+# recon features for the candidates, to grow the list). Shards run in parallel, each on
+# its own runner at the daily pace (never faster), each job under 30 minutes.
 name: battle
 
 on:
   schedule:
-    - cron: "23 20 * * 6" # Saturday 20:23 UTC, far from the daily 06:17 slot
+    - cron: "23 20 * * 6" # Saturday 20:23 UTC, far from the daily 06:17 slot and its fallbacks
   workflow_dispatch:
-  # Until this file is on main: a push that changes the request on an f1-battle-*
-  # branch starts the run on that branch. Never on main.
+    inputs:
+      mode:
+        description: "battle (the weekly read) or survey (Terms check of the candidates)"
+        type: choice
+        options: [battle, survey]
+        default: battle
+  # Until this file is on main: a push that changes the request on an f1-battle-* branch
+  # starts the run on that branch (GitHub dispatches only workflows on main). Never on main.
   push:
     branches: ["f1-battle-*"]
     paths: ["checks/battle-request.yml"]
@@ -26,36 +39,244 @@ concurrency:
 
 env:
   VAULT_REPO: siddharthkumarx/steadydata-battles
+  VAULT_PATH: vault-repo
+  BATTLE_VAULT_DIR: vault-repo/f1
 
 jobs:
-  vault:
+  plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
-      ok: ${{ steps.key.outputs.ok }}
+      mode: ${{ steps.plan.outputs.mode }}
+      shards: ${{ steps.plan.outputs.shards }}
+      listed: ${{ steps.plan.outputs.listed }}
     steps:
       - name: Vault key present
-        id: key
         env:
           KEY: ${{ secrets.BATTLE_VAULT_KEY }}
         run: |
           if [ -z "$KEY" ]; then
             echo "::error::BATTLE_VAULT_KEY missing: no store is read and nothing is published"
-            echo "ok=false" >> "$GITHUB_OUTPUT"
             exit 1
           fi
-          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ env.VAULT_REPO }}
           ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
-          path: vault-repo
+          path: ${{ env.VAULT_PATH }}
+          persist-credentials: false
 
-      - name: The key can write to the vault
-        working-directory: vault-repo
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      - name: Mode and shards
+        id: plan
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+          EVENT: ${{ github.event_name }}
+          INPUT_MODE: ${{ inputs.mode }}
         run: |
-          git push --dry-run origin "HEAD:refs/heads/f1-write-check-$GITHUB_RUN_ID"
-          echo "vault checkout and write access: ok"
+          mode="battle"
+          if [ "$EVENT" = "workflow_dispatch" ] && [ -n "$INPUT_MODE" ]; then mode="$INPUT_MODE"; fi
+          if [ "$EVENT" = "push" ]; then mode="$(sed -n 's/^mode:[[:space:]]*//p' checks/battle-request.yml)"; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          case "$mode" in
+            battle) uv run --no-dev python -m pricemon.battle.runner --plan > plan.txt ;;
+            survey) uv run --no-dev python -m pricemon.battle.survey plan > plan.txt ;;
+            *) echo "shards=[]" > plan.txt ;;
+          esac
+          cat plan.txt
+          grep -E '^(shards|listed)=' plan.txt >> "$GITHUB_OUTPUT"
+
+  read:
+    needs: plan
+    if: ${{ needs.plan.outputs.mode == 'battle' || needs.plan.outputs.mode == 'survey' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - name: Vault key present
+        env:
+          KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::BATTLE_VAULT_KEY missing: no store is read and nothing is published"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Keeps the key's git credentials: this job pushes its shard to the vault.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.VAULT_REPO }}
+          ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
+          path: ${{ env.VAULT_PATH }}
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      # The shard stops new requests after 24 minutes (its budget), so the job stays under
+      # 30. The collector's per-store lines go to the shard's private log; this log gets
+      # counts.
+      - name: Read this shard
+        timeout-minutes: 26
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+          MODE: ${{ needs.plan.outputs.mode }}
+          SHARD: ${{ matrix.shard }}
+          TOTAL: ${{ strategy.job-total }}
+        run: |
+          if [ "$MODE" = "survey" ]; then
+            uv run --no-dev python -m pricemon.battle.survey read --shard "$SHARD/$TOTAL" --out work/shard
+          else
+            uv run --no-dev python -m pricemon.battle.runner --shard "$SHARD/$TOTAL" --out work/shard
+          fi
+
+      # Each shard writes its own folder, so concurrent pushes rebase cleanly. A push that
+      # still fails fails the job; the publish job then publishes nothing.
+      - name: Push the shard to the vault
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          git -C "$VAULT_PATH" config user.name "github-actions[bot]"
+          git -C "$VAULT_PATH" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --no-dev python -m pricemon.battle.vault push --repo "$VAULT_PATH" \
+            --copy work/shard "f1/staging/$GITHUB_RUN_ID/shard-$SHARD" \
+            --message "staging: run $GITHUB_RUN_ID shard $SHARD"
+
+  publish:
+    needs: [plan, read]
+    if: ${{ !cancelled() && (needs.plan.outputs.mode == 'battle' || needs.plan.outputs.mode == 'survey') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Commits proof/ to this branch and reads this run's jobs (Actions minutes).
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Vault key present
+        env:
+          KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::BATTLE_VAULT_KEY missing: nothing is published"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.VAULT_REPO }}
+          ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
+          path: ${{ env.VAULT_PATH }}
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      - name: Actions minutes of this run
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --no-dev python -m pricemon.battle.actions --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --out battle-actions.json
+
+      # Merges the shards: per-store results to the vault (f1/<date>/), the aggregates to
+      # proof/. Exit 2: no shard reported a store, nothing is published.
+      - name: Merge the shards
+        id: merge
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+          MODE: ${{ needs.plan.outputs.mode }}
+          LISTED: ${{ needs.plan.outputs.listed }}
+        run: |
+          git -C "$VAULT_PATH" pull -q --rebase
+          day="$(date -u +%F)"
+          staging="$BATTLE_VAULT_DIR/staging/$GITHUB_RUN_ID"
+          if [ "$MODE" = "survey" ]; then
+            uv run --no-dev python -m pricemon.battle.survey merge --in "$staging" --date "$day" --counts proof/stores.json
+            echo "id=survey-$day" >> "$GITHUB_OUTPUT"
+          else
+            id="battle-$day"; n=2
+            while [ -e "proof/runs/$id.json" ]; do id="battle-$day-r$n"; n=$((n+1)); done
+            set +e
+            uv run --no-dev python -m pricemon.battle.metrics --in "$staging" --id "$id" --date "$day" \
+              --public proof/runs --private "$BATTLE_VAULT_DIR/$day" --listed "${LISTED:-0}" \
+              --actions battle-actions.json --commit "$GITHUB_SHA" \
+              --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            code=$?
+            set -e
+            if [ "$code" = 2 ]; then echo "published=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            [ "$code" = 0 ] || exit "$code"
+            mkdir -p "$BATTLE_VAULT_DIR/$day/logs"
+            find "$staging" -name 'shard-*.log' -exec cp {} "$BATTLE_VAULT_DIR/$day/logs/" \;
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+          fi
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      # The private part first; if this push fails, nothing public is committed.
+      - name: Push the results to the vault
+        if: steps.merge.outputs.published == 'true'
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          git -C "$VAULT_PATH" config user.name "github-actions[bot]"
+          git -C "$VAULT_PATH" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --no-dev python -m pricemon.battle.vault push --repo "$VAULT_PATH" \
+            --remove "f1/staging/$GITHUB_RUN_ID" --message "results: ${{ steps.merge.outputs.id }} (run $GITHUB_RUN_ID)"
+
+      # proof/ is written from the aggregates only, then no public file may name a store of
+      # the vault (the leak check prints file:line only).
+      - name: Commit the aggregates
+        if: steps.merge.outputs.published == 'true'
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          uv run --no-dev python -m pricemon.battle.proof
+          uv run --no-dev python -m pricemon.battle.leaks --vault "$BATTLE_VAULT_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proof
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "battle: results for ${{ steps.merge.outputs.id }}"
+          for wait in 2 4 8 16 32 60 0; do
+            if git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH"; then exit 0; fi
+            git rebase --abort 2> /dev/null || true
+            sleep "$wait"
+          done
+          exit 1

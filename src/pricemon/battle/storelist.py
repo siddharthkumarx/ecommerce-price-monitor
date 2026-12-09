@@ -91,6 +91,29 @@ KIND_CATEGORY = {
     "toys and kids": "toys_kids",
 }
 F1_TERMS_BY = "F1 Terms pipeline (pricemon.terms)"
+# Kinds of other battle folders' sites that are no store (documentation, news, data,
+# jobs, practice sites, ...): left out of the pool, the survey would only find them not
+# to be Shopify stores.
+_NOT_A_STORE = re.compile(
+    r"\b(?:docs?|documentation|blog|data|datasets?|jobs?|careers?|positions|news|magazine|"
+    r"newspaper|tabloid|airline|airport|university|telecom|club|league|federation|team|"
+    r"broadcaster|radio|library|registry|directory|marketplace|gallery|changelog|examples|"
+    r"guides|events?|listings?|portal|practice|demo|test|research|statistics|government|"
+    r"bank|insurer|insurance|hotel|travel|rail|ticketing|cinema|restaurant|delivery|"
+    r"estate|classifieds|podcast|newsletter|essays|journal|stories|hub|community|network|"
+    r"site|company|publisher|reviews|scores|stats|streaming|olympics|comparison|agency|"
+    r"lab|deals|search|database|api|sdk|framework|extension|plugin|addon|package|"
+    r"operator|provider|theme|templates?|engine|wiki|whiteboard|metasearch|recipe|"
+    r"articles|archive|software|developer|component|maker|tool site|q&a)\b",
+    re.IGNORECASE,
+)
+
+
+def store_like(kind: str | None) -> bool:
+    """Whether another battle folder's site kind can be a store."""
+    return bool(kind) and not _NOT_A_STORE.search(str(kind))
+
+
 _OWN_429 = re.compile(r"retries exhausted: http 429|http 429, Retry-After \d+s too long")
 
 
@@ -322,8 +345,9 @@ def candidate_pool(root: Path, ev: Evidence, others: list[Path]) -> list[dict[st
             raw = yaml.safe_load(p.read_text("utf-8")) or {}
             for key in ("candidates", "sites", "skipped"):
                 for c in raw.get(key) or []:
-                    if isinstance(c, dict) and c.get("tier") != "practice":
-                        add(c.get("host"), c.get("kind") or c.get("category"), folder.name)
+                    kind = c.get("kind") or c.get("category") if isinstance(c, dict) else None
+                    if store_like(kind) and c.get("tier") != "practice":
+                        add(c.get("host"), str(kind).split(",")[-1].strip(), folder.name)
     for h, entry in pool.items():
         reading = ev.readings.get(h)
         if reading and reading.get("terms"):

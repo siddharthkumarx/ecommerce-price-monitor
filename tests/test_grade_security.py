@@ -246,6 +246,8 @@ WRITERS = {
     ("checks.yml", "run"): {"contents": "write", "issues": "write", "actions": "read"},
     ("watchdog.yml", "check"): {"contents": "read", "actions": "write", "issues": "write"},
     ("codeql.yml", "analyze"): {"contents": "read", "security-events": "write"},
+    # The battle commits proof/ (aggregates only) and reads its own jobs (D-081).
+    ("battle.yml", "publish"): {"contents": "write", "actions": "read"},
 }
 
 
@@ -261,12 +263,17 @@ def test_only_the_named_jobs_hold_a_write_permission(path: Path) -> None:
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
 def test_a_job_that_does_not_push_keeps_no_git_credentials(path: Path) -> None:
-    """G-19: the checkout leaves the token on disk only where the job pushes."""
+    """G-19: the checkout leaves the token on disk only where the job pushes. A checkout
+    of another repository (the battle's private vault, D-081) keeps its key only where
+    the job writes to that repository (``pricemon.battle.vault push``)."""
     for name, job in _load(path)["jobs"].items():
-        pushes = any("git push" in str(s.get("run") or "") for s in job["steps"])
+        runs = [str(s.get("run") or "") for s in job["steps"]]
         for step in job["steps"]:
             if "actions/checkout" not in str(step.get("uses") or ""):
                 continue
+            other_repo = bool((step.get("with") or {}).get("repository"))
+            marker = "pricemon.battle.vault push" if other_repo else "git push"
+            pushes = any(marker in r for r in runs)
             kept = (step.get("with") or {}).get("persist-credentials", True)
             assert kept is pushes, f"{path.name}:{name} persist-credentials"
 

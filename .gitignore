@@ -16,3 +16,8 @@ build/
 /work/
 requirements-audit.txt
 node_modules/
+# The battle's private vault checkout and its working files (docs/battle.md): never public.
+/vault-repo/
+/vault/
+/battle-actions.json
+/plan.txt

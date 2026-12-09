@@ -20,9 +20,12 @@ missing", reads no store and writes nothing.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import shutil
 import subprocess
+import sys
 import time
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -115,3 +118,38 @@ def push(
         sleep(attempt * 3)
         git("pull", "-q", "--rebase", "origin", "HEAD", check=False)
     raise SystemExit("battle: the vault push failed; nothing is published")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """``python -m pricemon.battle.vault push --repo DIR --message M [--copy SRC DEST]
+    [--remove PATH]``: copy files into the vault checkout, remove a folder, commit and
+    push (the workflow's vault writes). Prints counts only."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("push")
+    p.add_argument("--repo", type=Path, required=True, help="the vault checkout")
+    p.add_argument("--message", required=True)
+    p.add_argument("--copy", nargs=2, type=Path, metavar=("SRC", "DEST"), action="append")
+    p.add_argument("--remove", type=Path, action="append", default=[])
+    args = parser.parse_args(argv)
+    if not key_present():
+        raise VaultMissing(MISSING_KEY)
+    files = 0
+    for src, dest in args.copy or []:
+        target = args.repo / dest
+        target.mkdir(parents=True, exist_ok=True)
+        for f in sorted(src.rglob("*")):
+            if f.is_file():
+                out = target / f.relative_to(src)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, out)
+                files += 1
+    for path in args.remove:
+        shutil.rmtree(args.repo / path, ignore_errors=True)
+    push(args.repo, args.message)
+    print(f"vault: {files} file(s) copied, {len(args.remove)} folder(s) removed, pushed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
