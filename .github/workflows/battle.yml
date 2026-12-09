@@ -1,0 +1,61 @@
+# The F1 weekly battle (docs/battle.md): F1's own collector code on 1,000+ real Shopify
+# stores in five tiers, once a week, to find and fix bugs. Dry run: it never writes the
+# feed, data/ or runs.jsonl.
+#
+# Per-store data is private: the store list, per-store results and logs live in the
+# private vault repository, folder f1/, read and written over SSH with the deploy key in
+# the secret BATTLE_VAULT_KEY. Without it the run says "BATTLE_VAULT_KEY missing", reads
+# no store and publishes nothing. Logs print counts only; no job uploads an artifact.
+name: battle
+
+on:
+  schedule:
+    - cron: "23 20 * * 6" # Saturday 20:23 UTC, far from the daily 06:17 slot
+  workflow_dispatch:
+  # Until this file is on main: a push that changes the request on an f1-battle-*
+  # branch starts the run on that branch. Never on main.
+  push:
+    branches: ["f1-battle-*"]
+    paths: ["checks/battle-request.yml"]
+
+permissions: {}
+
+concurrency:
+  group: battle-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  VAULT_REPO: siddharthkumarx/steadydata-battles
+
+jobs:
+  vault:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.key.outputs.ok }}
+    steps:
+      - name: Vault key present
+        id: key
+        env:
+          KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::BATTLE_VAULT_KEY missing: no store is read and nothing is published"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.VAULT_REPO }}
+          ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
+          path: vault-repo
+
+      - name: The key can write to the vault
+        working-directory: vault-repo
+        run: |
+          git push --dry-run origin "HEAD:refs/heads/f1-write-check-$GITHUB_RUN_ID"
+          echo "vault checkout and write access: ok"

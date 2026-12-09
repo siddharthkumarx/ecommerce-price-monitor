@@ -1,0 +1,9 @@
+# The F1 weekly battle (docs/battle.md). Until .github/workflows/battle.yml is on main,
+# a push that changes this file on an f1-battle-* branch starts the battle workflow on
+# that branch (GitHub dispatches only workflows that are on main). On main it starts
+# nothing: the battle runs on its Saturday schedule or by hand.
+#
+# mode: vault-check (the vault and its key only, no store is read), survey (the Terms
+# check and features of the candidates), or battle (the weekly read of the store list).
+id: battle-vault-check-1
+mode: vault-check
