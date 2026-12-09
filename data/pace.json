@@ -12,11 +12,11 @@
     "takeya": {
       "clean_runs": 0,
       "delay_s": 32.0,
-      "last_rate_limited": "2026-12-08T06:17:09Z",
-      "rate_limited_runs": 1,
+      "last_rate_limited": "2026-12-09T06:17:09Z",
+      "rate_limited_runs": 2,
       "resting_since": null,
       "resting_until": null
     }
   },
-  "updated_at": "2026-12-08T06:17:09Z"
+  "updated_at": "2026-12-09T06:17:09Z"
 }

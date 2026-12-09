@@ -1,8 +1,10 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 117 US online stores and record every price. 63,671 prices live; 56,544 of them read by the run of 8 December 2026 from 115 of 117 stores, 7,127 kept from earlier runs."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 117 US online stores and record every price. 63,726 prices live; 56,599 of them read by the run of 9 December 2026 from 115 of 117 stores, 7,127 kept from earlier runs."></picture></p>
 
 # Shopify price monitor
 
 **Every price, sale and stock change from 117 US online stores, checked every day and delivered as a clean spreadsheet.**
+
+Latest published run: 9 December 2026, 06:17 UTC. 115 of 117 stores updated, 63,726 prices live, 115 of 115 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
 
 [![Last run](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/last-run.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml)
 [![Days running](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/days-running.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/runs.jsonl)
@@ -13,42 +15,42 @@
 [![Code license](https://img.shields.io/badge/code-PolyForm%20Noncommercial%201.0.0-0B7468)](LICENSE)
 [![Data license](https://img.shields.io/badge/data-CC%20BY--NC%204.0-0B7468)](data/LICENSE)
 
-**[Live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/)** · **[Download the data](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases)**
+**[Live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/)** · **[Latest prices (CSV)](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv)** · **[Daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases)**
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 8 December 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. A sample from the run of 9 December 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
 | Altec Lansing | [Altec Lansing NanoBuds ANC Headphones (Pearl White)](https://www.alteclansing.com/products/nanobuds-anc) | $34.99 | $69.99 | yes |
-| Barebones Living | [Cowboy Grill Charcoal Tray Carry Bag](https://barebonesliving.com/products/cowboy-grill-charcoal-tray-carry-bag) | $16.49 | $32.99 | yes |
-| Dagne Dover | [Dakota Backpack in Piña, Medium](https://www.dagnedover.com/products/dakota-backpack-medium-pina) | $113.00 | $225.00 | yes |
+| Big Agnes | [Fly Creek HV 1 Carbon Footprint](https://www.bigagnes.com/products/fly-creek-hv-1-carbon-footprint) | $35.00 | $70.00 | yes |
+| Dagne Dover | [Indi Diaper Backpack in Warm Dust Air Mesh, Large](https://www.dagnedover.com/products/indi-diaper-backpack-large-warm-dust-air-mesh) | $125.00 | $250.00 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 | Gamma Sports | [Ergonomic Micro-Shear Cutter (Right Hand)](https://gammasports.com/products/mxehc) | $14.88 | $29.99 | yes |
 
-The full table has 63,671 rows (56,544 read by the run of 8 December 2026, 7,127 kept from earlier runs for the stores it did not update): [CSV](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 63,726 rows (56,599 read by the run of 9 December 2026, 7,127 kept from earlier runs for the stores it did not update): [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
-In the run of 8 December 2026: 106 price drops, 2,144 price rises, 35 sales started, 1,980 sales ended, 205 items sold out, 154 items back in stock, 115 new product options, 190 product options removed. The biggest moves:
+In the run of 9 December 2026: 104 price drops, 591 price rises, 34 sales started, 475 sales ended, 215 items sold out, 198 items back in stock, 171 new product options, 116 product options removed. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Juvia's Place | [Bronzed Lip Gloss (Bronzed Sugar)](https://www.juviasplace.com/products/bronzed-lip-gloss) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Bronzed Lip Gloss (Bronzed Honey Rose)](https://www.juviasplace.com/products/bronzed-lip-gloss) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Sweet Pink)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Lilac)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Living Coral)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Tangerine Dream)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Pink Hibiscus)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
-| Juvia's Place | [Garden of Juvia's Liquid Liner (Sun Flower)](https://www.juviasplace.com/products/nubian-pencil-eyeliner-1) | Price up, Sale ended (+233.3%) | $4.50 | $15.00 |
+| Schoolhouse | [Oak Tissue Roll Holder (Oak)](https://schoolhouse.com/products/oak-tissue-roll-holder) | Price up, Sale ended (+154.3%) | $35.00 | $89.00 |
+| Barebones Living | [Cowboy Grill Charcoal Tray Carry Bag](https://barebonesliving.com/products/cowboy-grill-charcoal-tray-carry-bag) | Price up, Sale ended (+100.1%) | $16.49 | $32.99 |
+| Barebones Living | [Fire Pit Grill Grate Carry Bag](https://barebonesliving.com/products/fire-pit-grill-grate-carry-bag) | Price up, Sale ended (+100.1%) | $13.99 | $27.99 |
+| Barebones Living | [Heavy Duty Grill Grate Carry Bag](https://barebonesliving.com/products/heavy-duty-grill-grate-carry-bag) | Price up, Sale ended (+100.1%) | $16.49 | $32.99 |
+| Barebones Living | [Neelum 3L Dopp Kit - Denim](https://barebonesliving.com/products/neelum-3l-dopp-kit-denim) | Price up, Sale ended (+100.1%) | $17.49 | $34.99 |
+| Barebones Living | [Neelum 3L Dopp Kit - Khaki](https://barebonesliving.com/products/neelum-dopp-kit) | Price up, Sale ended (+100.1%) | $17.49 | $34.99 |
+| Barebones Living | [Neelum Zipper Pouch - Denim (Small)](https://barebonesliving.com/products/neelum-zipper-pouch-denim) | Price up, Sale ended (+100.1%) | $10.99 | $21.99 |
+| Barebones Living | [Neelum Zipper Pouch - Denim (Large)](https://barebonesliving.com/products/neelum-zipper-pouch-denim) | Price up, Sale ended (+100.1%) | $16.49 | $32.99 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-117 US online stores in 10 categories, each due to be read once a day. The run of 8 December 2026 updated 115 of 117; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
+117 US online stores in 10 categories, each due to be read once a day. The run of 9 December 2026 updated 115 of 117; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: Darc Sport (not read until 12 Dec 2026); its last good prices stay live.
 
 | Category | Stores | |
 |---|---:|---|
@@ -63,30 +65,52 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 | Tech accessories | 13 | Azio, Bandolier, BodyGuardz, Incipio, Juuk Design, Pebblebee, PolarPro, Rain Design, Sabrent, Scosche, Tom Bihn, VIVO, Workrite Ergonomics |
 | Toys & kids | 16 | Angel Dear, Baby Brezza, Clixo, Foamnasium, GroVia, HABA USA, Little Partners, Maple Landmark, Mockingbird, Nanit, Newton Baby, Nugget, Snuggle Me Organic, Sphero, Ubbi, WildBird |
 
-JLab (retired on 27 Nov 2026) is no longer read; its history stays in the data. Store #5 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #88 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #264 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #130 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #151 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #155 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #158 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #163 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #175 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #192 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #197 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #288 (retired on 28 Nov 2026) is no longer read; its history stays in the data. Store #305 (retired on 28 Nov 2026) is no longer read; its history stays in the data.
+14 stores have been retired, the newest on 28 Nov 2026; their history stays in the data.
+
+<details>
+<summary>Retired stores</summary>
+
+- JLab (retired on 27 Nov 2026)
+- Store #5 (retired on 28 Nov 2026)
+- Store #88 (retired on 28 Nov 2026)
+- Store #264 (retired on 28 Nov 2026)
+- Store #130 (retired on 28 Nov 2026)
+- Store #151 (retired on 28 Nov 2026)
+- Store #155 (retired on 28 Nov 2026)
+- Store #158 (retired on 28 Nov 2026)
+- Store #163 (retired on 28 Nov 2026)
+- Store #175 (retired on 28 Nov 2026)
+- Store #192 (retired on 28 Nov 2026)
+- Store #197 (retired on 28 Nov 2026)
+- Store #288 (retired on 28 Nov 2026)
+- Store #305 (retired on 28 Nov 2026)
+
+</details>
 
 ## Why you can trust this data
 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 115 of 115 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 17 stores showed US dollars on their page, 98 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,248 free gifts and samples left out on purpose, not held.
-- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated with the day those prices were read, so you always know how fresh each row is; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 115 of 117 stores updated; 1 kept their previous prices; 1 resting (rate-limited).
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 409 page requests in 34.3 minutes, and no store blocked us.
+- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 13 stores showed US dollars on their page, 102 more used a proof from the last 7 days.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (for example a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,249 free gifts and samples left out on purpose, not held.
+- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest. Latest run: 115 of 117 stores updated; 1 kept its previous prices; 1 resting (rate-limited).
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 405 page requests in 34.9 minutes, and no store blocked us.
 
 ## How it works
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pipeline-still.svg"><img src="assets/pipeline.svg" width="100%" alt="Five steps: read public store catalogs, collect politely once a day, check every price against a second source, keep the full history, deliver CSV, a monthly data file, a Google Sheet and a dashboard."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pipeline-still.svg"><img src="assets/pipeline.svg" width="100%" alt="Five steps: read public store catalogs, collect politely once a day, check the prices and compare one product per store with a second source, keep every change, deliver CSV, daily history files, an optional Google Sheet and a dashboard."></picture></p>
 
 1. **Collect.** Once a day, a scheduled job reads the public product catalog of each store, slowly and with each store's robots.txt respected.
 2. **Check.** Each price is checked for obvious errors (above zero, sale price below the "was" price), and one product per store is compared with a second source.
 3. **Store.** Every change is kept with the time it happened, so you can see what any product cost on any day.
 4. **Deliver.** The latest prices as CSV, a daily change log, a monthly history file, an optional Google Sheet and a [live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
-<p align="center"><img src="assets/dashboard.png" width="100%" alt="The live dashboard: stores tracked, prices live, share in stock and on sale, recent changes and run history."></p>
+<p align="center"><img src="assets/dashboard.png" width="100%" alt="A screenshot of the dashboard after the run of 8 December 2026: the latest run, prices live, the share in stock and on sale, daily runs delivered, and the charts of what changed day by day."></p>
+
+The picture is a screenshot from the run of 8 December 2026; the [live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/) shows today.
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 32 of 41, 8 more in part."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Example timeline of daily runs. One real incident: Shopify asked the whole run to slow down; the fix pauses every store together. Due daily runs delivered complete so far: 33 of 42, 8 more in part."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -107,8 +131,8 @@ Real problems from building this monitor, with the fix for each. The full write-
 
 SteadyData builds and runs monitors like this one for any set of online stores or websites.
 
-- **Free sample first:** 20-50 real rows from your target sites before you pay anything.
-- **Fixed price:** a fixed monthly fee for a running monitor, or a one-time price for a single collection.
+- **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours.
+- **Fixed price:** Plans from $99 a month: https://steadydata.co/pricing/
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample](https://steadydata.co/contact/)** · [hello@steadydata.co](mailto:hello@steadydata.co)
@@ -116,7 +140,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price was first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 32 of 41 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices). Since the on-time trigger took over from GitHub's scheduler, 23 of 23 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered (INC-009).
+Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price, "was" price and stock state were first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 33 of 42 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices); 1 was held by the checks and published nothing. Since the on-time trigger took over from GitHub's scheduler, 24 of 24 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -131,39 +155,46 @@ Yes, if the information is public, such as prices, sales and stock on product pa
 It reads only public pages, follows each site's robots.txt, goes slowly, stops when a site asks, and collects no personal data. Site owners can ask for removal at any time (see [Data use and compliance](#data-use-and-compliance)).
 
 **How does pricing work?**
-After the free sample, you get a quote: a fixed monthly price for a running monitor, or a one-time price for a single collection. No hourly billing.
+Send 1-3 competitor links and get up to 1,000 rows and a sample change report within 48 hours, free. Plans from $99 a month: https://steadydata.co/pricing/
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 8 December 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Examples are from the run of 9 December 2026.
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
 | `store_id` | text | Store, as listed in `config/stores.yml` | `altec-lansing` |
 | `product_id` | integer | The store's product id | `8213590180122` |
 | `variant_id` | integer | The store's id for this option (size, colour); unique per store | `44871770636570` |
-| `handle` | text | Product address: `https://<store>/products/<handle>` | `nanobuds-anc` |
+| `handle` | text | Product address: `https://<store>/products/<handle>` (empty for a store retired by number) | `nanobuds-anc` |
 | `product_title` | text | Product name as shown by the store | `Altec Lansing NanoBuds ANC Headphones` |
 | `variant_title` | text | Option name (`Default Title` when there is only one) | `Pearl White` |
 | `price_cents` | integer | Current price in US cents | `3499` |
-| `compare_at_cents` | integer or empty | "Was" price in US cents when on sale, else empty | `6999` |
+| `compare_at_cents` | integer or empty | The store's "was" (compare-at) price in US cents, when it gives one. The row is on sale only when this is above `price_cents`; many stores leave it equal to the price, which is not a sale. Never below the price: a lower value is dropped | `6999` |
 | `available` | true/false | In stock | `true` |
-| `valid_from` | UTC time | When this price and stock state was first seen | `2026-11-27T18:49:09Z` |
+| `valid_from` | UTC time | Start of the run that first saw this price, "was" price and stock state together | `2026-11-27T18:49:09Z` |
 
 The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes), one row per change:
 
 | Field | Type | Meaning | Example |
 |---|---|---|---|
-| `observed_at` | UTC time | Run that saw the change | `2026-12-08T06:17:09Z` |
+| `observed_at` | UTC time | Start of the run that saw the change | `2026-12-09T06:17:09Z` |
 | `store_id` | text | Store | `barebones-living` |
-| `variant_id` | integer | Product option | `39246743765082` |
-| `product_title` | text | Product name | `Harvesting & Gathering Bag` |
-| `event` | text | One of: `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed` | `price_down` |
-| `old_price_cents` | integer or empty | Price before, US cents | `7679` |
-| `new_price_cents` | integer or empty | Price after, US cents | `4799` |
-| `old_compare_at_cents` | integer or empty | "Was" price before | `9599` |
-| `new_compare_at_cents` | integer or empty | "Was" price after | `9599` |
-| `price_change_pct` | number or empty | Price change in percent, for price events | `-37.5` |
+| `product_id` | integer | The store's product id | `1701177589850` |
+| `variant_id` | integer | Product option | `16447476465754` |
+| `handle` | text | Product address, as in the snapshot (empty for a store retired by number) | `shovel` |
+| `product_title` | text | Product name | `Folding Shovel` |
+| `variant_title` | text | Option name | `Default Title` |
+| `event` | text | One of: `new`, `removed`, `price_up`, `price_down`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock` | `price_down` |
+| `old_price_cents` | integer or empty | Price before, US cents (empty for `new`) | `9599` |
+| `new_price_cents` | integer or empty | Price after, US cents (empty for `removed`) | `7199` |
+| `old_compare_at_cents` | integer or empty | "Was" price before | `11999` |
+| `new_compare_at_cents` | integer or empty | "Was" price after | `11999` |
+| `price_change_pct` | number or empty | Price change in percent, one decimal (rounded half to even), for `price_up` and `price_down` | `-25.0` |
+
+What an event is: a price move, a sale starting or ending (the "was" price going above the price, or no longer), a stock flip, an option seen for the first time or no longer listed. A change of only the "was" price that starts or ends no sale writes no event, and a `new` event does not say whether the option was in stock: the snapshot holds the "was" price and the stock of every live row, and each month-end snapshot in the releases keeps them for that day. The rows of a retired store leave the snapshot without `removed` events.
+
+The run log, the status file, the public feed and the other files under `data/` are described field by field in the [dataset card](data/README.md).
 
 The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases), one release per month: `events-YYYY-MM-DD.parquet` holds every change event of that day (the change-log fields above) and `snapshot-YYYY-MM.parquet` every open row at the end of the month (the snapshot fields above). Each file is written once, after its day or month is over, and never replaced.
 
@@ -172,7 +203,7 @@ The history in the [releases](https://github.com/siddharthkumarx/ecommerce-price
 
 ### Architecture
 
-One scheduled GitHub Actions job (`.github/workflows/daily.yml`) runs `python -m pricemon.run`:
+One scheduled GitHub Actions workflow (`.github/workflows/daily.yml`) runs `python -m pricemon.run`: the stores are read in shards, one after another, and one job then checks and writes everything:
 
 1. **Fetch** (`polite.py`, `fetch.py`): robots.txt per RFC 9309 (Protego), `/products.json` pages with `country=US`, then one product per store per day cross-checked against `/products/<handle>.js` and the page's JSON-LD. Per-store delay with jitter, one run-wide pace for Shopify's shared edge (`EdgeGuard`): a 429 makes only that store wait its `Retry-After` (a store's product-page check waits for the end of its shard), and only when 3 stores in a row refuse the same kind of request does the run pause and slow down; a challenge page stops a store and challenge pages on 4 stores halt the run; a 429 never halts it (INC-015); a 38-minute request budget keeps the job under 45 minutes. US-dollar proof memory (`currency.py`, `data/currency.json`): a store's product page is read when its proof is due (weekly, or at once on a new host or a mass price move, D-060). The same file keeps each store's latest `.js` cross-check: when today's `.js` answers 429, a match from the last 7 days stands in, only with a valid US-dollar proof and no change signal, and the store is not asked again that day (D-070). Per-store pace memory (`pace.py`, `data/pace.json`): a store that answered 429/503 is read slower and late in its shard the next day, gets one late retry after a cooldown, and rests for 7 days after 3 rate-limited runs in a row (D-056).
 2. **Validate** (`models.py`, `normalize.py`, `guard.py`): Pydantic rows (integer cents, `compare_at >= price`, fixed availability values), then a batch guard: a store's own row drop, unit-error moves, rejects or non-USD page hold that store (its last good rows stay); drops, unit-error moves or unexplained mass changes across the stores that would publish, non-USD on 2 stores or holds on more than 20 % of them hold the run (D-062).
@@ -212,7 +243,7 @@ The collector itself (`uv run python -m pricemon.run`) is meant for the schedule
 
 ### Tests and CI
 
-The test suite (`uv run pytest`) covers a golden two-run SCD2 scenario, Shopify-shaped fixtures for every witness, guard thresholds, retry and robots rules, workflow structure. CI (`.github/workflows/ci.yml`) runs ruff, mypy (strict), pytest, gitleaks over the full history, pip-audit on the lockfile, and a commit-message policy check.
+The test suite (`uv run pytest`) covers a golden two-run SCD2 scenario, Shopify-shaped fixtures for every witness, guard thresholds, retry and robots rules, workflow structure. CI (`.github/workflows/ci.yml`) runs ruff, mypy (strict), pytest, gitleaks over the full history, pip-audit on the lockfile, and a commit-message policy check; `codeql.yml` analyses the code and the workflows.
 
 ### Key decisions
 
@@ -220,7 +251,7 @@ All in [docs/decisions.md](docs/decisions.md); the ones that shape the system:
 
 - [D-004](docs/decisions.md#d-004---store-selection-and-drop-rules-2026-11-03-owner-rules): a store is dropped for any challenge, 429 retry or disallowed path in any recon run.
 - [D-006](docs/decisions.md#d-006---currency-proof-holds-the-run-2026-11-03-owner-rule): a non-USD currency proof holds that store, on 2 or more stores the whole run ([D-062](docs/decisions.md#d-062---per-store-holds-2026-12-05-owner-request-f1-reliability)).
-- [D-009](docs/decisions.md#d-009---where-state-lives-2026-11-03): open versions in git, full history in the change log ([D-047](docs/decisions.md#d-047---the-history-mirror-on-github-releases-immutable-per-day-files-from-main-2026-11-28-owner)).
+- [D-009](docs/decisions.md#d-009---where-state-lives-2026-11-03): open versions in git, the history in the change log and the month-end snapshots ([D-047](docs/decisions.md#d-047---the-history-mirror-on-github-releases-immutable-per-day-files-from-main-2026-11-28-owner)).
 - [D-019](docs/decisions.md#d-019---json-ld-is-a-soft-witness-for-prices-2026-11-04): JSON-LD is a soft price witness.
 - [D-020](docs/decisions.md#d-020---45-minute-run-on-one-runner-25-stores-2026-11-04-owner-decision): a 45-minute run on one runner, reached with a smaller store list, never by spreading requests over more IPs.
 
@@ -240,4 +271,4 @@ Store register with every dropped candidate and its evidence: [docs/sources.md](
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). Everything under `data/` is a compilation of public facts (prices and stock) shared under [CC BY-NC 4.0](data/LICENSE): free to use with attribution, not for commercial use; store and product names belong to their owners. Earlier commits were MIT (code) and CC BY 4.0 (data): see [LICENSE-HISTORY.md](LICENSE-HISTORY.md) and the [dataset card](data/README.md). For commercial use, contact [hello@steadydata.co](mailto:hello@steadydata.co).
 
-Built and maintained by Siddharth Kumar, founder of SteadyData · [steadydata.co](https://steadydata.co) · [siddharthkumar.com](https://siddharthkumar.com)
+Built and maintained by Siddharth Kumar, Founder of SteadyData · [steadydata.co](https://steadydata.co) · [siddharthkumar.com](https://siddharthkumar.com)
