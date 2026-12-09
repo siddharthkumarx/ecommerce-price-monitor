@@ -1,0 +1,79 @@
+{
+  "built": "2026-12-09",
+  "rule": "Terms read no_ban by F1's own Terms pipeline, each with its date",
+  "stores": 160,
+  "target_stores": 1000,
+  "min_per_tier": 150,
+  "tiers": {
+    "T1": 57,
+    "T2": 1,
+    "T3": 89,
+    "T4": 2,
+    "T5": 11
+  },
+  "tier_titles": {
+    "T1": "small plain stores",
+    "T2": "big catalogs",
+    "T3": "variants, sales and was prices",
+    "T4": "other markets and currencies",
+    "T5": "hard stores"
+  },
+  "categories": {
+    "apparel": 22,
+    "audio": 15,
+    "beauty": 17,
+    "coffee_tea": 16,
+    "fitness": 13,
+    "home_kitchen": 14,
+    "outdoor": 19,
+    "pet": 14,
+    "tech_accessories": 18,
+    "toys_kids": 12
+  },
+  "by_tier_category": {
+    "T1": {
+      "apparel": 2,
+      "audio": 8,
+      "beauty": 9,
+      "coffee_tea": 9,
+      "fitness": 3,
+      "home_kitchen": 2,
+      "outdoor": 7,
+      "pet": 8,
+      "tech_accessories": 3,
+      "toys_kids": 6
+    },
+    "T2": {
+      "outdoor": 1
+    },
+    "T3": {
+      "apparel": 19,
+      "audio": 7,
+      "beauty": 7,
+      "coffee_tea": 6,
+      "fitness": 6,
+      "home_kitchen": 11,
+      "outdoor": 10,
+      "pet": 5,
+      "tech_accessories": 13,
+      "toys_kids": 5
+    },
+    "T4": {
+      "fitness": 1,
+      "tech_accessories": 1
+    },
+    "T5": {
+      "apparel": 1,
+      "beauty": 1,
+      "coffee_tea": 1,
+      "fitness": 3,
+      "home_kitchen": 1,
+      "outdoor": 1,
+      "pet": 1,
+      "tech_accessories": 1,
+      "toys_kids": 1
+    }
+  },
+  "terms_checked_from": "2026-11-27",
+  "terms_checked_to": "2026-12-03"
+}
