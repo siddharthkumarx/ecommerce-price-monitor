@@ -71,7 +71,7 @@ def test_placeholder_moves_stay_out_of_the_biggest_moves(tmp_path: Path) -> None
     assert "-20.0%" in moves
     assert (
         "1 price move of more than 5 times or under a fifth is left out of the biggest "
-        "moves: most likely a placeholder price, not a real one; the change log keeps it."
+        "moves: most likely not a real selling price; the change log keeps it."
     ) in text
 
 

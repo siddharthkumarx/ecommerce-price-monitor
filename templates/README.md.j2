@@ -42,7 +42,7 @@ In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{
 {% for c in f.changes[:8] -%}
 | {{ c.store|md }} | {% if c.url %}[{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}]({{ c.url }}){% else %}{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}{% endif %} | {{ c.events|join(", ") }}{% if c.pct is not none %} ({{ "%+.1f"|format(c.pct) }}%){% endif %} | {{ c.old_price }} | {{ c.new_price }} |
 {% endfor %}
-{% else %} {% endif %}{% if f.changes_left_out %}{{ f.changes_left_out }} price {{ "move" if f.changes_left_out == 1 else "moves" }} of more than 5 times or under a fifth {{ "is" if f.changes_left_out == 1 else "are" }} left out of the biggest moves: most likely a placeholder price, not a real one; the change log keeps {{ "it" if f.changes_left_out == 1 else "them" }}. {% endif %}Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
+{% else %} {% endif %}{% if f.changes_left_out %}{{ f.changes_left_out }} price {{ "move" if f.changes_left_out == 1 else "moves" }} of more than 5 times or under a fifth {{ "is" if f.changes_left_out == 1 else "are" }} left out of the biggest moves: most likely not a real selling price; the change log keeps {{ "it" if f.changes_left_out == 1 else "them" }}. {% endif %}Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
 {%- elif q.baseline_rows -%}
 In the run of {{ f.run_date }}: {{ change_summary }}. {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.
 {%- else -%}
