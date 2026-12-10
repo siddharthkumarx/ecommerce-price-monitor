@@ -5,5 +5,5 @@
 #
 # mode: vault-check (the vault and its key only, no store is read), survey (the Terms
 # check and features of the candidates), or battle (the weekly read of the store list).
-id: survey-2026-12-10-1
+id: survey-2026-12-10-2
 mode: survey
