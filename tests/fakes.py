@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
-import asyncio
 import random
-from collections.abc import Callable, Coroutine
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, TypeVar
+from typing import TypeVar
 
 import httpx
 
+from pricemon.battle.fakeshop import VirtualClock
 from pricemon.polite import PoliteConfig, StoreSession
+
+# One virtual clock for every test that interleaves sleeping tasks: the battle's dry run
+# uses the same one (pricemon.battle.fakeshop).
+__all__ = ["ROBOTS_SHOPIFY", "FakeTime", "VirtualClock", "session_for"]
 
 Handler = Callable[[httpx.Request], httpx.Response]
 T = TypeVar("T")
@@ -63,36 +67,3 @@ Disallow: /products/*-remote
 User-agent: Nutch
 Disallow: /
 """
-
-
-@dataclass
-class VirtualClock:
-    """A virtual clock whose sleeps interleave like a real event loop: every sleeping
-    task wakes in the order of its wake time (FakeTime runs one task to its end before
-    the next, the worst case for interleaving)."""
-
-    now: float = 1000.0
-    _waiters: list[tuple[float, int, asyncio.Future[None]]] = field(default_factory=list)
-    _seq: int = 0
-
-    def clock(self) -> float:
-        return self.now
-
-    async def sleep(self, seconds: float) -> None:
-        fut: asyncio.Future[None] = asyncio.get_running_loop().create_future()
-        self._seq += 1
-        self._waiters.append((self.now + max(0.0, seconds), self._seq, fut))
-        await fut
-
-    async def drive(self, main: Coroutine[Any, Any, T]) -> T:
-        """Run ``main``, waking the earliest sleeper whenever every task waits."""
-        task = asyncio.ensure_future(main)
-        while not task.done():
-            for _ in range(50):
-                await asyncio.sleep(0)
-            if self._waiters and not task.done():
-                self._waiters.sort(key=lambda w: (w[0], w[1]))
-                at, _, fut = self._waiters.pop(0)
-                self.now = max(self.now, at)
-                fut.set_result(None)
-        return task.result()
