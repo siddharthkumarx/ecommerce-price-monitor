@@ -156,6 +156,14 @@ def private_record(public: dict[str, Any], rows: list[dict[str, Any]]) -> dict[s
             if r.get("flags")
         ],
         "outcome_details": dict(sorted(details.items())),
+        # The review queue: every content-screen hold with the titles that fired, for a
+        # one-line label each (a real exclusion or a false positive, D-039); the owner
+        # has the final say.
+        "review_content_screen": [
+            {k: r.get(k) for k in ("id", "host", "tier", "category", "content_flags")}
+            for r in rows
+            if r.get("detail") == "content screen"
+        ],
     }
 
 

@@ -238,6 +238,9 @@ async def read_shard(
                 "currency_check": f.currency_check,
                 "jsonld_disagrees": len(f.jsonld_disagrees),
                 "theme_rates": sorted({w.theme_rate for w in f.witnesses if w.theme_rate}),
+                # The content screen's examples (the store's own titles, private): the
+                # review queue of the run (D-039 false positives are reviewed by title).
+                "content_flags": f.content_flags,
                 "jsonld_ratio": jsonld_ratio(f),
                 "late_retry": f.late_retry,
                 "witness_deferred": f.witness_deferred,

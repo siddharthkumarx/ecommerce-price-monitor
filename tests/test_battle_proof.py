@@ -97,6 +97,7 @@ def test_the_private_record_keeps_every_flagged_store() -> None:
     private = metrics.private_record(metrics.aggregate(rows, [], run_id="r", day="d"), rows)
     assert {f["host"] for f in private["flagged"]} == {"store202.example", "store203.example"}
     assert private["outcome_details"]["ok"] == 41
+    assert private["review_content_screen"] == []
 
 
 def test_the_metrics_command_writes_public_and_private_apart(

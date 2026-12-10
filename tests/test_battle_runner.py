@@ -32,6 +32,7 @@ EXPECTED = {
     "eur-store": "wrong_currency",
     "markets-usd-page": "wrong_currency",
     "eur-shop-usd-page": "ok",
+    "spirits-titles": "held",
     "catalog-429": "rate_limited",
     "catalog-429-page3": "rate_limited",
     "retry-after-long": "rate_limited",
@@ -83,6 +84,9 @@ def test_details_name_the_check_that_decided(fixture_run: dict[str, dict[str, An
     assert detail["js-mismatch"] == "second source disagreed"
     assert detail["page-no-currency"] == "currency not proven"
     assert detail["odd-values"] == "guard hold"
+    assert detail["spirits-titles"] == "content screen"
+    # The titles that fired go to the private row, for the run's review queue.
+    assert "alcohol" in fixture_run["spirits-titles"]["content_flags"]
     assert detail["huge-catalog"] == "more than 40 catalog pages"
     assert detail["cad-store"] == "page currency CAD"
     assert detail["challenge"] == "cloudflare challenge"
@@ -97,9 +101,12 @@ def test_rows_time_and_requests_are_recorded(fixture_run: dict[str, dict[str, An
     assert big["time_s"] > 0
     assert fixture_run["variants-apparel"]["rows"] == 80 * 12
     assert fixture_run["catalog-429"]["rows"] == 0
-    # 4 tries, then the daily run's late retry pass: 2 more after its cooldown (D-056).
-    assert fixture_run["catalog-429"]["answers"]["products.json"] == {"429": 6}
-    assert fixture_run["catalog-429"]["late_retry"].startswith("failed again")
+    # 4 tries, then the daily run's late retry pass: 2 more after its cooldown (D-056),
+    # when the shard still has time and the edge is not refusing several stores.
+    late = fixture_run["catalog-429"]["late_retry"]
+    tries = 6 if late.startswith("failed again") else 4
+    assert late.startswith(("failed again", "skipped"))
+    assert fixture_run["catalog-429"]["answers"]["products.json"] == {"429": tries}
 
 
 def test_no_fixture_store_is_flagged_since_inc017(

@@ -68,6 +68,8 @@ class ShopSpec:
     crawl_delay: float | None = None
     # The Terms page: no_ban | ban | 404
     terms: str = "no_ban"
+    # A word every product title carries (the content screen reads titles, D-039).
+    title_word: str = ""
     requests: list[str] = field(default_factory=list)
 
 
@@ -105,7 +107,7 @@ def product(spec: ShopSpec, i: int) -> dict[str, Any]:
     return {
         "id": 7_000_000_000 + i,
         "handle": f"product-{i}",
-        "title": f"Product {i}",
+        "title": f"Product {i} {spec.title_word}".strip(),
         "product_type": spec.category.replace("_", " ").title(),
         "tags": [],
         "variants": variants,

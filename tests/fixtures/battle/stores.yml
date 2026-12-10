@@ -182,3 +182,9 @@ stores:
     meta_currency: EUR
     page_currency: USD
     page_rate: "1.08"
+  - host: spirits-titles.example
+    tier: T1
+    category: home_kitchen
+    models: "battle 10 Dec: 17 stores held by the content screen for alcohol words (D-039)"
+    products: 15
+    title_word: Bourbon Whiskey
