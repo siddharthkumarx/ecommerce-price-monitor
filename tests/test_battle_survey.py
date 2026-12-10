@@ -165,7 +165,11 @@ def test_the_survey_commands_print_counts_only(
     assert "shards=[1]" in out
     assert "was-open.example" in (tmp_path / "o" / "survey-1.log").read_text()
     assert json.loads(counts.read_text())["stores"] == 1
-    assert (folder / "survey" / "2026-12-12" / "results.jsonl").is_file()
+    assert (folder / "survey" / "2026-12-12" / "survey-2026-12-12.jsonl").is_file()
+    # A second survey the same day keeps the first one's results.
+    assert survey.main([*args, "--counts", str(counts)]) == 0
+    assert (folder / "survey" / "2026-12-12" / "survey-2026-12-12-r2.jsonl").is_file()
+    assert "survey-2026-12-12-r2" in capsys.readouterr().out
 
 
 def test_the_vault_push_command_copies_commits_and_pushes(

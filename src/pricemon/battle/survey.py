@@ -321,8 +321,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
     rows = [row for p in sorted(args.src.rglob("survey-*.jsonl")) for row in vault.read_jsonl(p)]
-    survey_id = f"survey-{args.date}"
-    vault.write_jsonl(folder / "survey" / args.date / "results.jsonl", rows)
+    # A second survey on the same day gets its own id and file (survey-2026-12-10 wrote
+    # over the first one's results; the vault's history still holds them).
+    survey_id, n = f"survey-{args.date}", 2
+    while (folder / "survey" / args.date / f"{survey_id}.jsonl").exists():
+        survey_id, n = f"survey-{args.date}-r{n}", n + 1
+    vault.write_jsonl(folder / "survey" / args.date / f"{survey_id}.jsonl", rows)
     counts = merge(folder, rows, date.fromisoformat(args.date), survey_id)
     raw = yaml.safe_load((folder / vault.STORES_FILE).read_text("utf-8")) or {}
     storelist.write_counts(args.counts, storelist.counts(storelist.load(folder), str(raw["built"])))
