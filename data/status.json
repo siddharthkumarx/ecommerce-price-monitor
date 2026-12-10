@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-09T06:52:03Z",
+  "generated_at": "2026-12-10T06:48:40Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 36,
-  "runs_total": 50,
-  "runs_good": 48,
+  "days_running": 37,
+  "runs_total": 51,
+  "runs_good": 49,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 41,
+    "delivered": 42,
     "complete_share": 0.9,
-    "delivered_complete": 33,
+    "delivered_complete": 34,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 24,
-      "on_time": 24,
+      "slots": 25,
+      "on_time": 25,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 42,
-    "on_time": 24,
+    "slots": 43,
+    "on_time": 25,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,38 +54,25 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261209T061709Z",
-    "started_at": "2026-12-09T06:17:09Z",
-    "status": "partial",
-    "duration_s": 2094.0,
-    "stores_ok": 115,
-    "stores_total": 117,
-    "stores_published": 115,
-    "stores_stale": 2,
-    "stores_ok_share": 0.983,
-    "rows_live": 63726,
-    "rows_observed": 56599,
-    "rows_published": 56599,
-    "rows_carried": 7127,
+    "run_id": "20261210T061709Z",
+    "started_at": "2026-12-10T06:17:09Z",
+    "status": "ok",
+    "duration_s": 1891.2,
+    "stores_ok": 133,
+    "stores_total": 133,
+    "stores_published": 133,
+    "stores_stale": 0,
+    "stores_ok_share": 1.0,
+    "rows_live": 65315,
+    "rows_observed": 65315,
+    "rows_published": 65315,
+    "rows_carried": 0,
     "hold_reasons": [],
-    "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-07T06:17:09Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "takeya"
-      }
-    ],
-    "stores_resting": 1,
-    "resting": [
-      {
-        "store_id": "darc-sport",
-        "until": "2026-12-12T19:50:43Z",
-        "last_ok_at": "2026-12-03T06:17:09Z"
-      }
-    ]
+    "stores_not_updated": [],
+    "stores_resting": 0,
+    "resting": []
   },
-  "rows_today": 56599,
-  "stores_read_today": 115,
-  "stores_listed": 117
+  "rows_today": 65315,
+  "stores_read_today": 133,
+  "stores_listed": 133
 }
