@@ -1,15 +1,15 @@
 {
-  "built": "2026-12-09",
+  "built": "2026-12-10",
   "rule": "Terms read no_ban by F1's own Terms pipeline, each with its date",
-  "stores": 160,
+  "stores": 221,
   "target_stores": 1000,
   "min_per_tier": 150,
   "tiers": {
-    "T1": 57,
-    "T2": 1,
-    "T3": 89,
-    "T4": 2,
-    "T5": 11
+    "T1": 70,
+    "T2": 3,
+    "T3": 99,
+    "T4": 39,
+    "T5": 10
   },
   "tier_titles": {
     "T1": "small plain stores",
@@ -19,54 +19,65 @@
     "T5": "hard stores"
   },
   "categories": {
-    "apparel": 22,
-    "audio": 15,
-    "beauty": 17,
-    "coffee_tea": 16,
+    "apparel": 26,
+    "audio": 18,
+    "beauty": 18,
+    "coffee_tea": 27,
     "fitness": 13,
-    "home_kitchen": 14,
-    "outdoor": 19,
+    "home_kitchen": 18,
+    "other": 34,
+    "outdoor": 20,
     "pet": 14,
-    "tech_accessories": 18,
-    "toys_kids": 12
+    "tech_accessories": 20,
+    "toys_kids": 13
   },
   "by_tier_category": {
     "T1": {
       "apparel": 2,
       "audio": 8,
       "beauty": 9,
-      "coffee_tea": 9,
+      "coffee_tea": 10,
       "fitness": 3,
-      "home_kitchen": 2,
+      "home_kitchen": 6,
+      "other": 7,
       "outdoor": 7,
       "pet": 8,
       "tech_accessories": 3,
-      "toys_kids": 6
+      "toys_kids": 7
     },
     "T2": {
+      "coffee_tea": 1,
+      "other": 1,
       "outdoor": 1
     },
     "T3": {
-      "apparel": 19,
+      "apparel": 20,
       "audio": 7,
       "beauty": 7,
-      "coffee_tea": 6,
-      "fitness": 6,
+      "coffee_tea": 7,
+      "fitness": 7,
       "home_kitchen": 11,
+      "other": 7,
       "outdoor": 10,
       "pet": 5,
       "tech_accessories": 13,
       "toys_kids": 5
     },
     "T4": {
+      "apparel": 3,
+      "audio": 3,
+      "beauty": 1,
+      "coffee_tea": 8,
       "fitness": 1,
-      "tech_accessories": 1
+      "other": 19,
+      "outdoor": 1,
+      "tech_accessories": 3
     },
     "T5": {
       "apparel": 1,
       "beauty": 1,
       "coffee_tea": 1,
-      "fitness": 3,
+      "fitness": 2,
       "home_kitchen": 1,
       "outdoor": 1,
       "pet": 1,
@@ -75,5 +86,5 @@
     }
   },
   "terms_checked_from": "2026-11-27",
-  "terms_checked_to": "2026-12-03"
+  "terms_checked_to": "2026-12-10"
 }
