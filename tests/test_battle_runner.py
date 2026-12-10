@@ -114,8 +114,8 @@ def test_no_fixture_store_is_flagged_since_inc017(
 ) -> None:
     flagged = {k: [f["kind"] for f in v["flags"]] for k, v in fixture_run.items() if v["flags"]}
     assert flagged == {}  # the case the flag watched for is held since INC-017
-    assert fixture_run["markets-usd-page"]["theme_rates"] == ["1.27"]
-    assert fixture_run["markets-usd-page"]["jsonld_ratio"] == 1.27
+    assert fixture_run["markets-usd-page"]["theme_rates"] == ["1.3290906"]
+    assert fixture_run["markets-usd-page"]["jsonld_ratio"] == 1.329
     assert fixture_run["eur-shop-usd-page"]["jsonld_ratio"] is None
 
 

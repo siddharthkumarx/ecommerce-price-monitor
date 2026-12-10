@@ -1800,6 +1800,26 @@ block as a result: no retry storm, no proxy, no faster pace. Method: `docs/battl
   class-wide slow-down as from the refused runner, or not carry that interval over to a new
   runner. The battle reads every store as on its first day and spreads the stores with 429
   evidence over its shards.
+- **The key and the live runs (10 Dec 2026).** The owner added `BATTLE_VAULT_KEY` on 10 Dec.
+  Two surveys (`survey-2026-12-10`, 20 shards, 493 Actions minutes; `-r2`, 11 shards, 270
+  minutes) reached 1,735 candidates of the pool with F1's Terms check: 166 more `no_ban`, of
+  which 47 had no Shopify catalog. The list grew from 160 to 269 stores (T1 84, T2 5, T3
+  110, T4 60, T5 10); the pool is nearly spent (what is left is due again in 90 days), so
+  1,000 needs new candidates. The surveys found four faults of the battle's own tooling,
+  each fixed with a test: a recon cut by the budget counted as "not Shopify", blocks and
+  refusals were left due (now recorded and not asked again for 90 days, and hosts the
+  other battle folders recorded as protected are left out), a vault push that gave up
+  under 20 concurrent pushes, and a second survey on the same day writing over the first's
+  private results (the battle's re-run had the same fault, fixed before it published).
+- **The first battle runs (10 Dec 2026).** `battle-2026-12-10` read all 269 stores in 10
+  shards (140 Actions minutes, the slowest shard 22.1 minutes): ok 192 (71.4 %, 95 %
+  interval 65.7 % to 76.4 %), held 31 (29 by the content screen), wrong currency 27,
+  rate-limited 14, partial 5 (more than 40 catalog pages), no crash, no unclassified reason,
+  2 `currency_suspect` flags: INC-017, fixed in the daily path. The re-run after the fix,
+  `battle-2026-12-10-r2` (130 minutes): ok 193 (71.7 %, 66.1 % to 76.8 %), the 2 stores held
+  as wrong currency, no flag, no crash. The 32 content-screen holds of the re-run go to the
+  next run's review queue in the vault (the titles that fired, a label each; the owner has
+  the final say).
 - **Public and private.** `proof/` and `docs/battle.md` name no store; the leak check
   (`python -m pricemon.battle.leaks`, `tests/test_battle_leaks.py`) fails on a host in a
   battle file or a vault host in any public file (except the stores F1 itself made public).

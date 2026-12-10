@@ -176,5 +176,15 @@ its late scheduled fallback and the watchdog), by hand (`workflow_dispatch`, mod
 
 ### Runs
 
-The table of runs and the numbers before and after each fix are in
-[proof/README.md](../proof/README.md), written from the run files.
+The table of runs is in [proof/README.md](../proof/README.md), written from the run files.
+
+### Fix loop
+
+| Fix | Run before | Run after |
+|---|---|---|
+| INC-017: a converted US-dollar page whose prices differ from the catalog proves nothing; the store is held | [battle-2026-12-10](../proof/runs/battle-2026-12-10.json): ok 192 of 269 (71.4 %, 65.7 % to 76.4 %), 2 `currency_suspect` flags | [battle-2026-12-10-r2](../proof/runs/battle-2026-12-10-r2.json): ok 193 of 269 (71.7 %, 66.1 % to 76.8 %), the 2 stores held as `wrong_currency`, no flag |
+
+The battle's own tooling, fixed from the same day's surveys and runs (D-081): a recon cut
+short no longer drops a `no_ban` store; blocks are recorded, not asked again; vault pushes
+are spread; a second survey or run the same day keeps the first one's private results.
+Removed: the second copy of the virtual clock (`tests/fakes.py` imports the battle's).
