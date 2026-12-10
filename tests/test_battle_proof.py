@@ -14,7 +14,7 @@ from typing import Any
 import pytest
 
 from pricemon import wording
-from pricemon.battle import actions, metrics, proof
+from pricemon.battle import actions, leaks, metrics, proof
 from pricemon.battle.outcomes import OUTCOMES
 from pricemon.battle.storelist import TIERS
 
@@ -238,6 +238,8 @@ def test_the_picture_sits_on_the_canvas_and_stops_for_reduced_motion(
 
 
 def test_proof_names_no_store() -> None:
+    """Every host in proof/ is a service the project uses (the Actions run link)."""
     for f in (ROOT / "proof").rglob("*"):
         if f.is_file():
-            assert not HOSTLIKE.search(f.read_text()), f.name
+            hosts = leaks.names_in(f.read_text())
+            assert all(leaks.allowed(h) for h in hosts), f.name

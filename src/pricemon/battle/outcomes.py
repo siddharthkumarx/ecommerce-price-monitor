@@ -48,7 +48,7 @@ from collections import Counter
 from collections.abc import Iterable
 from typing import Any
 
-from pricemon.fetch import HOST_OUTSIDE_CONFIG, RUNNER_REFUSED, UNEXPECTED, StoreFetch
+from pricemon.fetch import CONVERTED, HOST_OUTSIDE_CONFIG, RUNNER_REFUSED, UNEXPECTED, StoreFetch
 
 OUTCOMES = (
     "ok",
@@ -143,6 +143,8 @@ def classify(f: StoreFetch, holds: Iterable[str] = ()) -> tuple[str, str]:
     if f.status == "held":
         if (f.reason or "").startswith("held by a check"):
             return "held", "guard hold"
+        if CONVERTED in (f.reason or ""):
+            return "wrong_currency", "converted page, catalog in the shop's currency"
         return "held", "currency not proven"
     if f.status == "mismatch":
         return "held", "second source disagreed"

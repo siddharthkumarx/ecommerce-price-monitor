@@ -53,6 +53,8 @@ class ShopSpec:
     # The product page: its currency and its JSON-LD prices as catalog x this factor.
     page_currency: str | None = "USD"
     page_factor: float = 1.0
+    # The theme's Shopify.currency rate: not 1 when the page converts the shop's prices.
+    page_rate: str = "1.0"
     meta_country: str = "US"
     meta_currency: str = "USD"
     # robots.txt: ok | 404 | password | 402 | challenge | other-host | loop | 503 | 429
@@ -251,7 +253,8 @@ class FakeShops:
             offers.append(offer)
         ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "offers": offers})
         theme = (
-            f'<script>Shopify.currency = {{"active":"{spec.page_currency}","rate":"1.0"}};</script>'
+            f'<script>Shopify.currency = {{"active":"{spec.page_currency}",'
+            f'"rate":"{spec.page_rate}"}};</script>'
             if spec.page != "no-currency" and spec.page_currency
             else ""
         )

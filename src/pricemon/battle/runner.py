@@ -27,6 +27,7 @@ import contextlib
 import io
 import json
 import math
+import re
 import sys
 import time
 import traceback
@@ -143,6 +144,19 @@ def _guard(fetches: list[StoreFetch]) -> tuple[dict[str, int], dict[str, list[st
     return {sid: len(r) for sid, r in per_store.items()}, holds, run_holds
 
 
+_DIFF = re.compile(r"JSON-LD (\d+) vs catalog (\d+) cents")
+
+
+def jsonld_ratio(f: StoreFetch) -> float | None:
+    """The page's JSON-LD price over the catalog's for the first offer that differed: a
+    number, never the store's text (1.27 is what a page converted from pounds shows)."""
+    for w in f.witnesses:
+        m = _DIFF.search(w.first_diff or "")
+        if m and int(m.group(2)):
+            return round(int(m.group(1)) / int(m.group(2)), 3)
+    return None
+
+
 def _edge_json(edge: EdgeGuard) -> dict[str, Any]:
     return {
         "halted_reason": edge.halted_reason,
@@ -223,6 +237,8 @@ async def read_shard(
                 "currencies": sorted(f.currencies),
                 "currency_check": f.currency_check,
                 "jsonld_disagrees": len(f.jsonld_disagrees),
+                "theme_rates": sorted({w.theme_rate for w in f.witnesses if w.theme_rate}),
+                "jsonld_ratio": jsonld_ratio(f),
                 "late_retry": f.late_retry,
                 "witness_deferred": f.witness_deferred,
                 "flags": flags(f, outcome, n_rows, b.features),

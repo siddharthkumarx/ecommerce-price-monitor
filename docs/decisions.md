@@ -1779,11 +1779,10 @@ block as a result: no retry storm, no proxy, no faster pace. Method: `docs/battl
   Retry-After, password, 402, headless, a broken later page, a challenge, a redirect loop,
   another host, `.js` missing, disagreeing or refused, a page without a currency, values of
   an unexpected shape) gives every store the outcome its spec calls for, no crash and no
-  bug flag (`tests/test_battle_runner.py`). It found no collector bug. The one case the
+  bug flag (`tests/test_battle_runner.py`). It found no collector bug. The case the
   `currency_suspect` flag watches for (a shop in another currency whose page shows other
-  US-dollar prices than its catalog) is not seen in F1's evidence: the one listed shop with
-  a EUR `/meta.json` and US-dollar pages had JSON-LD prices equal to its catalog on all 10
-  runs that read its page, so `/products.json?country=US` follows the US prices there.
+  US-dollar prices than its catalog) was not seen in F1's evidence then; the first live run
+  of 10 Dec found it on 2 stores (INC-017, fixed).
 - **For the owner: stores known to refuse, read last.** The dry run read 6 fixture stores
   that answer 429 to their catalog with Retry-After 60 (as the daily runs recorded for the
   retired takeya and darc-sport) with 20 other stores. Read as on a first day they

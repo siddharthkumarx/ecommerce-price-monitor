@@ -30,7 +30,8 @@ EXPECTED = {
     "sale-beauty": "ok",
     "cad-store": "wrong_currency",
     "eur-store": "wrong_currency",
-    "markets-usd-page": "ok",
+    "markets-usd-page": "wrong_currency",
+    "eur-shop-usd-page": "ok",
     "catalog-429": "rate_limited",
     "catalog-429-page3": "rate_limited",
     "retry-after-long": "rate_limited",
@@ -101,11 +102,14 @@ def test_rows_time_and_requests_are_recorded(fixture_run: dict[str, dict[str, An
     assert fixture_run["catalog-429"]["late_retry"].startswith("failed again")
 
 
-def test_only_the_case_the_currency_flag_watches_for_is_flagged(
+def test_no_fixture_store_is_flagged_since_inc017(
     fixture_run: dict[str, dict[str, Any]],
 ) -> None:
     flagged = {k: [f["kind"] for f in v["flags"]] for k, v in fixture_run.items() if v["flags"]}
-    assert flagged == {"markets-usd-page": ["currency_suspect"]}
+    assert flagged == {}  # the case the flag watched for is held since INC-017
+    assert fixture_run["markets-usd-page"]["theme_rates"] == ["1.27"]
+    assert fixture_run["markets-usd-page"]["jsonld_ratio"] == 1.27
+    assert fixture_run["eur-shop-usd-page"]["jsonld_ratio"] is None
 
 
 def test_the_read_is_the_daily_runs_own_fetch_all(monkeypatch: pytest.MonkeyPatch) -> None:
