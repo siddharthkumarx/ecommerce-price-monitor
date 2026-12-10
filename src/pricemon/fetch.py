@@ -29,6 +29,7 @@ import traceback
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from typing import Any, Literal
 from urllib.parse import quote
 
@@ -52,6 +53,7 @@ from pricemon.witness import (
     offer_variant_id,
     price_to_cents,
     shopify_active_currency,
+    shopify_currency_rate,
 )
 
 PAGE_LIMIT = 250
@@ -125,6 +127,9 @@ class WitnessResult:
     first_diff: str | None = None
     currencies: list[str] = field(default_factory=list)
     theme_currency: str | None = None
+    # The theme's Shopify.currency rate: not "1.0" when the page shows prices converted
+    # from the shop's own currency (battle of 10 Dec 2026, INC-017).
+    theme_rate: str | None = None
     # The product page this run: "read", "http <code>", "rate-limited" or "not due"
     # (the store's currency proof is not due, D-060).
     page: str = "not read"
@@ -336,6 +341,7 @@ async def _witness_page(session: StoreSession, product: dict[str, Any], w: Witne
     html = resp.text
     w.currencies = sorted(jsonld_currencies(html))
     w.theme_currency = shopify_active_currency(html)
+    w.theme_rate = shopify_currency_rate(html)
     offers = jsonld_offers(html)
     catalog = _variant_map(product)
     catalog_prices = {price_to_cents(v.get("price")) for v in catalog.values()}
@@ -636,6 +642,22 @@ async def _witness_phase(
     out.status = "ok"
 
 
+# The product page shows prices converted from the shop's own currency, and they differ
+# from the catalog's: the page's currency says nothing about the catalog's (INC-017).
+CONVERTED = "the page shows converted prices that differ from the catalog"
+
+
+def converted_mismatch(w: WitnessResult) -> bool:
+    """The page's prices were converted (a theme rate other than 1) and its offers differ
+    from the catalog: the catalog is in the shop's own currency, not the page's."""
+    if w.jsonld != "mismatch" or w.theme_rate is None:
+        return False
+    try:
+        return Decimal(w.theme_rate) != 1
+    except ArithmeticError:
+        return False
+
+
 def _currency_decided(
     out: StoreFetch,
     plan: CurrencyPlan | None,
@@ -646,6 +668,12 @@ def _currency_decided(
     """Whether the store's US-dollar prices are proven for this run (D-006, D-060). A
     non-USD page still holds the store in the batch guard; this only decides whether
     there is a proof at all."""
+    if any(converted_mismatch(w) for w in out.witnesses):
+        # No proof: the page's currency is not the catalog's (INC-017). The store keeps its
+        # last good rows, and the stored proof does not stand in (currency.py).
+        out.status, out.reason = "held", f"currency not proven: {CONVERTED}"
+        out.currency_check = "not proven"
+        return False
     if out.currencies:
         # USD proves it; any other currency is read today too, and the batch guard
         # holds the store (D-006). The label says which (review R-17).

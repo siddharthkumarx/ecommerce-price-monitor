@@ -461,3 +461,33 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   many stores they count. Also from the review (R-04): a feed that cannot be written
   now raises the alert instead of a printed line.
 - **Regression tests:** `tests/test_partial_day.py`.
+
+## INC-017 - A shop in another currency could pass the US-dollar proof (2026-12-10)
+
+- **Found by:** the first F1 battle run (`battle-2026-12-10`, D-081), not by the daily run:
+  2 of 269 battle stores carried the `currency_suspect` flag. Both shops' own currency
+  (`/meta.json`, read by the battle survey) is not US dollars (one GBP, one EUR); their
+  product page, read with `country=US`, shows US dollars (JSON-LD `priceCurrency` and the
+  theme's `Shopify.currency`), and the page's JSON-LD prices differ from `/products.json`.
+  The collector recorded the difference only (`jsonld_disagrees`, D-019), took the page as
+  "proven today" and would have published the catalog's amounts as US dollars.
+- **Cause:** the US-dollar proof (D-006, D-060) checked the page's currency, not that the
+  page's prices are the catalog's. On these shops `/products.json` keeps the shop's own
+  amounts while the page shows prices converted for US visitors.
+- **Could it hit the daily run?** Yes, for a listed shop whose own currency is not US
+  dollars. One is listed (a EUR shop since recon-008); its JSON-LD prices equal its catalog
+  on all 10 runs that read its page, so `/products.json?country=US` follows its US prices
+  and it was not affected. The daily evidence also shows why a price difference alone
+  cannot block: 6 US shops had JSON-LD differences in 33 of 1,543 page checks (a discount
+  shown on the page, a bundle).
+- **Fix:** the product page's `Shopify.currency` rate is read with its currency
+  (`theme_rate`, no new request). A page whose rate is not 1 (its prices were converted)
+  and whose offers differ from the catalog proves nothing: the store is held ("currency not
+  proven: the page shows converted prices that differ from the catalog"), keeps its last
+  good rows, and the stored proof does not stand in (the page is recorded as "USD
+  (converted)", so it stays due). A US shop's page (rate 1) and a converted page whose
+  prices equal the catalog's publish as before. The battle calls such a store
+  `wrong_currency`.
+- **Regression tests:** `tests/test_inc017.py`; the battle fixture
+  `markets-usd-page.example` (`tests/fixtures/battle/stores.yml`).
+- **Detection:** the battle's `currency_suspect` flag; the run record's `currency.not_proven`.

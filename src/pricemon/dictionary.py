@@ -347,6 +347,11 @@ WITNESS_FIELDS: list[Field] = [
     ("first_diff", "text", "The first JSON-LD price difference"),
     ("currencies", "list of text", "Currencies of the JSON-LD offers"),
     ("theme_currency", "text", "The theme's active currency"),
+    (
+        "theme_rate",
+        "text",
+        "The theme's conversion rate from the shop's currency (`1.0`: not converted)",
+    ),
     ("page", "text", "The product page this run: `read`, `not due`, `rate-limited`, `http <n>`"),
 ]
 
