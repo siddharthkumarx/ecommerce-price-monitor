@@ -120,6 +120,12 @@ def test_the_metrics_command_writes_public_and_private_apart(
     assert (tmp_path / "vault" / "d" / "stores.jsonl").read_text().count("\n") == len(rows)
     assert "store202.example" in (tmp_path / "vault" / "d" / "metrics.json").read_text()
     assert not HOSTLIKE.search(capsys.readouterr().out)
+    # A re-run the same day keeps the first run's results and writes its own folder.
+    first = (tmp_path / "vault" / "d" / "stores.jsonl").read_text()
+    args[3] = "battle-2026-12-12-r2"
+    assert metrics.main([*args, "--listed", "60"]) == 0
+    assert (tmp_path / "vault" / "d" / "stores.jsonl").read_text() == first
+    assert (tmp_path / "vault" / "d" / "battle-2026-12-12-r2" / "stores.jsonl").is_file()
 
 
 def test_no_shard_no_publication(tmp_path: Path) -> None:

@@ -243,8 +243,8 @@ jobs:
             set -e
             if [ "$code" = 2 ]; then echo "published=false" >> "$GITHUB_OUTPUT"; exit 0; fi
             [ "$code" = 0 ] || exit "$code"
-            mkdir -p "$BATTLE_VAULT_DIR/$day/logs"
-            find "$staging" -name 'shard-*.log' -exec cp {} "$BATTLE_VAULT_DIR/$day/logs/" \;
+            mkdir -p "$BATTLE_VAULT_DIR/$day/logs/$id"
+            find "$staging" -name 'shard-*.log' -exec cp {} "$BATTLE_VAULT_DIR/$day/logs/$id/" \;
             echo "id=$id" >> "$GITHUB_OUTPUT"
           fi
           echo "published=true" >> "$GITHUB_OUTPUT"

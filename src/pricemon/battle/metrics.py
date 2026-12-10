@@ -159,6 +159,12 @@ def private_record(public: dict[str, Any], rows: list[dict[str, Any]]) -> dict[s
     }
 
 
+def private_dir(day_dir: Path, run_id: str) -> Path:
+    """``f1/<date>/`` for the day's first run, ``f1/<date>/<run>/`` for a later one: a
+    re-run the same day never writes over the first one's results."""
+    return day_dir / run_id if (day_dir / "stores.jsonl").exists() else day_dir
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--in", dest="src", type=Path, required=True, help="the shard files")
@@ -181,8 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.actions and args.actions.is_file():
         meta["actions"] = json.loads(args.actions.read_text("utf-8"))
     public = aggregate(rows, shards, run_id=args.id, day=args.date, listed=args.listed, meta=meta)
-    vault.write_jsonl(args.private / "stores.jsonl", rows)
-    vault.write_json(args.private / "metrics.json", private_record(public, rows))
+    private = private_dir(args.private, args.id)
+    vault.write_jsonl(private / "stores.jsonl", rows)
+    vault.write_json(private / "metrics.json", private_record(public, rows))
     vault.write_json(args.public / f"{args.id}.json", public)
     print(
         json.dumps(
