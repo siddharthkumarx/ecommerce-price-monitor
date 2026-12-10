@@ -12,7 +12,9 @@ Merges the shards' per-store files (``shard-<k>.jsonl``), then writes:
   wrote it) and ``metrics.json`` (the public numbers plus every flagged store and the
   outcome details).
 
-Exit 2 (nothing written) when no shard reported a store: there is nothing to publish.
+Exit 2 (nothing written) when no shard reported a store, or the run reached under
+``MIN_REACHED`` of the stores listed: such a run is held, not published. Its shard files
+stay in the vault's staging folder, where the reason can be read.
 """
 
 from __future__ import annotations
@@ -31,6 +33,8 @@ from pricemon.battle.outcomes import BUG_FLAGS, FLAGS, OUTCOMES, REACHED, REVIEW
 from pricemon.battle.storelist import TIERS
 
 Z95 = 1.959963984540054
+# A run that reaches under this share of the listed stores is held, not published.
+MIN_REACHED = 0.70
 
 
 def wilson(k: int, n: int, z: float = Z95) -> tuple[float, float] | None:
@@ -168,8 +172,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-url")
     args = parser.parse_args(argv)
     rows, shards = merge(args.src)
-    if not rows:
-        print("battle: no shard reported a store; nothing is published")
+    listed = args.listed or len(rows)
+    reached = sum(1 for r in rows if r["outcome"] in REACHED)
+    if not rows or reached < MIN_REACHED * listed:
+        print(f"battle: held, {reached} of {listed} stores reached; nothing is published")
         return 2
     meta: dict[str, Any] = {"commit": args.commit, "run_url": args.run_url}
     if args.actions and args.actions.is_file():

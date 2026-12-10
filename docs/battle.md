@@ -127,7 +127,8 @@ hit the daily run; then the battle runs again and both runs stay in `proof/`.
 category, the ok and crash shares of the stores reached with 95 % Wilson score intervals,
 flags by kind and tier, requests, rows, time per store (median, 95th percentile, maximum),
 the shards that reported and the Actions minutes (`pricemon.battle.actions`). The public file
-holds no host, store id or reason. `python -m pricemon.battle.proof` writes `proof/README.md`,
+holds no host, store id or reason. A run that reaches under 70 % of the listed stores is held:
+nothing public is written, and its shard files stay in the vault's staging folder. `python -m pricemon.battle.proof` writes `proof/README.md`,
 `proof/history.csv` and `proof/trend.svg` from those files and `proof/stores.json` only; a
 test fails when the committed folder differs from what it writes. The picture sits on the
 canvas (#F3F8F7) with a white card; its animation stops under `prefers-reduced-motion` and

@@ -129,6 +129,19 @@ def test_no_shard_no_publication(tmp_path: Path) -> None:
     assert not (tmp_path / "pub").exists()
 
 
+def test_a_run_that_reaches_too_few_stores_is_held(tmp_path: Path) -> None:
+    src = tmp_path / "staging"
+    src.mkdir()
+    rows = _rows()  # 49 of 50 reached
+    (src / "shard-1.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    args = ["--in", str(src), "--id", "x", "--date", "2026-12-12"]
+    args += ["--public", str(tmp_path / "pub"), "--private", str(tmp_path / "priv")]
+    assert metrics.main([*args, "--listed", "71"]) == 2  # 49 of 71 is under 70 %
+    assert not (tmp_path / "pub").exists()
+    assert not (tmp_path / "priv").exists()
+    assert metrics.main([*args, "--listed", "70"]) == 0
+
+
 def test_actions_minutes_from_the_jobs() -> None:
     def job(name: str, start: str, end: str | None, push: str | None = None) -> dict[str, Any]:
         steps = [{"name": actions.PUSH_STEP, "conclusion": push}] if push else []
