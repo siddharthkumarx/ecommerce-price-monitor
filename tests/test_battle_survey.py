@@ -205,3 +205,88 @@ def test_the_vault_push_command_copies_commits_and_pushes(
     )
     log = git("log", "-1", "--stat", "--format=%s", "HEAD", cwd=tmp_path / "remote.git")
     assert "results" in log
+
+
+@pytest.mark.parametrize(
+    ("reason", "kind"),
+    [
+        (None, None),
+        ("run halted: time budget reached", None),
+        ("run halted: 4 stores answered challenge pages within 120s", None),
+        ("robots.txt unreachable: retries exhausted: network error: ConnectError", "unreachable"),
+        ("blocked: cloudflare challenge", "blocked"),
+        ("blocked: http 403 (robots.txt)", "blocked"),
+        ("retries exhausted: http 429", "rate_limited"),
+        ("retries exhausted: http 502", "unreachable"),
+    ],
+)
+def test_a_candidate_s_own_stop_is_recorded_a_halt_is_not(
+    reason: str | None, kind: str | None
+) -> None:
+    assert survey.stop_class(reason) == kind
+
+
+def test_a_refusing_candidate_is_recorded_and_not_asked_again_for_90_days(tmp_path: Path) -> None:
+    folder = _vault(tmp_path)
+    rows: list[dict[str, Any]] = [
+        {"host": "walled.example", "terms": None, "stopped_reason": "blocked: datadome captcha"},
+        {
+            "host": "late.example",
+            "terms": None,
+            "stopped_reason": "run halted: time budget reached",
+        },
+        {
+            # Terms read no_ban, then the budget ended in its recon: no tier, still due.
+            "host": "cut.example",
+            "terms": {"result": "no_ban", "checked": "2026-12-12"},
+            "features": {"products_json": False},
+            "stopped_reason": "run halted: time budget reached",
+        },
+        {
+            "host": "cutblock.example",
+            "terms": {"result": "no_ban", "checked": "2026-12-12"},
+            "features": {"products_json": False},
+            "stopped_reason": "blocked: http 403",
+        },
+    ]
+    counts = survey.merge(folder, rows, DAY, "survey-2026-12-12")
+    assert counts["stopped_blocked"] == 1
+    assert counts["unread"] == 1
+    assert counts["features_cut"] == 2
+    assert "not_shopify" not in counts
+    cands = yaml.safe_load((folder / vault.CANDIDATES_FILE).read_text())["candidates"]
+    due = {c["host"] for c in survey.due(cands, DAY)}
+    assert "walled.example" not in due
+    assert "cutblock.example" not in due
+    assert {"late.example", "cut.example"} <= due
+    later = date(2027, 3, 13)  # 91 days on, every one is due again
+    assert {"walled.example", "cutblock.example"} <= {c["host"] for c in survey.due(cands, later)}
+
+
+def test_what_other_battle_folders_recorded_keeps_a_site_out_of_the_survey(tmp_path: Path) -> None:
+    other = tmp_path / "otherbattle"
+    other.mkdir()
+    (other / "sites.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "sites": [
+                    {"host": "shield.example", "tier": "protected"},
+                    {"host": "cdnwall.example", "tier": "platform", "edge": "cloudflare"},
+                    {"host": "woo.example", "tier": "platform", "category": "woocommerce"},
+                    {"host": "fine.example", "tier": "platform", "category": "shopify"},
+                ],
+                "skipped": [
+                    {
+                        "host": "www.no403.example",
+                        "reason": "home http 403, store platform unknown",
+                    },
+                    {"host": "full.example", "reason": "not selected: the platform tier was full"},
+                ],
+            }
+        )
+    )
+    skip = storelist.refusals([other])
+    assert set(skip) == {"shield.example", "cdnwall.example", "woo.example", "no403.example"}
+    cands = [{"host": h} for h in ("fine.example", "full.example", "www.shield.example")]
+    assert [c["host"] for c in survey.due(cands, DAY, skip)] == ["fine.example", "full.example"]
+    assert survey.other_folders(tmp_path / "f1") == [other]

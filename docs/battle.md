@@ -64,7 +64,12 @@ that are due: no F1 Terms reading, or one older than 90 days. Per candidate, at 
 F1's checks (5 s + 3 s per store, 4 s + 2 s run-wide, a 429 pauses the run, 8 in a row halt
 it, INC-004, INC-005): F1's Terms check (`recon.read_terms_only`: robots.txt, then the Terms
 search of D-043); for a `no_ban` store only, F1's recon (`recon.recon_store`) for its tier
-features. A candidate a shard's budget does not reach stays due for the next survey. The
+features. A candidate a shard's budget does not reach stays due for the next survey; so
+does one whose recon the budget cut short (no tier, so not listed). A candidate that
+blocked the survey, answered 429 or did not answer is recorded with that result and not
+asked again for 90 days: a block is a result, never retried. Hosts the vault's other battle
+folders recorded as protected (a bot defence), refusing (401, 402, 403, 429, a challenge,
+unreachable), on another store platform or on none are left out of the survey. The
 merge puts every `no_ban` store on the list with its date and tier, takes off a store read
 `ban` or `none_found`, and moves a store the latest battle saw answer 429, closed or without
 a catalog to T5.

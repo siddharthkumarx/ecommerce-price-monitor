@@ -109,6 +109,43 @@ _NOT_A_STORE = re.compile(
 )
 
 
+# What another battle folder recorded about a site that makes it no candidate for F1's
+# survey: a bot defence, a refused read, a store on another platform, no store platform.
+_REFUSED = re.compile(
+    r"\b(?:http (?:401|402|403|429)|challenge|captcha|unreachable|refused|"
+    r"platform not recognised|platform unknown)\b",
+    re.IGNORECASE,
+)
+OTHER_PLATFORMS = ("woocommerce", "bigcommerce", "magento")
+
+
+def refusals(others: list[Path]) -> dict[str, str]:
+    """Hosts the other battle folders recorded as protected, refusing, on another store
+    platform or on none (bare host -> why). The survey leaves them out: a block is a
+    result, never asked again, and F1 reads Shopify stores only."""
+    out: dict[str, str] = {}
+    for folder in others:
+        for name in ("sites.yaml", "candidates.yaml"):
+            p = folder / name
+            if not p.is_file():
+                continue
+            raw = yaml.safe_load(p.read_text("utf-8")) or {}
+            for key in ("sites", "skipped", "candidates"):
+                for c in raw.get(key) or []:
+                    if not isinstance(c, dict) or not c.get("host"):
+                        continue
+                    why = None
+                    if c.get("tier") == "protected" or c.get("edge"):
+                        why = "a bot defence"
+                    elif str(c.get("category") or "").lower() in OTHER_PLATFORMS:
+                        why = "another store platform"
+                    elif _REFUSED.search(str(c.get("reason") or "")):
+                        why = "a refused read or no store platform"
+                    if why:
+                        out.setdefault(bare(str(c["host"])), f"{folder.name}: {why}")
+    return out
+
+
 def store_like(kind: str | None) -> bool:
     """Whether another battle folder's site kind can be a store."""
     return bool(kind) and not _NOT_A_STORE.search(str(kind))

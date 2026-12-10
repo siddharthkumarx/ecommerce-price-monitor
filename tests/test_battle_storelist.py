@@ -179,9 +179,11 @@ def test_the_vault_push_rebases_and_retries_then_succeeds(tmp_path: Path) -> Non
 
 
 def test_a_vault_push_that_keeps_failing_publishes_nothing(tmp_path: Path) -> None:
-    run, _ = _git_runner([False] * 6)
+    run, calls = _git_runner([False] * 12)
     with pytest.raises(SystemExit, match="nothing is published"):
         vault.push(tmp_path, "results", sleep=lambda s: None, run=run)
+    # 12 tries, spread: 20 shards push at about the same time (survey-2026-12-10).
+    assert sum(1 for c in calls if c[0] == "push") == 12
 
 
 def test_nothing_to_commit_pushes_nothing(tmp_path: Path) -> None:

@@ -31,6 +31,7 @@ import contextlib
 import io
 import json
 import math
+import re
 import sys
 import time
 import zlib
@@ -47,21 +48,59 @@ from pricemon.polite import EdgeGuard, PoliteConfig, StoreSession, make_client
 from pricemon.recon import Candidate, read_terms_only, recon_store
 
 TERMS_DAYS = 90  # a reading is due again after 90 days (D-075)
+# A candidate that blocked the survey, answered 429 or did not answer is recorded with
+# that result and not asked again for as long: a block is a result, never retried.
+SURVEY_DAYS = 90
 BUDGET_S = 24 * 60
 PER_SHARD = 70  # candidates a shard can reach at the checks pace in its budget
 MAX_SHARDS = 20
 CONCURRENCY = 4
 
 
-def due(candidates: list[dict[str, Any]], day: date) -> list[dict[str, Any]]:
-    """Candidates without an F1 Terms reading, or with one older than 90 days."""
-    out = []
-    for c in candidates:
-        read = c.get("f1_terms") or {}
-        checked = read.get("checked")
-        if not checked or date.fromisoformat(str(checked)) < day - timedelta(days=TERMS_DAYS):
-            out.append(c)
-    return out
+def _recent(record: dict[str, Any] | None, day: date, days: int) -> bool:
+    checked = (record or {}).get("checked")
+    return bool(checked) and date.fromisoformat(str(checked)) >= day - timedelta(days=days)
+
+
+def due(
+    candidates: list[dict[str, Any]], day: date, skip: dict[str, str] | None = None
+) -> list[dict[str, Any]]:
+    """Candidates without an F1 Terms reading, or with one older than 90 days; not one the
+    survey recorded as refusing in the last 90 days, nor one in ``skip`` (what the other
+    battle folders recorded, ``storelist.refusals``)."""
+    skip = skip or {}
+    return [
+        c
+        for c in candidates
+        if storelist.bare(c["host"]) not in skip
+        and not _recent(c.get("f1_survey"), day, SURVEY_DAYS)
+        and not _recent(c.get("f1_terms"), day, TERMS_DAYS)
+    ]
+
+
+def stop_class(reason: str | None) -> str | None:
+    """What a candidate's own stop says (blocked, rate_limited, unreachable); None when the
+    candidate was not reached or the run halted (the shard's budget or a breaker: not the
+    candidate's answer)."""
+    r = reason or ""
+    if not r or r.startswith("run halted") or "(run halted" in r:
+        return None
+    if r.startswith("blocked"):
+        return "blocked"
+    if re.search(r"\bhttp 429\b|Retry-After", r):
+        return "rate_limited"
+    if re.search(r"unreachable|network error|http error|\bhttp 5\d\d\b", r):
+        return "unreachable"
+    return None
+
+
+def other_folders(folder: Path) -> list[Path]:
+    """The vault's other battle folders, next to ``f1``."""
+    return sorted(
+        p
+        for p in folder.parent.iterdir()
+        if p.is_dir() and p != folder and not p.name.startswith(".")
+    )
 
 
 def shard_of(host: str, n: int) -> int:
@@ -69,8 +108,8 @@ def shard_of(host: str, n: int) -> int:
     return zlib.crc32(storelist.bare(host).encode()) % n + 1
 
 
-def plan(candidates: list[dict[str, Any]], day: date) -> int:
-    n_due = len(due(candidates, day))
+def plan(candidates: list[dict[str, Any]], day: date, skip: dict[str, str] | None = None) -> int:
+    n_due = len(due(candidates, day, skip))
     return max(1, min(MAX_SHARDS, math.ceil(n_due / PER_SHARD)))
 
 
@@ -165,19 +204,33 @@ def merge(folder: Path, rows: list[dict[str, Any]], day: date, survey_id: str) -
     seen: Counter[str] = Counter()
     for r in rows:
         terms = r.get("terms")
+        c = cands.setdefault(storelist.bare(r["host"]), {"host": r["host"], "sources": []})
+        stop = stop_class(r.get("stopped_reason"))
         if not terms:
-            seen["unread"] += 1
+            if stop:
+                c["f1_survey"] = {"result": stop, "checked": day.isoformat()}
+            seen[f"stopped_{stop}" if stop else "unread"] += 1
             continue
         seen[terms["result"]] += 1
         host = r.get("served_host") or r["host"]
-        c = cands.setdefault(storelist.bare(r["host"]), {"host": r["host"], "sources": []})
-        c["f1_terms"] = {"result": terms["result"], "checked": terms["checked"]}
         sid = storelist.store_id(host)
+        feats = dict(r.get("features") or {})
+        if (
+            terms["result"] == "no_ban"
+            and not feats.get("products_json")
+            and r.get("stopped_reason")
+        ):
+            # The recon was cut short: no tier, so not listed; the candidate stays due
+            # unless the store itself refused (a block is a result).
+            seen["features_cut"] += 1
+            if stop:
+                c["f1_survey"] = {"result": stop, "checked": day.isoformat()}
+            continue
+        c["f1_terms"] = {"result": terms["result"], "checked": terms["checked"]}
         if terms["result"] != "no_ban":
             stores.pop(sid, None)
             stores.pop(storelist.store_id(r["host"]), None)
             continue
-        feats = dict(r.get("features") or {})
         if not feats.get("products_json"):
             seen["not_shopify"] += 1
             stores.pop(sid, None)
@@ -239,14 +292,15 @@ def main(argv: list[str] | None = None) -> int:
     folder = vault.require()  # fail closed: no key, no vault, no store list
     day = date.fromisoformat(args.day)
     cands = _load_candidates(folder)
+    skip = storelist.refusals(other_folders(folder))
     if args.cmd == "plan":
-        n = plan(cands, day)
+        n = plan(cands, day, skip)
         print(f"shards={json.dumps(list(range(1, n + 1)))}")
-        print(f"candidates due: {len(due(cands, day))} of {len(cands)}")
+        print(f"candidates due: {len(due(cands, day, skip))} of {len(cands)}")
         return 0
     if args.cmd == "read":
         k, n = args.shard
-        mine = [c for c in due(cands, day) if shard_of(c["host"], n) == k]
+        mine = [c for c in due(cands, day, skip) if shard_of(c["host"], n) == k]
         log = io.StringIO()
         with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
             rows, edge = asyncio.run(read(mine, day, budget_s=args.budget_s))

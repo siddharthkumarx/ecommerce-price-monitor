@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -90,7 +91,7 @@ def push(
     repo: Path,
     message: str,
     *,
-    tries: int = 6,
+    tries: int = 12,
     sleep: Any = time.sleep,
     run: Any = subprocess.run,
 ) -> None:
@@ -115,7 +116,9 @@ def push(
     for attempt in range(1, tries + 1):
         if git("push", "-q", "origin", "HEAD", check=False).returncode == 0:
             return
-        sleep(attempt * 3)
+        # Every shard ends its budget at about the same time and pushes then: spread the
+        # tries (survey-2026-12-10: one of 20 shards gave up after 6 tries in 74 s).
+        sleep(attempt * 3 + random.uniform(0, 7))  # noqa: S311 - spacing, not a secret
         git("pull", "-q", "--rebase", "origin", "HEAD", check=False)
     raise SystemExit("battle: the vault push failed; nothing is published")
 
