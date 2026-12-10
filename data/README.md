@@ -1,5 +1,5 @@
 ---
-pretty_name: US Shopify store prices, daily
+pretty_name: SteadyData Price Monitor
 license: cc-by-nc-4.0
 language:
 - en
@@ -22,16 +22,16 @@ configs:
   data_files: changes/*/*.csv
 ---
 
-# US Shopify store prices, daily
+# SteadyData Price Monitor
 
-Daily prices, sale ("compare-at") prices and stock for every product option of 117 US direct-to-consumer brands on Shopify, with a change log and a monthly price history. Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
+Daily prices, sale ("compare-at") prices and stock for every product option of 133 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
 
 ## Dataset summary
 
-- **Latest run:** 9 December 2026, 06:17 UTC, status `partial`, 115 of 117 stores updated, 1 resting (rate-limited): Darc Sport until 12 Dec 2026.
-- **Rows in the latest snapshot:** 63,726 product options: 56,599 read by the run of 9 December 2026 from 115 of 117 stores, 7,127 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
-- **Stores by category:** apparel 8, audio 10, beauty 12, coffee_tea 12, fitness 15, home_kitchen 11, outdoor 10, pet 10, tech_accessories 13, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (50 runs for 42 due slots).
+- **Latest run:** 10 December 2026, 06:17 UTC, status `ok`, 133 of 133 stores updated.
+- **Rows in the latest snapshot:** 65,315 product options, all read by the run of 10 December 2026.
+- **Stores by category:** apparel 11, audio 13, beauty 14, coffee_tea 16, fitness 14, home_kitchen 10, outdoor 14, pet 11, tech_accessories 14, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
+- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (51 runs for 43 due slots).
 
 ## Files
 
@@ -60,7 +60,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 |---|---|
 | `schema` | `steadydata.feed/v1` |
 | `generated_at` | UTC time the feed was written |
-| `monitor.id`, `title`, `repo`, `dashboard` | What this monitor is and where to see it |
+| `monitor.id`, `title`, `home`, `repo`, `dashboard` | What this monitor is and where to see it: `title` is its one name, "SteadyData Price Monitor" (it said "Daily price monitor, N US online stores" before 9 Dec 2026), `home` its home page (added on 9 Dec 2026) |
 | `monitor.first_run` | UTC start of the first good run |
 | `monitor.stores_total`, `categories` | Stores monitored and their categories (`category_ids`: the ids in `config/stores.yml`) |
 | `monitor.cadence`, `stores_by_category`, `stores_shown_without_name` | When a run is due, in words; stores per category id; always 0 (every listed store is shown by name) |
@@ -68,9 +68,9 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `last_run.run_id`, `started_at`, `finished_at` | The latest good (ok or partial) run |
 | `last_run.status` | `ok` (every store updated, apart from resting stores) or `partial` (some other stores kept their last good prices) |
 | `last_run.stores_ok`, `stores_total` | Stores updated in that run, of all stores |
-| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row: not read for 7 days, their last good prices stay live; not counted in `stores_ok`. Per store: `status` (`resting`), `reason` (`rate-limited`), `category`, `category_id`, `since`, `until` (UTC); no store names |
+| `last_run.stores_resting`, `resting` | Stores resting after rate limits in 3 runs in a row, or with their new store group after a first day under 95 % read (D-080): not read for 7 days, their last good prices stay live; not counted in `stores_ok`. `stores_resting` counts them all; `resting` lists the 20 that have rested longest (earliest `since` first). Per store: `status` (`resting`), `reason` (`rate-limited` or `new store group`), `category`, `category_id`, `since`, `until` (UTC); no store names |
 | `last_run.stores_published`, `stores_stale`, `stores_ok_share` | Added with F1-RELIABILITY (D-061): stores whose prices that run published (as `stores_ok`), stores whose live prices come from an earlier run (not updated, held by a check, resting), and the published share (0 to 1) |
-| `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`, `quarantined`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
+| `last_run.stale` | Those older stores counted, never named: `stores`, `by_reason` (plain words such as `rate-limited`, `second source not checked`, `currency not proven`, `held by a check`, `resting (rate-limited)`, `resting (new store group)`, `quarantined`), `last_published` (`1 day`, `2 to 7 days`, `over 7 days`, `never`: how long before that run their live prices were read) and `oldest_last_ok_at` (UTC) |
 | `last_run.health` | Listed stores per health state after that run (D-073): `healthy`, `slow` (read at a slower remembered pace or a minimum gap), `stale` (not published in the last 3 runs), `resting`, `quarantined` (not published for 14 days: read once a week, proposed to the owner for retirement); never named |
 | `last_run.rows_live` | Product options in the published snapshot after that run |
 | `last_run.run_url`, `requests`, `duration_s` | The GitHub Actions run, the requests it sent to stores, and its length in seconds |
@@ -92,7 +92,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `schedule.on_time_slots`, `on_time`, `on_time_pct` | Slots from `on_time_since` on, those whose first run (good or held) started within `on_time_window_h` hours (on time is about the schedule only, D-057, so a held slot can also count in `held`), and their share in percent (empty before the first such slot) |
 | `schedule.note` | How the slots before the on-time trigger went, in one sentence |
 | `daily[]` | Up to 60 UTC dates, oldest first: `date`, `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out; on a day a store joins the data (a new store, or one listed again), `new` includes its rows, counted apart in `baseline_rows`. `rows_live` of the days before 27 Nov 2026 is approximate: those runs' totals were reduced by an estimate when 18 stores were withdrawn (the change logs are exact) |
-| `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed under 30,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
+| `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed within 25,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
 
 ## Field reference
 
@@ -114,7 +114,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `stores_ok` | integer | Stores read completely and not held by a store check; the stores published, except in a held run, which published none |
 | `published` | list of text | Ids of the stores whose rows the run published |
 | `stores_not_updated` | list of objects | Stores that kept their last good rows: `store_id`, `status` (`failed`, `mismatch`, `excluded`, `held`, `quarantined`), `reason`, `last_ok_at` (start of the last run that published the store) and `health` (`quarantined`, when it is) |
-| `stores_resting` | list of objects | Stores not read because they rest after rate limits in 3 runs in a row: `store_id`, `status`, `reason`, `since`, `until`, `new` (the rest started with this run), `last_ok_at` |
+| `stores_resting` | list of objects | Stores not read because they rest after rate limits in 3 runs in a row (or with their new store group, D-080): `store_id`, `status`, `reason`, `since`, `until`, `new` (the rest started with this run), `last_ok_at` |
 | `health` | object | Store health after the run: `counts` per state (healthy, slow, stale, resting, quarantined), the `stale` and `quarantined` stores (`store_id`, `missed_runs`, `days_unpublished`, `last_ok_at`), and `entered_stale`, `entered_quarantine` |
 | `rows_observed` | integer | Rows the run read and validated |
 | `rows_live` | integer | Rows in the snapshot after the run |
@@ -140,6 +140,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `shards` | list of objects | The sequential shards: `shard` ([k, n]), `stores`, `duration_s`, `requests`, `runner_refused` |
 | `guard` | object | The batch guard: `keys` and `holds` (`key`, `message`, and for a count or identity hold `rows_before`, `rows_now`, `ids_sample`), `accepted_after_repeat`, `held_stores`, `matched` (rows compared with the last good data), `price_changed`, `unexplained`, `suspicious` |
 | `notes` | list of text | Plain notes, such as an accepted catalog shrink |
+| `group_first_day` | object | Only on a new store group's first day (D-080): `first_day`, `stores` (the group), `read` of `counted` stores that were not resting or quarantined, `share`, `rested` (the group, when under 95 % were read: it rests 7 days), `note` |
 | `pace` | object | `slower_next_run`: stores read slower next run, with their delay (s) |
 | `feed` | object | The public feed of this run: `written`, `bytes`, `daily_rows_dropped`, or `why` / `error` when it was not written |
 | `feed_written` | true/false | Whether the run wrote the public feed |
@@ -257,7 +258,7 @@ The state files:
 |---|---|---|
 | `badges/*.json` | six files | shields.io endpoint files (`schemaVersion`, `label`, `message`, `color`): `days-running`, `last-run`, `missed-runs`, `on-time-runs`, `rows-today`, `stores-updated` |
 | `currency.json` | object | `updated_at`, `note`; `stores.<id>`: the latest product-page currency reading (`proven_at`, `currencies`, `host`, `handle`, `run_id`); `js_checks.<id>`: the latest product `.js` check (`checked_at`, `result`, `handle`, `run_id`) |
-| `pace.json` | object | `updated_at`, `note`; `stores.<id>`: a store read slower or resting (`delay_s`, `clean_runs`, `last_rate_limited`, `rate_limited_runs`, `resting_since`, `resting_until`) |
+| `pace.json` | object | `updated_at`, `note`; `stores.<id>`: a store read slower or resting (`delay_s`, `clean_runs`, `last_rate_limited`, `rate_limited_runs`, `resting_since`, `resting_until`, and `rest_reason` when a new store group rests, D-080) |
 
 ## Collection
 
@@ -267,9 +268,9 @@ The state files:
 
 ## Quality checks (latest run)
 
-- Second-source check: 115 of 115 checked products matched the product `.js` feed exactly.
-- Currency proof: 13 stores showed USD on a product page in this run; 102 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,249; stale compare-at prices below the price ignored: 2,551.
+- Second-source check: 133 of 133 checked products matched the product `.js` feed exactly.
+- Currency proof: 43 stores showed USD on a product page in this run; 90 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,180; stale compare-at prices below the price ignored: 3,005.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
