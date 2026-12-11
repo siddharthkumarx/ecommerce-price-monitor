@@ -18,6 +18,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from pricemon.models import VariantRow
+from pricemon.trade import TEXT_KEY as TRADE_TEXT_KEY
+from pricemon.trade import page_says_trade_only
 from pricemon.witness import price_to_cents
 
 MAX_EXAMPLES = 5
@@ -29,8 +31,11 @@ VARIANT_FIELDS = ("id", "title", "price", "compare_at_price", "available")
 
 
 def slim_product(raw: dict[str, Any]) -> dict[str, Any]:
-    """Keep only the fields the pipeline uses (no descriptions, no images)."""
+    """Keep only the fields the pipeline uses (no descriptions, no images). Of the
+    description only one answer is kept: whether it says the product is sold only to
+    trade or wholesale customers (D-083)."""
     product = {k: raw.get(k) for k in PRODUCT_FIELDS}
+    product[TRADE_TEXT_KEY] = page_says_trade_only(raw.get("body_html"))
     variants = raw.get("variants")
     product["variants"] = [
         {k: v.get(k) for k in VARIANT_FIELDS}

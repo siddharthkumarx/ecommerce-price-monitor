@@ -16,6 +16,8 @@ from typing import Any
 
 import yaml
 
+from pricemon.moved import moved_ids
+
 # Display titles of the category ids, in display order.
 CATEGORY_TITLES = {
     "audio": "Audio",
@@ -69,10 +71,14 @@ def _raw(path: Path) -> dict[str, Any]:
     return dict(loaded)
 
 
-def load_stores(path: Path, on: date | None = None) -> list[Store]:
+def load_stores(path: Path, on: date | None = None, *, skip_moved: bool = False) -> list[Store]:
     """The listed stores read ``on`` that day (today by default: a store whose start
     date in ``config/store-start.yml`` is later is not listed yet, D-076); raises on a
-    store without a terms value or with ``ban`` (D-042)."""
+    store without a terms value or with ``ban`` (D-042). A store that moved to another
+    address and is still listed at its old host (``data/moved.json``, D-082) keeps its
+    place in the list (its terms reading and the budgets count it) and is left out with
+    ``skip_moved``: the run, the feed and the README skip it until its new address is set
+    by hand."""
     raw = _raw(path)
     missing = [str(s.get("id")) for s in raw["stores"] if not s.get("terms")]
     if missing:
@@ -102,7 +108,8 @@ def load_stores(path: Path, on: date | None = None) -> list[Store]:
         raise ValueError(f"stores both monitored and retired: {sorted(retired & set(ids))}")
     start = load_start_dates(path.parent / STORE_START_FILE, set(ids))
     today = on or datetime.now(UTC).date()
-    return [s for s in stores if start.get(s.id, today) <= today]
+    moved = moved_ids(path) if skip_moved else set()
+    return [s for s in stores if start.get(s.id, today) <= today and s.id not in moved]
 
 
 STORE_START_FILE = "store-start.yml"

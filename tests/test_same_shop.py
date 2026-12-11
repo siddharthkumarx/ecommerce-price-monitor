@@ -7,7 +7,8 @@ address published as a mass of "removed" and "new"); only a drop over 50 % held 
 store (lady-white-co: 1,501 to 766 rows in three days), and growth was never checked
 (darc-sport: 247 to 1,225 products in one run). Now a host outside the config fails the
 store, an id overlap under 50 % or a count move over 20 % holds it, and the alert names
-it; the same new catalog read again in the next run is accepted.
+it; the same new catalog read again in the next run is accepted. Since D-082 a catalog
+with none of the ids held is a moved store, not a hold.
 """
 
 from __future__ import annotations
@@ -188,36 +189,57 @@ def _go(cfg: RunConfig, day: int, a: list[dict[str, Any]]) -> tuple[int, dict[st
     return process(cfg, fetches, at, time.monotonic())
 
 
-def test_another_shop_at_the_address_is_held_and_named_in_the_alert(tmp_path: Path) -> None:
+def _rebuilt(n: int, keep: int) -> list[dict[str, Any]]:
+    """A rebuilt catalog of ``n`` options keeping the first ``keep`` of the old ids."""
+    return catalog(keep) + _other_shop(n - keep)
+
+
+def test_another_shop_at_the_address_is_marked_moved_and_named_in_the_alert(
+    tmp_path: Path,
+) -> None:
+    """None of the options the data held are in the catalog: the store moved (D-082, which
+    replaced D-067's identity hold for this case). Its rows leave the live data that day,
+    without change events, and it stays out until its new address is set by hand."""
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     _go(cfg, 0, catalog(30))
     code, rec = _go(cfg, 1, _other_shop(30))
-    assert (code, rec["status"]) == (EXIT_PARTIAL, "partial")
-    assert rec["guard"]["held_stores"] == ["a"]
-    assert [h["key"] for h in rec["guard"]["holds"]] == ["identity:a"]
+    assert (code, rec["status"]) == (EXIT_OK, "ok")
+    assert rec["guard"]["holds"] == []
     assert rec["published"] == ["b"]
+    assert rec["stores_total"] == 1  # a moved store is not counted as listed
+    assert rec["stores_not_updated"] == []
     assert rec["events"].get("removed", 0) == 0  # nothing of the other shop published
+    assert rec["rows_live"] == 300  # its 30 rows left the live data
+    assert rec["notes"] == [
+        "a: moved, none of the 30 options the data held are in its catalog; its 30 rows left "
+        "the live data on 2026-12-02, and it is read again once its new address is set in "
+        "config/stores.yml"
+    ]
     assert needs_alert(code, rec)
     text = render(code, rec, None)
-    assert "- hold `identity:a`: a: only 0 of 30 variant ids match the last good catalog" in text
-    # Another catalog again the next day: held again, not accepted.
+    assert "- moved `a`: none of the 30 options the data held are in its catalog" in text
+    # Another catalog again the next day: still moved, nothing of it published.
     code, rec = _go(cfg, 2, _other_shop(30, first=200_000))
-    assert rec["guard"]["held_stores"] == ["a"]
-    assert rec["notes"] == []
+    assert (rec["published"], rec["rows_live"], rec["notes"]) == (["b"], 300, [])
 
 
-def test_the_same_new_catalog_read_again_is_accepted(tmp_path: Path) -> None:
+def test_the_same_rebuilt_catalog_read_again_is_accepted(tmp_path: Path) -> None:
+    """Under half of the ids kept (D-067): held once, accepted when read again."""
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     _go(cfg, 0, catalog(30))
-    _go(cfg, 1, _other_shop(30))
-    code, rec = _go(cfg, 2, _other_shop(30))
+    code, rec = _go(cfg, 1, _rebuilt(30, keep=10))
+    assert (code, rec["guard"]["held_stores"]) == (EXIT_PARTIAL, ["a"])
+    assert [h["key"] for h in rec["guard"]["holds"]] == ["identity:a"]
+    text = render(code, rec, None)
+    assert "- hold `identity:a`: a: only 10 of 30 variant ids match the last good catalog" in text
+    code, rec = _go(cfg, 2, _rebuilt(30, keep=10))
     assert (code, rec["status"]) == (EXIT_OK, "ok")
     assert rec["notes"] == [
         "a: a new catalog of 30 rows (variant ids changed), the same two runs in a row"
     ]
     assert rec["published"] == ["a", "b"]
-    assert rec["events"]["removed"] == 30
-    code, rec = _go(cfg, 3, _other_shop(30))
+    assert rec["events"]["removed"] == 20
+    code, rec = _go(cfg, 3, _rebuilt(30, keep=10))
     assert (code, rec["guard"]["holds"], rec["notes"]) == (EXIT_OK, [], [])
 
 

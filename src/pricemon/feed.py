@@ -315,7 +315,7 @@ def build_feed(
         return None
     last = good[-1]
     stores_path = stores_path or ROOT / "config" / "stores.yml"
-    stores = load_stores(stores_path) if stores_path.exists() else []
+    stores = load_stores(stores_path, skip_moved=True) if stores_path.exists() else []
     public_path = public_path or ROOT / "config" / "public.yml"
     pub = _public(public_path)
     display = load_display(stores_path)

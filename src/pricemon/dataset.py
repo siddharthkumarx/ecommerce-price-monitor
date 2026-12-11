@@ -46,6 +46,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from pricemon import HOME, NAME
+from pricemon.moved import moved_ids
 from pricemon.releases import EVENT_COLUMNS, SNAPSHOT_COLUMNS, git_month_snapshot
 from pricemon.stores import category_title, load_retired, load_stores
 
@@ -146,7 +147,13 @@ DICTIONARY: dict[str, list[Field]] = {
         ("store_name", "text", "string", 'Store name ("Store #N" when shown under a number)'),
         ("category", "text", "string", "Category id"),
         ("category_title", "text", "string", "Category name"),
-        ("status", "text", "string", "active (monitored daily) or retired (no longer read)"),
+        (
+            "status",
+            "text",
+            "string",
+            "active (monitored daily), moved (moved to another address: not read until its "
+            "new address is checked) or retired (no longer read)",
+        ),
         ("retired_on", "date or empty", "datetime", "Day the store was retired"),
         ("website", "text", "url", "Store website; empty for retired stores"),
     ],
@@ -154,7 +161,7 @@ DICTIONARY: dict[str, list[Field]] = {
 TABLE_TEXT = {
     "changes": "Every price, sale and stock change, one row per change, one file per month",
     "snapshot": "Every product option live at the end of the release month",
-    "stores": "The stores in the data: name, category, active or retired",
+    "stores": "The stores in the data: name, category, active, moved or retired",
 }
 SIZE_BUCKETS = [
     (1_000, "n<1K"),
@@ -309,13 +316,16 @@ def _clean_snapshot(con: duckdb.DuckDBPyConnection, table: str, known: set[str])
 
 
 def _stores(stores_yml: Path) -> list[dict[str, Any]]:
+    # A moved store's history stays in the release; it is not counted as monitored
+    # until its new address is set by hand (D-082).
+    moved = moved_ids(stores_yml)
     rows: list[dict[str, Any]] = [
         {
             "store_id": s.id,
             "store_name": s.name,
             "category": s.category,
             "category_title": category_title(s.category),
-            "status": "active",
+            "status": "moved" if s.id in moved else "active",
             "retired_on": None,
             "website": s.base_url,
         }
@@ -378,7 +388,7 @@ def _card_context(
         "snapshot_day": _long_date(manifest["snapshot"]["as_of"] or manifest["coverage"]["end"]),
         "categories": sorted(by_cat.items()),
         "stores_active": len(active),
-        "stores_retired": len(stores) - len(active),
+        "stores_retired": sum(1 for s in stores if s["status"] == "retired"),
         "dictionary": DICTIONARY,
         "table_text": TABLE_TEXT,
         "repo": repo,

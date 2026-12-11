@@ -217,8 +217,9 @@ def test_the_dashboard_describes_the_dataset_and_the_code_to_machines(page: str)
     nodes = _ld(page)
     runs = _runs()
     good = [r for r in runs if r["status"] in ("ok", "partial")]
-    # The page names the stores listed on the day it is built (load_stores, today).
-    stores = load_stores(ROOT / "config" / "stores.yml")
+    # The page names the stores listed on the day it is built (load_stores, today), less a
+    # store that moved to another address and is not read until its new one is set (D-082).
+    stores = load_stores(ROOT / "config" / "stores.yml", skip_moved=True)
     dataset = nodes["Dataset"]
     assert f"{len(stores)} US" in dataset["description"]
     first, last = good[0]["started_at"][:10], good[-1]["started_at"][:10]

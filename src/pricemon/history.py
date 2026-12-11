@@ -159,6 +159,44 @@ def previous_versions(
     return out
 
 
+def prev_products(con: duckdb.DuckDBPyConnection) -> list[tuple[str, int, str, str]]:
+    """``(store_id, product_id, handle, product_title)`` of every product in ``prev``."""
+    rows = con.execute(
+        "SELECT DISTINCT store_id, product_id, handle, product_title FROM prev"
+    ).fetchall()
+    return [(str(s), int(p), str(h or ""), str(t or "")) for s, p, h, t in rows]
+
+
+_PREV_ALL = """
+SELECT store_id, product_id, variant_id, handle, product_title, variant_title,
+       price_cents, compare_at_cents, available, epoch_us(valid_from)
+FROM prev ORDER BY store_id, product_id, variant_id
+"""
+
+
+def prev_rows(con: duckdb.DuckDBPyConnection) -> list[Version]:
+    """Every open version in ``prev``, as loaded (for a rewrite by hand)."""
+    out: list[Version] = []
+    for values in con.execute(_PREV_ALL).fetchall():
+        r = dict(zip(_CARRIED_COLUMNS, values[:-1], strict=True))
+        out.append(Version(**r, valid_from=from_epoch_us(values[-1])))
+    return out
+
+
+def drop_products(con: duckdb.DuckDBPyConnection, keys: Iterable[tuple[str, int]]) -> int:
+    """Take products out of ``prev`` before the merge, so their rows leave the live data
+    without change events (trade-only products, D-083). Returns the rows taken out."""
+    keys = sorted(set(keys))
+    if not keys:
+        return 0
+    before = int(con.execute("SELECT count(*) FROM prev").fetchone()[0])  # type: ignore[index]
+    con.executemany(
+        "DELETE FROM prev WHERE store_id = ? AND product_id = ?", [list(k) for k in keys]
+    )
+    after = int(con.execute("SELECT count(*) FROM prev").fetchone()[0])  # type: ignore[index]
+    return before - after
+
+
 def _obs_table(rows: Iterable[VariantRow]) -> pa.Table:
     data = [
         {

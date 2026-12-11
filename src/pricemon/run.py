@@ -60,6 +60,7 @@ from pricemon.feed import build_feed
 from pricemon.feed import fit as fit_feed
 from pricemon.feed import write_text as write_feed_text
 from pricemon.fetch import (
+    HOST_OUTSIDE_CONFIG,
     RUNNER_REFUSED,
     WITNESS_THROTTLED,
     CurrencyPlan,
@@ -86,12 +87,27 @@ from pricemon.health import (
 )
 from pricemon.history import (
     connect,
+    drop_products,
     load_snapshot,
     merge,
+    prev_products,
     previous_versions,
     write_snapshot,
 )
 from pricemon.models import VariantRow
+from pricemon.moved import (
+    MOVED_FILE,
+    Moved,
+    back_note,
+    configured_hosts,
+    detect,
+    load_moved,
+    mark_moved,
+    save_moved,
+    site,
+    unconfirmed,
+)
+from pricemon.moved import note as moved_note
 from pricemon.normalize import normalize_products
 from pricemon.outputs import (
     amend_last_run,
@@ -142,9 +158,13 @@ from pricemon.stores import (
     load_stores,
     unlisted_ids,
 )
+from pricemon.trade import row_reason as trade_row_reason
+from pricemon.trade import split as trade_split
+from pricemon.trade import variant_count as trade_variants
 
 EXIT_OK, EXIT_CRASHED, EXIT_PARTIAL, EXIT_HELD = 0, 1, 2, 3
 _SNAPSHOT_IDS = "SELECT DISTINCT store_id FROM prev"
+_PREV_STORES = "SELECT store_id FROM prev"
 
 
 @dataclass
@@ -510,6 +530,77 @@ def _env_run_meta() -> dict[str, Any]:
     return meta
 
 
+def _moved_stores(
+    cfg: RunConfig, fetches: list[StoreFetch], con: Any, run_at: datetime
+) -> tuple[dict[str, Moved], dict[str, Moved], dict[str, str], list[str]]:
+    """The stores moved after this run's reads (D-082), those marked today, those back
+    at a new address (id -> host), and the run log's notes about them. A store marked
+    today, or still listed at the host it moved from, gets the status ``moved``."""
+    state = load_moved(cfg.data)
+    # Without a store list (a bare data folder) every recorded move stands.
+    hosts = (
+        configured_hosts(cfg.stores)
+        if cfg.stores.exists()
+        else {sid: m.host for sid, m in state.items()}
+    )
+    notes: list[str] = []
+    back: dict[str, str] = {}
+    for sid, m in sorted(state.items()):
+        if sid in hosts and site(hosts[sid]) != site(m.host):
+            back[sid] = hosts[sid]
+            notes.append(back_note(sid, hosts[sid]))
+    # A retired or withdrawn store leaves the state with its list entry.
+    moved = {sid: m for sid, m in state.items() if sid in hosts and sid not in back}
+    held = previous_versions(con)
+    today: dict[str, Moved] = {}
+    run_id = run_at.strftime("%Y%m%dT%H%M%SZ")
+    for f in fetches:
+        if f.store_id in moved:  # read although still moved: its rows stay out
+            mark_moved(f, moved[f.store_id].reason)
+            continue
+        host = hosts.get(f.store_id, f.host)
+        why = detect(f, host, set(held.get(f.store_id, {})), outside_config=HOST_OUTSIDE_CONFIG)
+        if why is None:
+            continue
+        entry = Moved(host=host, since=run_at.date().isoformat(), reason=why, marked_by=run_id)
+        today[f.store_id] = moved[f.store_id] = entry
+        mark_moved(f, why)
+        notes.append(moved_note(f.store_id, entry, len(held.get(f.store_id, {}))))
+    return moved, today, back, notes
+
+
+def _drop_trade_only(
+    con: Any, fetches: list[StoreFetch]
+) -> tuple[dict[str, list[dict[str, Any]]], int]:
+    """The trade-only products of each store read (D-083), and the live rows of
+    trade-only products taken out of the previous data: those of the products just
+    read, and those whose title or handle says so for every store."""
+    left: dict[str, list[dict[str, Any]]] = {}
+    keys: set[tuple[str, int]] = set()
+    for f in fetches:
+        if not f.complete:
+            continue
+        out = trade_split(f.products)[1]
+        if out:
+            left[f.store_id] = out
+            keys |= {
+                (f.store_id, int(p["id"]))
+                for p in out
+                if isinstance(p.get("id"), int) and not isinstance(p.get("id"), bool)
+            }
+    keys |= {(s, p) for s, p, h, t in prev_products(con) if trade_row_reason(h, t)}
+    return left, drop_products(con, keys)
+
+
+def trade_note(left: dict[str, list[dict[str, Any]]], dropped: int) -> str:
+    products = sum(len(ps) for ps in left.values())
+    text = (
+        f"trade-only: {trade_variants(p for ps in left.values() for p in ps)} options of "
+        f"{products} products left out (sold only to trade or wholesale customers, D-083)"
+    )
+    return text + (f"; {dropped} of their rows left the live data" if dropped else "")
+
+
 def process(
     cfg: RunConfig,
     fetches: list[StoreFetch],
@@ -520,6 +611,25 @@ def process(
 ) -> tuple[int, dict[str, Any]]:
     """Validate, guard, merge and write outputs. Returns (exit code, run record)."""
     data = cfg.data
+    snapshot = data / "latest" / "snapshot.csv"
+    con = connect()
+    load_snapshot(con, snapshot)
+    if cfg.stores.exists():
+        # A store leaves the data only by being retired (or by the one-off withdraw
+        # command); a store that just vanished from the list is a mistake (D-049).
+        stray = unlisted_ids(cfg.stores, {str(r[0]) for r in con.sql(_SNAPSHOT_IDS).fetchall()})
+        if stray:
+            raise ValueError(
+                f"the snapshot holds stores that are neither listed nor retired: {stray} "
+                "(retire them with python -m pricemon.retire, or withdraw them)"
+            )
+    # Stores that moved to another address (D-082): marked today from what the read
+    # showed, kept moved until their new address is set by hand, and back once it is.
+    moved, _, back, moved_notes = _moved_stores(cfg, fetches, con, run_at)
+    gone = set(moved)
+    # Trade-only products never enter the public data (D-083); their rows already live
+    # leave it now, without change events.
+    trade_left, trade_dropped = _drop_trade_only(con, fetches)
     rows: list[VariantRow] = []
     per_store: dict[str, list[VariantRow]] = {}
     rejected: dict[str, int] = {}
@@ -531,7 +641,9 @@ def process(
         if not f.complete:
             continue
         try:
-            store_rows, stats = normalize_products(f.store_id, f.products, f.observed_at)
+            store_rows, stats = normalize_products(
+                f.store_id, trade_split(f.products)[0], f.observed_at
+            )
         except Exception as exc:
             # One store's catalog broke validation itself: that store keeps its last
             # good rows and the others publish (grade review G-01).
@@ -548,21 +660,10 @@ def process(
         if stats.examples:
             reject_examples[f.store_id] = stats.examples
 
-    snapshot = data / "latest" / "snapshot.csv"
-    con = connect()
-    load_snapshot(con, snapshot)
-    if cfg.stores.exists():
-        # A store leaves the data only by being retired (or by the one-off withdraw
-        # command); a store that just vanished from the list is a mistake (D-049).
-        stray = unlisted_ids(cfg.stores, {str(r[0]) for r in con.sql(_SNAPSHOT_IDS).fetchall()})
-        if stray:
-            raise ValueError(
-                f"the snapshot holds stores that are neither listed nor retired: {stray} "
-                "(retire them with python -m pricemon.retire, or withdraw them)"
-            )
     prev = {
         store: {vid: PrevVersion(price, compare) for vid, (price, compare) in versions.items()}
         for store, versions in previous_versions(con).items()
+        if store not in gone
     }
     non_usd = {
         f.store_id: sorted(f.currencies)
@@ -584,7 +685,10 @@ def process(
         )
         and same_shrink(run_holds, last_guard.get("holds") or [])
     )
-    notes = [shrink_note(h) for h in guard.accepted]
+    notes = [*moved_notes]
+    if trade_left or trade_dropped:
+        notes.append(trade_note(trade_left, trade_dropped))
+    notes += [shrink_note(h) for h in guard.accepted]
     notes += [shrink_note(h) for h in run_holds] if run_accepted else []
     held = bool(run_holds) and not run_accepted
     held_stores = guard.held_stores
@@ -603,10 +707,28 @@ def process(
     baseline_rows = 0
     if not held:
         retired = {r.id for r in load_retired(cfg.stores)}
+        # A moved store's open rows are closed like a retired store's: no change events,
+        # its history stays (D-082).
+        moved_rows = sum(1 for (sid,) in con.execute(_PREV_STORES).fetchall() if sid in gone)
         result = merge(
-            con, [r for rs in published.values() for r in rs], set(published), run_at, retired
+            con,
+            [r for rs in published.values() for r in rs],
+            set(published),
+            run_at,
+            retired | gone,
         )
-        retired_closed = result.retired_closed
+        retired_closed = result.retired_closed - moved_rows
+        # No row older than its store's last successful read is published as current
+        # (D-082): the merge keeps none, and this check makes sure of it.
+        seen = {sid: {r.variant_id for r in rs} for sid, rs in published.items()}
+        stale_rows = unconfirmed(result.open_versions, seen, retired | gone)
+        if stale_rows:
+            notes.append(
+                f"freshness check: {len(stale_rows)} rows older than their store's last "
+                "successful read left the live data"
+            )
+            stale_keys = {id(v) for v in stale_rows}
+            result.open_versions = [v for v in result.open_versions if id(v) not in stale_keys]
         write_snapshot(con, result.open_versions, snapshot)
         append_changes(data, result.events, run_at)
         events_by_type = event_counts(result.events)
@@ -615,7 +737,10 @@ def process(
         # (D-031). No row in the snapshot is not enough: a store with no priced row
         # never has one, and was "added" again by every run (grade review G-04).
         stores_added = sorted(
-            sid for sid in set(published) - set(prev) if not published_since_listed(history, sid)
+            sid
+            for sid in set(published) - set(prev)
+            # Back at a new address after a move: a new starting point too (D-082).
+            if sid in back or not published_since_listed(history, sid)
         )
         baseline_rows = sum(
             1 for e in result.events if e.event == "new" and e.store_id in stores_added
@@ -637,7 +762,7 @@ def process(
     proofs = load_currency(data)
     update_currency(proofs, fetches, run_at)
     if cfg.stores.exists():
-        listed = {s.id for s in load_stores(cfg.stores, on=run_at.date())}
+        listed = {s.id for s in load_stores(cfg.stores, on=run_at.date(), skip_moved=True)}
         pace.stores = {k: v for k, v in pace.stores.items() if k in listed}
         keep_listed(proofs, listed)
     # When each store's data was last published (shown for stores not updated, D-061).
@@ -645,7 +770,12 @@ def process(
     # A resting store is counted apart and never makes the run partial (D-056).
     resting = [f for f in fetches if f.status == "resting" or f.store_id in started_rest]
     resting_ids = {f.store_id for f in resting}
-    unpublished = [f for f in fetches if not f.complete and f.store_id not in resting_ids]
+    # A store marked moved today is not "not updated": its rows left the data (D-082).
+    unpublished = [
+        f
+        for f in fetches
+        if not f.complete and f.store_id not in resting_ids and f.store_id not in moved
+    ]
     # A new-store group's first day (D-080): under 95 % read, the group rests.
     group = group_first_day(cfg, fetches, run_at, resting_ids, pace)
     if group and group["rested"]:
@@ -653,7 +783,7 @@ def process(
     # Store health after this run (D-073): a quarantined store is listed as not updated
     # but never makes the run partial.
     slow = set(pace.delays()) | set(load_min_delays(cfg.stores.parent / STORE_PACE_FILE))
-    listed_now = [f.store_id for f in fetches]
+    listed_now = [f.store_id for f in fetches if f.store_id not in moved]
     health_before = store_health(history, listed_now)
     this_run = {
         "started_at": iso(run_at),
@@ -673,7 +803,7 @@ def process(
         "duration_s": round(time.monotonic() - started, 1),
         "status": status,
         **_env_run_meta(),
-        "stores_total": len(fetches),
+        "stores_total": len(listed_now),
         "stores_ok": sum(1 for f in fetches if f.complete),
         "stores_not_updated": [
             {
@@ -761,6 +891,7 @@ def process(
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
+    save_moved(data, moved, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     # The public feed: only a published (ok or partial) run rewrites it, so a held run
     # leaves it as it was and its age shows the staleness. It never fails the run, and
@@ -898,7 +1029,7 @@ def load_quarantined(cfg: RunConfig, run_at: datetime) -> set[str]:
     """The stores quarantined after the last committed run (D-073)."""
     if not cfg.stores.exists():
         return set()
-    listed = load_stores(cfg.stores, on=run_at.date())
+    listed = load_stores(cfg.stores, on=run_at.date(), skip_moved=True)
     return quarantined_ids(read_runs(cfg.data), [s.id for s in listed])
 
 
@@ -949,7 +1080,9 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     started = time.monotonic()
     # The stores of the run's own start date, whenever this shard's job starts: every
     # shard and the process step split and list the same stores (D-033, D-076, G-11).
-    stores = shard_stores(load_stores(cfg.stores, on=run_at.date()), run_at.date(), k, n)
+    stores = shard_stores(
+        load_stores(cfg.stores, on=run_at.date(), skip_moved=True), run_at.date(), k, n
+    )
     pace = load_pace(cfg.data)
     load_memories(cfg)
     to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg, run_at))
@@ -1070,6 +1203,7 @@ class Undo:
             change_log_path(data, run_at),
             data / "pace.json",
             data / "currency.json",
+            data / MOVED_FILE,
             detail_path(data, {"run_id": run_id, "started_at": iso(run_at)}),
         ]
         return cls({p: p.read_bytes() if p.exists() else None for p in paths})
@@ -1109,7 +1243,7 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
     if cfg.fetch_in:
         # The run started with its first shard: duration and record time from there.
         started -= max(0.0, (datetime.now(UTC) - run_at).total_seconds())
-    stores = load_stores(cfg.stores, on=run_at.date())
+    stores = load_stores(cfg.stores, on=run_at.date(), skip_moved=True)
     if cfg.only:
         stores = [s for s in stores if s.id in cfg.only]
     undo = Undo.of(cfg.data, run_at)

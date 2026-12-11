@@ -1,0 +1,34 @@
+store_id,product_id,variant_id,handle,product_title,variant_title,price_cents,compare_at_cents,available,valid_from
+coffee-tea-store,1,10,p1,Product 1,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,2,20,p2,Product 2,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,3,30,p3,Product 3,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,4,40,p4,Product 4,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,5,50,p5,Product 5,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,6,60,p6,Product 6,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,7,70,p7,Product 7,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,8,80,p8,Product 8,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,9,90,p9,Product 9,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,10,100,p10,Product 10,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,11,110,p11,Product 11,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,12,120,p12,Product 12,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,13,130,p13,Product 13,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,14,140,p14,Product 14,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,15,150,p15,Product 15,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,16,160,p16,Product 16,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,17,170,p17,Product 17,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,18,180,p18,Product 18,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,19,190,p19,Product 19,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,20,200,p20,Product 20,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,21,210,p21,Product 21,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,22,220,p22,Product 22,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,23,230,p23,Product 23,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,24,240,p24,Product 24,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,25,250,p25,Product 25,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,26,260,p26,Product 26,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,27,270,p27,Product 27,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,28,280,p28,Product 28,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,29,290,p29,Product 29,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,30,300,p30,Product 30,Default,5000,,true,2026-12-01T06:17:00Z
+coffee-tea-store,800,8001,assam-breakfast-1-lb-wholesale,Assam Breakfast - 1 lb (Wholesale),Default Title,4400,,true,2026-12-01T06:17:00Z
+coffee-tea-store,801,8011,chamomile-teabags-wholesale,Enveloped Teabags - 100-count case,Chamomile,3800,,true,2026-12-01T06:17:00Z
+coffee-tea-store,801,8012,chamomile-teabags-wholesale,Enveloped Teabags - 100-count case,Peppermint,3800,,false,2026-12-01T06:17:00Z

@@ -65,7 +65,7 @@ class Display:
 
 
 def load_display(stores_path: Path) -> Display:
-    stores = load_stores(stores_path) if stores_path.exists() else []
+    stores = load_stores(stores_path, skip_moved=True) if stores_path.exists() else []
     return Display(stores, load_retired(stores_path))
 
 

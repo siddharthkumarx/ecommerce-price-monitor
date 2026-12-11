@@ -1,0 +1,5 @@
+store_id,product_id,variant_id,handle,product_title,variant_title,price_cents,compare_at_cents,available,valid_from
+apparel-store,10,1001,womens-fleece-pant,Women's Fleece Pant,Blue / S,7800,,true,2026-11-04T08:46:55Z
+apparel-store,10,1002,womens-fleece-pant,Women's Fleece Pant,Blue / M,7800,,true,2026-11-04T08:46:55Z
+apparel-store,11,1101,womens-ankle-sock,Women's Ankle Socks,Charcoal,300,1200,false,2026-11-04T08:46:55Z
+apparel-store,11,1102,womens-ankle-sock,Women's Ankle Socks,Oatmeal,800,1200,false,2026-11-04T08:46:55Z

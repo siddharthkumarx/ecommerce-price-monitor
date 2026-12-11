@@ -1,0 +1,36 @@
+[
+  {
+    "id": 800,
+    "handle": "assam-breakfast-1-lb-wholesale",
+    "title": "Assam Breakfast - 1 lb (Wholesale)",
+    "body_html": "<p>Our breakfast blend in a one-pound bag.</p><p><strong>For approved wholesale customers only.</strong> Log in to your wholesale account to order.</p>",
+    "product_type": "Tea",
+    "tags": ["black tea", "loose leaf"],
+    "variants": [
+      {"id": 8001, "title": "Default Title", "price": "44.00", "compare_at_price": null, "available": true}
+    ]
+  },
+  {
+    "id": 801,
+    "handle": "chamomile-teabags-wholesale",
+    "title": "Enveloped Teabags - 100-count case",
+    "body_html": "<p>Cases of 100 enveloped teabags. This product is sold only to approved wholesale customers.</p>",
+    "product_type": "Tea",
+    "tags": ["teabags"],
+    "variants": [
+      {"id": 8011, "title": "Chamomile", "price": "38.00", "compare_at_price": null, "available": true},
+      {"id": 8012, "title": "Peppermint", "price": "38.00", "compare_at_price": null, "available": false}
+    ]
+  },
+  {
+    "id": 802,
+    "handle": "jasmine-pearls-2-oz",
+    "title": "Jasmine Pearls - 2 oz",
+    "body_html": "<p>Hand-rolled green tea scented with jasmine. Cafes can open a wholesale account with us.</p>",
+    "product_type": "Tea",
+    "tags": ["green tea", "wholesale"],
+    "variants": [
+      {"id": 8021, "title": "Default Title", "price": "18.00", "compare_at_price": null, "available": true}
+    ]
+  }
+]

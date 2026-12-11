@@ -8,12 +8,13 @@ no exit code (killed, timed out), or when an ok or partial run published fewer t
 resting is not published), held a store by a check (D-062, D-067), had a shard
 whose runner was refused (D-064), could not write the public feed (D-065), left the
 run log at or over 30 MB (D-066), had a store served from a host outside the config
-(D-067), saw ``RESTS_STARTED_ALERT`` stores start a rest (D-056), or saw a store become
-stale or quarantined (D-073). Writes ``--out`` only when an alert is needed; the
-workflow opens or comments on the ``run-alert`` issue from it. For each store that
-entered quarantine with the run, ``--proposals`` gets one file: the workflow opens one
-``quarantine`` issue from it, proposing retirement and a replacement (D-053); nothing
-is retired or replaced without the owner.
+(D-067), marked a store moved to another address (D-082), saw ``RESTS_STARTED_ALERT``
+stores start a rest (D-056), or saw a store become stale or quarantined (D-073).
+Writes ``--out`` only when an alert is needed; the workflow opens or comments on the
+``run-alert`` issue from it. For each store that entered quarantine with the run,
+``--proposals`` gets one file: the workflow opens one ``quarantine`` issue from it,
+proposing retirement and a replacement (D-053); nothing is retired or replaced without
+the owner.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ from pricemon.display import md_code, md_text
 from pricemon.feed import MAX_BYTES as FEED_MAX_BYTES
 from pricemon.fetch import HOST_OUTSIDE_CONFIG, UNEXPECTED
 from pricemon.health import QUARANTINE_DAYS, STALE_RUNS
+from pricemon.moved import moved_notes
 from pricemon.outputs import RUN_LOG_ALERT_BYTES, STORES_OK_SHARE, read_runs
 from pricemon.owner import TRIGGER_MISSES, trigger_missed
 from pricemon.stores import category_title, load_stores
@@ -58,6 +60,10 @@ def needs_alert(
             str(s.get("reason") or "").startswith(HOST_OUTSIDE_CONFIG)
             for s in record.get("stores_not_updated") or []
         ):
+            return True
+        # A store moved to another address (D-082): its rows left the data; HQ sets
+        # its new address by hand.
+        if moved_notes(record):
             return True
         # A store failed on an error no rule expects (a value of an unknown shape, a
         # bug): the owner hears of it even when the run is over 90 % (grade review G-01).
@@ -169,6 +175,12 @@ def render(
                 # A reason can quote the store's own text (a handle): shown as text.
                 f"- not updated `{s['store_id']}` ({s['status']}): "
                 f"{md_text(s.get('reason') or '')}{_last_ok(s)}"
+            )
+        for sid, what in moved_notes(record):
+            # The reason can name the other host: shown as text.
+            lines.append(
+                f"- moved `{sid}`: {md_text(what)}. Check the new address and set `host` in "
+                "config/stores.yml (D-082)"
             )
         for r in record.get("stores_resting") or []:
             lines.append(

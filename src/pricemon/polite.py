@@ -28,6 +28,8 @@ from urllib.parse import urlencode, urlsplit
 import httpx
 from protego import Protego
 
+from pricemon.moved import answer as moved_answer
+
 USER_AGENT = "ecommerce-price-monitor/0.1 (+https://siddharthkumar.com)"
 ROBOTS_AGENT = "ecommerce-price-monitor"
 
@@ -500,7 +502,9 @@ class StoreSession:
                 self.request_log.append((t, kind, last_problem))
                 wait = self.config.backoff_base_s * 2 ** (attempt - 1)
             else:
-                self.request_log.append((t, kind, str(resp.status_code)))
+                # "200 via <host>": the answer came from another host, by a redirect or
+                # a product page's refresh tag; a store that moved (D-082).
+                self.request_log.append((t, kind, _answer(resp, url, kind)))
                 if resp.status_code != 429 and resp.status_code < 500:
                     self._next_at = self.clock() + self._gap()
                     if self.edge is not None:
@@ -617,6 +621,13 @@ class StoreSession:
         if reason:
             raise self._stop(f"blocked: {reason}")
         return resp
+
+
+def _answer(resp: httpx.Response, url: str, kind: str) -> str:
+    html = ""
+    if kind == "product page" and resp.status_code == 200:
+        html = resp.text
+    return moved_answer(resp.status_code, url, str(resp.url), kind, html)
 
 
 def make_client(timeout_s: float = 30.0) -> httpx.AsyncClient:
