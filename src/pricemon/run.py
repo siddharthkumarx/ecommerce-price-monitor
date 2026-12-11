@@ -91,6 +91,7 @@ from pricemon.history import (
     load_snapshot,
     merge,
     prev_products,
+    prev_rows,
     previous_versions,
     write_snapshot,
 )
@@ -546,9 +547,9 @@ def _moved_stores(
     notes: list[str] = []
     back: dict[str, str] = {}
     for sid, m in sorted(state.items()):
-        if sid in hosts and site(hosts[sid]) != site(m.host):
+        if sid in hosts and (m.cleared or site(hosts[sid]) != site(m.host)):
             back[sid] = hosts[sid]
-            notes.append(back_note(sid, hosts[sid]))
+            notes.append(back_note(sid, hosts[sid], cleared=bool(m.cleared)))
     # A retired or withdrawn store leaves the state with its list entry.
     moved = {sid: m for sid, m in state.items() if sid in hosts and sid not in back}
     held = previous_versions(con)
@@ -706,6 +707,10 @@ def process(
     stores_added: list[str] = []
     baseline_rows = 0
     if not held:
+        # A store back at its new address starts again from nothing: rows still held
+        # from its old address (marked by hand, rebuild not yet run) never meet the
+        # new read.
+        drop_products(con, {(s, p) for s, p, _, _ in prev_products(con) if s in back})
         retired = {r.id for r in load_retired(cfg.stores)}
         # A moved store's open rows are closed like a retired store's: no change events,
         # its history stays (D-082).
@@ -747,6 +752,18 @@ def process(
         )
         rows_live = len(result.open_versions)
         rows_published = sum(len(v) for v in published.values())
+    else:
+        # A held run publishes nothing new, but the rows of a moved store (and rows of
+        # a store back at a new address still held from its old one) and of
+        # trade-only products still leave the live data that day (D-082, D-083).
+        carried = prev_rows(con)
+        keep = [v for v in carried if v.store_id not in gone and v.store_id not in back]
+        if len(keep) < len(carried) or trade_dropped:
+            write_snapshot(con, keep, snapshot)
+            notes.append(
+                f"held run: {len(carried) - len(keep) + trade_dropped} rows of moved stores "
+                "or trade-only products left the live data anyway (D-082, D-083)"
+            )
 
     # Pace memory for the next run (D-056), updated for held runs too: it is about
     # how the stores answered, not about the data.
@@ -891,6 +908,11 @@ def process(
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
+    # A store back at its new address leaves the state with the first published run;
+    # a held run keeps it there, so the next run still starts it again from nothing.
+    if held and back:
+        before = load_moved(data)
+        moved = {**moved, **{sid: before[sid] for sid in back if sid in before}}
     save_moved(data, moved, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     # The public feed: only a published (ok or partial) run rewrites it, so a held run

@@ -1,6 +1,7 @@
 """Stores that moved to another address (D-082).
 
     python -m pricemon.moved --mark <store-id> --reason "<evidence>"
+    python -m pricemon.moved --clear <store-id>
     python -m pricemon.moved --rebuild [--catalog work/fetch-1.json ...]
 
 A store moved when its catalog or its product pages now answer from another host, or
@@ -12,8 +13,10 @@ rows are not its stock any more, so they must never be shown as current:
   without change events, as for a retired store;
 * ``data/moved.json`` keeps it moved; it is not read and not counted as listed while
   its host in ``config/stores.yml`` is still the old one;
-* it comes back only when its new address is set in ``config/stores.yml`` by hand: the
-  next run reads it there and its rows start again, counted as a new starting point.
+* it comes back only when its new address is set in ``config/stores.yml`` by hand, or,
+  when a person finds it still at its address (its catalog changed in place), with
+  ``--clear``: the next run reads it and its rows start again, counted as a new
+  starting point.
 
 ``--mark`` records a move seen by a person (an outside check, the owner) with its
 evidence. ``--rebuild`` applies this rule and the trade-only rule (D-083) to the
@@ -33,7 +36,7 @@ import os
 import re
 import tempfile
 from collections.abc import Iterable, Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -57,12 +60,14 @@ ROOT = Path(__file__).resolve().parents[2]
 @dataclass(frozen=True)
 class Moved:
     """One moved store: the host it moved from (its configured host then), the day it
-    was marked, why, and the run (or ``by hand``) that marked it."""
+    was marked, why, the run (or ``by hand``) that marked it, and the day a person
+    found it still at its address and cleared it (``--clear``: read again there)."""
 
     host: str
     since: str
     reason: str
     marked_by: str
+    cleared: str = ""
 
 
 def site(host: str) -> str:
@@ -83,9 +88,18 @@ class _MetaRefresh(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.target: str | None = None
+        self.noscript = 0
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "noscript" and self.noscript:
+            self.noscript -= 1
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag != "meta" or self.target is not None:
+        if tag == "noscript":
+            # A refresh for browsers without scripts ("enable JavaScript") is no move.
+            self.noscript += 1
+            return
+        if tag != "meta" or self.target is not None or self.noscript:
             return
         a = {k.lower(): (v or "") for k, v in attrs}
         if a.get("http-equiv", "").lower() != "refresh":
@@ -123,13 +137,29 @@ def answer(status: int, requested_url: str, final_url: str, kind: str, html: str
 
 
 def redirected(request_log: Iterable[Iterable[Any]]) -> tuple[str, str] | None:
-    """The first (request kind, host) of a catalog or product request that answered
-    from another host, from a store's request log."""
+    """(request kind, host) when one kind of catalog or product request answered from
+    another host every time, from a store's request log; else None.
+
+    Only a 200 answer counts: a block or challenge page served from another host (a
+    403 via a bot wall) is a block, never a move. Every answer of that kind must have
+    come from the same other host, and product pages need two such answers: one page
+    sent to a marketplace or an app is not the store moving."""
+    answers: dict[str, list[str]] = {}
     for entry in request_log:
         _, kind, ans = [*list(entry), None, None, None][:3]
-        m = _VIA.match(str(ans or ""))
-        if m and kind in MOVE_KINDS:
-            return str(kind), m.group(2)
+        if kind in MOVE_KINDS:
+            answers.setdefault(str(kind), []).append(str(ans or ""))
+    for kind in MOVE_KINDS:
+        got = answers.get(kind) or []
+        hosts = set()
+        for ans in got:
+            m = _VIA.match(ans)
+            if not m or m.group(1) != "200":
+                break
+            hosts.add(m.group(2))
+        else:
+            if len(hosts) == 1 and len(got) >= (2 if kind == "product page" else 1):
+                return kind, hosts.pop()
     return None
 
 
@@ -194,6 +224,7 @@ def load_moved(data: Path) -> dict[str, Moved]:
             since=str(e["since"]),
             reason=str(e["reason"]),
             marked_by=str(e.get("marked_by") or ""),
+            cleared=str(e.get("cleared") or ""),
         )
         for sid, e in (raw.get("stores") or {}).items()
     }
@@ -212,7 +243,8 @@ def save_moved(data: Path, state: Mapping[str, Moved], now: datetime) -> Path | 
         "note": (
             "Stores that moved to another address (D-082): not read, not listed and "
             "with no live rows while config/stores.yml still gives this host; back "
-            "once their new address is set there by hand."
+            "once their new address is set there by hand, or once a person clears "
+            "a store that stayed at its address."
         ),
         "stores": {sid: asdict(state[sid]) for sid in sorted(state)},
     }
@@ -238,8 +270,12 @@ def configured_hosts(stores_path: Path) -> dict[str, str]:
 
 
 def still_moved(state: Mapping[str, Moved], hosts: Mapping[str, str]) -> set[str]:
-    """The stores still moved: listed, and still at the host they moved from."""
-    return {sid for sid, m in state.items() if sid in hosts and site(hosts[sid]) == site(m.host)}
+    """The stores still moved: listed, still at the host they moved from, not cleared."""
+    return {
+        sid
+        for sid, m in state.items()
+        if sid in hosts and site(hosts[sid]) == site(m.host) and not m.cleared
+    }
 
 
 def state_path(stores_path: Path) -> Path:
@@ -266,8 +302,9 @@ def note(sid: str, m: Moved, rows: int | None = None) -> str:
     )
 
 
-def back_note(sid: str, host: str) -> str:
-    return f"{sid}: back at its new address {host}; its rows start again as new"
+def back_note(sid: str, host: str, *, cleared: bool = False) -> str:
+    where = f"its address {host}, cleared by hand" if cleared else f"its new address {host}"
+    return f"{sid}: back at {where}; its rows start again as new"
 
 
 def moved_notes(record: Mapping[str, Any]) -> list[tuple[str, str]]:
@@ -315,6 +352,19 @@ def mark(stores_path: Path, data: Path, sid: str, reason: str, on: date) -> Move
     state = load_moved(data)
     entry = Moved(host=hosts[sid], since=on.isoformat(), reason=reason, marked_by="by hand")
     state[sid] = entry
+    save_moved(data, state, datetime.now(UTC))
+    return entry
+
+
+def clear(stores_path: Path, data: Path, sid: str, on: date) -> Moved:
+    """A person checked a moved store and found it still at its address (its catalog
+    changed in place): the next run reads it there again, from nothing."""
+    if sid not in configured_hosts(stores_path):
+        raise ValueError(f"{sid} is not in {stores_path}")
+    state = load_moved(data)
+    if sid not in state:
+        raise ValueError(f"{sid} is not moved")
+    state[sid] = entry = replace(state[sid], cleared=on.isoformat())
     save_moved(data, state, datetime.now(UTC))
     return entry
 
@@ -432,6 +482,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--mark", metavar="STORE_ID", help="record a move seen by a person")
+    mode.add_argument(
+        "--clear", metavar="STORE_ID", help="a moved store found still at its address"
+    )
     mode.add_argument("--rebuild", action="store_true", help="apply the rules to the data now")
     p.add_argument("--reason", help="the evidence of the move (required with --mark)")
     p.add_argument("--on", type=date.fromisoformat, default=datetime.now(UTC).date())
@@ -447,6 +500,13 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as exc:
             p.error(str(exc))
         print(f"marked {a.mark} moved from {entry.host} on {entry.since}; run --rebuild next")
+        return 0
+    if a.clear:
+        try:
+            entry = clear(a.stores, a.data, a.clear, a.on)
+        except ValueError as exc:
+            p.error(str(exc))
+        print(f"cleared {a.clear}: the next run reads it at {entry.host} again, from nothing")
         return 0
     done, changed = rebuild(a.data, a.stores, a.catalog, datetime.now(UTC).replace(microsecond=0))
     for sid, n in sorted(done.moved_rows.items()):

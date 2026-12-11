@@ -41,7 +41,7 @@ from pricemon.moved import main as moved_main
 from pricemon.normalize import slim_product
 from pricemon.outputs import build_status, read_runs
 from pricemon.polite import PoliteConfig
-from pricemon.run import EXIT_OK, RunConfig, process
+from pricemon.run import EXIT_HELD, EXIT_OK, RunConfig, process
 from pricemon.stores import load_stores
 from pricemon.trade import page_says_trade_only, product_reason, row_reason, split
 from tests.fakes import session_for
@@ -105,10 +105,34 @@ def test_an_answer_from_another_host_is_logged_with_that_host() -> None:
     )
     assert refresh_host("<meta name='x'>") is None
     assert redirected([(1.0, "robots.txt", "200 via other.example")]) is None
-    assert redirected([[1.0, "product page", "200 via other.example"]]) == (
-        "product page",
-        "other.example",
+    two_pages = [[1.0, "product page", "200 via other.example"]] * 2
+    assert redirected(two_pages) == ("product page", "other.example")
+
+
+def test_a_block_a_stray_page_or_a_noscript_refresh_is_not_a_move() -> None:
+    """Fresh review of 11 Dec: a bot wall on another host is a block (a warning, never a
+    move); one product page sent to a marketplace is not the store; a refresh meant for
+    browsers without scripts is not a redirect."""
+    wall = answer(403, "https://a.example/products.json", "https://wall.example/c", "products.json")
+    assert wall == "403 via wall.example"
+    assert redirected([(1.0, "products.json", wall)]) is None
+    one_page = [(1.0, "products.json", "200"), (5.0, "product page", "200 via market.example")]
+    assert redirected(one_page) is None
+    mixed = [(1.0, "products.json", "200 via b.example"), (4.0, "products.json", "200")]
+    assert redirected(mixed) is None
+    split = [(1.0, "product page", "200 via b.example"), (4.0, "product page", "200 via c.example")]
+    assert redirected(split) is None
+    assert redirected([(1.0, "products.json", "200 via b.example")] * 3) == (
+        "products.json",
+        "b.example",
     )
+    noscript = (
+        '<noscript><meta http-equiv="refresh" content="0; url=https://js.example/"></noscript>'
+    )
+    assert refresh_host(noscript) is None
+    assert refresh_host(
+        noscript + '<meta http-equiv="refresh" content="0; url=https://n.example">'
+    ) == ("n.example")
 
 
 def _moving_shop(path_part: str, to: str = "new-shop.example") -> Any:
@@ -159,7 +183,13 @@ def test_a_product_page_that_sends_shoppers_elsewhere_marks_the_store_moved() ->
         return body
 
     out = _read(shop(mutate))
-    assert any(a == "200 via new-shop.example" for _, k, a in out.request_log if k)
+    pages = [e for e in out.request_log if e[1] == "product page"]
+    assert pages
+    assert all(a == "200 via new-shop.example" for _, _, a in pages)
+    # One page read is not enough (it may be one product sent elsewhere); two are.
+    if len(pages) == 1:
+        assert detect(out, STORE.host, set(), outside_config=HOST_OUTSIDE_CONFIG) is None
+        out.request_log.append(pages[0])
     why = detect(out, STORE.host, set(), outside_config=HOST_OUTSIDE_CONFIG)
     assert why == "its product pages redirect to new-shop.example"
 
@@ -214,7 +244,7 @@ def test_a_moved_store_leaves_the_feed_that_day_and_comes_back_only_by_hand(
     _go(cfg, 0, {"apparel-store": catalog(44), "audio-store": catalog(300)})
     assert len(_snapshot_rows(cfg)) == 344
 
-    redirect = [(6.0, "product page", "200 via new-apparel.example")]
+    redirect = [(6.0, "product page", "200 via new-apparel.example")] * 2
     code, rec = _go(
         cfg, 1, {"apparel-store": catalog(44), "audio-store": catalog(300)}, apparel_store=redirect
     )
@@ -291,6 +321,79 @@ def test_a_move_seen_by_a_person_is_marked_by_hand(tmp_path: Path) -> None:
 
 
 # -- freshness ---------------------------------------------------------------------
+def test_a_held_run_still_takes_a_moved_stores_rows_out(tmp_path: Path) -> None:
+    """Fresh review of 11 Dec: a held run publishes nothing, but a store found moved
+    that day leaves the live data all the same; a store back at its new address on a
+    held day stays moved until a run publishes it, from nothing."""
+    hosts = {
+        "apparel-store": "apparel-store.example",
+        "audio-store": "audio-store.example",
+        "beauty-store": "beauty-store.example",
+    }
+    cfg = _repo(tmp_path, hosts)
+    day0 = {"apparel-store": catalog(44), "audio-store": catalog(30), "beauty-store": catalog(30)}
+    _go(cfg, 0, day0)
+    at = DAY0 + timedelta(days=1)
+    fetches = [_fetch(sid, products, at) for sid, products in day0.items()]
+    fetches[0].request_log = [
+        (0.0, "robots.txt", "200"),
+        (3.0, "products.json", "200 via new-apparel.example"),
+    ]
+    for f in fetches[1:]:  # two stores in another currency: the whole run is held
+        f.witnesses = fetched(f.store_id, [], at, currency="CAD").witnesses
+    code, rec = process(cfg, fetches, at, time.monotonic())
+    assert (code, rec["status"]) == (EXIT_HELD, "held")
+    assert not any(line.startswith("apparel-store,") for line in _snapshot_rows(cfg))
+    assert len(_snapshot_rows(cfg)) == 60
+    assert rec["notes"][-1] == (
+        "held run: 44 rows of moved stores or trade-only products left the live data anyway "
+        "(D-082, D-083)"
+    )
+    assert set(load_moved(cfg.data)) == {"apparel-store"}
+
+    # Its new address is set, but the next run is held again: it stays in the state.
+    _write_hosts(tmp_path, {**hosts, "apparel-store": "new-apparel.example"})
+    at = DAY0 + timedelta(days=2)
+    fetches = [_fetch(sid, products, at) for sid, products in day0.items()]
+    for f in fetches[1:]:
+        f.witnesses = fetched(f.store_id, [], at, currency="CAD").witnesses
+    code, rec = process(cfg, fetches, at, time.monotonic())
+    assert code == EXIT_HELD
+    assert set(load_moved(cfg.data)) == {"apparel-store"}
+    # The first published run then starts it again from nothing.
+    code, rec = _go(cfg, 3, day0)
+    assert rec["stores_added"] == ["apparel-store"]
+    assert rec["baseline_rows"] == 44
+    assert not (cfg.data / MOVED_FILE).exists()
+
+
+def test_a_store_that_stayed_at_its_address_is_cleared_by_hand(tmp_path: Path) -> None:
+    """Fresh review of 11 Dec: all held options gone on the same host marks the store
+    moved, and only a person can clear it (``--clear``); it starts again from nothing."""
+    hosts = {"apparel-store": "apparel-store.example", "audio-store": "audio-store.example"}
+    cfg = _repo(tmp_path, hosts)
+    _go(cfg, 0, {"apparel-store": catalog(30), "audio-store": catalog(30)})
+    renamed = [product(900 + i, [(9000 + i, "5.00", None, True)]) for i in range(30)]
+    code, rec = _go(cfg, 1, {"apparel-store": renamed, "audio-store": catalog(30)})
+    assert moved_notes(rec)[0][1].startswith("none of the 30 options the data held")
+    assert "moved.main --clear" not in render(code, rec, None)
+    assert "`python -m pricemon.moved --clear apparel-store`" in render(code, rec, None)
+    assert moved_ids(cfg.stores) == {"apparel-store"}
+    args = ["--stores", str(cfg.stores), "--data", str(cfg.data), "--on", "2026-12-11"]
+    assert moved_main(["--clear", "apparel-store", *args]) == 0
+    assert load_moved(cfg.data)["apparel-store"].cleared == "2026-12-11"
+    assert moved_ids(cfg.stores) == set()
+    code, rec = _go(cfg, 2, {"apparel-store": renamed, "audio-store": catalog(30)})
+    assert rec["notes"] == [
+        "apparel-store: back at its address apparel-store.example, cleared by hand; its rows "
+        "start again as new"
+    ]
+    assert (rec["stores_added"], rec["baseline_rows"]) == (["apparel-store"], 30)
+    assert not (cfg.data / MOVED_FILE).exists()
+    with pytest.raises(SystemExit):
+        moved_main(["--clear", "audio-store", *args])  # not moved
+
+
 def _v(store: str, vid: int, since: datetime) -> Version:
     return Version(store, vid, vid, f"p{vid}", "P", "Default", 7800, None, True, since)
 

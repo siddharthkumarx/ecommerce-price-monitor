@@ -46,8 +46,11 @@ rewritten; the run's notes say what the rebuild removed.
 A public feed never shows stale stock as current. A store **moved** when:
 
 - its catalog (`products.json`), its product `.js` or its product pages redirect to another
-  site (a meta refresh on a product page counts; `www.` added or dropped is the same
-  address), or robots.txt answers from another site;
+  site: every answer of that kind in the run is a 200 from one same other site (product
+  pages: at least two; a meta refresh on a product page counts, one inside `<noscript>`
+  does not; `www.` added or dropped is the same address). A block or challenge page
+  served from another site is a block, never a move, and one page sent to a marketplace
+  is not the store moving. Or robots.txt answers from another site;
 - or, on a complete read, none of the options the data holds for it (20 or more) are in
   its catalog any more;
 - or a person found it moved (an outside check, the owner):
@@ -61,9 +64,14 @@ Then:
   to take;
 - `data/moved.json` keeps it moved: while its host in `config/stores.yml` is the old one it
   is not read, not counted in the public store count, and not shown in the README;
-- it comes back only when its new address is set in `config/stores.yml` by hand: the next
-  run reads it there and its rows start again as a new starting point (`back at its new
-  address` in the run's notes).
+- it comes back only when its new address is set in `config/stores.yml` by hand, or,
+  when a person finds it still at its address (its catalog changed in place), with
+  `python -m pricemon.moved --clear <id>`: the next published run reads it and its rows
+  start again from nothing, as a new starting point (`back at ...` in the run's notes).
+  Rows still held from its old address never meet the new read;
+- a held run publishes nothing, but the rows of a store found moved that day (and of
+  trade-only products) still leave the snapshot that day; a store back at its new address
+  on a held day stays in `data/moved.json` until a run publishes it.
 
 **Freshness rule.** A row whose state is older than its store's last successful read is
 never published as current: after a store was read completely and published, only the
@@ -99,6 +107,9 @@ without change events. Only the description's yes/no answer is kept, never its t
    weekly page reads only. Enough?
 4. When the apparel store's new address is checked, set its `host` in
    `config/stores.yml`; until then it stays out.
+5. `config/stores.yml` is generated from recon evidence: a regeneration must keep a moved
+   store's new host, or it is read again at the old one (whose catalog may still answer).
+   Should the generator read `data/moved.json`?
 
 ## Merge points (after `f1-battle-1` is merged)
 

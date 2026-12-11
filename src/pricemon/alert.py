@@ -180,7 +180,8 @@ def render(
             # The reason can name the other host: shown as text.
             lines.append(
                 f"- moved `{sid}`: {md_text(what)}. Check the new address and set `host` in "
-                "config/stores.yml (D-082)"
+                "config/stores.yml, or, if it stayed at its address, run "
+                f"`python -m pricemon.moved --clear {sid}` (D-082)"
             )
         for r in record.get("stores_resting") or []:
             lines.append(

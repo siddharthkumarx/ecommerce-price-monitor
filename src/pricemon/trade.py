@@ -78,6 +78,8 @@ def page_says_trade_only(body_html: object) -> bool:
 def _text_says(text: object) -> bool:
     if not isinstance(text, str):
         return False
+    # Spaces folded, so "fair  trade only" stays a fair-trade product.
+    text = _SPACE.sub(" ", html.unescape(text))
     return bool(_WHOLESALE_WORD.search(text) or _TRADE_ONLY.search(text))
 
 
