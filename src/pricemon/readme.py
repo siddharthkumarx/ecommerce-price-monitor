@@ -36,9 +36,11 @@ from pricemon.dictionary import (
     Field,
 )
 from pricemon.display import md_code, md_text
+from pricemon.moved import moved_ids
 from pricemon.outputs import on_time_text, parse_iso, read_runs
 from pricemon.report import Facts, collect
 from pricemon.schedule import BFCM_2026_END, BFCM_2026_START, past_extra_slots
+from pricemon.stores import category_title, load_stores
 from pricemon.visuals import maintenance_desc
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -182,7 +184,18 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         # The newest retirement date, said once above the folded list of retired stores.
         "retired_newest": _newest_retirement(f),
         "shot_date": screenshot_date(ROOT / "assets"),
+        # The categories of the stores that moved and wait for their new address (D-082):
+        # the README names categories only, never a store.
+        "moved_categories": moved_categories(stores),
     }
+
+
+def moved_categories(stores: Path) -> list[str]:
+    """One category title per moved store still listed at its old address, sorted."""
+    if not stores.exists():
+        return []
+    moved = moved_ids(stores)
+    return sorted(category_title(s.category) for s in load_stores(stores) if s.id in moved)
 
 
 def render(template: Path, ctx: dict[str, Any], *, mask_store_text: bool = False) -> str:

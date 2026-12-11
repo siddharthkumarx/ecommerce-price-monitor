@@ -892,7 +892,10 @@ the whole run, Retry-After honoured, a store stops on any block page. Every day 
 checked against a second source on the same store (its product JS); when a store refuses that check for the
 day, its exact match of the last 7 days stands in. Each store must show US dollars on a product page at least
 once a week. A store without either is not published that day and keeps its last good prices; a run that
-looks wrong is held and the last good data stays live.{esc(method_numbers(last_good))}</p>
+looks wrong is held and the last good data stays live. A store that moved to another web address leaves
+the live data that day instead of showing old stock as current, and is read again once its new address is
+checked by hand. Products sold only to approved wholesale or trade customers are left out: their prices
+are not shop prices.{esc(method_numbers(last_good))}</p>
 <p class="note">Data: <a href="{RAW_URL}/data/latest/snapshot.csv">latest snapshot (CSV)</a>,
 <a href="{REPO_URL}/tree/main/data/changes">daily change logs</a>,
 <a href="{REPO_URL}/releases">daily history (Parquet)</a>,
