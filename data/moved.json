@@ -1,0 +1,12 @@
+{
+  "note": "Stores that moved to another address (D-082): not read, not listed and with no live rows while config/stores.yml still gives this host; back once their new address is set there by hand.",
+  "stores": {
+    "richer-poorer": {
+      "host": "www.richer-poorer.com",
+      "marked_by": "by hand",
+      "reason": "outside check of 11 Dec 2026: its product addresses redirect to another domain where the store now sells its products split by colour; the live stock differed on both rows checked, and its rows were unchanged since 4 Nov 2026",
+      "since": "2026-12-11"
+    }
+  },
+  "updated_at": "2026-12-11T13:57:35Z"
+}

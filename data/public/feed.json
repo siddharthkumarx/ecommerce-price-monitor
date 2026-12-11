@@ -1,6 +1,6 @@
 {
   "schema": "steadydata.feed/v1",
-  "generated_at": "2026-12-11T06:56:24Z",
+  "generated_at": "2026-12-11T13:57:35Z",
   "monitor": {
     "id": "ecommerce-price-monitor",
     "title": "SteadyData Price Monitor",
@@ -8,7 +8,7 @@
     "repo": "https://github.com/siddharthkumarx/ecommerce-price-monitor",
     "dashboard": "https://siddharthkumar.com/ecommerce-price-monitor/",
     "first_run": "2026-11-04T08:46:55Z",
-    "stores_total": 154,
+    "stores_total": 153,
     "categories": [
       "Apparel",
       "Audio",
@@ -35,7 +35,7 @@
     ],
     "cadence": "daily at 06:17 UTC",
     "stores_by_category": {
-      "apparel": 14,
+      "apparel": 13,
       "audio": 16,
       "beauty": 16,
       "coffee_tea": 21,
@@ -207,10 +207,10 @@
     "oldest_live_price_days": 0,
     "health": {
       "healthy": 153,
-      "slow": 1,
-      "stale": 0,
+      "quarantined": 0,
       "resting": 0,
-      "quarantined": 0
+      "slow": 1,
+      "stale": 0
     }
   },
   "checks": {

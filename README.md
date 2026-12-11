@@ -1,10 +1,10 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 154 US online stores and record every price. 77,132 prices live; 77,132 of them read by the run of 11 December 2026 from 153 of 154 stores, 0 kept from earlier runs."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 153 US online stores and record every price. 76,750 prices live; 76,750 of them read by the run of 11 December 2026 from 153 of 154 stores, 0 kept from earlier runs."></picture></p>
 
 # Shopify price monitor
 
-**Every price, sale and stock change from 154 US online stores, monitored daily and delivered as a clean spreadsheet.**
+**Every price, sale and stock change from 153 US online stores, monitored daily and delivered as a clean spreadsheet.**
 
-Latest published run: 11 December 2026, 06:17 UTC. 153 of 154 stores updated, 77,132 prices live, 153 of 153 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
+Latest published run: 11 December 2026, 06:17 UTC. 153 of 154 stores updated, 76,750 prices live, 153 of 153 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
 
 [![Last run](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/last-run.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml)
 [![Days running](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/days-running.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/runs.jsonl)
@@ -29,7 +29,7 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Dustin's Fishtanks | [33 Biggest Mistakes in your Aquarium](https://dustinsfishtanks.com/products/33-biggest-mistakes-in-your-aquarium) | $24.99 | $49.99 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 
-The full table has 77,132 rows: [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 76,750 rows: [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
 
 ### What changed today
 
@@ -50,12 +50,12 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 
 ## Stores in the monitor
 
-154 US online stores in 10 categories, each due to be read once a day. The run of 11 December 2026 updated 153 of 154; the others keep their last good prices, each marked with the day it was read.
+153 US online stores in 10 categories, each due to be read once a day. The run of 11 December 2026 updated 153 of 154; the others keep their last good prices, each marked with the day it was read.
 
 | Category | Stores | |
 |---|---:|---|
 | Audio | 16 | 64 Audio, Altec Lansing, American Bass, Aperion Audio, Audeze, Cleer Audio, Crosley, EarPeace, Grado Labs, Hsu Research, HyperX, Linsoul, Magnepan, Puro Sound Labs, Sundown Audio, Tivoli Audio |
-| Apparel | 14 | Autodromo, Bad Birdie, Dagne Dover, Jambys, KREWE, Lady White Co., Linksoul, Myles Apparel, Pair of Thieves, Parker Clay, Railcar Fine Goods, Richer Poorer, Sunski, Thinx |
+| Apparel | 13 | Autodromo, Bad Birdie, Dagne Dover, Jambys, KREWE, Lady White Co., Linksoul, Myles Apparel, Pair of Thieves, Parker Clay, Railcar Fine Goods, Sunski, Thinx |
 | Beauty | 16 | Alaffia, Beauty Bakerie, Beautyblender, Camille Rose, Danessa Myricks Beauty, Half Magic, Honest Amish, Innersense Organic Beauty, Jack Black, Jeffree Star Cosmetics, Juvia's Place, Milani Cosmetics, Scotch Porter, Sigma Beauty, True Botanicals, Tula Skincare |
 | Home & kitchen | 10 | Albany Park, Field Company, GIR, Gravity Blanket, Keap, Klean Kanteen, NEST New York, Onsen, Schoolhouse, Sheets & Giggles |
 | Outdoor | 19 | Advanced Elements, Aer, Astral, Baboon to the Moon, Barebones Living, Big Agnes, Cabeau, Fireside Outdoor, Gordini, Hyperlite Mountain Gear, Pa'lante Packs, Pactimo, Paravel, Renogy, Tenkara USA, Timbuk2, TOAKS, Tortuga, Tower Paddle Boards |
@@ -95,6 +95,8 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 153 of 153 checked products matched exactly.
 - **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 43 stores showed US dollars on their page, 110 more used a proof from the last 7 days.
 - **Doubtful data is held back, not guessed.** A row that breaks a rule (such as a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,354 free gifts and $0 items left out on purpose, not held.
+- **A store that moved is taken out, not shown stale.** When a store moves to another web address (its pages now open on a different site, or the products we hold are gone from its catalog), its prices and stock leave the live data that same day instead of being shown as current, and it is read again only after its new address has been checked by hand. Its past changes stay in the history. Now: 1 store waiting for its new address (Apparel).
+- **Wholesale and trade-only products are left out.** A price that only approved wholesale or trade buyers can pay is not a shop price, so it never enters the data: a product tagged or named wholesale-only or trade-only, or whose page says it is sold only to approved trade or wholesale customers, is left out. A plain "wholesale" tag on a product sold to everyone, or a "fair trade" coffee, does not count: those stay in.
 - **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest; so does a new store group whose first day read under 95 % of the stores. Latest run: 153 of 154 stores updated; 1 kept its previous prices.
 - **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 561 page requests in 39.1 minutes, and no store blocked us.
 

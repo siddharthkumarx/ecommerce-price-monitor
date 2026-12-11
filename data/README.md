@@ -24,13 +24,13 @@ configs:
 
 # SteadyData Price Monitor
 
-Daily prices, sale ("compare-at") prices and stock for every product option of 154 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
+Daily prices, sale ("compare-at") prices and stock for every product option of 153 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
 
 ## Dataset summary
 
 - **Latest run:** 11 December 2026, 06:17 UTC, status `partial`, 153 of 154 stores updated.
-- **Rows in the latest snapshot:** 77,132 product options, all read by the run of 11 December 2026.
-- **Stores by category:** apparel 14, audio 16, beauty 16, coffee_tea 21, fitness 14, home_kitchen 10, outdoor 19, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
+- **Rows in the latest snapshot:** 76,750 product options, all read by the run of 11 December 2026.
+- **Stores by category:** apparel 13, audio 16, beauty 16, coffee_tea 21, fitness 14, home_kitchen 10, outdoor 19, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
 - **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (52 runs for 44 due slots).
 
 ## Files
@@ -45,6 +45,7 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 | `status.json` | one summary | totals, the slot accounting and the latest run, whatever its status |
 | `badges/*.json` | six small files | the numbers behind the README badges |
 | `currency.json`, `pace.json` | one entry per store they hold | what the monitor remembers between runs: each store's US-dollar proof and latest second-source check; stores read slower or resting |
+| `moved.json` | one entry per moved store (no file when none) | the stores that moved to another web address: the old address, since when and why; such a store is not read and its rows are not in the snapshot until its new address is set by hand |
 | `events-YYYY-MM-DD.parquet` (release `history-YYYY-MM`) | one per change event | the day's change log as Parquet, written once after the day |
 | `snapshot-YYYY-MM.parquet` (release `history-YYYY-MM`) | one per product option | the snapshot at the end of the month, written once |
 
