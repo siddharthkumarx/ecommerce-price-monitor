@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-10T06:48:40Z",
+  "generated_at": "2026-12-11T06:56:24Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 37,
-  "runs_total": 51,
-  "runs_good": 49,
+  "days_running": 38,
+  "runs_total": 52,
+  "runs_good": 50,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 42,
+    "delivered": 43,
     "complete_share": 0.9,
-    "delivered_complete": 34,
+    "delivered_complete": 35,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 25,
-      "on_time": 25,
+      "slots": 26,
+      "on_time": 26,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 43,
-    "on_time": 25,
+    "slots": 44,
+    "on_time": 26,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,25 +54,32 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261210T061709Z",
-    "started_at": "2026-12-10T06:17:09Z",
-    "status": "ok",
-    "duration_s": 1891.2,
-    "stores_ok": 133,
-    "stores_total": 133,
-    "stores_published": 133,
-    "stores_stale": 0,
-    "stores_ok_share": 1.0,
-    "rows_live": 65315,
-    "rows_observed": 65315,
-    "rows_published": 65315,
+    "run_id": "20261211T061717Z",
+    "started_at": "2026-12-11T06:17:17Z",
+    "status": "partial",
+    "duration_s": 2347.9,
+    "stores_ok": 153,
+    "stores_total": 154,
+    "stores_published": 153,
+    "stores_stale": 1,
+    "stores_ok_share": 0.994,
+    "rows_live": 77132,
+    "rows_observed": 77132,
+    "rows_published": 77132,
     "rows_carried": 0,
     "hold_reasons": [],
-    "stores_not_updated": [],
+    "stores_not_updated": [
+      {
+        "last_ok_at": null,
+        "reason": "retries exhausted: http 429",
+        "status": "failed",
+        "store_id": "advanced-elements"
+      }
+    ],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 65315,
-  "stores_read_today": 133,
-  "stores_listed": 133
+  "rows_today": 77132,
+  "stores_read_today": 153,
+  "stores_listed": 154
 }

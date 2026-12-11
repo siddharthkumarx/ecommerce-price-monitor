@@ -1,5 +1,14 @@
 {
   "note": "Per-store pace memory (D-056), written by every run; do not edit by hand.",
-  "stores": {},
-  "updated_at": "2026-12-10T06:17:09Z"
+  "stores": {
+    "advanced-elements": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2026-12-11T06:17:17Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    }
+  },
+  "updated_at": "2026-12-11T06:17:17Z"
 }
