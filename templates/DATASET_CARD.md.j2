@@ -136,7 +136,7 @@ The state files:
 
 - Public catalog endpoints only (`/products.json`, `/products/<handle>.js`, product pages), requested with `country=US`.
 - robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; a `429` makes the store that sent it wait, and the whole run slows down when 3 stores in a row send one; when 5 stores in a row refuse their catalog, the machine running that part of the run is taken as refused: that part stops at once and no store is blamed for it (D-064); a challenge page stops a store; no proxies, no anti-bot bypass.
-- Honest user agent: `ecommerce-price-monitor/0.1 (+{{ pub.site }})`.
+- Honest user agent: `ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)`.
 
 ## Quality checks (latest run)
 

@@ -6,7 +6,7 @@
 
 > Daily price, sale and stock monitor for 100+ US online stores: polite web scraping, prices checked against a second source, full history in CSV and Parquet, and a live dashboard. Python, DuckDB, GitHub Actions. By SteadyData. Built and maintained by Siddharth Kumar, Founder of SteadyData.
 
-**Website:** https://siddharthkumar.com/ecommerce-price-monitor/
+**Website:** https://monitor.steadydata.co/
 
 **Topics** (14):
 
@@ -36,6 +36,6 @@ Settings, General, Social preview: upload `assets/social-preview.png` (1280 x 64
 
 ## Pages
 
-Settings, Pages: Source "GitHub Actions"; custom domain path served at
-https://siddharthkumar.com/ecommerce-price-monitor/ (see `docs/build-progress.md`,
-item 20, for the deploy step to add).
+Settings, Pages: Source "GitHub Actions"; Custom domain `monitor.steadydata.co` (DNS: CNAME
+`monitor` to `siddharthkumarx.github.io` at the steadydata.co DNS host; the domain is verified
+on the account), Enforce HTTPS. The old project address forwards there (13 Dec 2026).
