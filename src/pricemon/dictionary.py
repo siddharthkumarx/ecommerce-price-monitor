@@ -171,7 +171,8 @@ RUN_FIELDS: list[Field] = [
         "guard",
         "object",
         "The batch guard: `keys` and `holds` (`key`, `message`, and for a count or identity "
-        "hold `rows_before`, `rows_now`, `ids_sample`), `accepted_after_repeat`, "
+        "hold `rows_before`, `rows_now`, `ids_sample`; for a rows rise `new_ids`, the lowest "
+        "new variant ids, and `new_count`, D-084), `accepted_after_repeat`, "
         "`held_stores`, `matched` (rows compared with the last good data), `price_changed`, "
         "`unexplained`, `suspicious`",
     ),
@@ -182,6 +183,14 @@ RUN_FIELDS: list[Field] = [
         "Only on a new store group's first day (D-080): `first_day`, `stores` (the group), "
         "`read` of `counted` stores that were not resting or quarantined, `share`, `rested` "
         "(the group, when under 95 % were read: it rests 7 days), `note`",
+    ),
+    (
+        "rows_rise_confirmed",
+        "list of objects",
+        "Only when a store's rows rise was backed and published this run (D-084): "
+        "`store_id`, `rows_before`, `rows_now`, `new_ids_seen_again` (the held run's new "
+        "variant ids, all read again), `second_source_product` (the new product whose `.js` "
+        "matched, US dollars proven)",
     ),
     ("pace", "object", "`slower_next_run`: stores read slower next run, with their delay (s)"),
     (

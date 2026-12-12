@@ -602,6 +602,17 @@ def trade_note(left: dict[str, list[dict[str, Any]]], dropped: int) -> str:
     return text + (f"; {dropped} of their rows left the live data" if dropped else "")
 
 
+def witnessed(fetches: Iterable[StoreFetch]) -> dict[str, set[int]]:
+    """Per store read completely with its US-dollar prices proven, the products whose
+    ``.js`` was read and matched today (a ``.js`` memory stands in for nothing here):
+    what backs a rows rise (D-084)."""
+    return {
+        f.store_id: {w.product_id for w in f.witnesses if w.js == "match"}
+        for f in fetches
+        if f.complete and f.js_memory is None and f.currency_check
+    }
+
+
 def process(
     cfg: RunConfig,
     fetches: list[StoreFetch],
@@ -674,7 +685,9 @@ def process(
     history = read_runs(data)
     last = history[-1] if history else None
     last_guard = (last or {}).get("guard") or {}
-    guard = check_batch(per_store, prev, rejected, non_usd, last_guard.get("holds") or [])
+    guard = check_batch(
+        per_store, prev, rejected, non_usd, last_guard.get("holds") or [], witnessed(fetches)
+    )
     # A store hold holds that store only (D-062); a run-wide hold holds the run. A
     # rows drop repeated with the same lower count is a real shrink (D-056).
     run_holds = guard.run_holds
@@ -905,6 +918,8 @@ def process(
         # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
         "notes": notes,
         **({"group_first_day": group} if group else {}),
+        # Rows rises backed and published this run (D-084).
+        **({"rows_rise_confirmed": guard.rise_confirmed} if guard.rise_confirmed else {}),
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)

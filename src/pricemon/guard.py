@@ -8,6 +8,12 @@ next run is accepted as a real change (a store's catalog really shrank, grew or 
 rebuilt, D-056, D-067) and noted in the run record; every other hold repeats until
 the cause is fixed (D-041).
 
+A rows-rise hold is different (D-084): a repeat at the same count is not enough. The
+rise publishes when it is backed: the next run reads the same new variant ids again
+(the held run keeps a sample of them) and its second-source check (product ``.js``)
+matched a product that holds one of the new ids, with US dollars proven. A rise the
+second source does not back keeps holding; it is noted as ``rows_rise_confirmed``.
+
 Per-store holds (D-062): a hold about one store (``currency:<id>``, ``rejects:<id>``,
 ``rows_drop:<id>``, ``rows_rise:<id>``, ``identity:<id>``, ``suspicious:<id>``) holds
 that store only; it keeps its last good rows and the other stores publish. The same-shop
@@ -42,6 +48,9 @@ IDENTITY_MIN_SHARE = 0.50
 # The lowest variant ids of the catalog read, kept in an identity hold: the next run
 # accepts the change only when it reads the same new catalog (the same lowest ids).
 IDENTITY_SAMPLE = 25
+# The lowest new variant ids of a catalog that rose, kept in its rows-rise hold: the
+# next run backs the rise only when it reads all of them again (D-084). Ids only.
+RISE_SAMPLE = 25
 SUSPICIOUS_LOW = 0.2
 SUSPICIOUS_HIGH = 5.0
 RUN_SUSPICIOUS_SHARE = 0.05
@@ -79,6 +88,9 @@ class Hold:
     rows_now: int | None = None
     # Identity holds: the lowest variant ids of the catalog read (D-067).
     ids_sample: tuple[int, ...] | None = None
+    # Rows-rise holds: the lowest new variant ids and how many are new (D-084).
+    new_ids: tuple[int, ...] | None = None
+    new_count: int | None = None
 
     def to_json(self) -> dict[str, object]:
         out: dict[str, object] = {"key": self.key, "message": self.message}
@@ -86,6 +98,8 @@ class Hold:
             out["rows_before"], out["rows_now"] = self.rows_before, self.rows_now
         if self.ids_sample is not None:
             out["ids_sample"] = list(self.ids_sample)
+        if self.new_ids is not None:
+            out["new_ids"], out["new_count"] = list(self.new_ids), self.new_count
         return out
 
 
@@ -113,6 +127,9 @@ class GuardResult:
     # Store rows-drop holds accepted as a real shrink (they repeat with the same lower
     # count, D-056): that store publishes, with a note.
     accepted: list[Hold] = field(default_factory=list)
+    # Rows rises backed by the same new ids and a second-source match (D-084): the run
+    # record's ``rows_rise_confirmed``.
+    rise_confirmed: list[dict[str, object]] = field(default_factory=list)
     stores: dict[str, StoreGuardStats] = field(default_factory=dict)
     matched: int = 0
     price_changed: int = 0
@@ -155,6 +172,7 @@ def check_batch(
     rejected: Mapping[str, int],
     non_usd: Mapping[str, list[str]],
     previous_holds: Sequence[Mapping[str, object]] = (),
+    witnessed: Mapping[str, set[int]] | None = None,
 ) -> GuardResult:
     """Compare complete store fetches with the last good open versions.
 
@@ -164,6 +182,8 @@ def check_batch(
     ``non_usd``: currencies other than USD seen in a store's currency proof.
     ``previous_holds``: the holds of the previous run record (per-store acceptance of
     a repeated shrink, D-056).
+    ``witnessed``: per store, the product ids whose ``.js`` was read and matched today,
+    for stores whose US-dollar prices are proven for this run (D-084).
     """
     result = GuardResult()
     for store_id, currencies in sorted(non_usd.items()):
@@ -208,12 +228,15 @@ def check_batch(
         if stats.rows_before >= STORE_ROWS_MIN and stats.rows_now > stats.rows_before * (
             1 + STORE_ROWS_RISE
         ):
+            new = sorted({r.variant_id for r in rows} - set(prev))
             result.holds.append(
                 Hold(
                     f"rows_rise:{store_id}",
                     f"{store_id}: rows rose from {stats.rows_before} to {stats.rows_now}",
                     stats.rows_before,
                     stats.rows_now,
+                    new_ids=tuple(new[:RISE_SAMPLE]),
+                    new_count=len(new),
                 )
             )
         identity = _identity_hold(store_id, set(prev), {r.variant_id for r in rows})
@@ -248,7 +271,9 @@ def check_batch(
                 )
             )
 
-    result.accepted = accepted_shrinks(result.holds, previous_holds)
+    result.accepted, result.rise_confirmed = accepted_holds(
+        result.holds, previous_holds, current, previous, witnessed or {}
+    )
     held = set(result.held_stores)
     if len(held) >= STORE_HOLDS_RUN_MIN and len(held) > STORE_HOLDS_RUN_SHARE * len(current):
         result.holds.append(
@@ -373,25 +398,84 @@ def same_shrink(current: list[Hold], previous_holds: Sequence[Mapping[str, objec
     return bool(current)
 
 
-def accepted_shrinks(
-    holds: list[Hold], previous_holds: Sequence[Mapping[str, object]]
-) -> list[Hold]:
-    """Store rows-drop holds accepted as a real shrink (D-056, D-062): every hold of the
-    store is a rows drop, and it repeats a hold of the previous run record with the
-    same lower count. That store was not published in the previous run (its hold held
-    it, or held the run), so nothing unchecked was published in between."""
+def rise_backed(
+    hold: Hold,
+    previous_holds: Sequence[Mapping[str, object]],
+    rows: Sequence[VariantRow],
+    prev: Mapping[int, object],
+    witnessed: set[int],
+) -> dict[str, object] | None:
+    """Whether a rows rise is backed (D-084), and how: the previous run held the same
+    store for a rise and kept its new variant ids; every one of them is read again now;
+    and today's ``.js`` check matched a product holding one of today's new ids, with US
+    dollars proven (``witnessed``). None when it is not backed: the store keeps holding.
+    The count may differ from the held run's (a store adding products every day is
+    still backed); an empty catalog never is."""
+    if not hold.key.startswith("rows_rise:") or not hold.rows_now:
+        return None
+    prev_hold = next((h for h in previous_holds if str(h.get("key")) == hold.key), None)
+    sample = (prev_hold or {}).get("new_ids")
+    if not isinstance(sample, list) or not sample:
+        return None
+    now_ids = {r.variant_id for r in rows}
+    if not {int(x) for x in sample} <= now_ids:
+        return None
+    new_products = {r.product_id for r in rows if r.variant_id not in prev}
+    checked = sorted(witnessed & new_products)
+    if not checked:
+        return None
+    return {
+        "store_id": hold.key.split(":", 1)[1],
+        "rows_before": hold.rows_before,
+        "rows_now": hold.rows_now,
+        "new_ids_seen_again": len(sample),
+        "second_source_product": checked[0],
+    }
+
+
+def accepted_holds(
+    holds: list[Hold],
+    previous_holds: Sequence[Mapping[str, object]],
+    current: Mapping[str, Sequence[VariantRow]],
+    previous: Mapping[str, Mapping[int, object]],
+    witnessed: Mapping[str, set[int]],
+) -> tuple[list[Hold], list[dict[str, object]]]:
+    """Store holds accepted this run, and the rises among them that were backed. A store
+    publishes when every hold it has is accepted: a rows drop or a new catalog that
+    repeats the previous run's (``same_shrink``, D-056, D-067), a rows rise that is
+    backed (``rise_backed``, D-084)."""
     by_store: dict[str, list[Hold]] = {}
     for h in holds:
         store = hold_store(h.key)
         if store is not None:
             by_store.setdefault(store, []).append(h)
     out: list[Hold] = []
-    for store_holds in by_store.values():
-        if all(h.key.startswith(STORE_REPEATABLE) for h in store_holds) and same_shrink(
-            store_holds, previous_holds
-        ):
+    confirmed: list[dict[str, object]] = []
+    for store, store_holds in sorted(by_store.items()):
+        if not all(h.key.startswith(STORE_REPEATABLE) for h in store_holds):
+            continue
+        backed: list[dict[str, object]] = []
+        ok = True
+        for h in store_holds:
+            if h.key.startswith("rows_rise:"):
+                how = rise_backed(
+                    h,
+                    previous_holds,
+                    current.get(store, []),
+                    previous.get(store, {}),
+                    witnessed.get(store, set()),
+                )
+                ok = how is not None
+                if how is not None:
+                    backed.append(how)
+            else:
+                ok = same_shrink([h], previous_holds)
+            if not ok:
+                break
+        if ok:
             out += store_holds
-    return out
+            confirmed += backed
+    return out, confirmed
 
 
 def shrink_note(hold: Hold) -> str:
@@ -401,7 +485,10 @@ def shrink_note(hold: Hold) -> str:
     if name == "run":
         return f"run: catalogs shrank from {hold.rows_before} to {hold.rows_now} rows"
     if kind == "rows_rise":
-        return f"{name}: catalog grew from {hold.rows_before} to {hold.rows_now}"
+        return (
+            f"{name}: catalog grew from {hold.rows_before} to {hold.rows_now}, backed by the "
+            "same new variant ids two runs in a row and a second-source match on a new product"
+        )
     if kind == "identity":
         return (
             f"{name}: a new catalog of {hold.rows_now} rows (variant ids changed), the "

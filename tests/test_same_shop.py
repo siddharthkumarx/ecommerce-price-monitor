@@ -168,10 +168,11 @@ def test_a_repeat_accepts_only_the_same_count_or_the_same_new_catalog() -> None:
     other = tuple(range(5000, 5025))
     assert not same_shrink([Hold("identity:a", "m", 30, 30, other)], prev)
     assert not same_shrink([Hold("identity:a", "m", 30, 30, sample)], [])
-    rise = [{"key": "rows_rise:a", "message": "a: rows rose from 30 to 150", "rows_now": 150}]
-    assert same_shrink([Hold("rows_rise:a", "m", 30, 148)], rise)
-    assert not same_shrink([Hold("rows_rise:a", "m", 30, 200)], rise)
-    assert shrink_note(Hold("rows_rise:a", "m", 30, 150)) == "a: catalog grew from 30 to 150"
+    # A rise is not accepted by its count any more (D-084, tests/test_rise_backed.py).
+    assert shrink_note(Hold("rows_rise:a", "m", 30, 150)) == (
+        "a: catalog grew from 30 to 150, backed by the same new variant ids two runs in a "
+        "row and a second-source match on a new product"
+    )
     assert shrink_note(Hold("identity:a", "m", 30, 30, sample)) == (
         "a: a new catalog of 30 rows (variant ids changed), the same two runs in a row"
     )
@@ -243,17 +244,22 @@ def test_the_same_rebuilt_catalog_read_again_is_accepted(tmp_path: Path) -> None
     assert (code, rec["guard"]["holds"], rec["notes"]) == (EXIT_OK, [], [])
 
 
-def test_growth_is_held_once_and_accepted_at_the_same_count(tmp_path: Path) -> None:
-    """darc-sport, 3 Dec: 247 to 1,225 products in one run."""
+def test_growth_is_held_once_and_accepted_when_backed(tmp_path: Path) -> None:
+    """darc-sport, 3 Dec: 247 to 1,225 products in one run. Since D-084 the repeat must
+    read the same new ids and match a new product through the second source."""
     cfg = RunConfig(stores=tmp_path / "stores.yml", data=tmp_path / "data")
     _go(cfg, 0, catalog(30))
     code, rec = _go(cfg, 1, catalog(150))
     assert [h["key"] for h in rec["guard"]["holds"]] == ["rows_rise:a"]
     assert rec["guard"]["holds"][0]["message"] == "a: rows rose from 30 to 150"
     assert rec["events"].get("new", 0) == 0  # the 120 new rows wait a day
-    code, rec = _go(cfg, 2, catalog(150))
+    at = DAY0 + timedelta(days=2)
+    a = fetched("a", catalog(150), at)
+    a.currency_check = "proven today"
+    a.witnesses[0].product_id = 100  # a new product (ids 31..150 are new)
+    code, rec = process(cfg, [a, fetched("b", catalog(300), at)], at, time.monotonic())
     assert (code, rec["status"]) == (EXIT_OK, "ok")
-    assert rec["notes"] == ["a: catalog grew from 30 to 150"]
+    assert rec["notes"] == [shrink_note(Hold("rows_rise:a", "m", 30, 150))]
     assert rec["events"]["new"] == 120
 
 

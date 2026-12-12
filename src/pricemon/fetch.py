@@ -44,6 +44,7 @@ from pricemon.polite import (
 )
 from pricemon.screen import screen_content
 from pricemon.stores import Store
+from pricemon.trade import split as trade_split
 from pricemon.witness import (
     is_products_payload,
     jsonld_currencies,
@@ -241,6 +242,57 @@ def sample_products(
         return hashlib.sha256(f"{day.isoformat()}|{store_id}|{p['id']}".encode()).hexdigest()
 
     return sorted((p for p in products if _sampleable(p)), key=key)[:n]
+
+
+# A catalog that rose by more than this share over the live data (from this many rows)
+# points its daily .js check at a new product (D-084): the same as the guard's
+# ``STORE_ROWS_RISE`` and ``STORE_ROWS_MIN`` (kept here: guard imports nothing of fetch).
+RISE_SHARE = 0.20
+RISE_MIN = 20
+
+
+def new_variant_ids(products: list[dict[str, Any]], prev: Mapping[int, int]) -> set[int]:
+    """The variant ids of the shop products (trade-only left out, D-083) not in the live
+    data."""
+    return {
+        int(v["id"])
+        for p in trade_split(products)[0]
+        for v in p.get("variants") or []
+        if isinstance(v, dict) and _plain_id(v.get("id")) and int(v["id"]) not in prev
+    }
+
+
+def witness_order(
+    products: list[dict[str, Any]],
+    store_id: str,
+    day: date,
+    n: int,
+    prev: Mapping[int, int] | None = None,
+) -> list[dict[str, Any]]:
+    """The products tried for the day's ``.js`` check, in order. When the catalog rose
+    by more than ``RISE_SHARE`` over the live data, its new products come first (in the
+    day's order), so the one check of the day backs the rise (D-084): no extra request.
+    Otherwise the day's sample, unchanged."""
+    ordered = sample_products(products, store_id, day, len(products))
+    if prev and len(prev) >= RISE_MIN:
+        shop = trade_split(products)[0]
+        rows = sum(
+            1
+            for p in shop
+            for v in p.get("variants") or []
+            if isinstance(v, dict) and _plain_id(v.get("id"))
+        )
+        if rows > len(prev) * (1 + RISE_SHARE):
+            shop_ids = {id(p) for p in shop}
+            new = new_variant_ids(products, prev)
+
+            def is_new(p: dict[str, Any]) -> bool:
+                return id(p) in shop_ids and any(
+                    isinstance(v, dict) and v.get("id") in new for v in p.get("variants") or []
+                )
+
+            ordered = [p for p in ordered if is_new(p)] + [p for p in ordered if not is_new(p)]
+    return ordered[:n]
 
 
 def _plain_id(value: object) -> bool:
@@ -548,6 +600,7 @@ async def _witness_js_phase(
     day: date,
     out: StoreFetch,
     remembered: str | None = None,
+    prev: Mapping[int, int] | None = None,
 ) -> bool:
     """The ``.js`` cross-check of the day's sample. False when no sampled product is on
     the storefront (the store fails). When the ``.js`` answers 429 and ``remembered``
@@ -555,7 +608,10 @@ async def _witness_js_phase(
     is asked of the store's product pages today."""
     # The day's sample, then the next products of the same order when a sampled
     # product is listed in /products.json but not on the storefront (INC-013).
-    candidates = sample_products(out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1)
+    # A catalog that rose checks a new product first (D-084).
+    candidates = witness_order(
+        out.products, store.id, day, SAMPLE_PER_STORE + WITNESS_TRIES - 1, prev
+    )
     skipped = _skipped_handles(out)
     for product in candidates:
         if len(out.witnesses) >= SAMPLE_PER_STORE:
@@ -601,7 +657,8 @@ async def _witness_phase(
     if not any(w.js == "match" for w in out.witnesses):
         out.witnesses = []
         out.js_memory = None
-        if not await _witness_js_phase(session, store, day, out, remembered):
+        prev = plan.prev_prices if plan is not None else None
+        if not await _witness_js_phase(session, store, day, out, remembered, prev):
             return
     products = {int(p["id"]): p for p in out.products if _plain_id(p.get("id"))}
     # products.json and .js come from the same backend: a .js that disagrees blocks the
