@@ -24,14 +24,14 @@ configs:
 
 # SteadyData Price Monitor
 
-Daily prices, sale ("compare-at") prices and stock for every product option of 153 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
+Daily prices, sale ("compare-at") prices and stock for every product option of 152 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
 
 ## Dataset summary
 
-- **Latest run:** 11 December 2026, 06:17 UTC, status `partial`, 153 of 154 stores updated.
-- **Rows in the latest snapshot:** 76,750 product options, all read by the run of 11 December 2026.
-- **Stores by category:** apparel 13, audio 16, beauty 16, coffee_tea 21, fitness 14, home_kitchen 10, outdoor 19, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (52 runs for 44 due slots).
+- **Latest run:** 12 December 2026, 06:17 UTC, status `partial`, 150 of 152 stores updated.
+- **Rows in the latest snapshot:** 76,772 product options: 76,677 read by the run of 12 December 2026 from 150 of 152 stores, 95 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
+- **Stores by category:** apparel 13, audio 16, beauty 16, coffee_tea 21, fitness 13, home_kitchen 10, outdoor 19, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
+- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (53 runs for 45 due slots).
 
 ## Files
 
@@ -269,9 +269,9 @@ The state files:
 
 ## Quality checks (latest run)
 
-- Second-source check: 153 of 153 checked products matched the product `.js` feed exactly.
-- Currency proof: 43 stores showed USD on a product page in this run; 110 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,354; stale compare-at prices below the price ignored: 3,188.
+- Second-source check: 152 of 152 checked products matched the product `.js` feed exactly.
+- Currency proof: 13 stores showed USD on a product page in this run; 137 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,351; stale compare-at prices below the price ignored: 3,195.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations

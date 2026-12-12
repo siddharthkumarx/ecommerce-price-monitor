@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-11T13:57:35Z",
+  "generated_at": "2026-12-12T06:57:50Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 38,
-  "runs_total": 52,
-  "runs_good": 50,
+  "days_running": 39,
+  "runs_total": 53,
+  "runs_good": 51,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 43,
+    "delivered": 44,
     "complete_share": 0.9,
-    "delivered_complete": 35,
+    "delivered_complete": 36,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 26,
-      "on_time": 26,
+      "slots": 27,
+      "on_time": 27,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 44,
-    "on_time": 26,
+    "slots": 45,
+    "on_time": 27,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,32 +54,40 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261211T061717Z",
-    "started_at": "2026-12-11T06:17:17Z",
+    "run_id": "20261212T061712Z",
+    "started_at": "2026-12-12T06:17:12Z",
     "status": "partial",
-    "duration_s": 2347.9,
-    "stores_ok": 153,
-    "stores_total": 154,
-    "stores_published": 153,
-    "stores_stale": 1,
-    "stores_ok_share": 0.994,
-    "rows_live": 77132,
-    "rows_observed": 77132,
-    "rows_published": 77132,
-    "rows_carried": 0,
-    "hold_reasons": [],
+    "duration_s": 2438.8,
+    "stores_ok": 150,
+    "stores_total": 152,
+    "stores_published": 150,
+    "stores_stale": 2,
+    "stores_ok_share": 0.987,
+    "rows_live": 76772,
+    "rows_observed": 76797,
+    "rows_published": 76677,
+    "rows_carried": 95,
+    "hold_reasons": [
+      "saint-frank-coffee: rows rose from 95 to 120"
+    ],
     "stores_not_updated": [
       {
         "last_ok_at": null,
         "reason": "retries exhausted: http 429",
         "status": "failed",
         "store_id": "advanced-elements"
+      },
+      {
+        "last_ok_at": "2026-12-11T06:17:17Z",
+        "reason": "held by a check: saint-frank-coffee: rows rose from 95 to 120",
+        "status": "held",
+        "store_id": "saint-frank-coffee"
       }
     ],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 77132,
-  "stores_read_today": 153,
-  "stores_listed": 154
+  "rows_today": 76677,
+  "stores_read_today": 150,
+  "stores_listed": 152
 }
