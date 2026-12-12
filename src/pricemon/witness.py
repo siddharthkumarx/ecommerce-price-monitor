@@ -21,6 +21,9 @@ _LD_JSON = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _SHOPIFY_CURRENCY = re.compile(r"Shopify\.currency\s*=\s*\{[^}]*\"active\"\s*:\s*\"([A-Z]{3})\"")
+_SHOPIFY_RATE = re.compile(
+    r"Shopify\.currency\s*=\s*\{[^}]*\"rate\"\s*:\s*\"?([0-9]+(?:\.[0-9]+)?)\"?"
+)
 
 
 # Prices and ids are stored as 64-bit integers (DuckDB BIGINT, Parquet int64).
@@ -100,6 +103,13 @@ def jsonld_currencies(html: str) -> set[str]:
 def shopify_active_currency(html: str) -> str | None:
     """The presentment currency from the theme's ``Shopify.currency`` object."""
     match = _SHOPIFY_CURRENCY.search(html)
+    return match.group(1) if match else None
+
+
+def shopify_currency_rate(html: str) -> str | None:
+    """The theme's ``Shopify.currency`` rate: how the page's prices were converted from the
+    shop's own currency ("1.0" when the shop prices in the currency shown)."""
+    match = _SHOPIFY_RATE.search(html)
     return match.group(1) if match else None
 
 

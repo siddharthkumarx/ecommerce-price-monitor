@@ -12,6 +12,10 @@ named here:
 - `HF_TOKEN` and `KAGGLE_KEY`: upload the monthly dataset release to Hugging Face and
   Kaggle (`dataset.yml`), on `main` only. The first step of that workflow also reads
   both, on any branch, only to see whether each is set; it sends them nowhere.
+- `BATTLE_VAULT_KEY`: the write deploy key of the private battle vault repository
+  (`battle.yml`, docs/battle.md). Each job that reads or writes the vault checks it out
+  over SSH with this key; the first step of each job only checks that it is set and
+  stops the job, reading no store, when it is not.
 
 The daily run is started on time by a fine-grained token (Actions read and write on
 this repository only, 90 days) that lives on the owner's server, never in this
