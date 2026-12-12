@@ -324,7 +324,7 @@ def test_only_a_day_delivered_in_part_is_marked_and_the_chart_says_so() -> None:
     assert [in_part(r) for r in rows] == [True, False, True, False, False]
     up, down = ("price_up", "Price rises", "look"), ("price_down", "Price drops", "good")
     html = chart("c", "Price drops and rises per day", rows, up, down)
-    cols = re.findall(r'<span class="col"[^>]*title="([^"]*)"><span class="([^"]*)"', html)
+    cols = re.findall(r'<span class="col"[^>]*title="([^"]*)"[^>]*><span class="([^"]*)"', html)
     assert len(cols) == 10  # five days, two halves
     for title, cls in cols:
         marked = "part" in cls.split()

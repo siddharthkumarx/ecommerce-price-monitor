@@ -1,8 +1,8 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 152 US online stores and record every price. 76,772 prices live; 76,677 of them read by the run of 12 December 2026 from 150 of 152 stores, 95 kept from earlier runs."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 151 US online stores and record every price. 76,772 prices live; 76,677 of them read by the run of 12 December 2026 from 150 of 152 stores, 95 kept from earlier runs."></picture></p>
 
 # Shopify price monitor
 
-**Every price, sale and stock change from 152 US online stores, monitored daily and delivered as a clean spreadsheet.**
+**Every price, sale and stock change from 151 US online stores, monitored daily and delivered as a clean spreadsheet.**
 
 Latest published run: 12 December 2026, 06:17 UTC. 150 of 152 stores updated, 76,772 prices live, 152 of 152 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
 
@@ -50,7 +50,7 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 
 ## Stores in the monitor
 
-152 US online stores in 10 categories, each due to be read once a day. The run of 12 December 2026 updated 150 of 152; the others keep their last good prices, each marked with the day it was read.
+151 US online stores in 10 categories, each due to be read once a day. The run of 12 December 2026 updated 150 of 152; the others keep their last good prices, each marked with the day it was read.
 
 | Category | Stores | |
 |---|---:|---|
@@ -58,44 +58,21 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 | Apparel | 13 | Autodromo, Bad Birdie, Dagne Dover, Jambys, KREWE, Lady White Co., Linksoul, Myles Apparel, Pair of Thieves, Parker Clay, Railcar Fine Goods, Sunski, Thinx |
 | Beauty | 16 | Alaffia, Beauty Bakerie, Beautyblender, Camille Rose, Danessa Myricks Beauty, Half Magic, Honest Amish, Innersense Organic Beauty, Jack Black, Jeffree Star Cosmetics, Juvia's Place, Milani Cosmetics, Scotch Porter, Sigma Beauty, True Botanicals, Tula Skincare |
 | Home & kitchen | 10 | Albany Park, Field Company, GIR, Gravity Blanket, Keap, Klean Kanteen, NEST New York, Onsen, Schoolhouse, Sheets & Giggles |
-| Outdoor | 19 | Advanced Elements, Aer, Astral, Baboon to the Moon, Barebones Living, Big Agnes, Cabeau, Fireside Outdoor, Gordini, Hyperlite Mountain Gear, Pa'lante Packs, Pactimo, Paravel, Renogy, Tenkara USA, Timbuk2, TOAKS, Tortuga, Tower Paddle Boards |
+| Outdoor | 18 | Aer, Astral, Baboon to the Moon, Barebones Living, Big Agnes, Cabeau, Fireside Outdoor, Gordini, Hyperlite Mountain Gear, Pa'lante Packs, Pactimo, Paravel, Renogy, Tenkara USA, Timbuk2, TOAKS, Tortuga, Tower Paddle Boards |
 | Coffee & tea | 21 | AeroPress, Broadsheet Coffee, Cat & Cloud, Dogwood Coffee, Elixr Coffee, Flair Espresso, Floating Leaves Tea, Four Barrel Coffee, Heine Brothers' Coffee, In Pursuit of Tea, Kettl, Madcap Coffee, Mother Tongue Coffee, Numi Organic Tea, Pique, Prodigal, Saint Frank Coffee, Sparrow Coffee, Sweet Bloom Coffee, Verve Coffee Roasters, Vigilante Coffee |
 | Fitness | 13 | American Barbell, Elevate Jump Ropes, Gamma Sports, Get RX'd, Hyperwear, JOOLA, OOFOS, Paddletek, Peak Pilates, Saris, SPIbelt, Stamina Products, Vatic Pro |
 | Pet | 13 | Boxiecat, Dustin's Fishtanks, Earthbath, Exotic Nutrition, Fringe Studio, K&H Pet Products, Mighty Paw, Modkat, Natural Farm, P.L.A.Y. Pet Lifestyle and You, Pawstruck, Pupford, The Honest Kitchen |
 | Tech accessories | 15 | Azio, Bandolier, BodyGuardz, CLCKR, Incipio, Juuk Design, Moshi, Pebblebee, PolarPro, Rain Design, Sabrent, Scosche, Tom Bihn, VIVO, Workrite Ergonomics |
 | Toys & kids | 16 | Angel Dear, Baby Brezza, Clixo, Foamnasium, GroVia, HABA USA, Little Partners, Maple Landmark, Mockingbird, Nanit, Newton Baby, Nugget, Snuggle Me Organic, Sphero, Ubbi, WildBird |
 
-17 stores have been retired, the newest on 9 Dec 2026; their history stays in the data.
-
-<details>
-<summary>Retired stores</summary>
-
-- JLab (retired on 27 Nov 2026)
-- Store #5 (retired on 28 Nov 2026)
-- Store #88 (retired on 28 Nov 2026)
-- Store #264 (retired on 28 Nov 2026)
-- Store #130 (retired on 28 Nov 2026)
-- Store #151 (retired on 28 Nov 2026)
-- Store #155 (retired on 28 Nov 2026)
-- Store #158 (retired on 28 Nov 2026)
-- Store #163 (retired on 28 Nov 2026)
-- Store #175 (retired on 28 Nov 2026)
-- Store #192 (retired on 28 Nov 2026)
-- Store #197 (retired on 28 Nov 2026)
-- Store #288 (retired on 28 Nov 2026)
-- Store #305 (retired on 28 Nov 2026)
-- Jones Natural Chews (retired on 9 Dec 2026)
-- Takeya (retired on 9 Dec 2026)
-- Darc Sport (retired on 9 Dec 2026)
-
-</details>
+20 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
 
 ## Why you can trust this data
 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 152 of 152 checked products matched exactly.
 - **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 13 stores showed US dollars on their page, 137 more used a proof from the last 7 days.
 - **Doubtful data is held back, not guessed.** A row that breaks a rule (such as a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,351 free gifts and $0 items left out on purpose, not held.
-- **A store that moved is taken out, not shown stale.** When a store moves to another web address (its pages now open on a different site, or the products we hold are gone from its catalog), its prices and stock leave the live data that same day instead of being shown as current, and it is read again only after its new address has been checked by hand. Its past changes stay in the history. Now: 2 stores waiting for their new address (Apparel, Fitness).
+- **A store that moved is taken out, not shown stale.** When a store moves to another web address (its pages now open on a different site, or the products we hold are gone from its catalog), its prices and stock leave the live data that same day instead of being shown as current, and it is read again only after its new address has been checked by hand. Its past changes stay in the history. Now: none.
 - **Wholesale and trade-only products are left out.** A price that only approved wholesale or trade buyers can pay is not a shop price, so it never enters the data: a product tagged or named wholesale-only or trade-only, or whose page says it is sold only to approved trade or wholesale customers, is left out. A plain "wholesale" tag on a product sold to everyone, or a "fair trade" coffee, does not count: those stay in.
 - **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest; so does a new store group whose first day read under 95 % of the stores. Latest run: 150 of 152 stores updated; 2 kept their previous prices.
 - **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 528 page requests in 40.6 minutes, and no store blocked us.

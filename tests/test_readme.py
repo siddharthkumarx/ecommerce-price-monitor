@@ -122,7 +122,9 @@ def test_first_run_says_so(tmp_path: Path) -> None:
     assert "was the first one: it recorded 3 prices" in text
 
 
-def test_retired_stores_are_one_sentence_and_a_folded_list(tmp_path: Path) -> None:
+def test_stores_that_left_are_one_line_and_never_named(tmp_path: Path) -> None:
+    """D-084: retired stores leave the README store table; one line counts them and
+    links the decisions doc."""
     stores = _stores(tmp_path / "stores.yml")
     with stores.open("a") as fh:
         fh.write(
@@ -137,11 +139,14 @@ def test_retired_stores_are_one_sentence_and_a_folded_list(tmp_path: Path) -> No
         context(cfg.data, stores, ROOT / "config" / "public.yml"),
     )
     section = text[text.index("## Stores in the monitor") : text.index("## Why you can trust")]
-    assert "2 stores have been retired, the newest on 2 Dec 2026; their history stays" in section
-    folded = section[section.index("<details>") : section.index("</details>")]
-    assert "- Old One (retired on 27 Nov 2026)" in folded
-    assert "- Old Two (retired on 2 Dec 2026)" in folded
-    assert section.count("Old One") == 1  # named only inside the folded list
+    assert (
+        "2 stores left the list since 4 Nov 2026; their history stays in the data ([why each "
+        "left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/"
+        "docs/decisions.md))." in section
+    )
+    assert "Old One" not in section
+    assert "Old Two" not in section
+    assert "<details>" not in section
     assert "is no longer read" not in section
 
 

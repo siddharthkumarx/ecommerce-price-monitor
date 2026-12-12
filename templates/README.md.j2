@@ -58,15 +58,8 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 {% for c in f.store_table -%}
 | {{ c.title|md }} | {{ c.count }} | {{ c.names|join(", ")|md }} |
 {% endfor %}
-{% if f.retired -%}
-{{ f.retired|length }} {{ "store has" if f.retired|length == 1 else "stores have" }} been retired, the newest on {{ retired_newest }}; {{ "its" if f.retired|length == 1 else "their" }} history stays in the data.
-
-<details>
-<summary>Retired stores</summary>
-
-{% for r in f.retired %}- {{ r.name|md }} ({{ r.label }})
-{% endfor %}
-</details>
+{% if left_count -%}
+{{ left_count }} {{ "store" if left_count == 1 else "stores" }} left the list since {{ left_since }}; their history stays in the data ([why each left]({{ repo_url }}/blob/{{ pub.branch }}/docs/decisions.md)).
 
 {% endif -%}
 ## Why you can trust this data

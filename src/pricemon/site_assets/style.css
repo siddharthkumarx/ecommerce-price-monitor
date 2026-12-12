@@ -44,7 +44,7 @@ padding:16px 0;border-bottom:1px solid var(--line);font-size:.875rem}
 border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.875rem;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .dot.good{background:var(--good)}.dot.look{background:var(--look)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 32px;
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 32px;
 padding:0;list-style:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .kpi .label{display:block;color:var(--muted);font-size:.8125rem;font-weight:600}
@@ -71,18 +71,24 @@ animation:grow .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) *
 /* A day delivered in part (under 90 % of the stores updated) is striped, at full
    strength; a line under the chart says so. */
 .bar.part{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.6) 0 2px,transparent 2px 5px)}
-/* A bar above a capped scale: full height with a break mark near its end. */
-.bar.cut{position:relative}
-.bar.cut::after{content:"";position:absolute;left:-2px;right:-2px;height:5px;background:var(--card);
+/* A bar above its range's capped scale: full height with a break mark near its end
+   (the range's rule sets the mark's content, D-084). */
+.bar{position:relative}
+.bar::after{position:absolute;left:-2px;right:-2px;height:5px;background:var(--card);
 transform:skewY(-14deg)}
-.half.up .bar.cut::after{top:9px}.half.down .bar.cut::after{bottom:9px}
-/* Where the stores covered step up: a thin divider over both halves, labelled below. */
-.step{position:absolute;top:0;bottom:0;width:1px;background:var(--muted);opacity:.7;z-index:2;
-left:calc(var(--i) * (100% + var(--gap)) / var(--n) - var(--gap) / 2 - .5px)}
-.steps{font-size:.75rem;color:var(--muted);line-height:1.4}
-.step-label{display:block;position:relative;width:max-content;max-width:100%;
-left:calc(var(--i) * (100% + var(--gap)) / var(--n) - var(--gap) / 2)}
-.step-label.end{transform:translateX(-100%)}
+.half.up .bar::after{top:9px}.half.down .bar::after{bottom:9px}
+/* The stores read, where the count changed: text in the page's flow, so no label can
+   overlap another or the axis. */
+.steps{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:.75rem;
+color:var(--muted);line-height:1.4}
+.steps b{color:var(--body);font-weight:600}
+.steps ul{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0;padding:0;list-style:none}
+.steps li{white-space:nowrap}
+/* 7D / 1M / All: radio buttons and labels, no script (D-084). */
+.range-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-size:.8125rem}
+.range-bar label{cursor:pointer;padding:5px 14px;border:1px solid var(--line);border-radius:999px;
+font-weight:600;color:var(--ink);background:var(--card);min-width:44px;text-align:center}
+.range-bar label:hover{border-color:var(--accent)}
 .rule{margin:0;font-size:.875rem;color:var(--body)}
 @keyframes grow{from{transform:scaleY(0)}}
 .axis{height:1px;background:var(--ink);opacity:.55}
@@ -130,7 +136,8 @@ white-space:nowrap;border:0}
 footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 footer p{margin:0 0 10px}
 .author{color:var(--ink);font-weight:600}
-@media (max-width:760px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}td.wrap-cell{min-width:22ch}}
+@media (max-width:760px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.wide{grid-column:span 2}td.wrap-cell{min-width:22ch}}
 @media (max-width:480px){.hide-sm{display:none}header.hero{padding-top:26px}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi .value{font-size:1.4rem}
 .kpi .value.small{font-size:1.02rem}.card{padding:14px}th,td{padding:8px 10px}.chart{--gap:1px}}

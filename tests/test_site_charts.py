@@ -30,7 +30,7 @@ def _price_chart(rows: list[dict[str, Any]], **kw: Any) -> str:
 def _cols(html: str, direction: str) -> list[str]:
     half = re.search(rf'<div class="half {direction}".*?</div>', html)
     assert half
-    return re.findall(r'<span class="col[^"]*" style="[^"]*" title="[^"]*">', half.group(0))
+    return re.findall(r'<span class="col[^"]*" style="[^"]*" title="[^"]*"[^>]*>', half.group(0))
 
 
 # -- 8: the scale stops at the second-busiest day when the busiest is an outlier ----------
@@ -44,13 +44,16 @@ def test_an_outlier_day_is_cut_at_the_second_busiest_day() -> None:
     assert scale(rows, "price_up", "price_down") == (2144, True)
     html = _price_chart(rows)
     up = _cols(html, "up")
-    cut = next(c for c in up if c.startswith('<span class="col" style="--h:100.0%;--i:1"'))
+    cut = next(c for c in up if 'style="--i:1;' in c)
+    assert "--h7d:100.0%;--h1m:100.0%;--hall:100.0%" in cut
     assert "2 Dec: 6,115 price rises" in cut
-    assert "bar cut, the scale stops at 2,144" in cut
-    assert 'class="bar look nz cut"' in html  # the break mark (CSS ::after)
-    # Its real number as its label.
-    assert re.search(r'<span class="val[ a-z]*" aria-hidden="true">6,115</span>', html)
-    assert "--h:70.3%" in html  # 1,508 of 2,144: the other days keep their real heights
+    assert "bar cut where the scale stops" in cut
+    assert 'class="bar look nz c7d c1m call"' in html  # the break mark, in every range
+    # Its real number as its label, with the day and the series in words (D-084).
+    assert (
+        '<span class="sr-only">2 Dec: </span>6,115<span class="sr-only"> price rises</span>' in html
+    )
+    assert "--h7d:70.3%" in html  # 1,508 of 2,144: the other days keep their real heights
     assert "The scale stops at 2,144" in html
     # The numbers table is unchanged: the real counts, no cut.
     table = html[html.index("<details>") :]
@@ -62,9 +65,10 @@ def test_no_cap_unless_the_busiest_day_is_more_than_2_5_times_the_second() -> No
     rows = [day("2026-12-02", 500, 10), day("2026-12-03", 200, 10)]
     assert scale(rows, "price_up", "price_down") == (500, False)  # exactly 2.5: not capped
     html = _price_chart(rows)
-    assert "cut" not in html
-    assert "--h:100.0%" in html
-    assert "--h:40.0%" in html
+    assert " c7d" not in html
+    assert "where the scale stops" not in html
+    assert "--h7d:100.0%" in html
+    assert "--h7d:40.0%" in html
     assert scale([day("2026-12-02", 501), day("2026-12-03", 200)], "price_up", "price_down") == (
         200,
         True,
@@ -80,9 +84,9 @@ def test_a_held_day_is_an_empty_column_not_skipped() -> None:
         cols = _cols(html, direction)
         assert len(cols) == 3
         assert cols[1] == (
-            '<span class="col empty" style="--h:0%;--i:1" title="1 Dec: held: nothing published">'
+            '<span class="col empty" style="--i:1" title="1 Dec: held: nothing published" '
+            'aria-hidden="true">'
         )
-    assert '--n:3"' in html
     # The numbers table holds the published days only.
     table = html[html.index("<details>") :]
     assert "1 Dec" not in table
@@ -104,20 +108,23 @@ def test_a_day_without_any_run_and_a_held_day_after_the_last_row() -> None:
 
 
 # -- 10: coverage steps and partial days ------------------------------------------------
-def test_store_steps_get_a_divider_and_days_in_part_are_striped() -> None:
+def test_store_counts_are_listed_where_they_change_and_days_in_part_are_striped() -> None:
+    """D-084: a step up or down is listed as text under the plot (no label positioned
+    on it), with the stores that day's last run read."""
     rows = [
         day("2026-11-26", 1, 1, 7, 7),
         day("2026-11-27", 1, 10, 71, 71),
         day("2026-11-28", 65, 111, 115, 117),
         day("2026-11-29", 3, 7, 117, 117),
-        day("2026-11-30", 3, 7, 60, 110),  # a step down is no step; under 90 %: in part
+        day("2026-11-30", 3, 7, 60, 110),  # a step down; under 90 %: in part
     ]
     days = axis_days(rows)
-    assert steps(days) == [(1, "71 stores from 27 Nov"), (2, "117 stores from 28 Nov")]
+    assert steps(days) == [(1, "27 Nov: 71"), (2, "28 Nov: 117"), (4, "30 Nov: 110")]
     html = _price_chart(rows)
-    assert html.count('<span class="step" style="--i:') == 2
-    assert '<span class="step-label" style="--i:1">71 stores from 27 Nov</span>' in html
-    assert '<span class="step-label" style="--i:2">117 stores from 28 Nov</span>' in html
+    assert '<div class="steps"><b>Stores read:</b><ul>' in html
+    assert "<li>27 Nov: 71</li><li>28 Nov: 117</li><li>30 Nov: 110</li>" in html
+    assert 'class="step"' not in html
+    assert "step-label" not in html
     up = _cols(html, "up")
     # 115 of 117 is said, and is a complete day (90 % or more): not marked (G-34).
     assert "28 Nov: 65 price rises; 115 of 117 stores updated" in up[2]
@@ -125,15 +132,15 @@ def test_store_steps_get_a_divider_and_days_in_part_are_striped() -> None:
     assert "stores updated" not in up[3]  # 117 of 117
     assert "30 Nov: 3 price rises; 60 of 110 stores updated, delivered in part" in up[4]
     assert 'class="bar look nz part"' in html
-    assert html.count('part"></span>') == 2  # 30 Nov, both halves
+    assert html.count(' part"></span>') == 2  # 30 Nov, both halves
     assert "Striped bars: days delivered in part" in html
     # Counts are never rescaled or estimated: the partial day's numbers are its own.
     assert ">65<" in html[html.index("<details>") :]
 
 
-def test_no_divider_when_the_store_list_never_steps_up() -> None:
+def test_no_store_list_when_the_store_count_never_changes() -> None:
     html = _price_chart([day("2026-12-02", 5), day("2026-12-03", 6)])
-    assert 'class="step' not in html
+    assert 'class="steps' not in html
     assert "part" not in html  # no striped bar, no note about one
 
 
@@ -145,7 +152,8 @@ def test_the_rule_line_for_the_day_with_the_most_price_rises() -> None:
     ]
     line = "2 Dec: 5,824 sales ended and 6,115 prices rose."
     assert rise_rule(rows) == line
-    assert f'<p class="rule">{line}</p>' in _price_chart(rows, rule=rise_rule(rows))
+    # Shown in the ranges that hold its day (2 Dec is 6 days before 8 Dec: all three).
+    assert f'<p class="rule rn o7d o1m oall">{line}</p>' in _price_chart(rows, rule=rise_rule(rows))
     # Exactly half still counts; fewer does not.
     assert rise_rule([day("2026-12-02", 100, discount_end=50)]) == (
         "2 Dec: 50 sales ended and 100 prices rose."
@@ -153,4 +161,4 @@ def test_the_rule_line_for_the_day_with_the_most_price_rises() -> None:
     assert rise_rule([day("2026-12-02", 100, discount_end=49)]) == ""
     assert rise_rule([day("2026-12-02", 0)]) == ""
     assert rise_rule([]) == ""
-    assert 'class="rule"' not in _price_chart([day("2026-12-02", 100, discount_end=49)])
+    assert 'class="rule' not in _price_chart([day("2026-12-02", 100, discount_end=49)])

@@ -23,10 +23,18 @@ class Display:
 
     stores: list[Store]
     retired: list[RetiredStore] = field(default_factory=list)
+    # Listed stores that moved and wait for their new address (D-082): not shown.
+    moved: list[Store] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self._by_id = {s.id: s for s in self.stores}
         self._retired = {r.id: r for r in self.retired}
+
+    @property
+    def left_count(self) -> int:
+        """The stores that left the list since the first run: retired, and moved while
+        still listed at their old address (D-082, D-084)."""
+        return len(self.retired) + len(self.moved)
 
     @property
     def public_ids(self) -> set[str]:
@@ -65,8 +73,12 @@ class Display:
 
 
 def load_display(stores_path: Path) -> Display:
-    stores = load_stores(stores_path, skip_moved=True) if stores_path.exists() else []
-    return Display(stores, load_retired(stores_path))
+    if not stores_path.exists():
+        return Display([], load_retired(stores_path))
+    listed = load_stores(stores_path)
+    stores = load_stores(stores_path, skip_moved=True)
+    shown = {s.id for s in stores}
+    return Display(stores, load_retired(stores_path), [s for s in listed if s.id not in shown])
 
 
 # Characters that mean something to GitHub's Markdown inside a table cell or a link

@@ -163,8 +163,10 @@ and D-036.
   rebuilt catalog). A held run publishes nothing (D-006): run-wide checks, non-USD
   pages on 2 or more stores, or store holds on more than 20 % of the stores read.
   Only these are accepted by repeating in the next run: a rows drop of a store or
-  the run, or a store's rows rise, with the same count (within 10 %), and an
-  identity hold with the same new catalog; noted in the run record (D-056, D-067).
+  the run, with the same count (within 10 %), a store's rows rise when it is backed
+  (the same new variant ids read again and a new product matched by the second source
+  with dollars proven, D-084), and an identity hold with the same new catalog; noted
+  in the run record (D-056, D-067, D-084).
   Any other hold repeats until its cause is fixed (D-041).
 - **Stores not updated are said (D-061).** `runs.jsonl`, `status.json`, `feed.json`,
   the `stores-updated` badge and the dashboard say which stores were not published

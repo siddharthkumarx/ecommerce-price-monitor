@@ -147,7 +147,9 @@ def test_the_feed_and_status_show_the_partial_day(tmp_path: Path) -> None:
 def test_the_dashboard_says_complete_and_partial_apart(tmp_path: Path) -> None:
     cfg, _ = _partial_day(tmp_path)
     page = build(cfg.data, cfg.stores, tmp_path / "site", now=NOW).read_text()
-    assert 'Daily runs complete</span><span class="value">1 of' in page
+    # D-084: the last 7 days lead, the count since the first run under it.
+    assert 'Daily runs complete</span><span class="value small">Last 7 days: 1 of 3' in page
+    assert "All time: 1 of 3, 90 % of the stores or more" in page
     assert "1 more in part" in page
     assert "12 read 3 Dec · 18 kept from earlier runs" in page
     assert "partial · 4 of 10 stores published" in page
@@ -322,6 +324,7 @@ def test_a_held_day_stays_on_the_dashboard_charts(tmp_path: Path) -> None:
     text = page.read_text()
     # Three charts, two halves each: 4 Dec is an empty column, not skipped.
     assert text.count('title="4 Dec: held: nothing published"') == 6
-    assert text.count("<span>4 Dec</span>") == 3  # the axis ends on the held day
+    # The axis ends on the held day, in each of the 3 ranges of the 3 charts (D-084).
+    assert text.count("<span>4 Dec</span>") == 9
     # Only the price chart has the rule line, and only when the rule holds.
-    assert text.count('class="rule"') <= 1
+    assert text.count('<p class="rule rn') <= 1

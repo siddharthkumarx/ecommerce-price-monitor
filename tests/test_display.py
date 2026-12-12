@@ -93,14 +93,24 @@ def test_every_public_surface_shows_listed_stores_by_name_and_retired_ones_label
     assert feed_path is not None
     write_all(data, stores, tmp_path / "assets", NOW)
     assert "beta.example" in site
-    assert "retired on 5 Nov 2026" in site
-    assert "Gamma (retired on 5 Nov 2026)" in readme
-    assert "Store #309 (retired on 5 Nov 2026)" in readme
+    # D-084: retired stores leave the stores tables; one line counts them, no
+    # "Store #n" anywhere (the id stays in the data).
+    assert "retired on 5 Nov 2026" not in site
+    assert "2 stores left the list since 4 Nov 2026; their history stays in the data" in site
+    assert "2 stores left the list since 4 Nov 2026; their history stays in the data" in readme
+    assert "Gamma" not in readme
     assert "shown by number" not in readme + site
     monitor = json.loads(feed_path.read_text())["monitor"]
     assert monitor["stores_total"] == 1
     assert monitor["stores_shown_without_name"] == 0  # kept for feed readers (D-046)
     assert [r["label"] for r in monitor["stores_retired"]] == ["retired on 5 Nov 2026"] * 2
+    assert sorted(r["name"] for r in monitor["stores_retired"]) == [
+        "(shown without its name)",
+        "Gamma",
+    ]
+    feed_text = feed_path.read_text()
+    for text in (site, readme, feed_text):
+        assert "Store #" not in text
 
 
 def test_a_store_that_vanishes_from_the_list_stops_the_run(published: tuple[Path, Path]) -> None:

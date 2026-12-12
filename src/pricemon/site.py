@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 from collections import defaultdict
 from datetime import UTC, datetime, timedelta
@@ -29,7 +30,6 @@ from pricemon.outputs import (
     GOOD_STATUSES,
     build_status,
     covered_ids,
-    on_time_text,
     parse_iso,
     published_counts,
     read_runs,
@@ -125,12 +125,21 @@ def when_label(ts: str) -> str:
     return parse_iso(ts).strftime("%-d %b %Y, %H:%M UTC")
 
 
-def _kpi(label: str, value: str, sub: str = "", small: bool = False) -> str:
+def _kpi(label: str, value: str, sub: str = "", small: bool = False, wide: bool = False) -> str:
     cls = "value small" if small else "value"
     sub_html = f'<span class="sub">{esc(sub)}</span>' if sub else ""
     return (
-        f'<li class="card kpi"><span class="label">{esc(label)}</span>'
+        f'<li class="card kpi{" wide" if wide else ""}"><span class="label">{esc(label)}</span>'
         f'<span class="{cls}">{esc(value)}</span>{sub_html}</li>'
+    )
+
+
+def _kpi_lines(label: str, value: str, subs: list[str]) -> str:
+    """A key figure with a small value and one line per sub text."""
+    lines = "".join(f'<span class="sub">{esc(s)}</span>' for s in subs)
+    return (
+        f'<li class="card kpi wide"><span class="label">{esc(label)}</span>'
+        f'<span class="value small">{esc(value)}</span>{lines}</li>'
     )
 
 
@@ -232,67 +241,143 @@ def in_part(r: dict[str, Any]) -> bool:
 IN_PART_NOTE = "Striped bars: days delivered in part (under 90 % of the stores updated)."
 
 
+# The charts' ranges (D-084; the owner asked for Google-style ranges on 23 Nov 2026):
+# (id, button text, days; 0 for every day). 1M is shown by default, with no script:
+# three radio buttons and CSS choose the range.
+RANGES: tuple[tuple[str, str, int], ...] = (("7d", "7D", 7), ("1m", "1M", 30), ("all", "All", 0))
+DEFAULT_RANGE = "1m"
+
+
+def _in_range(age: int, days: int) -> bool:
+    return not days or age < days
+
+
+def _out_classes(age: int) -> str:
+    """The classes that hide a day outside the narrower ranges."""
+    return "".join(f" x{rid}" for rid, _, n in RANGES if not _in_range(age, n))
+
+
+def range_css() -> str:
+    """The CSS that shows the checked range (no script): per range, the days outside
+    it are hidden, the bars take that range's height and only that range's labels,
+    cut marks and notes are shown."""
+    out = []
+    for rid, _, _ in RANGES:
+        on = f"#r-{rid}:checked~.charts"
+        out += [
+            f"{on} .col{{--h:var(--h{rid})}}",
+            f"{on} .x{rid}{{display:none}}",
+            f"{on} .val:not(.l{rid}){{display:none}}",
+            f"{on} .val.s{rid}{{left:0;transform:none}}",
+            f"{on} .val.e{rid}{{left:auto;right:0;transform:none}}",
+            f'{on} .bar.c{rid}::after{{content:""}}',
+            f"{on} .rn:not(.o{rid}){{display:none}}",
+            f"#r-{rid}:checked~.range-bar label[for=r-{rid}]{{background:var(--accent);"
+            "color:#FFFFFF;border-color:var(--accent)}",
+            f"#r-{rid}:focus-visible~.range-bar label[for=r-{rid}]{{outline:2px solid "
+            "var(--accent);outline-offset:2px}",
+        ]
+    return "".join(out)
+
+
 def _half(
-    days: list[dict[str, Any]], key: str, label: str, tone: str, top: float, direction: str
+    days: list[dict[str, Any]],
+    key: str,
+    label: str,
+    tone: str,
+    tops: dict[str, float],
+    direction: str,
 ) -> str:
     """One side of a diverging bar chart, with its direct series label and value labels.
 
     ``days`` is the full axis (``axis_days``): an empty column for a day with nothing
-    published. A bar above ``top`` (a capped scale) is drawn full height with a break
-    mark and labelled with its real number; the bar of a day delivered in part is
-    striped (``in_part``).
+    published. Each range (``RANGES``) has its own scale (``tops``) and its own labelled
+    bars: its busiest day, its last day when 3 or more days after, and every bar above
+    its scale, drawn full height with a break mark. A labelled bar carries its text for
+    screen readers and crawlers ("2 Dec: 6,115 price rises"). A day delivered in part
+    is striped (``in_part``).
     """
     values = [None if "gap" in r else int(r[key]) for r in days]
     n = len(values)
-    real = [i for i, v in enumerate(values) if v is not None]
-    peak = max(real, key=lambda i: (values[i] or 0, i)) if real else -1
-    labelled = {peak} if real and values[peak] else set()
-    if real and values[real[-1]] and (real[-1] - peak) >= 3:
-        labelled.add(real[-1])
-    labelled |= {i for i in real if (values[i] or 0) > top}
+    ages = [n - 1 - i for i in range(n)]
+    labelled: dict[str, set[int]] = {}
+    edges: dict[int, list[str]] = {}
+    for rid, _, span in RANGES:
+        shown = [i for i in range(n) if _in_range(ages[i], span)]
+        real = [i for i in shown if values[i] is not None]
+        top = tops[rid]
+        peak = max(real, key=lambda i: (values[i] or 0, i)) if real else -1
+        marks = {peak} if real and values[peak] else set()
+        if real and values[real[-1]] and (real[-1] - peak) >= 3:
+            marks.add(real[-1])
+        marks |= {i for i in real if (values[i] or 0) > top}
+        labelled[rid] = marks
+        for i in marks:
+            pos = shown.index(i)
+            if pos < 2:
+                edges.setdefault(i, []).append(f"s{rid}")
+            elif pos > len(shown) - 3:
+                edges.setdefault(i, []).append(f"e{rid}")
     cols = []
     for i, (r, v) in enumerate(zip(days, values, strict=True)):
+        out = _out_classes(ages[i])
         if v is None:
             title = f"{day_label(r['date'])}: {r['gap']}"
             cols.append(
-                f'<span class="col empty" style="--h:0%;--i:{i}" title="{esc(title)}"></span>'
+                f'<span class="col empty{out}" style="--i:{i}" title="{esc(title)}" '
+                'aria-hidden="true"></span>'
             )
             continue
-        cut = v > top
-        h = 100.0 if cut else (0.0 if not top else 100 * v / top)
-        title = f"{day_label(r['date'])}: {v:,} {label.lower()}"
+        heights = ";".join(
+            f"--h{rid}:{(100.0 if v > tops[rid] else 100 * v / tops[rid] if tops[rid] else 0):.1f}%"
+            for rid, _, _ in RANGES
+        )
+        cuts = "".join(f" c{rid}" for rid, _, _ in RANGES if v > tops[rid])
+        text = f"{day_label(r['date'])}: {v:,} {label.lower()}"
+        title = text
         part = in_part(r)
         if coverage_text(r):
             title += f"; {coverage_text(r)}" + (", delivered in part" if part else "")
-        if cut:
-            title += f"; bar cut, the scale stops at {int(top):,}"
+        if cuts:
+            title += "; bar cut where the scale stops"
+        on = [rid for rid, _, _ in RANGES if i in labelled[rid]]
         val = ""
-        if i in labelled:
-            edge = " start" if i < 2 else (" end" if i > n - 3 else "")
-            val = f'<span class="val{edge}" aria-hidden="true">{v:,}</span>'
-        cls = f"bar {tone}{' nz' if v else ''}{' cut' if cut else ''}{' part' if part else ''}"
+        if on:
+            classes = " ".join([*(f"l{rid}" for rid in on), *edges.get(i, [])])
+            # The day and the series are said in words to screen readers and crawlers;
+            # the number alone is drawn (grade review: the page text read "↑6,115215").
+            val = (
+                f'<span class="val {classes}"><span class="sr-only">'
+                f"{esc(day_label(r['date']))}: </span>{v:,}"
+                f'<span class="sr-only"> {esc(label.lower())}</span></span>'
+            )
+        cls = f"bar {tone}{' nz' if v else ''}{cuts}{' part' if part else ''}"
+        hidden = "" if on else ' aria-hidden="true"'
         cols.append(
-            f'<span class="col" style="--h:{h:.1f}%;--i:{i}" title="{esc(title)}">'
+            f'<span class="col{out}" style="--i:{i};{heights}" title="{esc(title)}"{hidden}>'
             f'<span class="{cls}"></span>{val}</span>'
         )
     arrow = "↑" if direction == "up" else "↓"
     series = (
         f'<span class="series"><span class="swatch {tone}" aria-hidden="true"></span>'
-        f"{esc(label)} {arrow}</span>"
+        f'{esc(label)} <span aria-hidden="true">{arrow}</span></span>'
     )
-    return f'<div class="half {direction}" aria-hidden="true">{series}{"".join(cols)}</div>'
+    # Whitespace between the columns (not drawn in a flex row) keeps their words apart in
+    # the page's text: "... price rises 8 Dec: ...", never "rises8 Dec".
+    return f'<div class="half {direction}">{series} {" ".join(cols)} </div>'
 
 
 def steps(days: list[dict[str, Any]]) -> list[tuple[int, str]]:
-    """(axis index, "<n> stores from <day>") wherever the stores covered step up."""
+    """(axis index, "<day>: <n>", under the heading "Stores read") wherever the stores a day's last run read
+    changed, up or down: the same count as that run's headline (its stores_total)."""
     out: list[tuple[int, str]] = []
     prev = 0
     for i, r in enumerate(days):
         if "gap" in r:
             continue
         total = int(r.get("stores_total") or 0)
-        if prev and total > prev:
-            out.append((i, f"{total} stores from {day_label(r['date'])}"))
+        if prev and total and total != prev:
+            out.append((i, f"{day_label(r['date'])}: {total}"))
         prev = total or prev
     return out
 
@@ -309,6 +394,21 @@ def rise_rule(rows: list[dict[str, Any]]) -> str:
     return f"{day_label(day['date'])}: {ended:,} sales ended and {up:,} prices rose."
 
 
+def range_controls() -> str:
+    """The 7D / 1M / All buttons: radio inputs (first, so CSS can follow them) and their
+    labels. 1M is checked in the HTML, so it shows with no script."""
+    inputs = "".join(
+        f'<input class="sr-only" type="radio" name="range" id="r-{rid}" value="{rid}"'
+        f"{' checked' if rid == DEFAULT_RANGE else ''}>"
+        for rid, _, _ in RANGES
+    )
+    labels = "".join(f'<label for="r-{rid}">{esc(text)}</label>' for rid, text, _ in RANGES)
+    return (
+        f'{inputs}<div class="range-bar" role="group" aria-label="Chart range">'
+        f'<span class="muted">Range</span>{labels}</div>'
+    )
+
+
 def chart(
     cid: str,
     title: str,
@@ -320,9 +420,11 @@ def chart(
 ) -> str:
     """A diverging daily bar chart (HTML and CSS, no script) with its numbers as a table.
 
-    ``up`` and ``down`` are (key, label, tone). Both halves share one scale (``scale``).
-    ``gaps`` titles the days with nothing published (``axis_days``); ``rule`` is a
-    line shown under the plot. The numbers table holds the published days only.
+    ``up`` and ``down`` are (key, label, tone). Both halves share one scale per range
+    (``scale`` over the range's days). ``gaps`` titles the days with nothing published
+    (``axis_days``); ``rule`` is a line shown under the plot. The stores each day read
+    are listed under the plot where they changed, as text in the flow of the page, so
+    their labels never overlap. The numbers table holds the published days only.
     """
     if not rows:
         return (
@@ -330,8 +432,23 @@ def chart(
             f'{esc(title)}</h3><p class="takeaway">Shown from the second run on: the first run '
             "is the starting point.</p></figure>"
         )
-    top, capped = scale(rows, up[0], down[0])
     days = axis_days(rows, gaps)
+    n = len(days)
+    last_day = datetime.strptime(str(days[-1]["date"]), "%Y-%m-%d")
+
+    def age(r: dict[str, Any]) -> int:
+        return (last_day - datetime.strptime(str(r["date"]), "%Y-%m-%d")).days
+
+    tops: dict[str, float] = {}
+    notes: dict[str, str] = {}
+    for rid, _, span in RANGES:
+        some = [r for r in rows if _in_range(age(r), span)] or rows[-1:]
+        top, capped = scale(some, up[0], down[0])
+        tops[rid] = top
+        if capped:
+            notes[rid] = (
+                f"The scale stops at {top:,}: a taller day is drawn cut, with its real number."
+            )
     last = rows[-1]
 
     def busiest(key: str) -> dict[str, Any]:
@@ -351,28 +468,46 @@ def chart(
             f" The last run of {esc(day_label(last['date']))} updated "
             f"{int(last['stores_published'])} of {int(last['stores_total'])} stores."
         )
-    if capped:
-        takeaway += f" The scale stops at {top:,}: a taller day is drawn cut, with its real number."
-    first, final = day_label(days[0]["date"]), day_label(days[-1]["date"])
-    n = len(days)
-    marks = steps(days)
-    dividers = "".join(
-        f'<span class="step" style="--i:{i}" aria-hidden="true"></span>' for i, _ in marks
+    # One span per distinct note, shown with the ranges it belongs to.
+    by_text: dict[str, list[str]] = {}
+    for rid, text in notes.items():
+        by_text.setdefault(text, []).append(rid)
+    for text, rids in by_text.items():
+        takeaway += f' <span class="rn {" ".join(f"o{r}" for r in rids)}">{esc(text)}</span>'
+    xlabels = "".join(
+        f'<div class="xlabels rn o{rid}" aria-hidden="true">'
+        f"<span>{esc(day_label(str(next(r for r in days if _in_range(age(r), span))['date'])))}"
+        f"</span><span>{esc(day_label(str(days[-1]['date'])))}</span></div>"
+        for rid, _, span in RANGES
     )
-    step_labels = (
-        '<div class="steps">'
+    marks = steps(days)
+    step_list = (
+        '<div class="steps"><b>Stores read:</b><ul>'
         + "".join(
-            f'<span class="step-label{" end" if 2 * i > n else ""}" style="--i:{i}">'
-            f"{esc(text)}</span>"
+            f'<li class="{_out_classes(n - 1 - i).strip()}">{esc(text)}</li>'
+            if _out_classes(n - 1 - i)
+            else f"<li>{esc(text)}</li>"
             for i, text in marks
         )
-        + "</div>"
+        + "</ul></div>"
         if marks
         else ""
     )
-    rule_line = f'<p class="rule">{esc(rule)}</p>' if rule else ""
-    if any(in_part(r) for r in rows):
-        rule_line += f'<p class="rule muted">{esc(IN_PART_NOTE)}</p>'
+
+    def shown_in(ages_of: list[int]) -> str:
+        """The range classes of a note about these days: shown with a range that holds
+        one of them."""
+        return " ".join(
+            f"o{rid}" for rid, _, span in RANGES if any(_in_range(a, span) for a in ages_of)
+        )
+
+    rule_line = ""
+    if rule:
+        rule_day = max(rows, key=lambda r: (int(r["price_up"]), r["date"]))
+        rule_line = f'<p class="rule rn {shown_in([age(rule_day)])}">{esc(rule)}</p>'
+    part_days = [age(r) for r in rows if in_part(r)]
+    if part_days:
+        rule_line += f'<p class="rule muted rn {shown_in(part_days)}">{esc(IN_PART_NOTE)}</p>'
 
     def coverage(r: dict[str, Any]) -> str:
         total = int(r.get("stores_total") or 0)
@@ -394,12 +529,11 @@ def chart(
         f"{title}: numbers by day",
     )
     return (
-        f'<figure class="card chart" aria-labelledby="{cid}-h" style="--n:{n}">'
+        f'<figure class="card chart" aria-labelledby="{cid}-h">'
         f'<h3 id="{cid}-h">{esc(title)}</h3><p class="takeaway">{takeaway}</p>'
-        f'<div class="plot">{_half(days, up[0], up[1], up[2], top, "up")}<div class="axis"></div>'
-        f"{_half(days, down[0], down[1], down[2], top, 'down')}{dividers}</div>"
-        f'<div class="xlabels" aria-hidden="true"><span>{esc(first)}</span>'
-        f"<span>{esc(final)}</span></div>{step_labels}{rule_line}"
+        f'<div class="plot">{_half(days, up[0], up[1], up[2], tops, "up")}<div class="axis"></div>'
+        f"{_half(days, down[0], down[1], down[2], tops, 'down')}</div>"
+        f"{xlabels}{step_list}{rule_line}"
         f"<details><summary>Numbers by day</summary>{numbers}</details></figure>"
     )
 
@@ -454,6 +588,171 @@ def last_run_coverage(
     return out
 
 
+# The order the reasons are said in, when their counts are equal: the store's own
+# answers first, then the checks, then the states that last more than a day.
+WHY_ORDER = (
+    "rate-limited",
+    "blocked",
+    "served from another address",
+    "dollars not proven",
+    "failed",
+    "not reached by the run",
+    "held by a check",
+    "resting",
+    "quarantined",
+    "moved",
+    "benched",
+)
+
+
+def why_word(entry: dict[str, Any]) -> str:
+    """A store the run did not publish, in plain words for buyers (D-084)."""
+    status, reason = str(entry.get("status") or ""), str(entry.get("reason") or "").lower()
+    if status == "held":
+        return "held by a check"
+    if status in ("resting", "quarantined", "moved", "benched"):
+        return status
+    if "run halted" in reason or "runner was refused" in reason or "time budget" in reason:
+        return "not reached by the run"
+    if "429" in reason or "rate-limited" in reason or "rate limit" in reason:
+        return "rate-limited"
+    if "block" in reason or "challenge" in reason:
+        return "blocked"
+    if "currency" in reason:
+        return "dollars not proven"
+    if "host outside config" in reason:
+        return "served from another address"
+    return "failed"
+
+
+def why_counts(run: dict[str, Any]) -> list[tuple[str, int]]:
+    """Why the run's stores that were not published were not, counted, most first."""
+    counts: dict[str, int] = defaultdict(int)
+    for entry in run.get("stores_not_updated") or []:
+        counts[why_word(entry)] += 1
+    resting = run.get("stores_resting")
+    if isinstance(resting, list):
+        counts["resting"] += sum(
+            1
+            for r in resting
+            if r.get("store_id")
+            not in {e.get("store_id") for e in run.get("stores_not_updated") or []}
+        )
+    elif isinstance(resting, int) and not counts.get("resting"):
+        counts["resting"] += resting
+    order = {w: i for i, w in enumerate(WHY_ORDER)}
+    return sorted(
+        ((k, v) for k, v in counts.items() if v),
+        key=lambda kv: (-kv[1], order.get(kv[0], len(order)), kv[0]),
+    )
+
+
+def run_headline(run: dict[str, Any]) -> str:
+    """ "150 of 152 stores (1 rate-limited, 1 held by a check)": the stores a run
+    published of the stores it read, and why the others were not published."""
+    total = int(run.get("stores_total") or 0)
+    published = int(run.get("stores_published") or published_counts(run)["stores_published"])
+    text = f"{published} of {total} stores"
+    why = why_counts(run)
+    if why and published < total:
+        text += " (" + ", ".join(f"{n} {w}" for w, n in why) + ")"
+    return text
+
+
+def pill_text(last: dict[str, Any], last_good: dict[str, Any] | None) -> str:
+    """The status line in plain words (D-084): "Latest run 12 Dec 2026, 06:17 UTC: 150
+    of 152 stores (1 rate-limited, 1 held by a check)"."""
+    head = f"Latest run {when_label(last['started_at'])}: "
+    if last.get("status") in GOOD_STATUSES:
+        return head + run_headline(last)
+    reasons = "; ".join(str(r) for r in last.get("hold_reasons") or []) or str(last["status"])
+    text = head + f"{last['status']}, nothing published ({reasons})"
+    if last_good:
+        text += f"; live prices from the run of {when_label(last_good['started_at'])}"
+    return text
+
+
+def last_days_complete(runs: list[dict[str, Any]], now: datetime, n: int = 7) -> tuple[int, int]:
+    """(days delivered complete, days counted) over the last ``n`` UTC days that had a
+    due slot: a day is complete when one of its slots published 90 % of the stores or
+    more (D-065). Pending slots are not counted yet."""
+    states = [s for s in slot_states(runs, now) if s.state != "pending"]
+    if not states:
+        return 0, 0
+    newest = max(s.slot for s in states).date()
+    first = min(s.slot for s in states).date()
+    window = [newest - timedelta(days=k) for k in range(n)]
+    window = [d for d in window if d >= first]
+    done = {s.slot.date() for s in states if s.complete}
+    return sum(1 for d in window if d in done), len(window)
+
+
+def on_time_line(schedule: dict[str, Any], runs: list[dict[str, Any]], now: datetime) -> str:
+    """ "27 of 27 scheduled runs on time since 22 Nov (4 a day on 26-27 Nov)", from the
+    schedule accounting (INC-009, D-057); days with more than one slot are said."""
+    since, counts = schedule.get("on_time_since"), schedule.get("since") or {}
+    if not since or not counts.get("slots"):
+        return "On time: counted from the next run"
+    start = parse_iso(str(since))
+    per_day: dict[Any, int] = defaultdict(int)
+    for s in slot_states(runs, now):
+        if s.slot >= start and s.state != "pending":
+            per_day[s.slot.date()] += 1
+    groups: list[tuple[int, Any, Any]] = []
+    for d in sorted(per_day):
+        k = per_day[d]
+        if k < 2:
+            continue
+        if groups and groups[-1][0] == k and (d - groups[-1][2]).days == 1:
+            groups[-1] = (k, groups[-1][1], d)
+        else:
+            groups.append((k, d, d))
+
+    def span(a: Any, b: Any) -> str:
+        if a == b:
+            return f"{a.day} {a:%b}"
+        if a.month == b.month:
+            return f"{a.day}-{b.day} {b:%b}"
+        return f"{a.day} {a:%b}-{b.day} {b:%b}"
+
+    extra = (
+        " (" + "; ".join(f"{k} a day on {span(a, b)}" for k, a, b in groups) + ")" if groups else ""
+    )
+    word = "run" if counts["slots"] == 1 else "runs"
+    return (
+        f"{counts['on_time']} of {counts['slots']} scheduled {word} on time since "
+        f"{start.day} {start:%b}{extra}"
+    )
+
+
+def newest_change_file(data: Path) -> Path | None:
+    """The newest day's change log (``data/changes/YYYY/YYYY-MM-DD.csv``)."""
+    files = sorted((data / "changes").glob("*/*.csv"))
+    return files[-1] if files else None
+
+
+def recent_rows(
+    events: list[dict[str, str]], listed: set[str], per_store: int = 3, total: int = 60
+) -> list[list[dict[str, str]]]:
+    """The newest changes of stores on today's list, one group per option and run, at
+    most ``per_store`` groups per store and ``total`` in all, newest first (D-084)."""
+    grouped: dict[tuple[str, str, str], list[dict[str, str]]] = {}
+    for e in events:
+        if e["store_id"] in listed:
+            grouped.setdefault((e["observed_at"], e["store_id"], e["variant_id"]), []).append(e)
+    ordered = sorted(grouped.items(), key=lambda kv: kv[0][0], reverse=True)
+    seen: dict[str, int] = defaultdict(int)
+    out: list[list[dict[str, str]]] = []
+    for (_, store, _), group in ordered:
+        if seen[store] >= per_store:
+            continue
+        seen[store] += 1
+        out.append(group)
+        if len(out) >= total:
+            break
+    return out
+
+
 def render(data: Path, stores: list[Store], now: datetime, display: Display | None = None) -> str:
     display = display or Display(stores)
     runs = read_runs(data)
@@ -488,13 +787,13 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     if last:
         tone = "good" if last["status"] == "ok" else "look"
         pill = (
-            f'<span class="dot {tone}" aria-hidden="true"></span>Latest run '
-            f"{esc(when_label(last['started_at']))}: {esc(last['status'])}{resting_txt}"
+            f'<span class="dot {tone}" aria-hidden="true"></span>{esc(pill_text(last, last_good))}'
         )
     else:
         pill = '<span class="dot" aria-hidden="true"></span>No runs yet'
 
     first_run = status.get("first_run")
+    week = last_days_complete(runs, now)
     slots_n = int(schedule.get("slots", 0))
     partial_n = int(schedule.get("partial") or 0)
     # The slots that delivered nothing are said too: complete + in part + held + missed
@@ -527,24 +826,31 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 if last
                 else "",
                 small=True,
+                wide=True,
             ),
             _kpi("Prices live", f"{variants:,}", live_sub),
             _kpi("In stock", pct(in_stock, variants), f"{in_stock:,} of {variants:,}"),
             _kpi("On sale", pct(discounted, variants), "below their “was” price"),
-            # Complete: 90 % or more of the stores updated; a half run is "in part" (D-065).
-            _kpi(
-                "Daily runs complete",
-                f"{schedule.get('delivered_complete', 0)} of {slots_n}" if slots_n else "-",
-                "90 % of the stores or more · "
-                + (f"{partial_n} more in part · " if partial_n else "")
-                + (f"{held_n} held · " if held_n else "")
-                + (f"{missed_n} missed · " if missed_n else "")
-                + "{}: {}".format(*on_time_text(schedule)),
-            ),
             _kpi(
                 "Days running",
                 str(status["days_running"]),
                 f"since {parse_iso(first_run).strftime('%-d %b %Y')}" if first_run else "",
+            ),
+            # Complete: 90 % or more of the stores updated; a half run is "in part" (D-065).
+            # The last 7 days lead; the count since the first run follows (D-084).
+            _kpi_lines(
+                "Daily runs complete",
+                "Last 7 days: {} of {}".format(*week) if week[1] else "-",
+                [
+                    f"All time: {schedule.get('delivered_complete', 0)} of {slots_n}, 90 % of "
+                    "the stores or more"
+                    + (f" · {partial_n} more in part" if partial_n else "")
+                    + (f" · {held_n} held" if held_n else "")
+                    + (f" · {missed_n} missed" if missed_n else ""),
+                    on_time_line(schedule, runs, now),
+                ]
+                if slots_n
+                else [],
             ),
         ]
     )
@@ -556,7 +862,19 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         f"<b>{int(counts.get(k, 0)):,}</b></li>"
         for k in EVENT_LABELS
     )
-    when_good = when_label(last_good["started_at"]) if last_good else "no run yet"
+    # The latest run's changes, with its date and its stores; when the newest run was
+    # held, the newest run that published, named as such (D-084).
+    if not last_good:
+        changes_title, changes_lede = "Changes in the latest run", "No run published yet."
+    elif unpublished:
+        changes_title = "Changes in the latest published run"
+        changes_lede = (
+            f"{when_label(last_good['started_at'])} · {run_headline(last_good)}. The newest "
+            f"run, {when_label(runs[-1]['started_at'])}, was {unpublished} and published nothing."
+        )
+    else:
+        changes_title = "Changes in the latest run"
+        changes_lede = f"{when_label(last_good['started_at'])} · {run_headline(last_good)}"
 
     charts = "".join(
         [
@@ -650,15 +968,18 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     + "</td>",
                 ]
             )
-    for r in display.retired:
-        store_rows.append(
-            [
-                td(r.name),
-                td(category_title(r.category), cls="hide-sm"),
-                *(td("-", num=True) for _ in range(5)),
-                "<td>" + tag(r.label, "") + "</td>",
-            ]
-        )
+    # Only the stores on today's list (D-084): retired, moved and benched stores leave
+    # the table; one line under it counts them, and their history stays in the data.
+    left_n = display.left_count
+    since = parse_iso(first_run).strftime("%-d %b %Y") if first_run else ""
+    left_line = (
+        f'<p class="note">{left_n} {"store" if left_n == 1 else "stores"} left the list'
+        + (f" since {esc(since)}" if since else "")
+        + f'; their history stays in the data (<a href="{REPO_URL}/blob/main/docs/decisions.md">'
+        "why each left</a>).</p>"
+        if left_n
+        else ""
+    )
     store_table = _table(
         "Live snapshot per store. On sale: a “was” (compare-at) price above the price. "
         + (
@@ -681,11 +1002,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         "Stores table",
     )
 
-    # One row per variant and run: a sale is "Price down · Sale started".
-    grouped: dict[tuple[str, str, str], list[dict[str, str]]] = {}
-    for e in events:
-        grouped.setdefault((e["observed_at"], e["store_id"], e["variant_id"]), []).append(e)
-    latest_groups = list(reversed(list(grouped.values())))[:60]
+    # One row per variant and run: a sale is "Price down · Sale started". At most 3 rows
+    # per store and 60 in all, newest first, stores on today's list only (D-084).
+    latest_groups = recent_rows(events, {s.id for s in stores})
 
     def event_cell(group: list[dict[str, str]]) -> str:
         parts = [
@@ -724,6 +1043,16 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 td(f"{float(pct_values[0]):+.1f}%" if pct_values else "", num=True),
             ]
         )
+    newest_file = newest_change_file(data)
+    full_log = (
+        f'<p class="note">At most 3 rows per store. Every change of '
+        f"{esc(day_label(newest_file.stem))}: "
+        f'<a href="{REPO_URL}/blob/main/data/changes/{newest_file.parent.name}/{newest_file.name}">'
+        f"the full change file (CSV)</a>; every day: "
+        f'<a href="{REPO_URL}/tree/main/data/changes">the daily change logs</a>.</p>'
+        if newest_file
+        else ""
+    )
     events_table = (
         _table(
             f"Latest {len(event_rows)} changed product options, newest first.",
@@ -825,7 +1154,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{structured}</script>
-<style>{CSS}</style>
+<style>{CSS}{range_css()}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the figures</a>
@@ -854,22 +1183,24 @@ or in the 7 days before, and every change is logged.</p>
 <h2 id="trend-h">What changed, day by day</h2>
 <p class="section-lede">Counts of changes found by each day's runs (UTC). The first run is the
 starting point and is not counted.</p>
-<div class="charts">{charts}</div>
+{range_controls()}<div class="charts">{charts}</div>
 </section>
 </div>
 <div class="wrap">
 <section aria-labelledby="changes-h">
-<h2 id="changes-h">Changes in the latest good run</h2>
-<p class="section-lede muted">{esc(when_good)}</p>
+<h2 id="changes-h">{esc(changes_title)}</h2>
+<p class="section-lede muted">{esc(changes_lede)}</p>
 <ul class="events">{event_items}</ul>
 </section>
 <section aria-labelledby="stores-h">
 <h2 id="stores-h">Stores</h2>
 {store_table}
+{left_line}
 </section>
 <section aria-labelledby="recent-h">
 <h2 id="recent-h">Recent changes</h2>
 {events_table}
+{full_log}
 </section>
 <section aria-labelledby="runs-h">
 <h2 id="runs-h">Runs</h2>
@@ -1043,6 +1374,27 @@ def structured_data(
     }
 
 
+class PageError(ValueError):
+    """The built page broke one of its own rules: nothing is written."""
+
+
+def check_page(text: str) -> None:
+    """The page's own checks, run on every build (D-084): no script but the JSON-LD data
+    block; no store named by a number ("Store #n"); every drawn bar number carries its
+    day and series in words; 1M is the range shown without a script."""
+    if re.findall(r"<script(?![^>]*application/ld\+json)", text):
+        raise PageError("the page holds a script")
+    if "Store #" in text:
+        raise PageError('the page names a store by number ("Store #n")')
+    for val in re.findall(r'<span class="val [^"]*">(.*?)</span></span>', text):
+        if not val.startswith('<span class="sr-only">'):
+            raise PageError(f"a bar label without its words: {val[:60]}")
+    if '<figure class="card chart" aria-labelledby="c-price-h"><h3' in text and (
+        f'id="r-{DEFAULT_RANGE}" value="{DEFAULT_RANGE}" checked>' not in text
+    ):
+        raise PageError("the default range is not checked in the HTML")
+
+
 def build(data: Path, stores_path: Path, out: Path, now: datetime | None = None) -> Path:
     display = load_display(stores_path)
     stores = display.stores
@@ -1056,7 +1408,9 @@ def build(data: Path, stores_path: Path, out: Path, now: datetime | None = None)
         shutil.copy2(f, out / f.name)
     shutil.copy2(ASSETS / "og.png", out / "og.png")
     page = out / "index.html"
-    page.write_text(render(data, stores, now or datetime.now(UTC), display), encoding="utf-8")
+    text = render(data, stores, now or datetime.now(UTC), display)
+    check_page(text)
+    page.write_text(text, encoding="utf-8")
     return page
 
 

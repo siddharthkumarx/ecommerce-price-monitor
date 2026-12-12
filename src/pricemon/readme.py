@@ -132,11 +132,9 @@ def screenshot_date(assets: Path) -> str:
         return ""
 
 
-def _newest_retirement(f: Facts) -> str:
-    if not f.retired:
-        return ""
-    on = max(r.retired_on for r in f.retired)
-    return f"{on.day} {on:%b %Y}"
+def _first_day(f: Facts) -> str:
+    first = f.status.get("first_run")
+    return parse_iso(str(first)).strftime("%-d %b %Y") if first else ""
 
 
 def context(data: Path, stores: Path, public: Path, now: datetime | None = None) -> dict[str, Any]:
@@ -181,8 +179,10 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         "size_category": size_category(
             f.snapshot_rows + sum(sum((r.get("events") or {}).values()) for r in read_runs(data))
         ),
-        # The newest retirement date, said once above the folded list of retired stores.
-        "retired_newest": _newest_retirement(f),
+        # One line under the store table: the stores that left the list since the first
+        # run (retired or moved), never named, never "Store #n" (D-084).
+        "left_count": f.display.left_count,
+        "left_since": _first_day(f),
         "shot_date": screenshot_date(ROOT / "assets"),
         # The categories of the stores that moved and wait for their new address (D-082):
         # the README names categories only, never a store.

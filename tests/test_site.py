@@ -55,7 +55,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     assert "Alpha &amp; Co" in text  # escaped
     assert ">34<" in text  # variants live (30 + 4)
     assert ">88%<" in text  # discounted: 30 of 34
-    assert "Latest run 5 Nov 2026, 06:17 UTC: ok" in text
+    assert "Latest run 5 Nov 2026, 06:17 UTC: 2 of 2 stores" in text
     assert 'Price down</span> · <span class="tag">' in text  # one row per sale
     assert (tmp_path / "site" / "fonts" / "plus-jakarta-sans-latin-400-normal.woff2").exists()
     assert not list((tmp_path / "site" / "fonts").glob("instrument-sans*"))
@@ -83,8 +83,9 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     assert "on time" in text  # the 5 Nov run started at its 06:17 slot
     # Headline: delivery with the 90 % floor (D-065); the on-time count waits for the
     # on-time trigger (INC-009).
-    assert 'Daily runs complete</span><span class="value">2 of 2</span>' in text
-    assert "on time: from next run" in text
+    assert 'Daily runs complete</span><span class="value small">Last 7 days: 2 of 2</span>' in text
+    assert "All time: 2 of 2, 90 % of the stores or more" in text
+    assert "On time: counted from the next run" in text
     assert "Runs on time" not in text
 
 
@@ -107,8 +108,9 @@ def test_removed_product_is_not_linked(tmp_path: Path) -> None:
     # The removed row names the product without a link: its page is gone from the store.
     assert '<td class="wrap-cell">Product 3 <span class="muted">' in text
     assert "Removed</span></td>" in text
-    # The same product's earlier "New" row still links to it.
-    assert '<a href="https://alpha.example/products/p3" rel="nofollow noopener">' in text
+    # The store's earlier "New" rows still link to their products (at most 3 rows a
+    # store, D-084: the removal and two of the three new options).
+    assert '<a href="https://alpha.example/products/p1" rel="nofollow noopener">' in text
 
 
 def test_dashboard_empty_state(tmp_path: Path) -> None:

@@ -151,7 +151,10 @@ next run with the same lower count (within 10 %, D-056) the condition is treated
 real and accepted (recorded as `accepted_after_repeat` and a plain note such as
 "pebblebee: catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog
 cut does not hold the monitor forever, while a one-off drop is held every time.
-A store's rows rise is accepted the same way ("catalog grew from 30 to 150"), and an
+A store's rows rise is accepted only when it is backed (D-084): the 25 lowest new
+variant ids kept in the first hold are all read again in the next run, and that run's
+daily `.js` check (which puts a new product first in a rising store's order) matched a
+new product with dollars proven; recorded as `rows_rise_confirmed`. An
 identity hold when the next run reads the same new catalog: at least half of the 25
 lowest variant ids kept in the hold (`ids_sample`, D-067). Only these holds are
 accepted this way (D-041): a currency, suspicious-price, reject or mass-change hold

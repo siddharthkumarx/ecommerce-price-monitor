@@ -100,7 +100,7 @@ The full design, decisions and incident log are in the [repository]({{ repo }}).
 - Sales volumes, stock quantities, reviews, images and product descriptions.
 - Changes within a day: one reading per store per day, so a sale that starts and ends between two runs is not seen.
 - Days a store could not be read or was resting: its last good prices stay and no change is recorded until it is read again.
-- The names and product addresses of stores shown under a number ("Store #5"): they were retired because their Terms ban robots, and their rows carry no name, website or handle.
+- The names and product addresses of stores retired under a number (their rows carry an id such as `store-005`): they were retired because their Terms ban robots, and their rows carry no name, website or handle.
 
 ## Update schedule
 

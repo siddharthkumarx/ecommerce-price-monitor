@@ -1737,3 +1737,67 @@ of waiting four more days.
 - **Merge.** HQ fast-forwards `main` after review, before the 10 Dec 06:17 UTC run (the
   owner's yes given in advance). Merged later than that, the dates move first (group 1
   the merge day, group 2 the day after).
+
+## D-084 - A clean daily list and a dashboard that reads true (2026-12-12, owner order, through HQ, task F1; Part A)
+
+Siddharth, 12 Dec 2026: "For daily monitoring we need the best websites, without any
+restrictions, running every day" and "the live dashboard has many problems". The
+restrictions stay exactly as they are: Terms `no_ban` or `none_found` only, robots.txt
+always obeyed, no proxy, no faster pace, a 429 recorded and never hammered. Nothing below
+weakens an accuracy check, the pace or robots.
+
+- **Three retirements, 12 Dec 2026** (`python -m pricemon.retire`, reasons in
+  `config/retired.yml`): `advanced-elements` (429 at our pace, retries exhausted, on its
+  first two days, 11 and 12 Dec; a store that refuses our pace does not work for a
+  lifetime, D-080); `assault-fitness` and `richer-poorer` (moved to another address,
+  D-082; they come back only through the trial lane of Part B). `config/stores.yml`,
+  `docs/sources.md` and `config/terms-read.yml` regenerated as their headers say; the
+  `advanced-elements` line leaves `config/store-start.yml`. **The public list is 151
+  stores** (`tests/test_store_start.py`, `tests/test_grade_budgets.py`).
+- **A rows rise publishes when it is backed, not when its count repeats.** Before, a
+  rise was accepted when the next run read the same count (within 10 %, D-056); a store
+  that keeps growing (`saint-frank-coffee`: 95 published, 120 read on 12 Dec) held every
+  day. Now a rise over 20 % still holds on its first day, and the hold keeps the 25
+  lowest new variant ids and their count (`new_ids`, `new_count`; ids only, no personal
+  data). The next run publishes the store when (1) every kept id is read again and (2)
+  that run's daily `.js` check matched a product that is new since the last good data,
+  with dollars proven by that check (not a stored `.js` answer). The daily `.js` order
+  puts new, non-trade products first for a store whose catalog rose (`fetch.witness_order`),
+  so this costs no extra request. The run record says `rows_rise_confirmed` (store,
+  rows before and now, the ids seen again, the matched product). The count need not
+  repeat: a store still growing is published once its new rows are confirmed. A rise
+  the second source does not back keeps holding; a different set of new ids is a new
+  rise, held once again. Drops, identity, currency, reject and suspicious holds work
+  exactly as before.
+  **Why not a same-day match on several new products:** it would need more product
+  pages per store on the day of the rise (more requests at the same pace, a longer run)
+  and would rest on one read of a catalog in the middle of a change. Two runs a day
+  apart with the same new ids, plus one new product proven by the second source, use
+  only requests the run already makes. `saint-frank-coffee`'s 12 Dec hold was written
+  before ids were kept, so it holds once more on 13 Dec (with ids) and can publish on
+  14 Dec when backed.
+- **Dashboard** (`src/pricemon/site.py`, checked by `check_page` on every build and by
+  `scripts/check_site_layout.cjs` at 1280 and 390 px wide):
+  - "Changes in the latest run", with its date and "N of M stores"; when the newest run
+    was held, the newest run that published, named as such.
+  - The stores table and the README store table list today's stores only. One line
+    under each: "N stores left the list since 4 Nov 2026; their history stays in the
+    data", linking this file. No "Store #n" on the dashboard, README, cards or feed text
+    (ids stay inside the data history); the feed's retired entries that were shown under
+    a number now say "(shown without its name)". The feed gains no field and loses none
+    (`steadydata.feed/v1`); steadydata-site builds on it.
+  - Charts: range buttons 7D / 1M / All, 1M checked by default and drawn by CSS alone (no
+    JavaScript). The store-count step labels became one wrapping line under the axis,
+    "Stores read: 27 Nov: 71 · 28 Nov: 117 · …", each the stores read that day, the
+    newest the same number as the headline; nothing is positioned on the axis, so labels
+    cannot overlap each other or it.
+  - Every labelled bar carries its words for screen readers and crawlers ("2 Dec: 6,115
+    price rises"); unlabelled bars are hidden from them.
+  - "Daily runs complete" leads with "Last 7 days: X of 7", the all-time count under it,
+    and the on-time line from the schedule and the run records ("27 of 27 scheduled runs
+    on time since 22 Nov (4 a day on 26-27 Nov)").
+  - Recent changes: at most 3 rows per store and 60 in all, newest first, with a link to
+    the full change file and the daily logs.
+  - The status pill says why: "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores
+    (1 rate-limited, 1 held by a check)".
+  Every number comes from the data (`tests/test_dashboard_clean.py`).

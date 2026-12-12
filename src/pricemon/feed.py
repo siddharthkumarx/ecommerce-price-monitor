@@ -40,6 +40,7 @@ from pricemon.outputs import (
     store_summary,
 )
 from pricemon.pace import NEW_GROUP
+from pricemon.retire import HIDDEN
 from pricemon.stores import category_title, load_stores
 
 SCHEMA = "steadydata.feed/v1"
@@ -348,7 +349,9 @@ def build_feed(
             # D-065 so the feed cannot outgrow its limit), and how many there are.
             "stores_retired": [
                 {
-                    "name": r.name,
+                    # A store retired under a number is not named, not even by its number:
+                    # no public text says "Store #n" (D-084; its id stays in the data).
+                    "name": HIDDEN if r.name.startswith("Store #") else r.name,
                     "category": category_title(r.category),
                     "category_id": r.category,
                     "retired_on": r.retired_on.isoformat(),
