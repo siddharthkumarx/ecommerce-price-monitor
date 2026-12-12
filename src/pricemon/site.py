@@ -1160,7 +1160,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 <header>
 <div class="wrap">
 <div class="topbar">
-<a class="brand" href="{REPO_URL}">{MARK}<span>{NAME}</span></a>
+<a class="brand" href="https://steadydata.co/">{MARK}<span>{NAME}</span></a>
 <span class="by">Built by SteadyData · <a href="{STEADYDATA_CONTACT}">Get a free sample</a></span>
 </div>
 <div class="hero">
