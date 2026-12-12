@@ -59,13 +59,17 @@ def test_the_batch_enters_on_10_and_11_dec_at_154_stores() -> None:
     def listed(on: date) -> int:
         return len(load_stores(CONFIG, on))
 
-    assert listed(date(2026, 12, 8)) == 114
-    assert listed(date(2026, 12, 9)) == 114
-    assert listed(date(2026, 12, 10)) == 133
-    assert listed(date(2026, 12, 11)) == 154
-    assert listed(date(2026, 12, 12)) == 154
-    assert listed(date(2027, 1, 1)) == 154
-    assert listed(date(2026, 12, 11)) >= 150
+    # D-084 (12 Dec 2026): advanced-elements (group 2), assault-fitness and
+    # richer-poorer (group 0, moved) retired: 112, 131 and 151 today.
+    for sid in ("advanced-elements", "assault-fitness", "richer-poorer"):
+        assert retired[sid] == date(2026, 12, 12)
+    assert listed(date(2026, 12, 8)) == 112
+    assert listed(date(2026, 12, 9)) == 112
+    assert listed(date(2026, 12, 10)) == 131
+    assert listed(date(2026, 12, 11)) == 151
+    assert listed(date(2026, 12, 13)) == 151
+    assert listed(date(2027, 1, 1)) == 151
+    assert listed(date(2026, 12, 13)) >= 150
     # broadsheet-coffee (Terms not found) waits for group 2.
     ids10 = {s.id for s in load_stores(CONFIG, date(2026, 12, 10))}
     assert "broadsheet-coffee" not in ids10

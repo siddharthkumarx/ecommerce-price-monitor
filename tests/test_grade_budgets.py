@@ -248,9 +248,9 @@ def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
 
 def test_the_final_list_is_the_one_the_budgets_are_pinned_at() -> None:
     """D-080: 154 stores from 11 Dec 2026 (40 new, three retired); the budgets above use
-    that count."""
-    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 11))) == STORES
-    assert STORES >= 150
+    that count. D-084: three more retired on 12 Dec 2026, 151 listed, inside the budget."""
+    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 13))) == 151
+    assert 151 <= STORES
 
 
 def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today() -> None:

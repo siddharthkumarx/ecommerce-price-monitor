@@ -190,13 +190,6 @@ stores:
     recon_variants: 2717
     recon_products: 443
     terms: no_ban
-  - id: richer-poorer
-    name: "Richer Poorer"
-    category: apparel
-    host: www.richer-poorer.com
-    recon_variants: 44
-    recon_products: 2
-    terms: none_found
   - id: sunski
     name: "Sunski"
     category: apparel
@@ -392,13 +385,6 @@ stores:
     host: sheetsgiggles.com
     recon_variants: 50
     recon_products: 3
-    terms: no_ban
-  - id: advanced-elements
-    name: "Advanced Elements"
-    category: outdoor
-    host: www.confluenceoutdoor.com
-    recon_variants: 2155
-    recon_products: 2147
     terms: no_ban
   - id: aer
     name: "Aer"
@@ -684,13 +670,6 @@ stores:
     recon_variants: 425
     recon_products: 156
     terms: no_ban
-  - id: assault-fitness
-    name: "Assault Fitness"
-    category: fitness
-    host: assaultfitness.com
-    recon_variants: 9
-    recon_products: 9
-    terms: none_found
   - id: elevate-jump-ropes
     name: "Elevate Jump Ropes"
     category: fitness
@@ -1173,3 +1152,18 @@ retired:
     category: fitness
     retired_on: 2026-12-09
     reason: "chronic 429 at our pace: its catalog refused with 429 (Retry-After 60) on 30 Nov and 1, 2, 4, 5 Dec, resting since 6 Dec; 2 of 11 on-time runs read since 29 Nov (D-080)"
+  - id: advanced-elements
+    name: "Advanced Elements"
+    category: outdoor
+    retired_on: 2026-12-12
+    reason: "429 at our pace on its first two days (11 and 12 Dec 2026, retries exhausted); a store that refuses our pace does not work for a lifetime (D-080)"
+  - id: assault-fitness
+    name: "Assault Fitness"
+    category: fitness
+    retired_on: 2026-12-12
+    reason: "moved to another address (D-082); back only through the trial lane"
+  - id: richer-poorer
+    name: "Richer Poorer"
+    category: apparel
+    retired_on: 2026-12-12
+    reason: "moved to another address (D-082); back only through the trial lane"

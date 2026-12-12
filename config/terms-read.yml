@@ -3,7 +3,6 @@
 # 90 days after its date (weekly owner check, D-074).
 read_on:
   64-audio: 2026-11-28  # terms-001: no_ban
-  advanced-elements: 2026-12-03  # recon-011: no_ban
   aer: 2026-11-28  # terms-001: no_ban
   aeropress: 2026-11-28  # terms-001: no_ban
   alaffia: 2026-12-03  # recon-012: no_ban
@@ -13,7 +12,6 @@ read_on:
   american-bass: 2026-12-03  # recon-011: no_ban
   angel-dear: 2026-11-28  # terms-001: no_ban
   aperion-audio: 2026-12-03  # recon-011: no_ban
-  assault-fitness: 2026-11-28  # terms-001: none_found
   astral: 2026-12-03  # recon-011: no_ban
   audeze: 2026-11-28  # terms-001: no_ban
   autodromo: 2026-12-03  # recon-011: no_ban
@@ -121,7 +119,6 @@ read_on:
   railcar-fine-goods: 2026-12-03  # recon-011: no_ban
   rain-design: 2026-11-28  # terms-001: no_ban
   renogy: 2026-12-03  # recon-011: no_ban
-  richer-poorer: 2026-11-28  # terms-001: none_found
   sabrent: 2026-11-28  # terms-001: no_ban
   saint-frank-coffee: 2026-12-03  # recon-012: no_ban
   saris: 2026-11-28  # terms-001: no_ban
