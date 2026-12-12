@@ -265,8 +265,12 @@ def configured_hosts(stores_path: Path) -> dict[str, str]:
     """Every listed store's host in ``config/stores.yml``, started or not."""
     if not stores_path.exists():
         return {}
+    from pricemon.lineup import lineup_path, load_lineup
+
     raw = yaml.safe_load(stores_path.read_text(encoding="utf-8")) or {}
-    return {str(s["id"]): str(s.get("host") or "") for s in raw.get("stores") or []}
+    lineup = load_lineup(lineup_path(stores_path))
+    stores = list(raw.get("stores") or []) + list(lineup.get("joined") or [])
+    return {str(s["id"]): str(s.get("host") or "") for s in stores}
 
 
 def still_moved(state: Mapping[str, Moved], hosts: Mapping[str, str]) -> set[str]:

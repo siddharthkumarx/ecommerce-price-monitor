@@ -36,6 +36,7 @@ from pricemon.dictionary import (
     Field,
 )
 from pricemon.display import md_code, md_text
+from pricemon.lineup import CLEAN_TITLE, LINEUP_FILE, clean_list_text, load_lineup
 from pricemon.moved import moved_ids
 from pricemon.outputs import on_time_text, parse_iso, read_runs
 from pricemon.report import Facts, collect
@@ -182,6 +183,8 @@ def context(data: Path, stores: Path, public: Path, now: datetime | None = None)
         # One line under the store table: the stores that left the list since the first
         # run (retired or moved), never named, never "Store #n" (D-084).
         "left_count": f.display.left_count,
+        "clean_title": CLEAN_TITLE,
+        "clean_list": clean_list_text(load_lineup(data / LINEUP_FILE)),
         "left_since": _first_day(f),
         "shot_date": screenshot_date(ROOT / "assets"),
         # The categories of the stores that moved and wait for their new address (D-082):

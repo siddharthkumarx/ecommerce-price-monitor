@@ -88,6 +88,9 @@ def needs_alert(
         # look long before GitHub's 100 MB file limit stops the data commit.
         if _log_bytes(record) >= RUN_LOG_ALERT_BYTES:
             return True
+        # The list fell under 150 stores and no trial graduate was ready (D-084).
+        if (record.get("lineup") or {}).get("alert"):
+            return True
         # A new store group read under 95 % on its first day rests (D-080).
         if (record.get("group_first_day") or {}).get("rested"):
             return True
@@ -152,6 +155,16 @@ def render(
                 f"over the {RUN_LOG_ALERT_BYTES // 1024 // 1024} MB alert (GitHub refuses a file "
                 "over 100 MB); this run was committed"
             )
+        lineup = record.get("lineup") or {}
+        if lineup.get("alert"):
+            lines.append(f"- store list: {lineup['alert']} (D-084)")
+        for b in lineup.get("benched") or []:
+            lines.append(
+                f"- store list: `{b['id']}` benched ({md_text(str(b['why']))}), back to the trial"
+            )
+        for j in lineup.get("joined") or []:
+            took = f" in place of `{j['replaces']}`" if j.get("replaces") else ""
+            lines.append(f"- store list: `{j['id']}` joined from the trial{took}")
         group = record.get("group_first_day") or {}
         if group.get("rested"):
             lines.append(

@@ -62,6 +62,12 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 {{ left_count }} {{ "store" if left_count == 1 else "stores" }} left the list since {{ left_since }}; their history stays in the data ([why each left]({{ repo_url }}/blob/{{ pub.branch }}/docs/decisions.md)).
 
 {% endif -%}
+### {{ clean_title }}
+
+{% for line in clean_list -%}
+{{ line }}{% if not loop.last %} {% endif %}
+{%- endfor %}
+
 ## Why you can trust this data
 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: {{ q.js_match }} of {{ q.js_checked }} checked products matched exactly{% if q.js_reused %}, and {{ q.js_reused }} {{ "store" if q.js_reused == 1 else "stores" }} used a match from the past 7 days{% endif %}.

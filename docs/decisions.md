@@ -1888,3 +1888,66 @@ weakens an accuracy check, the pace or robots.
   - The status pill says why: "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores
     (1 rate-limited, 1 held by a check)".
   Every number comes from the data (`tests/test_dashboard_clean.py`).
+
+## D-084 (Part B) - The daily list keeps itself clean (2026-12-12, owner order, through HQ, task F1)
+
+The owner is never asked per store. This replaces D-073's "nothing is replaced
+automatically" for the daily list only; a quarantined store is now benched like any other
+store that misses 2 runs. The restrictions do not change (Part A).
+
+- **f1-battle-1 merged** (a normal merge, after review): its daily-path change (INC-017: a
+  converted page whose prices differ from the catalog proves no dollars) only tightens a
+  check; the battle workflow has its own concurrency group, a Saturday slot, no `data/`
+  write, read-only public checkouts and fails closed without `BATTLE_VAULT_KEY`; its tests
+  pass on top of Part A. Its trial-lane code is reused below.
+- **The trial lane** (`pricemon.trial`, `.github/workflows/trial.yml`). A store joins the
+  public list only after 5 clean trial reads in a row, one a day. A trial read is the
+  battle's dry-run read (`run.fetch_all`: robots.txt, the daily pace, every retry rule,
+  empty memories so the dollar proof and the second source are read each time), after the
+  public run of the day is over (its record is in `runs.jsonl`; the job starts when the
+  daily workflow completes, with an 11:43 UTC fallback), on its own job, concurrency group
+  and runner; it writes nothing public. Clean means: outcome `ok`, no retry, no 429, 401
+  or 403 answer, no deferred second source, no hold or flag (a redirect to another host
+  is a hold), dollars proven that day and the product `.js` read and matched. At most 20
+  stores on trial; a benched store waits for a place. The list and per-store results live
+  only in the vault (`steadydata-battles`, `f1/trial/state.json`, `reads/`); the job log
+  prints counts, the collector's per-store lines go to the vault.
+- **Bench and swap** (`pricemon.lineup`, the daily workflow's `lineup` job, before the
+  shards read). A listed store not published on the last 2 runs for a reason of its own (a
+  429, a block, a move, a hold not cleared, dollars not proven, a rest, a quarantine) is
+  benched: off the list from that run, its live rows closed like a moved store's, its
+  history and name kept, journaled in `data/lineup.json`, and back on the trial. The next
+  graduate of its category, else the most reliable graduate (most clean reads), takes its
+  place in the same run. A run that was held or failed, whose edge throttled a request
+  class, halted or was refused, and a store not reached by the run (time budget, an
+  unfinished shard, a new store group's rest) count for no store; both of the last 2 runs
+  must count. Under 150 listed with no graduate ready, the run record's `lineup.alert`
+  raises the alert. The job reads the vault read only and fails open: without the key or
+  on any error the committed list is read.
+- **Graduates also fill free places** up to 154 stores, the budgets of D-080 (run time,
+  feed size, run log), categories with the fewest stores first. **Why:** the owner wants
+  the best stores read every day; 151 leaves 3 places the budgets were proven for, and a
+  graduate has 5 clean reads, more evidence than the D-080 groups had on their first day.
+  A graduate's Terms reading must be at most 30 days old when it joins, else it waits for
+  the survey to read it again.
+- **Names.** A store's name is public only from the run it joins (`data/lineup.json`, the
+  run record, the store table). The trial's public numbers are counts only: on trial,
+  waiting, graduates waiting.
+- **The seed** (vault `f1/trial/`, branch `f1-daily-clean-1212` of the vault, merged with
+  this): 17 stores met the bar of 12 Dec (Shopify, US, USD, Terms `no_ban` within 30
+  days, robots.txt allowing catalog and product pages with no Crawl-delay over our pace,
+  `ok` in both battle runs of 10 Dec with no 429, retry or block and the second source
+  matched, 30 to 5,000 variants and at least 80 % priced, not a marketplace, never
+  retired, moved, banned or jlab). 15 are seeded: 7 apparel (the category that lost a
+  store), 2 beauty, 2 coffee and tea, 2 home and kitchen, 2 toys and kids; the 2 largest
+  home and kitchen catalogs wait. No outdoor or fitness store met the bar; the weekly
+  survey and battle look for more.
+- **Public text.** "How the store list stays clean", under the store table of the
+  dashboard and the README, from `data/lineup.json` (`lineup.clean_list_text`). The "150+"
+  claim rule (3 runs in a row reading at least 95 %) is unchanged.
+- **Tests on a fake clock** (`tests/test_lineup_trial.py`): a graduate joins on day 6 and
+  is named only then; two own misses bench a store and a graduate of its category
+  replaces it in the same run; six kinds of run-wide incident bench nobody; the trial job
+  changes no public file, reads nothing before the public run is over and logs counts
+  only; the lineup job writes counts only of the trial and keeps the list without the
+  vault.

@@ -15,7 +15,10 @@ named here:
 - `BATTLE_VAULT_KEY`: the write deploy key of the private battle vault repository
   (`battle.yml`, docs/battle.md). Each job that reads or writes the vault checks it out
   over SSH with this key; the first step of each job only checks that it is set and
-  stops the job, reading no store, when it is not.
+  stops the job, reading no store, when it is not. The trial lane (`trial.yml`, D-084)
+  reads and writes `f1/trial/` the same way, after the daily run. The daily run's
+  `lineup` job checks out `f1/trial/` read only (no credentials kept) to see which trial
+  stores may join; without the key it changes nothing and the run goes on.
 
 The daily run is started on time by a fine-grained token (Actions read and write on
 this repository only, 90 days) that lives on the owner's server, never in this

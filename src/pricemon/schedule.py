@@ -513,9 +513,13 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--now", help="ISO time, default now (UTC)")
     s = sub.add_parser("shards", help="the shard list for the daily workflow's matrix")
     s.add_argument("--stores", default="config/stores.yml")
+    s.add_argument("--lineup", default="", help="data/lineup.json: today's benched and joined")
     a = p.parse_args(argv)
     if a.cmd == "shards":
         n = monitored_count(Path(a.stores).read_text(encoding="utf-8"))
+        if a.lineup and Path(a.lineup).exists():
+            today = json.loads(Path(a.lineup).read_text(encoding="utf-8")).get("today") or {}
+            n = int(today.get("listed") or n)
         print(f"stores={n}")
         print(f"shards={json.dumps(shard_plan(n), separators=(',', ':'))}")
         return 0

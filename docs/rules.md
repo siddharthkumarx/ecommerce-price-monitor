@@ -48,7 +48,8 @@ and D-036.
   its own weekday, is still listed as not updated, and never makes a run partial; a
   clean read makes it healthy again. Entering stale or quarantine is named once in
   the alert; entering quarantine opens one `quarantine` issue that proposes
-  retirement and a replacement. The owner decides; nothing is retired automatically.
+  retirement and a replacement. Nothing is retired automatically; since D-084 a store
+  not published on 2 runs in a row for a reason of its own is benched (below).
 - **New stores in groups (D-076, D-080).** `config/store-start.yml` can give listed
   stores a first-read date; a store is not listed before it. A large addition enters in
   groups of about 20, a day or more apart: the D-068 batch, 19 stores on 10 Dec and 21
@@ -202,6 +203,29 @@ and D-036.
 - Per-store data only in the private vault (`f1/`, deploy key `BATTLE_VAULT_KEY`; without it
   nothing is read or published); the public repository gets `proof/` (aggregates), and the
   leak check stops a public file that names a battle store. Method: `docs/battle.md`.
+
+## The daily list keeps itself clean (D-084)
+
+- **Trial before joining.** A store joins the public daily list only after 5 clean
+  trial reads in a row (`pricemon.trial`, `trial.yml`): the daily run's own read path in
+  dry run, at the daily pace, once a day after the public run is over, on its own job.
+  Clean: read and checked, no 429, 401 or 403, no retry, no deferred second source, no
+  hold (a redirect to another host is one), dollars proven that day, the `.js` matched.
+  At most 20 stores on trial. The trial list and its results live only in the private
+  vault (`f1/trial/`); the public repository shows counts, and a name from the run it
+  joins.
+- **Bench and swap** (`pricemon.lineup`, the daily workflow's `lineup` job). A listed
+  store not published on the last 2 runs for a reason of its own (a 429, a block, a
+  move, a hold not cleared, dollars not proven, a rest, a quarantine) leaves the list at
+  the next run, its rows closed and its history kept, and goes back to the trial; a
+  graduate of its category, else the most reliable one, takes its place the same run.
+  Graduates also fill free places up to 154 stores (the D-080 budgets). Run-wide
+  incidents never bench anyone. Under 150 stores with no graduate ready, the run's alert
+  says so. `data/lineup.json` (written by runs only) holds the joined and benched stores
+  and the journal.
+- The restrictions do not change: Terms `no_ban` or `none_found` only (a trial
+  graduate: `no_ban` read within 30 days), robots.txt always obeyed, no proxy, no faster
+  pace, a 429 recorded and never hammered.
 
 ## Live checks
 

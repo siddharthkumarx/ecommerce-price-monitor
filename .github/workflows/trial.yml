@@ -1,0 +1,80 @@
+# The trial lane (docs/decisions.md D-084 Part B): a store joins the public daily list
+# only after 5 clean trial reads in a row. Once a day, after the public run of the day is
+# over (its run record is committed), this job reads the stores on trial with the daily
+# run's own read path in dry run, at the daily pace, on its own runner: it can never delay
+# or change the public run, and it writes nothing public (no feed, no data/, no
+# runs.jsonl, no commit to this repository).
+#
+# The trial list and every per-store result live only in the private vault repository
+# (folder f1/trial/), read and written over SSH with the deploy key in the secret
+# BATTLE_VAULT_KEY. Without it the job says so and reads no store. The job log prints
+# counts only. The daily run's lineup job reads the graduates and the counts from the
+# vault; a store's name is public only from the run it joins.
+name: trial
+
+on:
+  workflow_run:
+    workflows: ["daily"]
+    types: [completed]
+  # A fallback when the daily run finished but did not start this one: it reads only if
+  # today's public run is over and the trial has not read today.
+  schedule:
+    - cron: "43 11 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: trial
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Vault key present
+        env:
+          KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::BATTLE_VAULT_KEY missing: no trial store is read"
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      # Keeps the key's git credentials: this job pushes the trial's results to the vault.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: siddharthkumarx/steadydata-battles
+          ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
+          path: vault-repo
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      # The read stops new requests after 24 minutes (the battle shard's budget).
+      - name: Read the stores on trial
+        timeout-minutes: 26
+        run: uv run --no-dev python -m pricemon.trial --vault vault-repo/f1/trial
+
+      - name: Push the results to the vault
+        env:
+          BATTLE_VAULT_KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          git -C vault-repo config user.name "github-actions[bot]"
+          git -C vault-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          uv run --no-dev python -m pricemon.battle.vault push --repo vault-repo \
+            --message "trial: reads of $(date -u +%F)"

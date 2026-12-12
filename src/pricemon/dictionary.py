@@ -185,6 +185,15 @@ RUN_FIELDS: list[Field] = [
         "(the group, when under 95 % were read: it rests 7 days), `note`",
     ),
     (
+        "lineup",
+        "object",
+        "Only when the daily list changed this run, or could not keep 150 stores (D-084): "
+        "`on` (the day), `listed` (stores on the list), `benched` (each `id` and `why`: "
+        "not published on the last 2 runs for a reason of its own), `joined` (each `id`, "
+        "with `replaces` when it took a benched store's place), `alert` (under 150 stores "
+        "and no trial graduate ready), `note` (the trial vault was not read)",
+    ),
+    (
         "rows_rise_confirmed",
         "list of objects",
         "Only when a store's rows rise was backed and published this run (D-084): "

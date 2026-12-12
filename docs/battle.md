@@ -4,7 +4,7 @@ Once a week F1's own collector code, the functions the daily run uses, reads 1,0
 Shopify stores of every difficulty level, in five tiers, only to find and fix bugs, so the
 daily public monitor keeps running for a lifetime (D-081). It is a dry run: it never writes
 the feed, `data/`, `runs.jsonl` or the site, never starts or changes the daily run, and the
-daily list stays the 154 stores of D-080. The aggregate results are in
+daily list changes only through the trial lane and the bench of D-084. The aggregate results are in
 [proof/](../proof/).
 
 ## The rules (never bent)
