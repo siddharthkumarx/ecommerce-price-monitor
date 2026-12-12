@@ -98,7 +98,7 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
     assert "founder of SteadyData" not in text  # capital F
     assert text.rstrip().endswith(
         "Built and maintained by Siddharth Kumar, Founder of SteadyData · "
-        "[steadydata.co](https://steadydata.co) · [siddharthkumar.com](https://siddharthkumar.com)"
+        "[steadydata.co](https://steadydata.co)"
     )
 
 

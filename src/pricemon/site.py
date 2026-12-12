@@ -65,12 +65,11 @@ EVENT_TONE = {
     "removed": "",
 }
 REPO_URL = "https://github.com/siddharthkumarx/ecommerce-price-monitor"
-PAGE_URL = "https://siddharthkumar.com/ecommerce-price-monitor/"
+PAGE_URL = "https://monitor.steadydata.co/"
 STEADYDATA_CONTACT = "https://steadydata.co/contact/"
 STEADYDATA_PRICING = "https://steadydata.co/pricing/"
 AUTHOR_LINKS = (
     ("steadydata.co", "https://steadydata.co"),
-    ("siddharthkumar.com", "https://siddharthkumar.com"),
 )
 
 CSS = (ASSETS / "style.css").read_text(encoding="utf-8")
@@ -1353,7 +1352,7 @@ def structured_data(
                 "founder": {
                     "@type": "Person",
                     "name": "Siddharth Kumar",
-                    "url": "https://siddharthkumar.com",
+                    "url": "https://steadydata.co/about/",
                 },
             },
             dataset,

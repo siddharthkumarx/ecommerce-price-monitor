@@ -46,7 +46,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
         assert (tmp_path / "site" / name).exists()
     assert 'stop-color="#5FE8D6"' in text  # the SteadyData mark in the top bar
     # Canonical URL and link preview with the 1200 x 630 picture served next to the page.
-    url = "https://siddharthkumar.com/ecommerce-price-monitor/"
+    url = "https://monitor.steadydata.co/"
     assert f'<link rel="canonical" href="{url}">' in text
     assert f'content="{url}og.png"' in text
     assert (tmp_path / "site" / "og.png").exists()

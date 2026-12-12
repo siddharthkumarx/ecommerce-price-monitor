@@ -15,7 +15,7 @@ Latest published run: 12 December 2026, 06:17 UTC. 150 of 152 stores updated, 76
 [![Code license](https://img.shields.io/badge/code-PolyForm%20Noncommercial%201.0.0-0B7468)](LICENSE)
 [![Data license](https://img.shields.io/badge/data-CC%20BY--NC%204.0-0B7468)](data/LICENSE)
 
-**[Live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/)** · **[Latest prices (CSV)](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv)** · **[Daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases)**
+**[Live dashboard](https://monitor.steadydata.co/)** · **[Latest prices (CSV)](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv)** · **[Daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases)**
 
 ## What you get
 
@@ -29,7 +29,7 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Dustin's Fishtanks | [33 Biggest Mistakes in your Aquarium](https://dustinsfishtanks.com/products/33-biggest-mistakes-in-your-aquarium) | $24.99 | $49.99 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 
-The full table has 76,772 rows (76,677 read by the run of 12 December 2026, 95 kept from earlier runs for the stores it did not update): [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+The full table has 76,772 rows (76,677 read by the run of 12 December 2026, 95 kept from earlier runs for the stores it did not update): [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://monitor.steadydata.co/).
 
 ### What changed today
 
@@ -84,11 +84,11 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 1. **Collect.** Once a day, a scheduled job reads the public product catalog of each store, slowly and with each store's robots.txt respected.
 2. **Check.** Each price is checked for obvious errors (above zero, sale price below the "was" price), and one product per store is compared with a second source.
 3. **Store.** Every change is kept with the time it happened, so you can see what any product cost on any day.
-4. **Deliver.** The latest prices as CSV, a daily change log, a monthly history file, an optional Google Sheet and a [live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/).
+4. **Deliver.** The latest prices as CSV, a daily change log, a monthly history file, an optional Google Sheet and a [live dashboard](https://monitor.steadydata.co/).
 
 <p align="center"><img src="assets/dashboard.png" width="100%" alt="A screenshot of the dashboard after the run of 8 December 2026: the latest run, prices live, the share in stock and on sale, daily runs delivered, and the charts of what changed day by day."></p>
 
-The picture is a screenshot from the run of 8 December 2026; the [live dashboard](https://siddharthkumar.com/ecommerce-price-monitor/) shows today.
+The picture is a screenshot from the run of 8 December 2026; the [live dashboard](https://monitor.steadydata.co/) shows today.
 
 ## What broke and how I fixed it
 
@@ -253,4 +253,4 @@ Store register with every dropped candidate and its evidence: [docs/sources.md](
 
 The code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). Everything under `data/` is a compilation of public facts (prices and stock) shared under [CC BY-NC 4.0](data/LICENSE): free to use with attribution, not for commercial use; store and product names belong to their owners. Earlier commits were MIT (code) and CC BY 4.0 (data): see [LICENSE-HISTORY.md](LICENSE-HISTORY.md) and the [dataset card](data/README.md). For commercial use, contact [hello@steadydata.co](mailto:hello@steadydata.co).
 
-Built and maintained by Siddharth Kumar, Founder of SteadyData · [steadydata.co](https://steadydata.co) · [siddharthkumar.com](https://siddharthkumar.com)
+Built and maintained by Siddharth Kumar, Founder of SteadyData · [steadydata.co](https://steadydata.co)

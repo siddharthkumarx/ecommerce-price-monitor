@@ -30,7 +30,7 @@ from protego import Protego
 
 from pricemon.moved import answer as moved_answer
 
-USER_AGENT = "ecommerce-price-monitor/0.1 (+https://siddharthkumar.com)"
+USER_AGENT = "ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)"
 ROBOTS_AGENT = "ecommerce-price-monitor"
 
 Expect = Literal["json", "html", "text"]
