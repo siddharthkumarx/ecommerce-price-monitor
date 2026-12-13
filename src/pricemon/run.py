@@ -95,6 +95,7 @@ from pricemon.history import (
     previous_versions,
     write_snapshot,
 )
+from pricemon.lineup import benched_ids, lineup_path, load_lineup
 from pricemon.models import VariantRow
 from pricemon.moved import (
     MOVED_FILE,
@@ -728,14 +729,18 @@ def process(
         # A moved store's open rows are closed like a retired store's: no change events,
         # its history stays (D-082).
         moved_rows = sum(1 for (sid,) in con.execute(_PREV_STORES).fetchall() if sid in gone)
+        # A benched store's open rows are closed the same way (D-084): it is not read
+        # while it is on the trial again; its history stays.
+        bench = benched_ids(load_lineup(lineup_path(cfg.stores))) if cfg.stores.exists() else set()
+        benched_rows = sum(1 for (sid,) in con.execute(_PREV_STORES).fetchall() if sid in bench)
         result = merge(
             con,
             [r for rs in published.values() for r in rs],
             set(published),
             run_at,
-            retired | gone,
+            retired | gone | bench,
         )
-        retired_closed = result.retired_closed - moved_rows
+        retired_closed = result.retired_closed - moved_rows - benched_rows
         # No row older than its store's last successful read is published as current
         # (D-082): the merge keeps none, and this check makes sure of it.
         seen = {sid: {r.variant_id for r in rs} for sid, rs in published.items()}
@@ -808,6 +813,7 @@ def process(
     ]
     # A new-store group's first day (D-080): under 95 % read, the group rests.
     group = group_first_day(cfg, fetches, run_at, resting_ids, pace)
+    lineup_today = _lineup_today(cfg, run_at)
     if group and group["rested"]:
         notes.append(group["note"])
     # Store health after this run (D-073): a quarantined store is listed as not updated
@@ -918,6 +924,8 @@ def process(
         # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
         "notes": notes,
         **({"group_first_day": group} if group else {}),
+        # The daily list's changes of this run (D-084 Part B): benched, joined, an alert.
+        **({"lineup": lineup_today} if lineup_today else {}),
         # Rows rises backed and published this run (D-084).
         **({"rows_rise_confirmed": guard.rise_confirmed} if guard.rise_confirmed else {}),
     }
@@ -967,6 +975,19 @@ def process(
             amend_last_run(data, {"feed": record["feed"], "feed_written": False})
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
+
+
+def _lineup_today(cfg: RunConfig, run_at: datetime) -> dict[str, Any]:
+    """The lineup job's changes for this run's day (``data/lineup.json``, D-084), when
+    there were any to say: benched, joined, an alert or a note."""
+    if not cfg.stores.exists():
+        return {}
+    today = dict(load_lineup(lineup_path(cfg.stores)).get("today") or {})
+    if today.get("on") != run_at.date().isoformat():
+        return {}
+    if not (today.get("benched") or today.get("joined") or today.get("alert") or today.get("note")):
+        return {}
+    return today
 
 
 def group_first_day(

@@ -26,6 +26,7 @@ from pricemon import HOME, NAME, __version__
 from pricemon.dictionary import SNAPSHOT_FIELDS
 from pricemon.display import Display, load_display
 from pricemon.feed import daily
+from pricemon.lineup import CLEAN_TITLE, LINEUP_FILE, clean_list_text, load_lineup
 from pricemon.outputs import (
     GOOD_STATUSES,
     build_status,
@@ -1195,6 +1196,8 @@ starting point and is not counted.</p>
 <h2 id="stores-h">Stores</h2>
 {store_table}
 {left_line}
+<h3 id="clean-h">{esc(CLEAN_TITLE)}</h3>
+{"".join(f'<p class="note">{esc(line)}</p>' for line in clean_list_text(load_lineup(data / LINEUP_FILE)))}
 </section>
 <section aria-labelledby="recent-h">
 <h2 id="recent-h">Recent changes</h2>

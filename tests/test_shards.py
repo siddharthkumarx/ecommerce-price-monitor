@@ -171,7 +171,7 @@ def test_the_workflow_runs_shards_one_after_another() -> None:
     fetch = wf["jobs"]["fetch"]
     assert fetch["strategy"]["max-parallel"] == 1
     assert fetch["timeout-minutes"] <= 45
-    assert wf["jobs"]["run"]["needs"] == ["slot", "fetch"]
+    assert wf["jobs"]["run"]["needs"] == ["slot", "lineup", "fetch"]
     step = next(s for s in wf["jobs"]["run"]["steps"] if s.get("id") == "run")
     assert "--fetch-in" in step["run"]
 
@@ -195,6 +195,6 @@ def test_the_shard_count_follows_the_store_list() -> None:
     assert monitored_count(committed) == len(every)
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "daily.yml").read_text())
     assert wf["jobs"]["fetch"]["strategy"]["matrix"]["shard"] == (
-        "${{ fromJSON(needs.slot.outputs.shards) }}"
+        "${{ fromJSON(needs.lineup.outputs.shards || needs.slot.outputs.shards) }}"
     )
     assert "shards" in wf["jobs"]["slot"]["outputs"]

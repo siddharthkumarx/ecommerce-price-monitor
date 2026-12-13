@@ -102,13 +102,77 @@ jobs:
           echo "run_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
           echo "### $(sed -n 's/^reason=//p' gate.txt)" >> "$GITHUB_STEP_SUMMARY"
 
+  # Today's store list (D-084 Part B): benches a store that missed the last 2 runs for a
+  # reason of its own and lets a trial graduate take its place (pricemon.lineup). It reads
+  # the trial's graduates from the private vault (read only, no credentials kept) and
+  # prints counts only. It fails open: without the key, or on any error, the list stays
+  # as committed and the run goes on (the shards read the committed list).
+  lineup:
+    needs: slot
+    if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      lineup: ${{ steps.decide.outputs.lineup }}
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.slot.outputs.sha || github.ref_name }}
+          persist-credentials: false
+
+      - name: Vault key present
+        id: key
+        env:
+          KEY: ${{ secrets.BATTLE_VAULT_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.key.outputs.present == 'true'
+        continue-on-error: true
+        with:
+          repository: siddharthkumarx/steadydata-battles
+          ssh-key: ${{ secrets.BATTLE_VAULT_KEY }}
+          path: vault-repo
+          persist-credentials: false
+          sparse-checkout: f1/trial
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      - name: Decide today's list
+        id: decide
+        continue-on-error: true
+        env:
+          RUN_AT: ${{ needs.slot.outputs.run_at }}
+        run: |
+          uv run --no-dev python -m pricemon.lineup --stores config/stores.yml --data data \
+            --on "${RUN_AT:0:10}" --vault vault-repo/f1/trial
+
+      - name: Shards for today's list
+        id: shards
+        if: steps.decide.outcome == 'success'
+        run: |
+          PYTHONPATH=src python3 -m pricemon.schedule shards --stores config/stores.yml \
+            --lineup data/lineup.json | tee plan.txt
+          grep '^shards=' plan.txt >> "$GITHUB_OUTPUT"
+
   # Reads the stores in shards, ONE AFTER ANOTHER (max-parallel: 1): the run-wide
   # request rate stays that of a single runner and requests are never spread over
   # several IPs at once (D-020, D-033). Each shard is one job under 45 minutes with a
   # 38-minute request budget; a shard that fails leaves its stores "not updated".
   # The slot job plans the shards: one per 60 listed stores (D-036).
   fetch:
-    needs: slot
+    needs: [slot, lineup]
     if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -120,7 +184,7 @@ jobs:
       max-parallel: 1
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.slot.outputs.shards) }}
+        shard: ${{ fromJSON(needs.lineup.outputs.shards || needs.slot.outputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -135,6 +199,11 @@ jobs:
 
       - name: Install
         run: uv sync --locked --no-dev
+
+      - name: Today's list
+        env:
+          LINEUP: ${{ needs.lineup.outputs.lineup }}
+        run: if [ -n "$LINEUP" ]; then printf '%s\n' "$LINEUP" > data/lineup.json; fi
 
       - name: Earlier shards of this run
         # Their run-wide pace and a halt carry over to this shard (D-033).
@@ -167,7 +236,7 @@ jobs:
           retention-days: 1
 
   run:
-    needs: [slot, fetch]
+    needs: [slot, lineup, fetch]
     if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}
     runs-on: ubuntu-24.04
     # Owner limit: every job under 45 minutes (D-020); this one reads no store.
@@ -197,6 +266,11 @@ jobs:
 
       - name: Install
         run: uv sync --locked --no-dev
+
+      - name: Today's list
+        env:
+          LINEUP: ${{ needs.lineup.outputs.lineup }}
+        run: if [ -n "$LINEUP" ]; then printf '%s\n' "$LINEUP" > data/lineup.json; fi
 
       - name: Download the shards
         run: |

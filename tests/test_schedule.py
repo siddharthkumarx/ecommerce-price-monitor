@@ -111,9 +111,13 @@ def test_daily_gate_decides_every_trigger_and_watchdog_is_least_privilege() -> N
     daily = yaml.safe_load((WF / "daily.yml").read_text())
     assert "if" not in daily["jobs"]["slot"]  # the gate sees every trigger
     # Every job that reads stores or writes outputs waits for the gate.
-    assert daily["jobs"]["fetch"]["needs"] == "slot"
-    assert daily["jobs"]["run"]["needs"] == ["slot", "fetch"]
-    for job in ("fetch", "run"):
+    assert daily["jobs"]["lineup"]["needs"] == "slot"
+    assert daily["jobs"]["fetch"]["needs"] == ["slot", "lineup"]
+    assert daily["jobs"]["run"]["needs"] == ["slot", "lineup", "fetch"]
+    # The lineup job fails open (D-084): its steps that can fail do not stop the run.
+    lineup_steps = {s.get("id"): s for s in daily["jobs"]["lineup"]["steps"]}
+    assert lineup_steps["decide"]["continue-on-error"] is True
+    for job in ("lineup", "fetch", "run"):
         assert "needs.slot.outputs.run == 'true'" in daily["jobs"][job]["if"]
     watchdog = yaml.safe_load((WF / "watchdog.yml").read_text())
     # Nothing for the workflow as a whole; the one job names what it needs (G-19).

@@ -1738,6 +1738,93 @@ of waiting four more days.
   owner's yes given in advance). Merged later than that, the dates move first (group 1
   the merge day, group 2 the day after).
 
+## D-081 - The F1 weekly battle (2026-12-09, owner decision, through HQ)
+
+Siddharth, 9 Dec 2026: every battle-tested public tool runs 1,000+ sites weekly in five
+difficulty tiers of at least 150 each. Per-site data is private: the public repository
+publishes aggregates only (`proof/`); hosts, per-store rows, failures and logs live in the
+private vault repository `steadydata-battles` under `f1/`, written over SSH with the write
+deploy key in the Actions secret `BATTLE_VAULT_KEY`, failing closed without it. A battle
+reads each store once a week, a few requests, at the daily pace, and records a 429 or a
+block as a result: no retry storm, no proxy, no faster pace. Method: `docs/battle.md`.
+
+- **What it is.** `pricemon.battle`: the store list and its tiers (`storelist`), the survey
+  (F1's Terms check and recon features for candidates), the read (`runner`: the daily run's
+  own `run.fetch_all`, then `normalize_products` and `check_batch`'s store holds, in dry
+  run), the outcomes and flags (`outcomes`), the aggregates (`metrics`, Wilson intervals),
+  the public folder (`proof`), the leak check (`leaks`), Actions minutes (`actions`), the
+  vault (`vault`) and fixture stores (`fakeshop`). `.github/workflows/battle.yml`: Saturday
+  20:23 UTC and by hand; shards in parallel, each on its own runner at one runner's pace
+  (the daily run's shards stay sequential, D-020, D-033), each job under 30 minutes.
+- **Nothing of the daily run changed.** No file under `data/`, no daily workflow, no pace,
+  schedule or guard threshold. The battle reads `data/` and `checks/results/` only to build
+  its list.
+- **The store list, 9 Dec 2026: 160 stores, not 1,000.** From F1's committed evidence (1,658
+  hosts read by recon-001 to recon-012, terms-001 and terms-002, and the daily run reports):
+  every host whose latest F1 Terms reading is `no_ban`, with its date (27 Nov to 3 Dec
+  2026). Tiers: T1 57, T2 1, T3 89, T4 2, T5 11 (`proof/stores.json`). Why so few: F1's
+  fail-closed classifier reads about one Terms page in six as `no_ban` (recon readings: 850
+  `ban`, 169 `no_ban`, 45 `none_found`): most Shopify stores keep the template's sentences on
+  spiders, scrapers or "any device, software or routine". F1 had read 1,658 hosts; at that
+  rate 1,000 `no_ban` stores need about 6,300 Shopify stores read, so about 5,000 more.
+- **The survey waits for the key.** The candidate pool in the vault (3,134 store-like hosts:
+  F1's candidates and recon results, and the store-like candidates of the other battle
+  folders) is surveyed by the workflow in mode `survey`, which needs `BATTLE_VAULT_KEY`. The
+  secret is not set: the workflow's first run on `f1-battle-1` (9 Dec 2026) stopped at
+  "BATTLE_VAULT_KEY missing" before any checkout or store request. At one in six, the pool
+  can bring a few hundred more; 1,000 needs a larger pool (owner).
+- **First run: not yet (the key).** The local dry run on the 27 fixture stores of
+  `tests/fixtures/battle/stores.yml` (one per tier case: big and deeper-than-40-page
+  catalogs, variant and sale heavy, CAD and EUR shops, 429 on the catalog, a long
+  Retry-After, password, 402, headless, a broken later page, a challenge, a redirect loop,
+  another host, `.js` missing, disagreeing or refused, a page without a currency, values of
+  an unexpected shape) gives every store the outcome its spec calls for, no crash and no
+  bug flag (`tests/test_battle_runner.py`). It found no collector bug. The case the
+  `currency_suspect` flag watches for (a shop in another currency whose page shows other
+  US-dollar prices than its catalog) was not seen in F1's evidence then; the first live run
+  of 10 Dec found it on 2 stores (INC-017, fixed).
+- **For the owner: stores known to refuse, read last.** The dry run read 6 fixture stores
+  that answer 429 to their catalog with Retry-After 60 (as the daily runs recorded for the
+  retired takeya and darc-sport) with 20 other stores. Read as on a first day they
+  refused among the others: 7 class-wide catalog slow-downs, 355 s of run-wide pauses, every
+  other store read. Given the daily run's pace memory (D-056: twice the delay, last in the
+  shard) they refused back to back at the end of the shard: 19 slow-downs, 922 s of pauses,
+  and the shard ran out of its 24-minute budget inside one of them. Their 429s never count towards a refused
+  runner (D-064), but they do count towards the class-wide slow-down (INC-004, kept on
+  purpose: `test_a_slowed_store_s_own_429s_never_count_towards_a_refused_runner`), and the
+  slower run-wide interval carries over to the next shard (D-033), a new runner. In the
+  daily run this needs 3 such stores still refusing at the end of one shard; it has not
+  happened since INC-015 (every run since 6 Dec: 0 class-wide catalog slow-downs, while the
+  pace memory held up to 49 stores). Not changed: exempting them would read faster in that
+  case. The owner decides: keep, or exempt stores slowed by the pace memory from the
+  class-wide slow-down as from the refused runner, or not carry that interval over to a new
+  runner. The battle reads every store as on its first day and spreads the stores with 429
+  evidence over its shards.
+- **The key and the live runs (10 Dec 2026).** The owner added `BATTLE_VAULT_KEY` on 10 Dec.
+  Two surveys (`survey-2026-12-10`, 20 shards, 493 Actions minutes; `-r2`, 11 shards, 270
+  minutes) reached 1,735 candidates of the pool with F1's Terms check: 166 more `no_ban`, of
+  which 47 had no Shopify catalog. The list grew from 160 to 269 stores (T1 84, T2 5, T3
+  110, T4 60, T5 10); the pool is nearly spent (what is left is due again in 90 days), so
+  1,000 needs new candidates. The surveys found four faults of the battle's own tooling,
+  each fixed with a test: a recon cut by the budget counted as "not Shopify", blocks and
+  refusals were left due (now recorded and not asked again for 90 days, and hosts the
+  other battle folders recorded as protected are left out), a vault push that gave up
+  under 20 concurrent pushes, and a second survey on the same day writing over the first's
+  private results (the battle's re-run had the same fault, fixed before it published).
+- **The first battle runs (10 Dec 2026).** `battle-2026-12-10` read all 269 stores in 10
+  shards (140 Actions minutes, the slowest shard 22.1 minutes): ok 192 (71.4 %, 95 %
+  interval 65.7 % to 76.4 %), held 31 (29 by the content screen), wrong currency 27,
+  rate-limited 14, partial 5 (more than 40 catalog pages), no crash, no unclassified reason,
+  2 `currency_suspect` flags: INC-017, fixed in the daily path. The re-run after the fix,
+  `battle-2026-12-10-r2` (130 minutes): ok 193 (71.7 %, 66.1 % to 76.8 %), the 2 stores held
+  as wrong currency, no flag, no crash. The 32 content-screen holds of the re-run go to the
+  next run's review queue in the vault (the titles that fired, a label each; the owner has
+  the final say).
+- **Public and private.** `proof/` and `docs/battle.md` name no store; the leak check
+  (`python -m pricemon.battle.leaks`, `tests/test_battle_leaks.py`) fails on a host in a
+  battle file or a vault host in any public file (except the stores F1 itself made public).
+  Run with the vault on 9 Dec 2026: no finding.
+
 ## D-084 - A clean daily list and a dashboard that reads true (2026-12-12, owner order, through HQ, task F1; Part A)
 
 Siddharth, 12 Dec 2026: "For daily monitoring we need the best websites, without any
@@ -1801,3 +1888,66 @@ weakens an accuracy check, the pace or robots.
   - The status pill says why: "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores
     (1 rate-limited, 1 held by a check)".
   Every number comes from the data (`tests/test_dashboard_clean.py`).
+
+## D-084 (Part B) - The daily list keeps itself clean (2026-12-12, owner order, through HQ, task F1)
+
+The owner is never asked per store. This replaces D-073's "nothing is replaced
+automatically" for the daily list only; a quarantined store is now benched like any other
+store that misses 2 runs. The restrictions do not change (Part A).
+
+- **f1-battle-1 merged** (a normal merge, after review): its daily-path change (INC-017: a
+  converted page whose prices differ from the catalog proves no dollars) only tightens a
+  check; the battle workflow has its own concurrency group, a Saturday slot, no `data/`
+  write, read-only public checkouts and fails closed without `BATTLE_VAULT_KEY`; its tests
+  pass on top of Part A. Its trial-lane code is reused below.
+- **The trial lane** (`pricemon.trial`, `.github/workflows/trial.yml`). A store joins the
+  public list only after 5 clean trial reads in a row, one a day. A trial read is the
+  battle's dry-run read (`run.fetch_all`: robots.txt, the daily pace, every retry rule,
+  empty memories so the dollar proof and the second source are read each time), after the
+  public run of the day is over (its record is in `runs.jsonl`; the job starts when the
+  daily workflow completes, with an 11:43 UTC fallback), on its own job, concurrency group
+  and runner; it writes nothing public. Clean means: outcome `ok`, no retry, no 429, 401
+  or 403 answer, no deferred second source, no hold or flag (a redirect to another host
+  is a hold), dollars proven that day and the product `.js` read and matched. At most 20
+  stores on trial; a benched store waits for a place. The list and per-store results live
+  only in the vault (`steadydata-battles`, `f1/trial/state.json`, `reads/`); the job log
+  prints counts, the collector's per-store lines go to the vault.
+- **Bench and swap** (`pricemon.lineup`, the daily workflow's `lineup` job, before the
+  shards read). A listed store not published on the last 2 runs for a reason of its own (a
+  429, a block, a move, a hold not cleared, dollars not proven, a rest, a quarantine) is
+  benched: off the list from that run, its live rows closed like a moved store's, its
+  history and name kept, journaled in `data/lineup.json`, and back on the trial. The next
+  graduate of its category, else the most reliable graduate (most clean reads), takes its
+  place in the same run. A run that was held or failed, whose edge throttled a request
+  class, halted or was refused, and a store not reached by the run (time budget, an
+  unfinished shard, a new store group's rest) count for no store; both of the last 2 runs
+  must count. Under 150 listed with no graduate ready, the run record's `lineup.alert`
+  raises the alert. The job reads the vault read only and fails open: without the key or
+  on any error the committed list is read.
+- **Graduates also fill free places** up to 154 stores, the budgets of D-080 (run time,
+  feed size, run log), categories with the fewest stores first. **Why:** the owner wants
+  the best stores read every day; 151 leaves 3 places the budgets were proven for, and a
+  graduate has 5 clean reads, more evidence than the D-080 groups had on their first day.
+  A graduate's Terms reading must be at most 30 days old when it joins, else it waits for
+  the survey to read it again.
+- **Names.** A store's name is public only from the run it joins (`data/lineup.json`, the
+  run record, the store table). The trial's public numbers are counts only: on trial,
+  waiting, graduates waiting.
+- **The seed** (vault `f1/trial/`, branch `f1-daily-clean-1212` of the vault, merged with
+  this): 17 stores met the bar of 12 Dec (Shopify, US, USD, Terms `no_ban` within 30
+  days, robots.txt allowing catalog and product pages with no Crawl-delay over our pace,
+  `ok` in both battle runs of 10 Dec with no 429, retry or block and the second source
+  matched, 30 to 5,000 variants and at least 80 % priced, not a marketplace, never
+  retired, moved, banned or jlab). 15 are seeded: 7 apparel (the category that lost a
+  store), 2 beauty, 2 coffee and tea, 2 home and kitchen, 2 toys and kids; the 2 largest
+  home and kitchen catalogs wait. No outdoor or fitness store met the bar; the weekly
+  survey and battle look for more.
+- **Public text.** "How the store list stays clean", under the store table of the
+  dashboard and the README, from `data/lineup.json` (`lineup.clean_list_text`). The "150+"
+  claim rule (3 runs in a row reading at least 95 %) is unchanged.
+- **Tests on a fake clock** (`tests/test_lineup_trial.py`): a graduate joins on day 6 and
+  is named only then; two own misses bench a store and a graduate of its category
+  replaces it in the same run; six kinds of run-wide incident bench nobody; the trial job
+  changes no public file, reads nothing before the public run is over and logs counts
+  only; the lineup job writes counts only of the trial and keeps the list without the
+  vault.

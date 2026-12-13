@@ -67,6 +67,10 @@ Every change is in the [daily change log](https://github.com/siddharthkumarx/eco
 
 20 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
 
+### How the store list stays clean
+
+A store joins the daily list only after 5 clean trial reads in a row: read at our usual pace, with no rate limit, retry or block, US dollars proven and a second source matching its prices. A listed store that is not published on 2 runs in a row for a reason of its own (a rate limit, a block, a move, a check it does not pass) leaves the list at the next run, and a trial graduate takes its place in the same run. A problem of the whole run never takes a store off the list. Only stores whose Terms of Service do not ban robots are read; robots.txt is always obeyed; no store is read faster than our pace or through a proxy. No store has joined from the trial or been taken off the list yet.
+
 ## Why you can trust this data
 
 - **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 151 of 151 checked products matched exactly.

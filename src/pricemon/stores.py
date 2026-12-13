@@ -16,6 +16,7 @@ from typing import Any
 
 import yaml
 
+from pricemon.lineup import benched_ids, lineup_path, load_lineup, merged_stores
 from pricemon.moved import moved_ids
 
 # Display titles of the category ids, in display order.
@@ -67,8 +68,18 @@ class RetiredStore:
 
 
 def _raw(path: Path) -> dict[str, Any]:
-    loaded = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return dict(loaded)
+    """The YAML file; for a store list, the stores as the daily list has them today:
+    ``data/lineup.json`` benches and adds stores (D-084), and ``listed_ids`` keeps every
+    id the list knows (benched ones too) for the start dates."""
+    loaded = dict(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    if "stores" in loaded:
+        lineup = load_lineup(lineup_path(path))
+        stores = list(loaded.get("stores") or [])
+        loaded["listed_ids"] = {str(s.get("id")) for s in stores} | {
+            str(j["id"]) for j in lineup.get("joined") or []
+        }
+        loaded["stores"] = merged_stores(stores, lineup)
+    return loaded
 
 
 def load_stores(path: Path, on: date | None = None, *, skip_moved: bool = False) -> list[Store]:
@@ -106,7 +117,7 @@ def load_stores(path: Path, on: date | None = None, *, skip_moved: bool = False)
     retired = {r.id for r in load_retired(path)}
     if retired & set(ids):
         raise ValueError(f"stores both monitored and retired: {sorted(retired & set(ids))}")
-    start = load_start_dates(path.parent / STORE_START_FILE, set(ids))
+    start = load_start_dates(path.parent / STORE_START_FILE, set(raw.get("listed_ids") or ids))
     today = on or datetime.now(UTC).date()
     moved = moved_ids(path) if skip_moved else set()
     return [s for s in stores if start.get(s.id, today) <= today and s.id not in moved]
@@ -178,6 +189,8 @@ def load_retired(path: Path) -> list[RetiredStore]:
 
 def unlisted_ids(path: Path, ids: set[str]) -> list[str]:
     """Those of ``ids`` that are neither listed nor retired in the store list."""
-    known = {str(s["id"]) for s in _raw(path).get("stores") or []}
+    raw = _raw(path)
+    known = {str(s["id"]) for s in raw.get("stores") or []} | set(raw.get("listed_ids") or ())
+    known |= benched_ids(load_lineup(lineup_path(path)))
     known |= {r.id for r in load_retired(path)}
     return sorted(ids - known)

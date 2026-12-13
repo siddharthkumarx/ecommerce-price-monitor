@@ -46,7 +46,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import CurrencyPlan, StoreFetch
+from pricemon.fetch import CurrencyPlan, StoreFetch, converted_mismatch
 
 STATE_FILE = "currency.json"
 PROOF_DAYS = 7
@@ -186,6 +186,10 @@ def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at:
         seen = page_currencies(f)
         if not seen:
             continue  # no page read (proof not due, or the page was refused)
+        if any(converted_mismatch(w) for w in f.witnesses):
+            # Converted prices that differ from the catalog prove no currency of the
+            # catalog: the page stays due, as after a page in another currency (INC-017).
+            seen = [f"{c} (converted)" for c in seen]
         state.stores[f.store_id] = Proof(
             proven_at=stamp,
             currencies=seen,
