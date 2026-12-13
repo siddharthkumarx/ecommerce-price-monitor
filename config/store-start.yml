@@ -15,7 +15,6 @@ start_on:
     - jack-black
     - flair-espresso
     - in-pursuit-of-tea
-    - saint-frank-coffee
     - vigilante-coffee
     - astral
     - fireside-outdoor

@@ -6,7 +6,6 @@ read_on:
   aer: 2026-11-28  # terms-001: no_ban
   aeropress: 2026-11-28  # terms-001: no_ban
   alaffia: 2026-12-03  # recon-012: no_ban
-  albany-park: 2026-11-28  # terms-001: no_ban
   altec-lansing: 2026-11-28  # terms-001: no_ban
   american-barbell: 2026-11-28  # terms-001: no_ban
   american-bass: 2026-12-03  # recon-011: no_ban
@@ -39,6 +38,7 @@ read_on:
   dogwood-coffee: 2026-11-28  # terms-001: none_found
   dustin-s-fishtanks: 2026-12-03  # recon-012: no_ban
   earpeace: 2026-12-03  # recon-011: no_ban
+  earth-runners: 2026-12-03  # recon-011: no_ban
   earthbath: 2026-11-28  # terms-001: no_ban
   elevate-jump-ropes: 2026-11-28  # terms-001: none_found
   elixr-coffee: 2026-11-28  # terms-001: none_found
@@ -49,10 +49,10 @@ read_on:
   floating-leaves-tea: 2026-12-03  # recon-012: no_ban
   foamnasium: 2026-11-28  # terms-001: none_found
   four-barrel-coffee: 2026-11-28  # terms-001: no_ban
+  freda-salvador: 2026-11-27  # recon-007: no_ban
   fringe-studio: 2026-12-03  # recon-012: no_ban
   gamma-sports: 2026-11-28  # terms-001: no_ban
   get-rx-d: 2026-11-28  # terms-001: no_ban
-  gir: 2026-11-28  # terms-001: no_ban
   gordini: 2026-12-03  # recon-011: no_ban
   grado-labs: 2026-11-28  # terms-001: no_ban
   gravity-blanket: 2026-11-28  # terms-001: none_found
@@ -80,6 +80,7 @@ read_on:
   klean-kanteen: 2026-11-28  # terms-001: no_ban
   krewe: 2026-12-03  # recon-011: no_ban
   lady-white-co: 2026-11-28  # terms-001: no_ban
+  lems-shoes: 2026-11-27  # recon-006: no_ban
   linksoul: 2026-11-28  # terms-001: no_ban
   linsoul: 2026-12-03  # recon-011: no_ban
   little-partners: 2026-11-28  # terms-001: none_found
@@ -99,7 +100,6 @@ read_on:
   newton-baby: 2026-11-28  # terms-001: no_ban
   nugget: 2026-11-28  # terms-001: no_ban
   numi-organic-tea: 2026-11-28  # terms-001: no_ban
-  onsen: 2026-11-28  # terms-001: no_ban
   oofos: 2026-11-28  # terms-001: no_ban
   p-l-a-y-pet-lifestyle-and-you: 2026-11-28  # terms-001: no_ban
   pa-lante-packs: 2026-11-28  # terms-001: none_found
@@ -119,8 +119,8 @@ read_on:
   railcar-fine-goods: 2026-12-03  # recon-011: no_ban
   rain-design: 2026-11-28  # terms-001: no_ban
   renogy: 2026-12-03  # recon-011: no_ban
+  riley-home: 2026-11-27  # recon-006: no_ban
   sabrent: 2026-11-28  # terms-001: no_ban
-  saint-frank-coffee: 2026-12-03  # recon-012: no_ban
   saris: 2026-11-28  # terms-001: no_ban
   schoolhouse: 2026-11-28  # terms-001: no_ban
   scosche: 2026-11-28  # terms-001: none_found
@@ -135,7 +135,9 @@ read_on:
   sundown-audio: 2026-11-28  # terms-001: no_ban
   sunski: 2026-11-28  # terms-001: no_ban
   sweet-bloom-coffee: 2026-11-28  # terms-001: no_ban
+  taos-footwear: 2026-12-03  # recon-011: no_ban
   tenkara-usa: 2026-12-03  # recon-011: no_ban
+  the-citizenry: 2026-12-03  # recon-012: no_ban
   the-honest-kitchen: 2026-11-28  # terms-001: no_ban
   thinx: 2026-11-28  # terms-001: none_found
   timbuk2: 2026-11-28  # terms-001: no_ban
