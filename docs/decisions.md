@@ -1951,3 +1951,47 @@ store that misses 2 runs. The restrictions do not change (Part A).
   changes no public file, reads nothing before the public run is over and logs counts
   only; the lineup job writes counts only of the trial and keeps the list without the
   vault.
+
+## D-085 - saint-frank-coffee held on 13 Dec; Part B on main; private errors stay private (2026-12-13, HQ task F1, branch `f1-partb-1213`)
+
+- **Why the 13 Dec run held saint-frank-coffee, by its own record.** Run 20261213T061709Z
+  (code `dd6649b`, Part A live) held it "rows rose from 95 to 120" (last published 11
+  Dec). Part A publishes a rise when (1) every new variant id kept by the previous hold is
+  read again and (2) the day's `.js` check matched a product that is new since the last
+  good data, with dollars proven. (2) was met: the check matched product 9852728443127,
+  which has no row in the live data (`data/latest/snapshot.csv`, 95 rows of the store),
+  `js: match`, `js_memory` none, currency proven. (1) could not be: the hold it compared
+  with is the one of 12 Dec (run 20261212T061712Z, code `cb8e161`, before Part A), which
+  kept no ids. That is the case Part A wrote down ("holds once more on 13 Dec (with ids)
+  and can publish on 14 Dec when backed"), and `rise_backed` returned None as designed.
+  **Not a bug: the rise was not yet confirmed.** The 13 Dec hold kept its 25 ids, so the
+  rule can back it from the next run. `tests/test_saint_frank_1213.py` checks both days
+  with the real ids and product of those two records.
+- **What Part B does with it.** The `lineup` job runs before the shards read. On the next
+  run after this merge it sees two countable runs (12 and 13 Dec, both partial, no edge
+  throttle, no refused runner) with saint-frank-coffee unpublished for a reason of its own
+  ("held by a check"), so it benches it before it is read: off the list from that run, its
+  live rows closed, its history kept, back on the trial lane, where a read compares with no
+  earlier data and so cannot hold for a rise. It comes back after 5 clean trial reads. The
+  owner's rule (2 own misses in a row) is applied as written, with no exception for a hold
+  that might clear the next day. With no trial graduate ready (the trial reads only once
+  Part B is on `main`), the list is 150, not under 150, so no alert; a graduate of
+  `coffee_tea`, else the most reliable one, would take its place in the same run.
+- **Part B on `main`.** `f1-daily-clean-1212` (with `f1-battle-1`) merged onto `main` at
+  `3c4a53c`, cleanly: `site.PAGE_URL` stays `https://monitor.steadydata.co/`, the logo
+  links to steadydata.co, the user agent stays `+https://steadydata.co/bot`, and the
+  README and dataset-card templates keep `main`'s text plus Part B's section.
+- **Public and private, checked.** The battle's public files (`proof/README.md`,
+  `proof/history.csv`, `proof/stores.json`, `proof/runs/*.json`, `proof/trend.svg`) hold
+  counts by tier and category only: no host, store id, reason or label, in the files and in
+  every commit of them; the fixtures use `.example` hosts. Hosts, per-store rows, the
+  review queue and its labels are only in the vault (`steadydata-battles/f1/`). One gap was
+  found and closed: an error raised during a battle, survey or trial read escaped the
+  redirect of the collector's lines, and Python printed its traceback, text included, to
+  the public job log; an error's text can hold a host, a store id or a URL.
+  `battle.vault.quiet` now writes the traceback to the private log and lets out only the
+  error's type; the shard, survey shard or trial job then exits 1 with a one-line reason
+  (the trial records no read for that day). `tests/test_battle_private_errors.py`.
+- **The 150 floor.** `tests/test_saint_frank_1213.py` runs the lineup on the real list for
+  every mix of 0 to 5 benched stores and 0 to 6 graduates: the list is under 150 only when
+  every graduate has joined, and then the run says so.

@@ -33,7 +33,8 @@ The workflow reads and writes the vault over SSH with the write deploy key in th
 secret `BATTLE_VAULT_KEY`. It fails closed: without the key every job says
 `BATTLE_VAULT_KEY missing` and stops before its first store request, and nothing is
 published. Job logs print counts only: the collector's per-store lines and tracebacks go to
-the shard's private log. No job uploads an artifact; shards hand their files over through
+the shard's private log, and so does an error that breaks the read (`vault.quiet`, D-085):
+the job log names only its type. No job uploads an artifact; shards hand their files over through
 the vault (`f1/staging/<run>/`). Before the publish job commits `proof/`,
 `python -m pricemon.battle.leaks` checks that the battle's own files name no host at all and
 that no host of the vault's list or pool appears in any public file (except the stores F1

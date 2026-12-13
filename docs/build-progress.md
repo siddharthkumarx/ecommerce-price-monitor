@@ -1,5 +1,23 @@
 # Build progress
 
+## Continue here (F1 Part B, branch `f1-partb-1213`)
+
+Status: **ON BRANCH `f1-partb-1213`, NOT MERGED** (13 Dec 2026). `main` at `3c4a53c` with
+`f1-daily-clean-1212` (D-084 Part B, and `f1-battle-1`, D-081) merged on it, then D-085.
+HQ fast-forwards `main` after review, before the 14 Dec 06:17 UTC run.
+
+1. **saint-frank-coffee** - `done`: held on 13 Dec by the rule, not a bug (D-085): the 12
+   Dec hold kept no ids. Part B benches it on the first run after the merge (two own
+   misses); it returns through the trial. `tests/test_saint_frank_1213.py`.
+2. **Part B on `main`** - `done`: clean merge; `main`'s dashboard address, logo link, user
+   agent and templates kept. Battle and trial job logs: an error's traceback goes to the
+   private log (`battle.vault.quiet`), `tests/test_battle_private_errors.py`.
+3. **HQ, with the merge** - merge the vault's `f1-daily-clean-1212` branch (the trial
+   seed) so the trial job finds `f1/trial/state.json`; without it the lineup fails open
+   (no store joins) and the list stays at 150 after the bench.
+4. **Watch** - the first run after the merge: `data/lineup.json` `today` (benched
+   `saint-frank-coffee`, listed 150 with no graduate), then the trial job's counts line.
+
 ## Continue here (F1 150+, branch `f1-150-1210`)
 
 Status: **ON BRANCH `f1-150-1210`, NOT MERGED** (9 Dec 2026). The owner's decision D-080:
