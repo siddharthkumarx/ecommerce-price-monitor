@@ -302,8 +302,14 @@ def main(argv: list[str] | None = None) -> int:
         k, n = args.shard
         mine = [c for c in due(cands, day, skip) if shard_of(c["host"], n) == k]
         log = io.StringIO()
-        with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-            rows, edge = asyncio.run(read(mine, day, budget_s=args.budget_s))
+        try:
+            with vault.quiet(log):
+                rows, edge = asyncio.run(read(mine, day, budget_s=args.budget_s))
+        except vault.PrivateFailure as exc:
+            args.out.mkdir(parents=True, exist_ok=True)
+            (args.out / f"survey-{k}.log").write_text(log.getvalue(), encoding="utf-8")
+            print(f"survey shard {k}/{n} broke ({exc}); the traceback is in its private log")
+            return 1
         vault.write_jsonl(args.out / f"survey-{k}.jsonl", rows)
         (args.out / f"survey-{k}.log").write_text(log.getvalue(), encoding="utf-8")
         results = Counter((r.get("terms") or {}).get("result", "unread") for r in rows)

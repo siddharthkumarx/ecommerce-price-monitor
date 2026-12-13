@@ -69,9 +69,7 @@ REPO_URL = "https://github.com/siddharthkumarx/ecommerce-price-monitor"
 PAGE_URL = "https://monitor.steadydata.co/"
 STEADYDATA_CONTACT = "https://steadydata.co/contact/"
 STEADYDATA_PRICING = "https://steadydata.co/pricing/"
-AUTHOR_LINKS = (
-    ("steadydata.co", "https://steadydata.co"),
-)
+AUTHOR_LINKS = (("steadydata.co", "https://steadydata.co"),)
 
 CSS = (ASSETS / "style.css").read_text(encoding="utf-8")
 # The SteadyData mark, the same icon set as steadydata.co (site_assets/icons/ is copied

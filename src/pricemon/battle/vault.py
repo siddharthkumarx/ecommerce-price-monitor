@@ -21,6 +21,8 @@ missing", reads no store and writes nothing.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import random
@@ -28,7 +30,8 @@ import shutil
 import subprocess
 import sys
 import time
-from collections.abc import Iterable, Mapping
+import traceback
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +40,28 @@ DIR_ENV = "BATTLE_VAULT_DIR"
 MISSING_KEY = "BATTLE_VAULT_KEY missing"
 STORES_FILE = "stores.yml"
 CANDIDATES_FILE = "candidates.yml"
+
+
+class PrivateFailure(Exception):
+    """A read that broke inside ``quiet``: its message is the error's type only; the
+    traceback, which may name a host or a store id, is in the private log."""
+
+
+@contextlib.contextmanager
+def quiet(log: io.StringIO) -> Iterator[None]:
+    """Send everything the collector prints to ``log`` (the vault's private log). An
+    error raised inside is written there with its traceback and comes out as a
+    ``PrivateFailure`` naming its type only: the job log of a public repository is
+    public, and an error's text can hold a host, a store id or a URL."""
+    try:
+        with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+            try:
+                yield
+            except Exception:
+                traceback.print_exc()
+                raise
+    except Exception as exc:
+        raise PrivateFailure(type(exc).__name__) from None
 
 
 class VaultMissing(SystemExit):

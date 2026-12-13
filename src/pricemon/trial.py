@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import contextlib
 import io
 import json
 from collections.abc import Iterable, Mapping, Sequence
@@ -257,13 +256,21 @@ def main(argv: list[str] | None = None) -> int:
     todo = due(state, a.on)
     # The collector's per-store lines go to the vault's private log, never to the job log
     # (the log of a public repository's job is public).
+    from pricemon.battle.vault import PrivateFailure, quiet
+
     log = io.StringIO()
-    with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-        results = asyncio.run(read_due(todo, a.on)) if todo else []
-    record_reads(state, a.on, results)
-    write_state(a.vault, state)
     reads = a.vault / READS_DIR / f"{a.on.isoformat()}.jsonl"
     reads.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with quiet(log):
+            results = asyncio.run(read_due(todo, a.on)) if todo else []
+    except PrivateFailure as exc:
+        # Nothing is recorded: no store gains or loses a clean read on a broken read.
+        reads.with_suffix(".log").write_text(log.getvalue(), "utf-8")
+        print(f"trial: the read broke ({exc}); the traceback is in the vault's private log")
+        return 1
+    record_reads(state, a.on, results)
+    write_state(a.vault, state)
     reads.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in results), "utf-8")
     reads.with_suffix(".log").write_text(log.getvalue(), "utf-8")
     counts = public_counts(state)

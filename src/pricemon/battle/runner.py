@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import contextlib
 import io
 import json
 import math
@@ -340,16 +339,22 @@ def main(argv: list[str] | None = None) -> int:
     mine = plan_shards(stores, n)[k - 1]
     log = io.StringIO()
     started = time.monotonic()
-    with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-        reading = read_shard(
-            mine,
-            day,
-            budget_s=args.budget_s,
-            client=client,
-            sleep=virtual.sleep if virtual else None,
-            clock=virtual.clock if virtual else None,
-        )
-        res = asyncio.run(virtual.drive(reading) if virtual else reading)
+    try:
+        with vault.quiet(log):
+            reading = read_shard(
+                mine,
+                day,
+                budget_s=args.budget_s,
+                client=client,
+                sleep=virtual.sleep if virtual else None,
+                clock=virtual.clock if virtual else None,
+            )
+            res = asyncio.run(virtual.drive(reading) if virtual else reading)
+    except vault.PrivateFailure as exc:
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / f"shard-{k}.log").write_text(log.getvalue(), encoding="utf-8")
+        print(f"shard {k}/{n} broke ({exc}); the traceback is in the shard's private log")
+        return 1
     meta = {
         "shard": k,
         "shards": n,
