@@ -15,7 +15,7 @@ from typing import Any
 import duckdb
 
 from pricemon.changes import EVENT_TYPES, ChangeEvent
-from pricemon.schedule import COMPLETE_SHARE, accounting
+from pricemon.schedule import COMPLETE_SHARE, accounting, active_crons, due_slots
 
 TEAL = "0E8A7D"  # SteadyData good (D-029)
 AMBER = "D98E14"  # SteadyData look here (D-029)
@@ -451,6 +451,54 @@ def _badge(label: str, message: str, color: str) -> dict[str, Any]:
     return {"schemaVersion": 1, "label": label, "message": message, "color": color}
 
 
+HELD_LABEL = "Held for a check"
+
+
+def held_next_run(run: dict[str, Any]) -> str:
+    """When the run after a held run was due: its record's ``next_run`` (D-087), else
+    the next daily slot after it started (records before D-087)."""
+    at = str((run.get("next_run") or {}).get("at") or "")
+    if at:
+        return at
+    start = parse_iso(str(run["started_at"]))
+    later = due_slots(start + timedelta(seconds=1), start + timedelta(days=2), active_crons())
+    return iso(later[0]) if later else ""
+
+
+def held_label(run: dict[str, Any], last_good: dict[str, Any] | None) -> str:
+    """ "Held for a check · last good data 12 Dec 2026 · next run 14 Dec 2026, 06:17
+    UTC": what the dashboard and the feed say for a held run (D-087), from its record
+    and the last good run's."""
+    parts = [HELD_LABEL]
+    if last_good:
+        parts.append(f"last good data {parse_iso(last_good['started_at']):%-d %b %Y}")
+    nxt = held_next_run(run)
+    if nxt:
+        parts.append(f"next run {parse_iso(nxt):%-d %b %Y, %H:%M UTC}")
+    return " · ".join(parts)
+
+
+def held_days(runs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """The UTC dates whose runs were all held (D-087), each with the held run, its label
+    and the last good run before it: such a day shows the last good data, labelled."""
+    out: dict[str, dict[str, Any]] = {}
+    good_dates = {str(r["started_at"])[:10] for r in runs if r.get("status") in GOOD_STATUSES}
+    last_good: dict[str, Any] | None = None
+    for r in runs:
+        if r.get("status") in GOOD_STATUSES:
+            last_good = r
+            continue
+        date = str(r.get("started_at") or "")[:10]
+        if r.get("status") != "held" or not date or date in good_dates:
+            continue
+        out[date] = {
+            "run": r,
+            "last_good": last_good,
+            "label": held_label(r, last_good),
+        }
+    return out
+
+
 def build_status(
     runs: list[dict[str, Any]], now: datetime, crons: tuple[str, ...] | None = None
 ) -> dict[str, Any]:
@@ -491,6 +539,14 @@ def build_status(
                 "rows_observed": last.get("rows_observed"),
                 **rows_split(last),
                 "hold_reasons": [h["message"] for h in last.get("guard", {}).get("holds", [])],
+                # A held run (D-087): the label the dashboard and the feed show, with the
+                # last good data's date and the next run; and when the next run is due.
+                "held_label": (
+                    held_label(last, good[-1] if good else None)
+                    if last["status"] == "held"
+                    else None
+                ),
+                "next_run_at": str((last.get("next_run") or {}).get("at") or "") or None,
                 "stores_not_updated": last.get("stores_not_updated") or [],
                 # Resting stores (D-056): not read, counted apart from the stores updated.
                 "stores_resting": len(last.get("stores_resting") or []),

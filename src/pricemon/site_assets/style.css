@@ -63,6 +63,7 @@ section{padding:32px 0}
 .half.down{align-items:flex-start;padding-bottom:34px;height:130px}
 .col{flex:1 1 0;min-width:0;height:100%;display:flex;position:relative}
 .half.up .col{align-items:flex-end}.half.down .col{align-items:flex-start}
+.col.held{background:repeating-linear-gradient(135deg,var(--muted) 0 1px,transparent 1px 5px);opacity:.45;border-radius:3px}
 .bar{display:block;width:100%;height:var(--h);border-radius:3px 3px 0 0;
 animation:grow .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 28ms);transform-origin:bottom}
 .half.down .bar{border-radius:0 0 3px 3px;transform-origin:top}

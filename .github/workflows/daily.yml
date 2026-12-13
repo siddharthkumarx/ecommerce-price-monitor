@@ -1,7 +1,7 @@
 # Daily price, discount and stock run. Schedules run on the default branch.
 # Keep the cron lines identical to CRONS in src/pricemon/schedule.py (tested).
 name: daily
-run-name: ${{ inputs.slot && format('daily, slot {0}', inputs.slot) || format('daily, {0}', github.event_name) }}
+run-name: ${{ inputs.slot && format('daily, slot {0}{1}', inputs.slot, inputs.by == 'retry' && ', retry' || '') || format('daily, {0}', github.event_name) }}
 
 on:
   schedule:
@@ -20,7 +20,7 @@ on:
         type: string
         default: ""
       by:
-        description: "Who dispatched the slot: empty = the on-time trigger; watchdog = the watchdog"
+        description: "Who dispatched the slot: empty = the on-time trigger; watchdog = the watchdog; retry = the one same-day retry (D-087)"
         required: false
         type: string
         default: ""
@@ -83,12 +83,13 @@ jobs:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
           SLOT: ${{ inputs.slot }}
+          BY: ${{ inputs.by }}
         run: |
           # Fails open: if the gate itself fails, the pipeline runs (except for a
-          # trigger check, which never runs it).
+          # trigger check, which never runs it, and a retry, which never runs twice).
           if ! PYTHONPATH=src python3 -m pricemon.schedule gate --event "$EVENT" \
-            --cron "$SCHEDULE" --slot "$SLOT" --runs data/runs.jsonl > gate.txt; then
-            if [ "$SLOT" = "check" ]; then echo "run=false" > gate.txt; else echo "run=true" > gate.txt; fi
+            --cron "$SCHEDULE" --slot "$SLOT" --by "$BY" --runs data/runs.jsonl > gate.txt; then
+            if [ "$SLOT" = "check" ] || [ "$BY" = "retry" ]; then echo "run=false" > gate.txt; else echo "run=true" > gate.txt; fi
             echo "reason=gate failed" >> gate.txt
           fi
           cat gate.txt

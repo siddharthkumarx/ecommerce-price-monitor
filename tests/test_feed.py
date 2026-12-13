@@ -153,7 +153,14 @@ def test_baseline_run_is_excluded_and_runs_on_one_date_are_summed() -> None:
         rec("2026-11-07T06:18:00Z", status="partial", discount_start=5),
     ]
     rows = daily(runs)
-    assert [r["date"] for r in rows] == ["2026-11-05", "2026-11-07"]
+    # A held day stays in the feed, labelled, with no change and the last good rows
+    # (D-087); a crashed run adds nothing to it.
+    assert [r["date"] for r in rows] == ["2026-11-05", "2026-11-06", "2026-11-07"]
+    held = rows.pop(1)
+    assert held["held"] is True
+    assert (held["runs"], held["price_down"], held["stores_published"]) == (0, 0, 0)
+    assert held["last_good_data"] == "2026-11-05"
+    assert held["label"].startswith("Held for a check · last good data 5 Nov 2026 · next run")
     assert rows[0]["runs"] == 2
     assert (rows[0]["price_down"], rows[0]["new"], rows[0]["out_of_stock"]) == (5, 1, 4)
     assert rows[1]["discount_start"] == 5
@@ -234,7 +241,20 @@ def test_pipeline_writes_the_feed_and_a_held_run_leaves_it_alone(tmp_path: Path)
     ]
     code, rec3 = process(cfg, held_run, day3, time.monotonic())
     assert code == EXIT_HELD
-    assert feed_file.read_bytes() == before  # a held run never writes the feed
+    # A held run writes the feed too (D-087): the last good run's data, labelled held,
+    # and its day in ``daily``; never an empty day.
+    assert feed_file.read_bytes() != before
+    third = json.loads(feed_file.read_text())
+    conforms(third, CONTRACT)
+    assert third["last_run"] == second["last_run"]
+    assert third["held_run"]["run_id"] == rec3["run_id"]
+    assert third["held_run"]["label"] == (
+        "Held for a check · last good data 5 Nov 2026 · next run 7 Nov 2026, 06:17 UTC"
+    )
+    assert third["held_run"]["checks"] == ["currency:run"]
+    assert [d["date"] for d in third["daily"]] == ["2026-11-05", "2026-11-06"]
+    assert third["daily"][1]["held"] is True
+    assert third["daily"][1]["rows_live"] == second["daily"][0]["rows_live"]
     assert read_runs(cfg.data)[-1]["run_id"] == rec3["run_id"]
     assert not list(feed_file.parent.glob(".feed-*"))  # no temp file left behind
 

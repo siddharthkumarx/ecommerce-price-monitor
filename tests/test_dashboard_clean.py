@@ -74,10 +74,13 @@ def test_the_status_says_why_in_plain_words() -> None:
     complete = {**RUN_1212, "stores_ok": 152, "stores_published": 152, "stores_not_updated": []}
     assert run_headline(complete) == "152 of 152 stores"
     held = {**RUN_1212, "status": "held", "hold_reasons": ["2 stores show non-USD prices"]}
+    # A held run says the label of D-087, from the records: the last good data's date
+    # and the next run (the next daily slot, for a record without ``next_run``).
     assert pill_text(held, RUN_1212) == (
-        "Latest run 12 Dec 2026, 06:17 UTC: held, nothing published (2 stores show non-USD "
-        "prices); live prices from the run of 12 Dec 2026, 06:17 UTC"
+        "Held for a check · last good data 12 Dec 2026 · next run 13 Dec 2026, 06:17 UTC"
     )
+    retried = {**held, "next_run": {"at": "2026-12-12T08:24:00Z", "why": "retry"}}
+    assert pill_text(retried, RUN_1212).endswith("next run 12 Dec 2026, 08:24 UTC")
     resting = {
         **RUN_1212,
         "stores_not_updated": [],
@@ -121,9 +124,15 @@ def test_changes_name_the_run_its_date_and_its_stores(tmp_path: Path) -> None:
     assert code == EXIT_HELD
     text = build(cfg.data, cfg.stores, tmp_path / "site", now=day2 + timedelta(hours=1)).read_text()
     assert '<h2 id="changes-h">Changes in the latest published run</h2>' in text
+    # Every store showed CAD: a proven run-wide fault holds the run, and the page says so
+    # with the last good data's date and the next run (D-087).
     assert (
         "2 Dec 2026, 06:17 UTC · 3 of 3 stores. The newest run, 3 Dec 2026, 06:17 UTC, was "
-        "held and published nothing." in text
+        "held for a check (a: currency proof shows [&#x27;CAD&#x27;]; " in text
+    )
+    assert (
+        "the last good data stays live. Held for a check · last good data 2 Dec 2026 · next "
+        "run 4 Dec 2026, 06:17 UTC." in text
     )
 
 

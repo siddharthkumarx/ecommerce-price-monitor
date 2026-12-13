@@ -164,14 +164,25 @@ def own_misses(
     return out
 
 
+def day_runs(runs: Sequence[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """The last run of each UTC day, oldest first (D-087: a retry and the run it retried
+    are one day)."""
+    by_day: dict[str, Mapping[str, Any]] = {}
+    for r in runs:
+        by_day[str(r.get("started_at") or r.get("run_id") or "")[:10]] = r
+    return [by_day[d] for d in sorted(by_day)]
+
+
 def to_bench(
     listed: Iterable[str],
     runs: Sequence[Mapping[str, Any]],
     moved: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, str]:
     """The listed stores that missed the last ``MISSES_TO_BENCH`` runs for reasons of
-    their own (store id -> the latest reason). A run that does not count benches no one."""
-    last = runs[-MISSES_TO_BENCH:]
+    their own (store id -> the latest reason). A run that does not count benches no one.
+    One run a UTC day counts, the day's last: a same-day retry (D-087) makes one day's
+    word, never a second miss."""
+    last = day_runs(runs)[-MISSES_TO_BENCH:]
     if len(last) < MISSES_TO_BENCH or not all(countable(r) for r in last):
         return {}
     misses = [own_misses(r, moved) for r in last]

@@ -174,7 +174,9 @@ RUN_FIELDS: list[Field] = [
         "hold `rows_before`, `rows_now`, `ids_sample`; for a rows rise `new_ids`, the lowest "
         "new variant ids, and `new_count`, D-084), `accepted_after_repeat`, "
         "`held_stores`, `matched` (rows compared with the last good data), `price_changed`, "
-        "`unexplained`, `suspicious`",
+        "`unexplained`, `suspicious`; added with D-087, `contained` (each run-wide hold that "
+        "held only the stores it points to, with those stores) and `faults` (the run-wide "
+        "holds that were a proven run-wide fault and held the run)",
     ),
     ("notes", "list of text", "Plain notes, such as an accepted catalog shrink"),
     (
@@ -203,10 +205,16 @@ RUN_FIELDS: list[Field] = [
     ),
     ("pace", "object", "`slower_next_run`: stores read slower next run, with their delay (s)"),
     (
+        "next_run",
+        "object",
+        "When the next run is due (D-087): `at` (UTC) and `why` (`retry`: the one same-day "
+        "retry, about 90 minutes after this run; `daily`: the next daily slot)",
+    ),
+    (
         "feed",
         "object",
-        "The public feed of this run: `written`, `bytes`, `daily_rows_dropped`, or `why` / "
-        "`error` when it was not written",
+        "The public feed of this run (every finished run writes it, a held run too, D-087): "
+        "`written`, `bytes`, `daily_rows_dropped`, or `why` / `error` when it was not written",
     ),
     ("feed_written", "true/false", "Whether the run wrote the public feed"),
     (
@@ -294,6 +302,13 @@ STATUS_FIELDS: list[Field] = [
     ("last_run.rows_published", "integer", "As in the run log"),
     ("last_run.rows_carried", "integer", "As in the run log"),
     ("last_run.hold_reasons", "list of text", "The guard's hold messages"),
+    (
+        "last_run.held_label",
+        "text",
+        'Null unless the run was held (D-087): "Held for a check · last good data <date> · '
+        'next run <time>", as the dashboard and the feed show it',
+    ),
+    ("last_run.next_run_at", "text", "When the next run is due, UTC (D-087)"),
     ("last_run.stores_not_updated", "list of objects", "As in the run log"),
     ("last_run.stores_resting", "integer", "Number of resting stores"),
     ("last_run.resting", "list of objects", "Resting stores: `store_id`, `until`, `last_ok_at`"),

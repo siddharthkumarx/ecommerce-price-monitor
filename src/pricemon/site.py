@@ -29,8 +29,11 @@ from pricemon.feed import daily
 from pricemon.lineup import CLEAN_TITLE, LINEUP_FILE, clean_list_text, load_lineup
 from pricemon.outputs import (
     GOOD_STATUSES,
+    HELD_LABEL,
     build_status,
     covered_ids,
+    held_days,
+    held_label,
     parse_iso,
     published_counts,
     read_runs,
@@ -321,8 +324,11 @@ def _half(
         out = _out_classes(ages[i])
         if v is None:
             title = f"{day_label(r['date'])}: {r['gap']}"
+            # A held day is never an empty slot (D-087): its column is drawn hatched,
+            # titled with the last good data's date and the next run.
+            kind = " held" if str(r["gap"]).startswith(HELD_LABEL) else " empty"
             cols.append(
-                f'<span class="col empty{out}" style="--i:{i}" title="{esc(title)}" '
+                f'<span class="col{kind}{out}" style="--i:{i}" title="{esc(title)}" '
                 'aria-hidden="true"></span>'
             )
             continue
@@ -466,6 +472,9 @@ def chart(
             f" The last run of {esc(day_label(last['date']))} updated "
             f"{int(last['stores_published'])} of {int(last['stores_total'])} stores."
         )
+    newest = days[-1]
+    if "gap" in newest and str(newest["gap"]).startswith(HELD_LABEL):
+        takeaway += f" {esc(day_label(newest['date']))}: {esc(str(newest['gap']))}."
     # One span per distinct note, shown with the ranges it belongs to.
     by_text: dict[str, list[str]] = {}
     for rid, text in notes.items():
@@ -511,6 +520,7 @@ def chart(
         total = int(r.get("stores_total") or 0)
         return f"{int(r.get('stores_published') or 0)}/{total}" if total else "-"
 
+    # Held days are listed too (D-087), with their label in place of numbers.
     table_rows = [
         [
             td(day_label(r["date"])),
@@ -518,7 +528,10 @@ def chart(
             td(f"{int(r[down[0]]):,}", num=True),
             td(coverage(r), num=True),
         ]
-        for r in reversed(rows)
+        if "gap" not in r
+        else [td(day_label(r["date"])), td("-", num=True), td("-", num=True), td(str(r["gap"]))]
+        for r in reversed(days)
+        if "gap" not in r or str(r["gap"]).startswith(HELD_LABEL)
     ]
     numbers = _table(
         f"{title}, newest first. Stores updated: by the day's last run.",
@@ -663,6 +676,9 @@ def pill_text(last: dict[str, Any], last_good: dict[str, Any] | None) -> str:
     head = f"Latest run {when_label(last['started_at'])}: "
     if last.get("status") in GOOD_STATUSES:
         return head + run_headline(last)
+    if last.get("status") == "held":
+        # A held run (D-087): the label, from the run records only.
+        return str(last.get("held_label") or held_label(last, last_good))
     reasons = "; ".join(str(r) for r in last.get("hold_reasons") or []) or str(last["status"])
     text = head + f"{last['status']}, nothing published ({reasons})"
     if last_good:
@@ -770,9 +786,11 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # The latest run published nothing (held or crashed): the store tags are those of the
     # last published run, and the table says so (D-065).
     unpublished = runs[-1]["status"] if runs and last_good and runs[-1] is not last_good else ""
-    per_day = last_run_coverage(runs, daily(runs))
-    # A day whose runs published nothing (1 Dec 2026: held) stays on the charts' axis.
-    gaps = {str(r["started_at"])[:10]: HELD for r in runs if r.get("status") not in GOOD_STATUSES}
+    per_day = last_run_coverage(runs, [r for r in daily(runs) if not r.get("held")])
+    # A day whose runs published nothing stays on the charts' axis; a held day (1 Dec
+    # 2026) is labelled with the last good data's date and the next run (D-087).
+    gaps = {str(r["started_at"])[:10]: NO_RUN for r in runs if r.get("status") not in GOOD_STATUSES}
+    gaps.update({d: h["label"] for d, h in held_days(runs).items()})
     states = {s.run_id: s.state for s in slot_states(runs, now) if s.run_id}
 
     variants = sum(int(s["variants"]) for s in summary.values())
@@ -864,6 +882,17 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # held, the newest run that published, named as such (D-084).
     if not last_good:
         changes_title, changes_lede = "Changes in the latest run", "No run published yet."
+    elif unpublished == "held":
+        changes_title = "Changes in the latest published run"
+        reasons = "; ".join(str(r) for r in last.get("hold_reasons") or [])
+        changes_lede = (
+            f"{when_label(last_good['started_at'])} · {run_headline(last_good)}. The newest "
+            f"run, {when_label(runs[-1]['started_at'])}, was held for a check"
+            + (f" ({reasons})" if reasons else "")
+            + ": the last good data stays live. "
+            + str(last.get("held_label") or held_label(runs[-1], last_good))
+            + "."
+        )
     elif unpublished:
         changes_title = "Changes in the latest published run"
         changes_lede = (

@@ -245,6 +245,8 @@ WRITERS = {
     ("daily.yml", "pages"): {"pages": "write", "id-token": "write"},
     ("checks.yml", "run"): {"contents": "write", "issues": "write", "actions": "read"},
     ("watchdog.yml", "check"): {"contents": "read", "actions": "write", "issues": "write"},
+    # Starts the one same-day retry of the daily run (D-087); reads no store.
+    ("retry.yml", "retry"): {"contents": "read", "actions": "write"},
     ("codeql.yml", "analyze"): {"contents": "read", "security-events": "write"},
     # The battle commits proof/ (aggregates only) and reads its own jobs (D-081).
     ("battle.yml", "publish"): {"contents": "write", "actions": "read"},

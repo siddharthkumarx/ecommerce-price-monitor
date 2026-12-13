@@ -74,6 +74,7 @@ from pricemon.guard import (
     PrevVersion,
     accept_repeat,
     check_batch,
+    contained_notes,
     same_shrink,
     shrink_note,
 )
@@ -149,7 +150,7 @@ from pricemon.polite import (
     StoreSession,
     make_client,
 )
-from pricemon.schedule import dispatch_slot
+from pricemon.schedule import dispatch_slot, next_run
 from pricemon.stores import (
     STORE_PACE_FILE,
     STORE_START_FILE,
@@ -687,11 +688,18 @@ def process(
     last = history[-1] if history else None
     last_guard = (last or {}).get("guard") or {}
     guard = check_batch(
-        per_store, prev, rejected, non_usd, last_guard.get("holds") or [], witnessed(fetches)
+        per_store,
+        prev,
+        rejected,
+        non_usd,
+        last_guard.get("holds") or [],
+        witnessed(fetches),
+        {f.store_id for f in fetches if f.currency_check == "proven today"},
     )
-    # A store hold holds that store only (D-062); a run-wide hold holds the run. A
-    # rows drop repeated with the same lower count is a real shrink (D-056).
-    run_holds = guard.run_holds
+    # A store hold holds that store only (D-062); a run-wide hold holds the stores it
+    # points to, and the whole run only for a proven run-wide fault (D-087). A rows drop
+    # repeated with the same lower count is a real shrink (D-056).
+    run_holds = guard.faults
     run_accepted = bool(run_holds) and (
         accept_repeat(
             [h.key for h in run_holds],
@@ -705,6 +713,7 @@ def process(
         notes.append(trade_note(trade_left, trade_dropped))
     notes += [shrink_note(h) for h in guard.accepted]
     notes += [shrink_note(h) for h in run_holds] if run_accepted else []
+    notes += contained_notes(guard)
     held = bool(run_holds) and not run_accepted
     held_stores = guard.held_stores
     for f in fetches:
@@ -913,6 +922,10 @@ def process(
             "keys": guard.keys,
             "holds": [h.to_json() for h in guard.holds],
             "accepted_after_repeat": run_accepted or bool(guard.accepted),
+            # Run-wide holds that held only the stores they point to (D-087), and those
+            # that were a proven run-wide fault and held the run.
+            "contained": guard.contained_by,
+            "faults": sorted(h.key for h in guard.faults),
             # Stores held by a check this run, published by none (D-062).
             "held_stores": sorted(held_stores),
             "matched": guard.matched,
@@ -938,30 +951,31 @@ def process(
         moved = {**moved, **{sid: before[sid] for sid in back if sid in before}}
     save_moved(data, moved, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
-    # The public feed: only a published (ok or partial) run rewrites it, so a held run
-    # leaves it as it was and its age shows the staleness. It never fails the run, and
-    # it never fails silently either: the record says whether it was written, and a
-    # feed that could not be built or written raises the alert (D-065).
+    # When the next run is due (D-087): the same-day retry, or the next daily slot. The
+    # dashboard and the feed say it on a held run.
+    record["next_run"] = next_run(history, record, datetime.now(UTC).replace(microsecond=0))
+    # The public feed: every finished run rewrites it. A held run keeps the last good
+    # run's data in it, labelled held with that run's date and the next run (D-087), so
+    # the feed never has an empty day. It never fails the run, and it never fails
+    # silently either: the record says whether it was written, and a feed that could
+    # not be built or written raises the alert (D-065).
     now = datetime.now(UTC).replace(microsecond=0)
     feed_text: str | None = None
-    if held:
-        record["feed"] = {"written": False, "why": "held run: the feed keeps the last one"}
-    else:
-        try:
-            runs_now = [*history, record]
-            built = build_feed(runs_now, build_status(runs_now, now), now, cfg.stores)
-            if built is None:
-                record["feed"] = {"written": False, "why": "no published run yet"}
-            else:
-                feed_text, dropped = fit_feed(built)
-                record["feed"] = {
-                    "written": True,
-                    "bytes": len(feed_text.encode("utf-8")),
-                    "daily_rows_dropped": dropped,
-                }
-        except Exception as exc:
-            record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
-            print(f"public feed not written: {record['feed']['error']}", flush=True)
+    try:
+        runs_now = [*history, record]
+        built = build_feed(runs_now, build_status(runs_now, now), now, cfg.stores)
+        if built is None:
+            record["feed"] = {"written": False, "why": "no published run yet"}
+        else:
+            feed_text, dropped = fit_feed(built)
+            record["feed"] = {
+                "written": True,
+                "bytes": len(feed_text.encode("utf-8")),
+                "daily_rows_dropped": dropped,
+            }
+    except Exception as exc:
+        record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
+        print(f"public feed not written: {record['feed']['error']}", flush=True)
     record["feed_written"] = bool(record["feed"].get("written"))
     append_run(data, record)
     write_status(data, build_status(read_runs(data), now))

@@ -55,7 +55,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 
 ## Public feed
 
-`public/feed.json` (schema `steadydata.feed/v1`) is a small summary for other sites to read: no product names, no prices. Every ok or partial run rewrites it atomically at its end; a held run never does, so the age of `generated_at` shows how stale the published data is. Fields are only ever added, never removed or renamed.
+`public/feed.json` (schema `steadydata.feed/v1`) is a small summary for other sites to read: no product names, no prices. Every finished run rewrites it atomically at its end. A held run keeps the last good run's data in it, says so in `held_run` and keeps its day in `daily` (D-087): the feed never has an empty day. A crashed run never writes it, so the age of `generated_at` shows how stale the published data is. Fields are only ever added, never removed or renamed.
 
 | Field | Meaning |
 |---|---|
@@ -93,6 +93,8 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `schedule.on_time_slots`, `on_time`, `on_time_pct` | Slots from `on_time_since` on, those whose first run (good or held) started within `on_time_window_h` hours (on time is about the schedule only, D-057, so a held slot can also count in `held`), and their share in percent (empty before the first such slot) |
 | `schedule.note` | How the slots before the on-time trigger went, in one sentence |
 | `daily[]` | Up to 60 UTC dates, oldest first: `date`, `runs` (good runs that started that day), `rows_live` (after the day's last good run) and the change counts `price_down`, `price_up`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock`, `new`, `removed`, summed over the day's runs; added with D-065, `stores_published` (stores updated by the day's good runs together: the stores whose changes the counts hold) and `stores_total` (stores those runs covered), so a partial day is visible. The first run is the baseline (every row `new`) and is left out; on a day a store joins the data (a new store, or one listed again), `new` includes its rows, counted apart in `baseline_rows`. `rows_live` of the days before 27 Nov 2026 is approximate: those runs' totals were reduced by an estimate when 18 stores were withdrawn (the change logs are exact) |
+| `daily[].held`, `last_good_data`, `label` | Added with D-087, only on a day whose runs were all held: `held` is true, the change counts are 0 and `stores_published` 0, `rows_live` is the last good run's, `last_good_data` is that run's date and `label` reads "Held for a check · last good data <date> · next run <time>" |
+| `held_run` | Added with D-087: null, or when the newest run was held, `run_id`, `started_at`, `label`, `last_good_run_id`, `last_good_data` (the date of the data the feed shows), `next_run_at` (UTC) and `checks` (the run-wide checks that held it) |
 | `daily_rows_dropped` | Added with D-065: the oldest `daily[]` rows left out to keep the feed within 25,000 bytes (0 unless it had to shrink; at least 7 days always stay) |
 
 ## Field reference
@@ -143,7 +145,7 @@ The state files:
 - Second-source check: {{ q.js_match }} of {{ q.js_checked }} checked products matched the product `.js` feed exactly{% if q.js_reused %}; {{ q.js_reused }} more {{ "store was" if q.js_reused == 1 else "stores were" }} refused the `.js` this run and published on an exact match from the last 7 days (D-070){% endif %}.
 - Currency proof: {{ q.usd_stores }} stores showed USD on a product page in this run; {{ q.usd_reused }} more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
 - Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, $0 items) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
-- A run that fails the batch guard is held and not published; the previous good data stays live.
+- A store that fails a check, or that a run-wide check points to, is held and keeps its last good data; the other stores publish. A whole run is held only for a proven run-wide fault (a run-wide check pointing to more than half of the stores read): then the last good data stays live, labelled "Held for a check" with its date and the next run (D-087).
 
 ## Limitations
 

@@ -170,11 +170,12 @@ def test_a_held_run_shows_no_store_published_anywhere(tmp_path: Path) -> None:
     code, rec = process(cfg, held, day3, time.monotonic())
     assert code == EXIT_HELD
     assert rec["published"] == []
-    assert (rec["feed_written"], rec["feed"]["why"]) == (
-        False,
-        "held run: the feed keeps the last one",
-    )
-    assert feed_file.read_bytes() == before
+    # The feed is written on a held run too, with the last good data labelled (D-087).
+    assert rec["feed_written"] is True
+    feed = json.loads(feed_file.read_text())
+    assert feed_file.read_bytes() != before
+    assert feed["held_run"]["label"].startswith("Held for a check · last good data 3 Dec 2026")
+    assert feed["daily"][-1]["held"] is True
     status = build_status(read_runs(cfg.data), day3 + timedelta(hours=1))
     last = status["last_run"]
     assert (last["status"], last["stores_published"], last["rows_published"]) == ("held", 0, 0)
@@ -322,8 +323,12 @@ def test_a_held_day_stays_on_the_dashboard_charts(tmp_path: Path) -> None:
     assert code == EXIT_HELD
     page = build(cfg.data, cfg.stores, tmp_path / "site", now=day3 + timedelta(hours=1))
     text = page.read_text()
-    # Three charts, two halves each: 4 Dec is an empty column, not skipped.
-    assert text.count('title="4 Dec: held: nothing published"') == 6
+    # Three charts, two halves each: 4 Dec is a hatched held column, never an empty
+    # slot, titled with the last good data's date and the next run (D-087).
+    label = "Held for a check · last good data 3 Dec 2026 · next run 5 Dec 2026, 06:17 UTC"
+    assert text.count('class="col held') == 6
+    assert text.count(f'title="4 Dec: {label}"') == 6
+    assert text.count(label) >= 8  # the columns, the status line and the changes
     # The axis ends on the held day, in each of the 3 ranges of the 3 charts (D-084).
     assert text.count("<span>4 Dec</span>") == 9
     # Only the price chart has the rule line, and only when the rule holds.

@@ -1,0 +1,75 @@
+# The one same-day retry of the daily run (D-087). A slot run that ended held, crashed
+# or with under 150 stores published for a run-wide transient cause (the runner, the
+# time budget, edge throttling, the network) is run once more, about 90 minutes after
+# it ended; a cause of the stores' own, or a data check, is not retried. Never more than
+# one retry a slot: the retry's own gate checks again, and a retry covers its slot.
+# The retry reads the stores like any run: same pace, same 429 handling.
+# Keep the cron lines identical to RETRY_CRONS in src/pricemon/schedule.py (tested).
+name: retry
+
+on:
+  schedule:
+    - cron: "23 8 * * *"
+    - cron: "7 9 * * *"
+    - cron: "13 10 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: retry
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Starts the daily workflow; it reads no store and pushes nothing.
+    permissions:
+      contents: read
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            data/runs.jsonl
+            src/pricemon
+          sparse-checkout-cone-mode: false
+
+      - name: Is a retry due?
+        id: decide
+        run: |
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl --due | tee retry.txt
+          grep -E '^(slot|retry|at)=' retry.txt >> "$GITHUB_OUTPUT"
+          echo "### $(sed -n 's/^reason=//p' retry.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+      # A daily run still queued or running is not over: the next look decides. A retry
+      # already started today (its run name says so) is never started again, even
+      # before it has written its record.
+      - name: Is a daily run going, or a retry started already?
+        id: busy
+        if: steps.decide.outputs.retry == 'true'
+        env:
+          SLOT: ${{ steps.decide.outputs.slot }}
+        run: |
+          n=0
+          for status in requested pending waiting queued in_progress; do
+            c="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=$status" --jq .total_count)"
+            n=$((n + c))
+          done
+          day="${SLOT:0:10}"
+          started="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?event=workflow_dispatch&created=>=$day&per_page=100" \
+            --jq '[.workflow_runs[] | select(.display_title | endswith(", retry"))] | length')"
+          echo "daily runs going: $n; retries started since $day: $started"
+          if [ "$n" -gt 0 ] || [ "$started" -gt 0 ]; then echo "busy=true" >> "$GITHUB_OUTPUT"; else echo "busy=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Start the retry
+        if: steps.decide.outputs.retry == 'true' && steps.busy.outputs.busy == 'false'
+        env:
+          SLOT: ${{ steps.decide.outputs.slot }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: gh workflow run daily.yml --ref "$BRANCH" -f slot="$SLOT" -f by=retry

@@ -25,6 +25,15 @@ that would publish, and still hold the whole run: a price move or row drop acros
 them, non-USD prices on ``CURRENCY_RUN_STORES`` stores or more (the runner's location,
 D-006), or store holds on more than ``STORE_HOLDS_RUN_SHARE`` of the stores read (a
 cause unlikely to be one store's).
+
+A run-wide check holds the stores it points to, not the run (D-087): the stores whose
+own figures fail it (their non-USD pages or US dollars not proven today, their own
+rows drop, suspicious share or unexplained share over the run-wide limit, their store
+holds) keep their last good rows, and the stores that passed every check publish. The
+stores that publish then pass every run-wide check themselves, at the same limits. The
+whole run stops only for a proven run-wide fault: a run-wide check, or the store holds
+together, pointing to more than ``RUN_FAULT_SHARE`` of the stores read (the parser or
+the currency check failing across most stores).
 """
 
 from __future__ import annotations
@@ -64,6 +73,9 @@ CURRENCY_RUN_STORES = 2
 # Store holds on more than this share of the stores read hold the run (D-062).
 STORE_HOLDS_RUN_SHARE = 0.20
 STORE_HOLDS_RUN_MIN = 3
+# A run-wide check stops the whole run only when it points to more than this share of
+# the stores read (D-087); below it, those stores keep their last good rows.
+RUN_FAULT_SHARE = 0.50
 RUN_SUFFIX = ":run"
 
 
@@ -131,6 +143,15 @@ class GuardResult:
     # record's ``rows_rise_confirmed``.
     rise_confirmed: list[dict[str, object]] = field(default_factory=list)
     stores: dict[str, StoreGuardStats] = field(default_factory=dict)
+    # Stores a run-wide check points to (D-087), with why: they keep their last good
+    # rows like a store hold; the run still publishes the stores that passed.
+    contained: dict[str, list[str]] = field(default_factory=dict)
+    # Each run-wide hold that held no whole run, and the stores it pointed to (D-087).
+    contained_by: dict[str, list[str]] = field(default_factory=dict)
+    # The run-wide holds that are a proven run-wide fault (D-087): they hold the run.
+    faults: list[Hold] = field(default_factory=list)
+    # The stores read (complete or showing a non-USD page): the base of the shares.
+    read: int = 0
     matched: int = 0
     price_changed: int = 0
     unexplained: int = 0
@@ -150,14 +171,23 @@ class GuardResult:
         return [h for h in self.holds if hold_store(h.key) is None]
 
     @property
-    def held_stores(self) -> dict[str, list[str]]:
-        """Stores held this run (not accepted), with their hold messages."""
+    def own_held(self) -> dict[str, list[str]]:
+        """Stores held this run by their own checks (not accepted), with the messages."""
         accepted = {h.key for h in self.accepted}
         out: dict[str, list[str]] = {}
         for h in self.holds:
             store = hold_store(h.key)
             if store is not None and h.key not in accepted:
                 out.setdefault(store, []).append(h.message)
+        return out
+
+    @property
+    def held_stores(self) -> dict[str, list[str]]:
+        """Stores held this run (not accepted), with their hold messages: by their own
+        checks, or pointed to by a run-wide check that held no whole run (D-087)."""
+        out = self.own_held
+        for store, why in self.contained.items():
+            out.setdefault(store, []).extend(why)
         return out
 
 
@@ -173,6 +203,7 @@ def check_batch(
     non_usd: Mapping[str, list[str]],
     previous_holds: Sequence[Mapping[str, object]] = (),
     witnessed: Mapping[str, set[int]] | None = None,
+    proven_today: set[str] | None = None,
 ) -> GuardResult:
     """Compare complete store fetches with the last good open versions.
 
@@ -184,8 +215,10 @@ def check_batch(
     a repeated shrink, D-056).
     ``witnessed``: per store, the product ids whose ``.js`` was read and matched today,
     for stores whose US-dollar prices are proven for this run (D-084).
+    ``proven_today``: the stores whose US dollars a product page of this run proved;
+    None when not known (then only the non-USD stores are pointed to by ``currency:run``).
     """
-    result = GuardResult()
+    result = GuardResult(read=len(set(current) | set(non_usd)))
     for store_id, currencies in sorted(non_usd.items()):
         result.holds.append(
             Hold(f"currency:{store_id}", f"{store_id}: currency proof shows {currencies}")
@@ -274,7 +307,7 @@ def check_batch(
     result.accepted, result.rise_confirmed = accepted_holds(
         result.holds, previous_holds, current, previous, witnessed or {}
     )
-    held = set(result.held_stores)
+    held = set(result.own_held)
     if len(held) >= STORE_HOLDS_RUN_MIN and len(held) > STORE_HOLDS_RUN_SHARE * len(current):
         result.holds.append(
             Hold(
@@ -284,7 +317,106 @@ def check_batch(
             )
         )
     _check_run(result, {s: st for s, st in result.stores.items() if s not in held})
+    _contain(result, set(non_usd), proven_today)
     return result
+
+
+def _points_to(
+    hold: Hold, result: GuardResult, held: set[str], non_usd: set[str], proven: set[str] | None
+) -> dict[str, str]:
+    """The stores a run-wide hold points to, with why (D-087): the stores whose own
+    figures fail it. Stores already held by their own checks are left out (they are
+    held anyway), except for ``store_holds:run``, which is about them."""
+    kind = hold.key.split(":", 1)[0]
+    out: dict[str, str] = {}
+    if kind == "store_holds":
+        return dict.fromkeys(sorted(held), hold.message)
+    if kind == "currency":
+        for sid in sorted(non_usd):
+            out[sid] = hold.message
+        if proven is not None:
+            for sid in sorted(set(result.stores) - proven - held - non_usd):
+                out[sid] = f"{sid}: US dollars not proven by this run while {hold.message}"
+        return out
+    for sid, st in sorted(result.stores.items()):
+        if sid in held:
+            continue
+        if (
+            kind == "rows_drop"
+            and st.rows_before
+            and st.rows_now < st.rows_before * (1 - RUN_ROWS_DROP)
+        ):
+            out[sid] = (
+                f"{sid}: rows fell from {st.rows_before} to {st.rows_now}, part of a run-wide "
+                "rows drop"
+            )
+        elif (
+            kind == "suspicious"
+            and st.matched
+            and st.suspicious / st.matched > RUN_SUSPICIOUS_SHARE
+        ):
+            out[sid] = (
+                f"{sid}: {st.suspicious} of {st.matched} prices moved by a suspicious factor, "
+                "part of a run-wide check"
+            )
+        elif (
+            kind == "mass_change" and st.matched and st.unexplained / st.matched > MASS_CHANGE_SHARE
+        ):
+            out[sid] = (
+                f"{sid}: {st.unexplained} of {st.matched} prices changed without a compare-at "
+                "price, part of a run-wide check"
+            )
+    return out
+
+
+def _contain(result: GuardResult, non_usd: set[str], proven: set[str] | None) -> None:
+    """Each run-wide hold holds the stores it points to; it holds the whole run only
+    for a proven run-wide fault: more than ``RUN_FAULT_SHARE`` of the stores read
+    pointed to by one check, or held by any check together (D-087). The stores left
+    to publish are checked again with every run-wide check, at the same limits; one
+    that still fails there makes the hold a fault."""
+    run_holds = result.run_holds
+    if not run_holds:
+        return
+    read = max(result.read, 1)
+    own = set(result.own_held)
+    pointed: dict[str, list[str]] = {}
+    by: dict[str, list[str]] = {}
+    for hold in run_holds:
+        stores = _points_to(hold, result, own, non_usd, proven)
+        by[hold.key] = sorted(stores)
+        # The currency check fails on the stores showing non-USD pages; a store whose
+        # dollars were not proven today is held, but is not a failure of the check.
+        failing = len(non_usd) if hold.key.startswith("currency:") else len(stores)
+        if failing > RUN_FAULT_SHARE * read:
+            result.faults.append(hold)
+        for sid, why in stores.items():
+            if sid not in own:
+                pointed.setdefault(sid, []).append(why)
+    if not result.faults:
+        if len(own | set(pointed)) > RUN_FAULT_SHARE * read:
+            result.faults = list(run_holds)
+        else:
+            rest = GuardResult()
+            left = own | set(pointed)
+            _check_run(rest, {s: st for s, st in result.stores.items() if s not in left})
+            if rest.holds:
+                result.faults = list(run_holds)
+    if result.faults:
+        return
+    result.contained = pointed
+    result.contained_by = by
+
+
+def contained_notes(result: GuardResult) -> list[str]:
+    """The run log's notes for run-wide holds that held only the stores they point to
+    (D-087)."""
+    messages = {h.key: h.message for h in result.run_holds}
+    return [
+        f"run-wide check {key} ({messages[key]}): the {len(stores)} stores it points to kept "
+        "their last good data; the stores that passed every check were published (D-087)"
+        for key, stores in sorted(result.contained_by.items())
+    ]
 
 
 def _identity_hold(store_id: str, before: set[int], now: set[int]) -> Hold | None:

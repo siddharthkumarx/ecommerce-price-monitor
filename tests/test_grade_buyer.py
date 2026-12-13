@@ -69,6 +69,9 @@ def test_the_dictionary_names_every_snapshot_and_change_column() -> None:
         assert names(CHANGE_FIELDS) == _header(path), path.name
 
 
+D087_STATUS = {"last_run.held_label", "last_run.next_run_at"}
+
+
 def test_the_dictionary_names_every_run_log_and_status_field() -> None:
     documented = set(names(RUN_FIELDS))
     seen = {key for run in _runs() for key in run}
@@ -81,8 +84,10 @@ def test_the_dictionary_names_every_run_log_and_status_field() -> None:
         else:
             paths.add(key)
     assert sorted(paths - set(names(STATUS_FIELDS))) == []
-    # And nothing is described that the file does not hold.
-    assert sorted(set(names(STATUS_FIELDS)) - paths) == []
+    # And nothing is described that the file does not hold; a status.json written before
+    # D-087 (the next run writes it) lacks the two fields D-087 added.
+    later = set() if "last_run.next_run_at" in paths else D087_STATUS
+    assert sorted(set(names(STATUS_FIELDS)) - paths - later) == []
 
 
 def test_the_dictionary_names_every_field_of_the_detail_files() -> None:

@@ -8,9 +8,12 @@ change counts. It is built only from committed run outputs (``data/runs.jsonl``,
 ``data/status.json``) and ``config/stores.yml``, and it never contains product
 names or prices.
 
-The daily pipeline rewrites it atomically at the end of every ok or partial run.
-A held or crashed run never writes it, so its ``generated_at`` age shows how stale
-the published data is. Field definitions: the dataset card, ``data/README.md``.
+The daily pipeline rewrites it atomically at the end of every finished run. A held
+run keeps the last good run's data in it and says so in ``held_run`` (labelled "Held
+for a check · last good data <date> · next run <time>"), and its day stays in
+``daily`` with ``held: true`` (D-087): the feed never has an empty day. A crashed run
+never writes it, so its ``generated_at`` age shows how stale the published data is.
+Field definitions: the dataset card, ``data/README.md``.
 
 Contract: fields may be added, never removed or renamed.
 """
@@ -31,6 +34,9 @@ from pricemon import HOME, NAME
 from pricemon.display import load_display
 from pricemon.outputs import (
     build_status,
+    held_days,
+    held_label,
+    held_next_run,
     iso,
     parse_iso,
     published_counts,
@@ -169,7 +175,46 @@ def daily(runs: list[dict[str, Any]], days: int = DAILY_DAYS) -> list[dict[str, 
             for key in ("stores_not_updated", "stores_resting"):
                 seen.update(str(s["store_id"]) for s in r.get(key) or [] if s.get("store_id"))
             row["stores_total"] = max(row["stores_total"], len(seen))
+    # A day whose runs were all held (D-087) stays in the feed: the last good run's data
+    # is still live, so the day shows its live rows, no change, and says it was held.
+    first = str(good[0]["started_at"])[:10] if good else ""
+    for date, held in held_days(runs).items():
+        if date in by_date or not first or date <= first:
+            continue
+        last_good = held["last_good"] or {}
+        by_date[date] = {
+            "date": date,
+            "runs": 0,
+            "rows_live": int(last_good.get("rows_live") or 0),
+            **dict.fromkeys(DAILY_EVENTS, 0),
+            "baseline_rows": 0,
+            "stores_published": 0,
+            "stores_total": int(held["run"].get("stores_total") or 0),
+            # Added with D-087.
+            "held": True,
+            "last_good_data": str(last_good.get("started_at") or "")[:10],
+            "label": held["label"],
+        }
     return [by_date[d] for d in sorted(by_date)][-days:]
+
+
+def held_run(runs: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The newest run when it was held (D-087): the feed's other fields are the last good
+    run's, and this says so; None when the newest run published."""
+    if not runs or runs[-1].get("status") != "held":
+        return None
+    run = runs[-1]
+    good = [r for r in runs if r.get("status") in GOOD]
+    last_good = good[-1] if good else None
+    return {
+        "run_id": run["run_id"],
+        "started_at": run["started_at"],
+        "label": held_label(run, last_good),
+        "last_good_run_id": last_good["run_id"] if last_good else None,
+        "last_good_data": str(last_good["started_at"])[:10] if last_good else None,
+        "next_run_at": held_next_run(run) or None,
+        "checks": sorted(((run.get("guard") or {}).get("faults")) or []),
+    }
 
 
 def _schedule(sched: dict[str, Any]) -> dict[str, Any]:
@@ -404,6 +449,9 @@ def build_feed(
         },
         "schedule": _schedule(status.get("schedule") or {}),
         "daily": daily(runs),
+        # Added with D-087: set when the newest run was held; the rest of the feed is then
+        # the last good run's data, labelled with its date and the next run.
+        "held_run": held_run(runs),
         # Added with D-065: the oldest daily rows left out to keep the feed within its
         # size limit (0 unless the feed had to shrink).
         "daily_rows_dropped": 0,

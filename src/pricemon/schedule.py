@@ -24,6 +24,15 @@ watchdog) fills that slot exactly like the scheduled run would; GitHub's own
 schedule event, which often arrives hours late, then finds the slot filled and
 skips (INC-009). ``--slot auto`` (the on-time trigger, whose request body is fixed)
 names the active slot within ``AUTO_WINDOW`` of now, or skips (D-030).
+
+    python -m pricemon.schedule retry --runs data/runs.jsonl --due
+
+decides the one same-day retry (D-087) for the latest slot: it prints ``slot=``,
+``retry=``, ``reason=`` and ``at=`` (``RETRY_AFTER`` after the slot's run ended); the
+retry workflow (``RETRY_CRONS``) starts it when it is due. A slot run that ended
+held, crashed or with under ``MIN_PUBLISHED`` stores published for a run-wide
+transient cause (the runner, the time budget, edge throttling, the network) is run
+once more; a cause of the stores' own, or a data check, is not. Never more than one retry a slot.
 """
 
 from __future__ import annotations
@@ -142,11 +151,13 @@ def check_slot(
 ) -> dict[str, str]:
     """Has the latest slot been run? A late scheduled run and the watchdog both ask."""
     slot = latest_slot(now, crons)
+    # A retry covers its slot whatever its end (D-087): never more than one retry a day,
+    # so the watchdog does not start another run after a retry that crashed.
     covering = [
         r
         for r in runs
         if slot is not None
-        and r.get("status") in COVERING_STATUSES
+        and (r.get("status") in COVERING_STATUSES or _is_retry(r))
         and _parse(str(r["started_at"])) >= slot
     ]
     return {
@@ -398,8 +409,12 @@ def gate(
     cron: str = "",
     slot: str = "",
     crons: tuple[str, ...] | None = None,
+    by: str = "",
 ) -> dict[str, str]:
     """Should this trigger of the daily workflow run the pipeline?
+
+    - A retry (``by=retry``, D-087) runs for its slot only while the slot still needs
+      it (``retry_decision`` of the slot's latest run) and only once.
 
     - A manual run (``workflow_dispatch`` without a slot) always runs.
     - A dispatch naming a slot (the external on-time trigger, the watchdog) runs only
@@ -422,6 +437,14 @@ def gate(
             "reason": reason,
         }
 
+    if event == "workflow_dispatch" and by == RETRY_BY:
+        again = dispatch_slot(slot)
+        if not again or latest_slot(now, crons) != _parse(again):
+            return out(False, f"retry for {slot[:40] or 'no slot'}: not the current slot, skipped")
+        got = retry_decision(runs, again, now=now)
+        if got["retry"] != "true":
+            return out(False, f"retry: {got['reason']}: skipped", again)
+        return out(True, f"retry of slot {again}: {got['reason']}", again)
     if event == "schedule":
         c = check_slot(runs, now, crons)
         if c["covered"] == "true":
@@ -463,6 +486,152 @@ def gate(
     if c["covered"] == "true":
         return out(False, f"slot {at} already filled by run {c['run_id']}: skipped", at)
     return out(True, f"dispatch for slot {at}: runs", at, wait)
+
+
+# The one same-day retry (D-087). The daily list's floor (pricemon.lineup.MIN_LISTED):
+# a slot run that published fewer stores for a run-wide transient cause runs once more,
+# about RETRY_AFTER after it ended. Its pace and 429 handling are those of any run.
+MIN_PUBLISHED = 150
+RETRY_AFTER = timedelta(minutes=90)
+RETRY_BY = "retry"
+# The retry workflow's looks (.github/workflows/retry.yml; tested equal). Each look
+# starts the retry when it is due by then (RETRY_EARLY ahead at most): about 90
+# minutes after a run that ended between 06:50 and 08:00 UTC. Off the hour and the
+# half hour, and away from the watchdog's 08:47.
+RETRY_CRONS: tuple[str, ...] = ("23 8 * * *", "7 9 * * *", "13 10 * * *")
+RETRY_EARLY = timedelta(minutes=25)
+# Words of a store's "not updated" reason that name a run-wide transient cause: the
+# shard's runner, the time budget, the shared edge, or the shard job itself.
+TRANSIENT_REASONS = (
+    "runner was refused",
+    "run halted",
+    "time budget",
+    "its shard did not finish",
+    "halted in an earlier shard",
+)
+# Network errors (timeouts, resets, DNS) count as run-wide when this many stores of one
+# run met them: one store's network error is that store's.
+NETWORK_WORDS = ("timeout", "timed out", "connection", "network", "name resolution", "dns")
+NETWORK_RUN_MIN = 3
+
+
+def slot_of(run: dict[str, Any]) -> str:
+    """The slot a run filled: the slot its dispatch named, or for a scheduled run the
+    latest slot at its start; "" for a manual run."""
+    dispatch = run.get("dispatch")
+    if isinstance(dispatch, dict) and dispatch.get("slot"):
+        return str(dispatch["slot"])
+    if run.get("trigger") == "schedule" and run.get("started_at"):
+        latest = latest_slot(_parse(str(run["started_at"])))
+        return latest.strftime("%Y-%m-%dT%H:%M:%SZ") if latest else ""
+    return ""
+
+
+def _is_retry(run: dict[str, Any]) -> bool:
+    dispatch = run.get("dispatch")
+    return isinstance(dispatch, dict) and dispatch.get("by") == RETRY_BY
+
+
+def _published(run: dict[str, Any]) -> int:
+    if run.get("status") not in GOOD_STATUSES:
+        return 0
+    if isinstance(run.get("published"), list):
+        return len(run["published"])
+    return int(run.get("stores_ok") or 0)
+
+
+def transient_cause(run: dict[str, Any]) -> str:
+    """The run-wide transient cause of a run's shortfall, in words; "" when its stores
+    were not updated for reasons of their own (D-087)."""
+    status = str(run.get("status") or "")
+    if status == "held":
+        keys = ((run.get("guard") or {}).get("faults")) or (run.get("guard") or {}).get("keys")
+        if "currency:run" in (keys or []):
+            return "held: non-USD pages on several stores, the runner's location"
+        return ""
+    not_updated = [s for s in run.get("stores_not_updated") or [] if isinstance(s, dict)]
+    reasons = [str(s.get("reason") or "").lower() for s in not_updated]
+    edge = run.get("edge") or {}
+    runner = sum(1 for r in reasons if any(w in r for w in TRANSIENT_REASONS))
+    if runner or edge.get("runner_refused") or edge.get("halted_reason"):
+        why = str(edge.get("halted_reason") or "a shard did not read its stores")
+        return f"{runner} stores not reached: {why}"
+    network = sum(1 for r in reasons if any(w in r for w in NETWORK_WORDS))
+    if network >= NETWORK_RUN_MIN:
+        return f"{network} stores met network errors"
+    return ""
+
+
+def retry_decision(
+    runs: list[dict[str, Any]],
+    slot: str,
+    run_at: str = "",
+    now: datetime | None = None,
+    due: bool = False,
+) -> dict[str, str]:
+    """Whether the slot's run is run once more (D-087): ``retry``, ``reason`` and
+    ``at`` (the time the retry is due). ``run_at`` names the run just ended; without
+    it, the slot's latest run. Never for a manual run, never a second time a slot.
+    With ``due``, only a retry due by ``now`` + ``RETRY_EARLY`` says true (a later
+    look starts the others). A slot with no run recorded is not retried: the watchdog
+    starts a missed slot (INC-007)."""
+
+    def out(retry: bool, reason: str, at: datetime | None = None) -> dict[str, str]:
+        return {
+            "retry": "true" if retry else "false",
+            "reason": reason,
+            "at": at.strftime("%Y-%m-%dT%H:%M:%SZ") if at else "",
+        }
+
+    slot = dispatch_slot(slot)
+    if not slot:
+        return out(False, "not a slot run: no retry")
+    mine = [r for r in runs if slot_of(r) == slot]
+    if any(_is_retry(r) for r in mine):
+        return out(False, f"slot {slot} was retried already: one retry a day")
+    now = now or datetime.now(UTC).replace(microsecond=0)
+    if run_at:
+        run = next((r for r in mine if str(r.get("started_at")) == run_at), None)
+    else:
+        run = mine[-1] if mine else None
+    if run is None:
+        return out(False, f"no run recorded for slot {slot}: the watchdog starts a missed slot")
+    ended = _parse(str(run.get("finished_at") or run.get("started_at")))
+
+    def later(reason: str) -> dict[str, str]:
+        at = ended + RETRY_AFTER
+        if due and at > now + RETRY_EARLY:
+            return out(False, f"{reason}; due at {at:%H:%M} UTC: a later look starts it", at)
+        return out(True, reason, at)
+
+    if run.get("status") not in COVERING_STATUSES:
+        return later(f"the run ended {run.get('status')}: the runner or the code")
+    total = int(run.get("stores_total") or 0)
+    floor = min(MIN_PUBLISHED, total) if total else MIN_PUBLISHED
+    published = _published(run)
+    if run.get("status") != "held" and published >= floor:
+        return out(False, f"{published} of {total} stores published: no retry")
+    cause = transient_cause(run)
+    if not cause:
+        return out(
+            False,
+            f"{published} of {total} stores published, for reasons of the stores' own or a "
+            "data check: a retry would read the same",
+        )
+    return later(f"{published} of {total} stores published; {cause}")
+
+
+def next_run(runs: list[dict[str, Any]], run: dict[str, Any], now: datetime) -> dict[str, str]:
+    """When the next run is due after ``run`` (D-087): its retry, or the next slot."""
+    slot = slot_of(run)
+    if slot and not _is_retry(run):
+        got = retry_decision([*runs, run], slot, str(run.get("started_at") or ""), now)
+        if got["retry"] == "true" and got["at"]:
+            return {"at": got["at"], "why": "retry"}
+    # The next daily slot after the run started (a run ends long before the next slot).
+    start = _parse(str(run["started_at"])) if run.get("started_at") else now
+    later = due_slots(start + timedelta(seconds=1), start + timedelta(days=2), active_crons())
+    return {"at": later[0].strftime("%Y-%m-%dT%H:%M:%SZ"), "why": "daily"} if later else {}
 
 
 def _read_runs(path: str) -> list[dict[str, object]]:
@@ -523,6 +692,13 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--slot", default="")
     g.add_argument("--runs", default="data/runs.jsonl")
     g.add_argument("--now", help="ISO time, default now (UTC)")
+    g.add_argument("--by", default="", help="who dispatched: retry = the same-day retry")
+    r = sub.add_parser("retry", help="the one same-day retry of a slot run (D-087)")
+    r.add_argument("--runs", default="data/runs.jsonl")
+    r.add_argument("--slot", default="", help="default: the latest slot")
+    r.add_argument("--due", action="store_true", help="true only when due by now")
+    r.add_argument("--run-at", default="")
+    r.add_argument("--now", help="ISO time, default now (UTC)")
     s = sub.add_parser("shards", help="the shard list for the daily workflow's matrix")
     s.add_argument("--stores", default="config/stores.yml")
     s.add_argument("--lineup", default="", help="data/lineup.json: today's benched and joined")
@@ -543,8 +719,18 @@ def main(argv: list[str] | None = None) -> int:
     now = _parse(a.now) if a.now else datetime.now(UTC).replace(microsecond=0)
     if a.cmd == "gate":
         result = gate(
-            a.event, _read_runs(a.runs), now, cron=a.cron, slot=a.slot, crons=active_crons()
+            a.event,
+            _read_runs(a.runs),
+            now,
+            cron=a.cron,
+            slot=a.slot,
+            crons=active_crons(),
+            by=a.by,
         )
+    elif a.cmd == "retry":
+        latest = latest_slot(now, active_crons())
+        slot = a.slot or (latest.strftime("%Y-%m-%dT%H:%M:%SZ") if latest else "")
+        result = {"slot": slot, **retry_decision(_read_runs(a.runs), slot, a.run_at, now, a.due)}
     else:
         result = check_slot(_read_runs(a.runs), now, active_crons())
     for key, value in result.items():
