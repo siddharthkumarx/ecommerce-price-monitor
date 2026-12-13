@@ -21,6 +21,14 @@ HQ fast-forwards `main` after review, before the 14 Dec 06:17 UTC run.
 4. **Watch** - the first run after the merge: `stores_total` 158, the 11 new stores
    published (first-day dollar proof), `data/lineup.json` `today` (benched none, listed
    158), then the trial job's counts line (9 on trial).
+6. **No blank day (D-087)** - `done`: a run-wide check holds only the stores it points
+   to; a whole-run stop only for a proven run-wide fault (over half of the stores read),
+   then the feed and the dashboard show the last good run labelled "Held for a check ·
+   last good data <date> · next run <time>"; 1 Dec now shows that way. One same-day
+   retry (`retry.yml`, 08:23 / 09:07 / 10:13 UTC). `tests/test_d087_no_blank_day.py`.
+   **HQ, with the merge:** nothing to set: `retry.yml` uses the workflow token (actions:
+   write). Watch the first `retry` look after the merge: "N of M stores published: no
+   retry" on a normal day.
 
 ## Continue here (F1 150+, branch `f1-150-1210`)
 

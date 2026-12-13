@@ -139,14 +139,28 @@ compares the run with the last good run and **holds** it when:
 `suspicious:<id>`) holds that store only: it
 gets status `held`, keeps its last good rows and is listed in `guard.held_stores`;
 the other stores publish and the run is `partial`. The run-wide checks look at the
-stores that would publish. The run is held by a run-wide check (`rows_drop:run`,
-`suspicious:run`, `mass_change:run`), by non-USD pages on 2 or more stores
-(`currency:run`), or by store holds on more than 20 % of the stores read, at least 3
-(`store_holds:run`).
+stores that would publish: a run-wide check (`rows_drop:run`, `suspicious:run`,
+`mass_change:run`), non-USD pages on 2 or more stores (`currency:run`), or store
+holds on more than 20 % of the stores read, at least 3 (`store_holds:run`).
 
-A held run writes `runs.jsonl` and `status.json` (status `held`, reasons) but
-does not touch the snapshot, change log, history or Sheet: the last good data
-stays live. If the same rows-drop hold, of a store or of the run, repeats in the
+**A run-wide check holds the stores it points to (D-087).** Those are the stores
+whose own figures fail it: their own rows drop, suspicious share or unexplained share
+over the run-wide limit; for `currency:run` the stores showing non-USD pages and the
+stores whose dollars this run did not prove; for `store_holds:run` the held stores.
+They keep their last good rows like a store hold (`guard.contained`); the stores that
+passed every check publish and the run is `partial`. The stores that publish pass
+every run-wide check themselves, at the same limits. Only a proven run-wide fault
+holds the whole run (`guard.faults`): one run-wide check pointing to more than half of
+the stores read (for `currency:run`, more than half showing non-USD pages), or more
+than half of the stores read held by any check together.
+
+A held run writes `runs.jsonl`, `status.json` and the public feed (status `held`,
+reasons, `held_label`, `held_run`) but does not touch the snapshot, change log,
+history or Sheet: the last good data stays live, and the dashboard and the feed show
+it labelled "Held for a check · last good data <date> · next run <time>", never an
+empty day (D-087). A slot run that ended held, crashed or with under 150 stores
+published for a run-wide transient cause is run once more about 90 minutes later
+(`retry.yml`, D-087). If the same rows-drop hold, of a store or of the run, repeats in the
 next run with the same lower count (within 10 %, D-056) the condition is treated as
 real and accepted (recorded as `accepted_after_repeat` and a plain note such as
 "pebblebee: catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog

@@ -120,6 +120,14 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   run (`status.json` `schedule`). If
   `daily` shows no `schedule` runs for days, disable and re-enable it in the
   web UI (Actions, daily, the "..." menu); if that fails, rename the file.
+- The one same-day retry (D-087): `retry.yml` (08:23, 09:07 and 10:13 UTC) runs
+  `python -m pricemon.schedule retry --due` and starts `daily.yml` with `by=retry`
+  when the slot's run ended held for the runner's location, crashed, or with under 150
+  stores published for a run-wide transient cause (runner refused, time budget, edge
+  throttling, network errors on 3 or more stores), about 90 minutes after it ended. It
+  never starts a second retry for a slot (the record's `dispatch.by`, the run name
+  "..., retry", and the retry's own gate), and does nothing while a daily run is going.
+  A retry covers its slot for the watchdog whatever its end.
 - GitHub Pages: the `pages` job in `daily.yml` deploys `site/` when the repository
   variable `PAGES_ENABLED` is `true` (D-026).
 

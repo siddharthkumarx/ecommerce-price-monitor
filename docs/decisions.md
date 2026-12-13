@@ -2088,3 +2088,122 @@ quantity." The restrictions do not change (Terms, robots.txt, pace, no proxy).
   the public text), `tests/test_saint_frank_1213.py` (the 14 Dec lineup benches nobody;
   never under 150 while a graduate waits), `tests/test_store_start.py`,
   `tests/test_grade_budgets.py`, `tests/test_shards.py`.
+
+## D-087 - No blank day: a run-wide check holds its stores, one same-day retry (2026-12-13, owner's order of 15:40 IST, through HQ, branch `f1-partb-1213`)
+
+Owner's order: "1 Dec's held day is a disaster for us because this data is on our home
+page; it must never happen again." No blank day on the dashboard or the public feed,
+ever; every check exactly as strict; one automatic retry the same day for a run-wide
+transient cause; tested with 1 Dec's run.
+
+**What 1 Dec was.** Run `20261201T061714Z` read 116 of 117 stores (darc-sport failed on
+429s) and was held whole by one store's rows drop, `rows_drop:pebblebee` (61 to 12
+rows), under the rule of the time: any hold held the run. `published` was `[]`, the
+feed kept 30 Nov and left 1 Dec out of `daily`, and the dashboard drew 1 Dec as an
+empty column ("held: nothing published"). D-062 (5 Dec) already made a store's hold
+hold that store only; what was left were the run-wide checks, any of which still held
+every store, and a held day that was still drawn empty. Since 5 Dec no run was held.
+
+**1. A run-wide check holds the stores it points to; a whole-run stop only for a proven
+run-wide fault (`pricemon.guard`).**
+
+- Every check and every limit is unchanged: store holds (D-062, D-067, D-084) and the
+  run-wide checks `rows_drop:run` (20 %), `suspicious:run` (5 %), `mass_change:run`
+  (90 %), `currency:run` (non-USD pages on 2 stores or more) and `store_holds:run`
+  (store holds on more than 20 % of the stores read, at least 3).
+- What changed is what a run-wide hold holds. It points to the stores whose own
+  figures fail it: their own rows drop, suspicious share or unexplained share over the
+  run-wide limit; for `currency:run` the stores showing non-USD pages and every store
+  whose US dollars this run did not prove with a product page of its own (a reused
+  proof is not enough while the runner's location is in doubt); for `store_holds:run`
+  the held stores. Those stores keep their last good rows, carried with the date they
+  were read (status `held`, `last_ok_at`, `rows_carried`, exactly like a store hold);
+  the stores that passed every check publish, and the run is `partial`.
+- The stores that publish then pass every run-wide check themselves, at the same
+  limits: a share over a group is never above its largest member's, so taking out the
+  stores over the limit leaves a group under it. The guard checks this again on the
+  stores left; if one check still fails there, the hold is a fault.
+- **A proven run-wide fault** holds the whole run: one run-wide check pointing to more
+  than half of the stores read (`RUN_FAULT_SHARE` 0.50; for `currency:run`, more than
+  half showing non-USD pages), or more than half of the stores read held by any check
+  together. That is the parser, the currency check or the runner failing across most
+  stores, the owner's examples. The run record says which: `guard.contained` (each
+  run-wide hold that held only its stores, with them) and `guard.faults`.
+- The owner still hears of every hold: a contained hold holds stores, and any store
+  hold raises the alert (D-062). Repeat acceptance (D-041, D-056) is unchanged and
+  applies to a fault's run-wide rows drop as before.
+
+**2. A held run shows the last good run, labelled, never an empty slot.**
+
+- The label is built from the run records only (`outputs.held_label`): "Held for a
+  check · last good data <date of the last good run> · next run <time>". The next run
+  is the record's new `next_run` (`at`, `why`: the retry, or the next daily slot);
+  records before D-087 use the next daily slot after the held run.
+- **Feed.** Every finished run writes the feed now, a held run too. Its fields stay
+  the last good run's (`last_run`, `checks`); the new `held_run` says the newest run
+  was held, with the label, the last good run, `next_run_at` and the checks. A day
+  whose runs were all held stays in `daily` with `held: true`, zero changes, the last
+  good run's `rows_live`, `last_good_data` and `label` (additive, `steadydata.feed/v1`).
+  1 Dec is now in the feed's history: "Held for a check · last good data 30 Nov 2026 ·
+  next run 2 Dec 2026, 06:17 UTC". A crashed run still writes no feed.
+- **Dashboard.** The status line of a held run is the label. A held day's column is
+  drawn hatched in every chart, titled with the label, and listed in each chart's
+  "Numbers by day"; the changes section names the newest run as held for a check, with
+  its reasons and the label; the store table shows the last published run's states as
+  before. `status.json` adds `last_run.held_label` and `last_run.next_run_at`.
+
+**3. One retry the same day (`retry.yml`, `pricemon.schedule retry`).**
+
+- A slot run (the on-time trigger, the schedule or the watchdog; never a manual run)
+  is run once more when it ended: held by a fault that is the runner's (`currency:run`:
+  the runner's location, D-006); crashed; or with under 150 stores published
+  (`MIN_PUBLISHED`, the list's floor) for a run-wide transient cause: a shard halted
+  (time budget, edge throttling), a runner refused, a shard that did not finish, or
+  network errors on 3 stores or more. A cause of the stores' own (their own 429s, a
+  store's check) or a data check is not retried: the retry would read the same.
+- When: about 90 minutes after the run ended (`RETRY_AFTER`). GitHub runs no job that
+  waits that long within the 45-minute rule (D-020), so `retry.yml` looks at 08:23,
+  09:07 and 10:13 UTC and starts the retry at the first look at which it is due (up to
+  25 minutes early): a run that ended at 06:51 is retried at 08:23. A look does nothing
+  while a daily run is queued or going. If GitHub starts a look late, the retry starts
+  late the same day, never on another day: the retry's gate runs it only for the
+  current slot.
+- Never more than one a day: the retry is dispatched with `by=retry` (recorded in
+  `dispatch.by`, and its run name ends ", retry"); `retry.yml` does not start one when
+  either shows a retry for the day; the retry's own gate (`gate --by retry`) checks the
+  run log again and fails closed; and a retry covers its slot for the watchdog
+  whatever its end, so no third run follows a retry that crashed. A slot with no run
+  recorded at all is the watchdog's (INC-007), not a retry.
+- The retry is an ordinary run: same pace, same 429 handling (D-063, D-064), same
+  checks. For the daily list's bench (D-084 Part B) one run counts per UTC day, the
+  day's last (`lineup.day_runs`): a retry never makes a second miss of the same day.
+
+**4. Tested** (`tests/test_d087_no_blank_day.py`). The repo keeps what 1 Dec read per
+store (its detail file: 117 statuses, variant counts, currencies, `.js` checks) but not
+its rows, so the test rebuilds a run of the same shape from that file (each store's
+row count capped at 40 to keep it fast; pebblebee its real 61 and 12):
+
+- the guard holds `rows_drop:pebblebee` and pebblebee only, no fault, 115 stores free;
+- the whole pipeline then publishes 115 of 117 (`partial`), pebblebee and darc-sport
+  carried with 30 Nov's date, the alert raised, the feed's 1 Dec row 115 of 117, no
+  held or empty column on the dashboard;
+- 1 Dec with two stores showing CAD (a `currency:run`, which before D-087 held all
+  117): 113 published, the two carried;
+- 80 of 117 showing CAD (a proven fault): held, and the feed, `status.json` and the
+  dashboard show "Held for a check · last good data 30 Nov 2026 · next run 2 Dec 2026,
+  06:17 UTC";
+- the committed history: 1 Dec is in the feed's `daily` with that label, and no date
+  between the first and the last daily row is missing;
+- the guard's split: a suspicious run held on its 3 stores and published on the other
+  7, which then pass every run-wide check; the same check over most stores is a fault;
+  store holds on 3 of 10 contained, on 6 of 10 a fault; CAD on 2 of 4 contained, on 3
+  of 4 a fault;
+- the retry: which runs are retried and which not, 90 minutes after the end, never
+  twice, the gate, a crashed retry covering its slot, a look before the retry is due,
+  the next run, the bench counting one run a day, and `retry.yml` matching
+  `RETRY_CRONS`.
+
+Updated tests whose contract changed: a held run's status line, changes lede and chart
+columns (`test_dashboard_clean.py`, `test_partial_day.py`), a held run writing the feed
+and a held day in `daily` (`test_feed.py`), and `retry.yml`'s permissions
+(`test_grade_security.py`).
