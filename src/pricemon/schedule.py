@@ -35,6 +35,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 CRONS: tuple[str, ...] = ("17 6 * * *",)
 
@@ -491,6 +492,17 @@ def monitored_count(stores_yml: str) -> int:
     return n
 
 
+def listed_count(stores_yml: str, lineup: dict[str, Any] | None) -> int:
+    """Stores listed today: ``config/stores.yml`` less the benched, plus the joined
+    (``data/lineup.json``, D-084, D-086); the lineup job's own count when it ran today."""
+    lineup = lineup or {}
+    n = monitored_count(stores_yml)
+    today = lineup.get("today") or {}
+    if today.get("listed"):
+        return int(today["listed"])
+    return n - len(lineup.get("benched") or []) + len(lineup.get("joined") or [])
+
+
 def shard_plan(n_stores: int) -> list[int]:
     """The shard numbers for ``n_stores`` stores: 1..k, k = ceil(n / STORES_PER_SHARD)."""
     k = max(1, -(-n_stores // STORES_PER_SHARD))
@@ -516,10 +528,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--lineup", default="", help="data/lineup.json: today's benched and joined")
     a = p.parse_args(argv)
     if a.cmd == "shards":
-        n = monitored_count(Path(a.stores).read_text(encoding="utf-8"))
-        if a.lineup and Path(a.lineup).exists():
-            today = json.loads(Path(a.lineup).read_text(encoding="utf-8")).get("today") or {}
-            n = int(today.get("listed") or n)
+        # The slot job passes no lineup: then the committed data/lineup.json beside the
+        # store list counts its benched and joined stores (D-086).
+        lineup_file = (
+            Path(a.lineup) if a.lineup else Path(a.stores).parent.parent / "data/lineup.json"
+        )
+        lineup = (
+            json.loads(lineup_file.read_text(encoding="utf-8")) if lineup_file.exists() else None
+        )
+        n = listed_count(Path(a.stores).read_text(encoding="utf-8"), lineup)
         print(f"stores={n}")
         print(f"shards={json.dumps(shard_plan(n), separators=(',', ':'))}")
         return 0

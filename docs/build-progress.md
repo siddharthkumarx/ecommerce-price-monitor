@@ -7,16 +7,20 @@ Status: **ON BRANCH `f1-partb-1213`, NOT MERGED** (13 Dec 2026). `main` at `3c4a
 HQ fast-forwards `main` after review, before the 14 Dec 06:17 UTC run.
 
 1. **saint-frank-coffee** - `done`: held on 13 Dec by the rule, not a bug (D-085): the 12
-   Dec hold kept no ids. Part B benches it on the first run after the merge (two own
-   misses); it returns through the trial. `tests/test_saint_frank_1213.py`.
+   Dec hold kept no ids. Retired the same day as uncertain (D-086), not benched.
+   `tests/test_saint_frank_1213.py`.
+5. **Uncertain stores out, simple stores in (D-086)** - `done`: 4 retired
+   (`pricemon.uncertain`), 11 joined through `data/lineup.json` after two clean battle
+   reads, 158 listed, buffer up to 160. `tests/test_d086_clean_list.py`.
 2. **Part B on `main`** - `done`: clean merge; `main`'s dashboard address, logo link, user
    agent and templates kept. Battle and trial job logs: an error's traceback goes to the
    private log (`battle.vault.quiet`), `tests/test_battle_private_errors.py`.
 3. **HQ, with the merge** - merge the vault's `f1-daily-clean-1212` branch (the trial
    seed) so the trial job finds `f1/trial/state.json`; without it the lineup fails open
-   (no store joins) and the list stays at 150 after the bench.
-4. **Watch** - the first run after the merge: `data/lineup.json` `today` (benched
-   `saint-frank-coffee`, listed 150 with no graduate), then the trial job's counts line.
+   (no store joins); the list is 158 either way.
+4. **Watch** - the first run after the merge: `stores_total` 158, the 11 new stores
+   published (first-day dollar proof), `data/lineup.json` `today` (benched none, listed
+   158), then the trial job's counts line (9 on trial).
 
 ## Continue here (F1 150+, branch `f1-150-1210`)
 

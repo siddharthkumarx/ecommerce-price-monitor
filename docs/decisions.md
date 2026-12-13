@@ -1995,3 +1995,96 @@ store that misses 2 runs. The restrictions do not change (Part A).
 - **The 150 floor.** `tests/test_saint_frank_1213.py` runs the lineup on the real list for
   every mix of 0 to 5 benched stores and 0 to 6 graduates: the list is under 150 only when
   every graduate has joined, and then the run says so.
+
+## D-086 - Uncertain stores leave F1; simple stores refill it to 158 (2026-12-13, owner's order of 15:13 IST, through HQ, branch `f1-partb-1213`)
+
+Siddharth, 13 Dec 2026: "Remove uncertain sites from F1. Our 150+ trust depends on this
+repo, and it is simpler than the super-app, so use simple sites too, to keep quality and
+quantity." The restrictions do not change (Terms, robots.txt, pace, no proxy).
+
+- **Uncertain**, in the owner's words: a listed store that, in the last 14 runs, had a
+  429, a block, a hold, a move or redirect, a currency doubt, or missed being published
+  for a reason of its own. `pricemon.uncertain` reads it from each run's detail file
+  (`data/runs/<year>/<run>.json`). **A run-wide incident counts for no store**, as in
+  Part B's bench (`lineup.countable`): the runs of 3, 5 (twice) and 6 Dec 2026 06:17 were
+  INC-014 and INC-015, our own pace making the shared Shopify edge answer 429 to most
+  stores at once (a halted shard, a time budget, `witness` throttles of 10 and 17).
+  Counted, they would take about 100 stores off, each of which then read clean in every
+  run since. The 10 runs that count (2, 4, 6 at 07:39, and 7 to 13 Dec) name four
+  listed stores; the stores behind the partial runs of 8 to 12 Dec (`darc-sport`,
+  `takeya`, `advanced-elements`, `assault-fitness`, `richer-poorer`) were retired
+  already.
+- **Four retired on 13 Dec 2026** (`python -m pricemon.retire`, names kept, never shown
+  as a number, journaled in `config/retired.yml` and in `data/lineup.json`):
+  `saint-frank-coffee` (held on 12 and 13 Dec, rows 95 to 120, the rise not yet
+  confirmed; this replaces the bench of D-085), `albany-park` (currency doubt on 8 Dec:
+  prices moved on 1,648 of 1,757 variants at once), `gir` (8 Dec: 153 of 197), `onsen`
+  (6 Dec at 07:39: 271 of 317). Dollars were proven again each time and the stores were
+  published, but a currency doubt is on the owner's list. `config/stores.yml`,
+  `docs/sources.md` and `config/terms-read.yml` regenerated; `saint-frank-coffee` leaves
+  `config/store-start.yml`. 147 stores remain.
+- **Who may join straight away.** Part B's bar (Shopify, a US shop in US dollars, Terms
+  `no_ban` read within 30 days, robots.txt allowing `/products.json` and product pages
+  with no Crawl-delay over our pace, 30 to 5,000 variants, not a marketplace, never
+  `jlab`, never retired or moved) and both runs of the battle of 10 Dec 2026 read clean:
+  `ok`, no retry, no 429, 401 or 403, no hold or flag, dollars proven that day, the
+  second source matched. 27 stores of the vault's list pass. **Simple** is read strictly:
+  F1's own public records must show no rate limit or block for the store either. That
+  keeps out 8 of Part B's 15 trial seeds (`docs/sources.md`: a Cloudflare challenge for
+  OUAI, Native and Homecourt in recon-001 and recon-006; a 429 for SEY, Bella Luna,
+  PicassoTiles and Solid & Striped; a retry counted as a 429 for Girlfriend Collective)
+  and OluKai and Kassatex (recon flagged a product name for the content screen, not
+  reviewed). They go through the trial. The vault's "other" pool label is no F1
+  category; four of those stores sell bikes and outdoor gear and join as `outdoor`, the
+  category that lost `advanced-elements`; the rest (yarn, notebooks, garden seeds, 3D
+  printing filament) fit no category and stay out.
+- **Eleven joined on 13 Dec 2026** through `data/lineup.json` (`via: battle`, each with
+  its evidence: both battle runs, rows read, the Terms run), the path of Part B's
+  graduates, so the store list stays generated from recon evidence. Categories that lost
+  stores first: home and kitchen (lost 4 in December): `the-citizenry`, `riley-home`;
+  outdoor: `rad-power-bikes`, `priority-bicycles`, `quest-outfitters`, `gill-marine`;
+  coffee and tea: `mem-tea-imports`; apparel (lost `richer-poorer`): `earth-runners`,
+  `lems-shoes`, `taos-footwear`, `freda-salvador`. No fitness or pet store passed. Their
+  names and hosts are public from today, as a graduate's are; their Terms dates are read
+  from `data/lineup.json` (`termsread.read_on_all`), so none is due a re-read. A joined
+  store is listed from its join day (`load_stores`), so the list's history holds.
+  **158 listed**: apparel 17, audio 16, beauty 16, coffee and tea 21, fitness 13, home
+  and kitchen 9, outdoor 22, pet 13, tech accessories 15, toys and kids 16.
+- **The buffer.** `lineup.MAX_LISTED` is 160 (was 154): graduates fill free places up
+  to 160, so 150 or more publish on a day 2 or 3 stores miss. Budgets at 160
+  (`tests/test_grade_budgets.py`): still 3 shards, of at most 54 stores (the 3-shard runs
+  of 11 to 13 Dec read 50 to 52 stores a shard in 11 to 18 minutes of the 38-minute
+  budget); on the recon model the heaviest shard of the 158-store list over 30 daily
+  orders needs 236 requests, fewer than the heaviest shard of the 2-shard runs of 7 to 9
+  Dec (244, read in 12 to 22 minutes); the run log and the feed stay under their limits
+  at 160. The slot job's shard count includes the joined stores (`schedule.listed_count`).
+- **Expected published.** In the 8 runs that count since 6 Dec 07:39, every one of the
+  147 kept stores was published each run (the stores of 10 and 11 Dec from their first
+  day), and the 11 new stores read clean twice in the battle: 158 on a
+  plain day; on a day 2 or 3 stores miss, 155 or 156; 150 still publish with 8 misses.
+  On the first day each new store's US-dollar proof reads one product page (D-060): 11
+  more requests.
+- **Trial seeds** (vault `f1/trial/state.json` on its branch `f1-daily-clean-1212`,
+  unchanged): the 6 seeds that joined (`earth-runners`, `lems-shoes`, `taos-footwear`,
+  `freda-salvador`, `the-citizenry`, `mem-tea-imports`) leave the trial on its first
+  read (`trial.sync` marks a listed store joined); 9 stay on trial: `solid-striped`,
+  `girlfriend-collective`, `picasso-tiles`, `bella-luna-toys`, `sey-coffee`, `ouai`,
+  `native`, `homecourt`, `olukai`. Each joins only after 5 clean reads in a row.
+- **The battle's leak check** (`battle.leaks.f1_public_hosts`) now counts the hosts of
+  `data/lineup.json` (joined and benched stores) as made public by F1: without it the
+  first graduate, or these eleven, would have failed the battle's publish job. Checked
+  with the vault: 0 findings.
+- **Public text.** "How the store list stays clean" says a store joins after 5 clean
+  trial reads, or both reads of a weekly battle for a store with no rate limit or block on
+  record, and counts joins by way and the stores taken off (benched or retired). The
+  "150+" claim rule of D-080 is unchanged.
+- **Watch, not retired:** `innersense-organic-beauty` (8 Dec), `nanit` (2 and 4 Dec) and
+  `the-honest-kitchen` (4 Dec) had a product page whose JSON-LD price differed from the
+  catalog's. That is not on the owner's list (it is recorded and not blocking until the
+  switch-on rule of D-079); HQ may add it.
+- Tests: `tests/test_d086_clean_list.py` (the four are exactly the uncertain stores of the
+  runs of 2 to 13 Dec; a run-wide incident counts for no store; every kind of doubt; the
+  eleven and their evidence; 158 and every category kept; Terms dates; the leak check;
+  the public text), `tests/test_saint_frank_1213.py` (the 14 Dec lineup benches nobody;
+  never under 150 while a graduate waits), `tests/test_store_start.py`,
+  `tests/test_grade_budgets.py`, `tests/test_shards.py`.

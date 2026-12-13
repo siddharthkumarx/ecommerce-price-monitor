@@ -63,13 +63,18 @@ def test_the_batch_enters_on_10_and_11_dec_at_154_stores() -> None:
     # richer-poorer (group 0, moved) retired: 112, 131 and 151 today.
     for sid in ("advanced-elements", "assault-fitness", "richer-poorer"):
         assert retired[sid] == date(2026, 12, 12)
-    assert listed(date(2026, 12, 8)) == 112
-    assert listed(date(2026, 12, 9)) == 112
-    assert listed(date(2026, 12, 10)) == 131
-    assert listed(date(2026, 12, 11)) == 151
-    assert listed(date(2026, 12, 13)) == 151
-    assert listed(date(2027, 1, 1)) == 151
-    assert listed(date(2026, 12, 13)) >= 150
+    # D-086 (13 Dec 2026): four uncertain stores retired (albany-park, gir and onsen of
+    # group 0, saint-frank-coffee of group 1) and eleven joined through data/lineup.json
+    # after two clean battle reads, listed from their join day: 109, 127, 147, then 158.
+    for sid in ("saint-frank-coffee", "albany-park", "gir", "onsen"):
+        assert retired[sid] == date(2026, 12, 13)
+    assert listed(date(2026, 12, 8)) == 109
+    assert listed(date(2026, 12, 9)) == 109
+    assert listed(date(2026, 12, 10)) == 127
+    assert listed(date(2026, 12, 11)) == 147
+    assert listed(date(2026, 12, 12)) == 147
+    assert listed(date(2026, 12, 13)) == 158
+    assert listed(date(2027, 1, 1)) == 158
     # broadsheet-coffee (Terms not found) waits for group 2.
     ids10 = {s.id for s in load_stores(CONFIG, date(2026, 12, 10))}
     assert "broadsheet-coffee" not in ids10

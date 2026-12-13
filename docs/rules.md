@@ -219,10 +219,19 @@ and D-036.
   move, a hold not cleared, dollars not proven, a rest, a quarantine) leaves the list at
   the next run, its rows closed and its history kept, and goes back to the trial; a
   graduate of its category, else the most reliable one, takes its place the same run.
-  Graduates also fill free places up to 154 stores (the D-080 budgets). Run-wide
-  incidents never bench anyone. Under 150 stores with no graduate ready, the run's alert
-  says so. `data/lineup.json` (written by runs only) holds the joined and benched stores
-  and the journal.
+  Graduates also fill free places up to 160 stores (the buffer of D-086: 158 to 160
+  listed, so 150 or more publish on a day 2 or 3 stores miss). Run-wide incidents never
+  bench anyone. Under 150 stores with no graduate ready, the run's alert says so.
+  `data/lineup.json` holds the joined and benched stores and the journal; the runs write
+  it, except a join or a retirement made by hand under an owner's order (D-086), which
+  is journaled there with its evidence.
+- **Uncertain stores leave (D-086).** A listed store that, in the last 14 runs, had a
+  429, a block, a hold, a move or redirect, a currency doubt or a miss of its own is
+  retired by hand (`python -m pricemon.uncertain` lists them; a run-wide incident counts
+  for no store), not after the two misses of the bench. A store joins straight away only
+  when it read clean (no 429, retry or block) in both reads of a weekly battle and F1's
+  own records show no rate limit or block for it; every other store comes through the
+  trial.
 - The restrictions do not change: Terms `no_ban` or `none_found` only (a trial
   graduate: `no_ban` read within 30 days), robots.txt always obeyed, no proxy, no faster
   pace, a 429 recorded and never hammered.

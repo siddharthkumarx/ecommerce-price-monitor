@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import io
+import json
 import re
 import subprocess
 import sys
@@ -197,6 +198,14 @@ def f1_public_hosts(root: Path = ROOT) -> set[str]:
     hosts |= {storelist.bare(c["domain"]) for rows in cands.values() for c in rows or []}
     for doc in F1_STORE_DOCS:
         hosts |= {storelist.bare(h) for h in names_in((root / doc).read_text("utf-8"))}
+    # A store that joined the daily list (from the trial or after a battle, D-084, D-086)
+    # is public from that run on, and so is one benched from it.
+    lu = root / "data" / "lineup.json"
+    if lu.is_file():
+        raw = json.loads(lu.read_text("utf-8"))
+        for entry in (raw.get("joined") or []) + (raw.get("benched") or []):
+            if entry.get("host"):
+                hosts.add(storelist.bare(str(entry["host"])))
     return hosts | {f"www.{h}" for h in hosts}
 
 

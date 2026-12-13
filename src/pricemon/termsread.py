@@ -26,6 +26,7 @@ from typing import Any
 
 import yaml
 
+from pricemon.lineup import lineup_path, load_lineup
 from pricemon.sources import store_slug
 from pricemon.stores import load_stores
 
@@ -84,12 +85,31 @@ def due(read_on: dict[str, date], listed: Iterable[str], today: date) -> list[st
     return sorted(out, key=lambda s: (read_on.get(s, date.min), s))
 
 
+def joined_read_on(stores_path: Path) -> dict[str, date]:
+    """Store id -> the date of the Terms reading a store joined with, for the stores that
+    joined the daily list through ``data/lineup.json`` (D-084, D-086): their reading is
+    in the battle's or the trial's record, not in ``checks/results``."""
+    out: dict[str, date] = {}
+    for entry in load_lineup(lineup_path(stores_path)).get("joined") or []:
+        try:
+            out[str(entry["id"])] = date.fromisoformat(str(entry.get("terms_checked")))
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
+def read_on_all(read_path: Path, stores_path: Path) -> dict[str, date]:
+    """Every dated store: ``config/terms-read.yml``, then the joined stores' dates for
+    the stores it does not hold."""
+    return joined_read_on(stores_path) | load_read_on(read_path)
+
+
 def terms_due_count(read_path: Path, stores_path: Path, today: date) -> int | None:
     """How many listed stores are due a Terms re-read; None without the record."""
     if not read_path.exists() or not stores_path.exists():
         return None
     listed = [s.id for s in load_stores(stores_path, date.max)]  # started or not (D-076)
-    return len(due(load_read_on(read_path), listed, today))
+    return len(due(read_on_all(read_path, stores_path), listed, today))
 
 
 def render_read_on(read: dict[str, tuple[date, str, str]], listed: Iterable[str]) -> str:
@@ -158,10 +178,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.seed:
         path = a.config / READ_FILE
         path.write_text(render_read_on(readings(a.results), listed), encoding="utf-8")
-        print(f"{path}: {len(load_read_on(path))} of {len(listed)} stores dated")
+        dated = read_on_all(path, stores_path)
+        print(f"{path}: {sum(1 for i in listed if i in dated)} of {len(listed)} stores dated")
         return 0
     if a.due:
-        ids = due(load_read_on(a.config / READ_FILE), listed, a.today)
+        ids = due(read_on_all(a.config / READ_FILE, stores_path), listed, a.today)
         print(f"{len(ids)} stores due a Terms re-read: {', '.join(ids) or 'none'}")
         if a.request is not None and ids:
             a.request.write_text(request_for(stores_path, ids, a.today), encoding="utf-8")

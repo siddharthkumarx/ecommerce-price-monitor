@@ -18,7 +18,7 @@ from pricemon.termsread import (
     READ_FILE,
     changes,
     due,
-    load_read_on,
+    read_on_all,
     readings,
     render_read_on,
     request_for,
@@ -118,7 +118,9 @@ def test_mirror_files_missing_after_three_days(tmp_path: Path) -> None:
 # -- Terms upkeep ---------------------------------------------------------------------
 def test_every_listed_store_has_a_terms_reading_date() -> None:
     listed = [s.id for s in load_stores(ROOT / "config" / "stores.yml", date.max)]
-    read_on = load_read_on(ROOT / "config" / READ_FILE)
+    # The stores that joined through data/lineup.json carry the date of the Terms
+    # reading they joined with (D-086).
+    read_on = read_on_all(ROOT / "config" / READ_FILE, ROOT / "config" / "stores.yml")
     assert set(listed) <= set(read_on), sorted(set(listed) - set(read_on))
     assert (
         render_read_on(readings(ROOT / "checks" / "results"), listed)

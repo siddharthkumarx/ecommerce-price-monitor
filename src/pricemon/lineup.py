@@ -9,8 +9,11 @@ The public list is ``config/stores.yml`` (regenerated from recon evidence) chang
   back to the trial lane and can return after 5 clean trial reads.
 - **joined**: a trial graduate (5 clean trial reads in a row, ``pricemon.trial``) takes a
   benched store's place the same run: one of the same category, else the most reliable
-  one. A graduate also fills a free place up to ``MAX_LISTED`` (the run budgets of D-080),
-  categories with the fewest stores first. Its name is public from that run on.
+  one. A graduate also fills a free place up to ``MAX_LISTED`` (158 to 160 listed, so 150
+  or more publish on a day 2 or 3 stores miss, D-086), categories with the fewest stores
+  first. Its name is public from that run on. A store that read clean in both reads of a
+  weekly battle may join straight away, by hand (``via: battle``, with its evidence,
+  D-086); every other store comes through the trial.
 
 Run-wide incidents never bench anyone: a run that was held or failed as a whole, a run
 whose edge throttled a request class, halted or was refused, and a store not reached by
@@ -35,7 +38,7 @@ from typing import Any
 
 LINEUP_FILE = "lineup.json"
 MIN_LISTED = 150
-MAX_LISTED = 154  # the budgets of D-080 (tests/test_grade_budgets.py: STORES)
+MAX_LISTED = 160  # the buffer of D-086; budgets in tests/test_grade_budgets.py (STORES)
 MISSES_TO_BENCH = 2
 JOIN_TERMS_DAYS = 30
 STORE_KEYS = (
@@ -304,9 +307,10 @@ def clean_list_text(lineup: Mapping[str, Any]) -> list[str]:
     trial = lineup.get("trial") or {}
     on_trial = trial.get("on_trial")
     out = [
-        "A store joins the daily list only after 5 clean trial reads in a row: read at our "
-        "usual pace, with no rate limit, retry or block, US dollars proven and a second "
-        "source matching its prices."
+        "A store joins the daily list only after clean reads at our usual pace, with no "
+        "rate limit, retry or block, US dollars proven and a second source matching its "
+        "prices: 5 trial reads in a row, or both reads of a weekly battle for a store with "
+        "no rate limit or block on record."
         + (
             f" {on_trial} {'store is' if on_trial == 1 else 'stores are'} on trial now."
             if isinstance(on_trial, int)
@@ -321,12 +325,18 @@ def clean_list_text(lineup: Mapping[str, Any]) -> list[str]:
     ]
     journal = list(lineup.get("journal") or [])
     if journal:
-        joined = sum(1 for e in journal if e.get("action") == "joined")
-        benched = sum(1 for e in journal if e.get("action") == "benched")
+        joins = [e for e in journal if e.get("action") == "joined"]
+        battle = sum(1 for e in joins if e.get("via") == "battle")
+        trial = len(joins) - battle
+        # Taken off: benched by the rule above, or retired by hand as uncertain (D-086).
+        benched = sum(1 for e in journal if e.get("action") in ("benched", "retired"))
         since = _day(min(str(e["on"]) for e in journal))
+        came = f"{trial} {'store' if trial == 1 else 'stores'} joined from the trial"
+        if battle:
+            came += f", {battle} after both reads of a weekly battle,"
         out.append(
-            f"Since {since}: {joined} {'store' if joined == 1 else 'stores'} joined from the "
-            f"trial and {benched} {'was' if benched == 1 else 'were'} taken off the list."
+            f"Since {since}: {came} and {benched} "
+            f"{'was' if benched == 1 else 'were'} taken off the list."
         )
     else:
         out.append("No store has joined from the trial or been taken off the list yet.")

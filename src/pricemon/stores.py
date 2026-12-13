@@ -79,6 +79,11 @@ def _raw(path: Path) -> dict[str, Any]:
             str(j["id"]) for j in lineup.get("joined") or []
         }
         loaded["stores"] = merged_stores(stores, lineup)
+        loaded["joined_on"] = {
+            str(j["id"]): str(j["joined_on"])
+            for j in lineup.get("joined") or []
+            if j.get("joined_on")
+        }
     return loaded
 
 
@@ -120,6 +125,9 @@ def load_stores(path: Path, on: date | None = None, *, skip_moved: bool = False)
     start = load_start_dates(path.parent / STORE_START_FILE, set(raw.get("listed_ids") or ids))
     today = on or datetime.now(UTC).date()
     moved = moved_ids(path) if skip_moved else set()
+    # A store that joined through data/lineup.json is listed from its join day (D-086).
+    for sid, on_day in (raw.get("joined_on") or {}).items():
+        start.setdefault(sid, date.fromisoformat(on_day))
     return [s for s in stores if start.get(s.id, today) <= today and s.id not in moved]
 
 

@@ -25,7 +25,7 @@ from tests.test_run_log import _day
 ROOT = Path(__file__).resolve().parents[1]
 RUN_LOG_BUDGET = 30 * 1024 * 1024
 FEED_BUDGET = MAX_BYTES
-STORES = 154  # the final list of D-080, from 11 Dec 2026
+STORES = 160  # the most the list may hold (lineup.MAX_LISTED, D-086); 154 under D-080
 BUSY = 99_999  # changes of each kind on each of 60 days
 CATEGORIES = ("audio", "apparel", "beauty", "home_kitchen", "outdoor", "coffee_tea", "fitness")
 
@@ -227,7 +227,10 @@ def _catalog_pages() -> dict[str, int]:
     check and one product page (the US-dollar proof, due on a store's first day and
     once a week, D-060: counted every day, the heavier case)."""
     raw = yaml.safe_load((ROOT / "config" / "stores.yml").read_text(encoding="utf-8"))
-    return {str(s["id"]): 1 + int(s["recon_products"]) // 250 + 1 + 2 for s in raw["stores"]}
+    # The stores that joined through data/lineup.json carry their counts there (D-086).
+    lineup = json.loads((ROOT / "data" / "lineup.json").read_text(encoding="utf-8"))
+    every = list(raw["stores"]) + list(lineup.get("joined") or [])
+    return {str(s["id"]): 1 + int(s["recon_products"]) // 250 + 1 + 2 for s in every}
 
 
 def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
@@ -247,10 +250,14 @@ def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
 
 
 def test_the_final_list_is_the_one_the_budgets_are_pinned_at() -> None:
-    """D-080: 154 stores from 11 Dec 2026 (40 new, three retired); the budgets above use
-    that count. D-084: three more retired on 12 Dec 2026, 151 listed, inside the budget."""
-    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 13))) == 151
-    assert STORES >= 151
+    """D-080: 154 stores from 11 Dec 2026 (40 new, three retired). D-084: three more
+    retired on 12 Dec 2026, 151 listed. D-086: four uncertain stores retired and eleven
+    joined on 13 Dec 2026, 158 listed; the budgets above use 160, the most the list may
+    hold."""
+    from pricemon.lineup import MAX_LISTED
+
+    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 13))) == 158
+    assert STORES == MAX_LISTED >= 158
 
 
 def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today() -> None:
@@ -270,7 +277,11 @@ def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today() -> None:
             stores_now = max(stores_now, len(part))
             load_now = max(load_now, sum(need[s.id] for s in part))
     assert len(shard_plan(len(load_stores(ROOT / "config" / "stores.yml", date.max)))) == 3
-    for on in (date(2026, 12, 10), date(2026, 12, 11)):
+    for on in (date(2026, 12, 10), date(2026, 12, 11), date(2026, 12, 13)):
         stores, load = _heaviest_shard(on, 30)
-        assert stores <= 52 < stores_now
+        assert stores < stores_now
         assert load < load_now
+    # D-086: at most 160 stores, still 3 shards of at most 54 (the 3-shard runs of 11 to
+    # 13 Dec 2026 read 50 to 52 stores a shard in 11 to 18 minutes).
+    assert shard_plan(STORES) == [1, 2, 3]
+    assert -(-STORES // 3) <= 54 < stores_now

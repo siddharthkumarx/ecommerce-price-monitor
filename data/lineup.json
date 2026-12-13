@@ -1,0 +1,312 @@
+{
+ "benched": [],
+ "joined": [
+  {
+   "category": "coffee_tea",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (388 and 388 rows); Terms no_ban, survey-2026-12-10",
+   "host": "memteaimports.com",
+   "id": "mem-tea-imports",
+   "joined_on": "2026-12-13",
+   "name": "MEM Tea Imports",
+   "recon_products": 178,
+   "recon_variants": 388,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-10",
+   "via": "battle"
+  },
+  {
+   "category": "home_kitchen",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (3621 and 3621 rows); Terms no_ban, recon-012",
+   "host": "www.the-citizenry.com",
+   "id": "the-citizenry",
+   "joined_on": "2026-12-13",
+   "name": "The Citizenry",
+   "recon_products": 493,
+   "recon_variants": 3622,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-03",
+   "via": "battle"
+  },
+  {
+   "category": "home_kitchen",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (4028 and 4028 rows); Terms no_ban, recon-006",
+   "host": "rileyhome.com",
+   "id": "riley-home",
+   "joined_on": "2026-12-13",
+   "name": "Riley Home",
+   "recon_products": 121,
+   "recon_variants": 4028,
+   "terms": "no_ban",
+   "terms_checked": "2026-11-27",
+   "via": "battle"
+  },
+  {
+   "category": "apparel",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (4661 and 4661 rows); Terms no_ban, recon-011",
+   "host": "www.earthrunners.com",
+   "id": "earth-runners",
+   "joined_on": "2026-12-13",
+   "name": "Earth Runners",
+   "recon_products": 73,
+   "recon_variants": 4661,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-03",
+   "via": "battle"
+  },
+  {
+   "category": "apparel",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (4233 and 4233 rows); Terms no_ban, recon-006",
+   "host": "www.lemsshoes.com",
+   "id": "lems-shoes",
+   "joined_on": "2026-12-13",
+   "name": "Lems Shoes",
+   "recon_products": 135,
+   "recon_variants": 4303,
+   "terms": "no_ban",
+   "terms_checked": "2026-11-27",
+   "via": "battle"
+  },
+  {
+   "category": "apparel",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (2968 and 2968 rows); Terms no_ban, recon-011",
+   "host": "taosfootwear.com",
+   "id": "taos-footwear",
+   "joined_on": "2026-12-13",
+   "name": "Taos Footwear",
+   "recon_products": 319,
+   "recon_variants": 3023,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-03",
+   "via": "battle"
+  },
+  {
+   "category": "apparel",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (4853 and 4853 rows); Terms no_ban, recon-007",
+   "host": "fredasalvador.com",
+   "id": "freda-salvador",
+   "joined_on": "2026-12-13",
+   "name": "Freda Salvador",
+   "recon_products": 494,
+   "recon_variants": 4768,
+   "terms": "no_ban",
+   "terms_checked": "2026-11-27",
+   "via": "battle"
+  },
+  {
+   "category": "outdoor",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (256 and 256 rows); Terms no_ban, survey-2026-12-10",
+   "host": "www.radpowerbikes.com",
+   "id": "rad-power-bikes",
+   "joined_on": "2026-12-13",
+   "name": "Rad Power Bikes",
+   "recon_products": 145,
+   "recon_variants": 256,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-10",
+   "via": "battle"
+  },
+  {
+   "category": "outdoor",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (697 and 697 rows); Terms no_ban, survey-2026-12-10",
+   "host": "www.prioritybicycles.com",
+   "id": "priority-bicycles",
+   "joined_on": "2026-12-13",
+   "name": "Priority Bicycles",
+   "recon_products": 237,
+   "recon_variants": 716,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-10",
+   "via": "battle"
+  },
+  {
+   "category": "outdoor",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (296 and 296 rows); Terms no_ban, survey-2026-12-10",
+   "host": "questoutfitters.com",
+   "id": "quest-outfitters",
+   "joined_on": "2026-12-13",
+   "name": "Quest Outfitters",
+   "recon_products": 108,
+   "recon_variants": 296,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-10",
+   "via": "battle"
+  },
+  {
+   "category": "outdoor",
+   "evidence": "battle-2026-12-10 and battle-2026-12-10-r2: ok, no retry, no 429/401/403, dollars proven, second source matched (3409 and 3409 rows); Terms no_ban, survey-2026-12-10",
+   "host": "www.gillmarine.com",
+   "id": "gill-marine",
+   "joined_on": "2026-12-13",
+   "name": "Gill Marine",
+   "recon_products": 697,
+   "recon_variants": 3409,
+   "terms": "no_ban",
+   "terms_checked": "2026-12-10",
+   "via": "battle"
+  }
+ ],
+ "journal": [
+  {
+   "action": "retired",
+   "category": "home_kitchen",
+   "id": "onsen",
+   "name": "Onsen",
+   "on": "2026-12-13",
+   "why": "uncertain (D-086): currency doubt on 6 Dec 2026, prices moved on 271 of 317 variants at once (dollars proven again)"
+  },
+  {
+   "action": "retired",
+   "category": "home_kitchen",
+   "id": "gir",
+   "name": "GIR",
+   "on": "2026-12-13",
+   "why": "uncertain (D-086): currency doubt on 8 Dec 2026, prices moved on 153 of 197 variants at once (dollars proven again)"
+  },
+  {
+   "action": "retired",
+   "category": "home_kitchen",
+   "id": "albany-park",
+   "name": "Albany Park",
+   "on": "2026-12-13",
+   "why": "uncertain (D-086): currency doubt on 8 Dec 2026, prices moved on 1,648 of 1,757 variants at once (dollars proven again)"
+  },
+  {
+   "action": "retired",
+   "category": "coffee_tea",
+   "id": "saint-frank-coffee",
+   "name": "Saint Frank Coffee",
+   "on": "2026-12-13",
+   "why": "uncertain (D-086): held by a check on 12 and 13 Dec 2026, its rows rise from 95 to 120 not yet confirmed"
+  },
+  {
+   "action": "joined",
+   "category": "coffee_tea",
+   "id": "mem-tea-imports",
+   "name": "MEM Tea Imports",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "home_kitchen",
+   "id": "the-citizenry",
+   "name": "The Citizenry",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "home_kitchen",
+   "id": "riley-home",
+   "name": "Riley Home",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "apparel",
+   "id": "earth-runners",
+   "name": "Earth Runners",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "apparel",
+   "id": "lems-shoes",
+   "name": "Lems Shoes",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "apparel",
+   "id": "taos-footwear",
+   "name": "Taos Footwear",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "apparel",
+   "id": "freda-salvador",
+   "name": "Freda Salvador",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "outdoor",
+   "id": "rad-power-bikes",
+   "name": "Rad Power Bikes",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "outdoor",
+   "id": "priority-bicycles",
+   "name": "Priority Bicycles",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "outdoor",
+   "id": "quest-outfitters",
+   "name": "Quest Outfitters",
+   "on": "2026-12-13",
+   "via": "battle"
+  },
+  {
+   "action": "joined",
+   "category": "outdoor",
+   "id": "gill-marine",
+   "name": "Gill Marine",
+   "on": "2026-12-13",
+   "via": "battle"
+  }
+ ],
+ "today": {
+  "benched": [],
+  "joined": [
+   {
+    "id": "mem-tea-imports"
+   },
+   {
+    "id": "the-citizenry"
+   },
+   {
+    "id": "riley-home"
+   },
+   {
+    "id": "earth-runners"
+   },
+   {
+    "id": "lems-shoes"
+   },
+   {
+    "id": "taos-footwear"
+   },
+   {
+    "id": "freda-salvador"
+   },
+   {
+    "id": "rad-power-bikes"
+   },
+   {
+    "id": "priority-bicycles"
+   },
+   {
+    "id": "quest-outfitters"
+   },
+   {
+    "id": "gill-marine"
+   }
+  ],
+  "listed": 158,
+  "on": "2026-12-13"
+ },
+ "trial": {},
+ "version": 1
+}

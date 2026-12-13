@@ -1,4 +1,4 @@
-"""saint-frank-coffee on 13 Dec 2026, and what Part B does with it on 14 Dec (D-085).
+"""saint-frank-coffee on 13 Dec 2026 (D-085), retired the same day as uncertain (D-086).
 
 The run of 13 Dec (20261213T061709Z) held saint-frank-coffee once more, "rows rose from
 95 to 120", although Part A (D-084) publishes a backed rise. The run's own record says
@@ -127,9 +127,13 @@ RUNS = [
 ]
 
 
-def _listed() -> list[dict[str, Any]]:
+def _raw() -> list[dict[str, Any]]:
     raw = yaml.safe_load((ROOT / "config" / "stores.yml").read_text(encoding="utf-8"))
     return list(raw["stores"])
+
+
+def _lineup() -> dict[str, Any]:
+    return lineup.load_lineup(ROOT / "data" / lineup.LINEUP_FILE)
 
 
 def _grad(i: int, category: str) -> dict[str, Any]:
@@ -145,24 +149,29 @@ def _grad(i: int, category: str) -> dict[str, Any]:
     }
 
 
-def test_14_dec_benches_saint_frank_before_its_read_and_a_coffee_graduate_takes_its_place() -> None:
-    listed = _listed()
-    assert len(listed) == 151
-    day = date(2026, 12, 14)
-    grads = [_grad(1, "audio"), _grad(2, "coffee_tea")]
-    lu = lineup.decide(day, listed, lineup.empty(), RUNS, grads)
-    assert lu["today"]["benched"] == [{"id": SID, "why": "held by a check"}]
-    assert {"id": "grad-2", "replaces": SID} in lu["today"]["joined"]
-    assert lu["today"]["listed"] >= 151
-    # No graduate ready: 150 listed, which is not under 150, so no alert.
-    alone = lineup.decide(day, listed, lineup.empty(), RUNS, [])
-    assert alone["today"]["listed"] == 150
-    assert "alert" not in alone["today"]
+def test_after_d086_the_14_dec_lineup_benches_nobody_and_lists_158() -> None:
+    """D-086 retired saint-frank-coffee on 13 Dec (an uncertain store, not after Part B's
+    two misses), so the first lineup after the merge has no one to bench: the 147 stores
+    of config/stores.yml and the 11 that joined after two clean battle reads."""
+    raw, lu = _raw(), _lineup()
+    assert SID not in {s["id"] for s in raw}
+    assert len(lineup.merged_stores(raw, lu)) == 158
+    today = lineup.decide(date(2026, 12, 14), raw, lu, RUNS, [])["today"]
+    assert today["benched"] == []
+    assert today["joined"] == []
+    assert today["listed"] == 158
+    assert "alert" not in today
+    # A graduate fills a free place up to 160, the buffer of D-086, and no further.
+    grads = [_grad(i, "fitness") for i in range(4)]
+    today = lineup.decide(date(2026, 12, 14), raw, lu, RUNS, grads)["today"]
+    assert today["listed"] == lineup.MAX_LISTED == 160
 
 
 def test_the_list_is_never_under_150_while_a_graduate_waits() -> None:
     """Every mix of benched stores (0 to 5) and graduates (0 to 6) on the real list."""
-    listed = _listed()
+    raw, lu = _raw(), _lineup()
+    listed = lineup.merged_stores(raw, lu)
+    n = len(listed)
     day = date(2026, 12, 14)
     cats = sorted({str(s["category"]) for s in listed})
     for n_bench, n_grad in itertools.product(range(6), range(7)):
@@ -172,11 +181,7 @@ def test_the_list_is_never_under_150_while_a_graduate_waits() -> None:
         ]
         runs = [_run("20261212T061712Z", misses), _run("20261213T061709Z", misses)]
         grads = [_grad(i, cats[i % len(cats)]) for i in range(n_grad)]
-        today = lineup.decide(day, listed, lineup.empty(), runs, grads)["today"]
+        today = lineup.decide(day, raw, lu, runs, grads)["today"]
         assert len(today["benched"]) == n_bench
-        assert today["listed"] == min(151 - n_bench + n_grad, max(lineup.MAX_LISTED, 151 - n_bench))
-        if n_grad:
-            assert today["listed"] >= min(lineup.MIN_LISTED, 151 - n_bench + n_grad)
-        if today["listed"] < lineup.MIN_LISTED:
-            assert "alert" in today
-            assert len(today["joined"]) == n_grad  # every graduate was used
+        assert today["listed"] == min(n - n_bench + n_grad, max(lineup.MAX_LISTED, n - n_bench))
+        assert today["listed"] >= lineup.MIN_LISTED  # 158 less 5 benched is still 153

@@ -252,6 +252,8 @@ uv run python -m pricemon.moved --clear <id>          # a moved store found stil
 uv run python -m pricemon.moved --rebuild [--catalog fetch-N.json ...]   # drop moved and trade-only
                                                       # rows from data/latest/snapshot.csv, then status + feed
                                                       # (D-082, D-083; offline; measured run totals kept)
+uv run python -m pricemon.uncertain [--runs 14]       # listed stores with a 429, block, hold, move,
+                                                      # currency doubt or own miss (D-086; offline)
 uv run python -m pricemon.termsread --seed            # config/terms-read.yml from checks/results (D-075)
 uv run python -m pricemon.termsread --due --today YYYY-MM-DD [--request checks/request.yml]
 uv run python -m pricemon.owner --data data --today YYYY-MM-DD --weekly-out weekly.md

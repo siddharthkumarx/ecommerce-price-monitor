@@ -177,7 +177,7 @@ def test_the_workflow_runs_shards_one_after_another() -> None:
 
 
 def test_the_shard_count_follows_the_store_list() -> None:
-    from pricemon.schedule import STORES_PER_SHARD, monitored_count, shard_plan
+    from pricemon.schedule import STORES_PER_SHARD, listed_count, monitored_count, shard_plan
 
     text = (
         "# header\nstores:\n  - id: a\n    name: A\n  - id: b\n    name: B\n"
@@ -192,7 +192,11 @@ def test_the_shard_count_follows_the_store_list() -> None:
     # Every listed store, started or not (D-076): a store not started yet only makes
     # the shards a little lighter.
     every = load_stores(ROOT / "config" / "stores.yml", date.max)
-    assert monitored_count(committed) == len(every)
+    # The list is config/stores.yml changed by data/lineup.json (D-084, D-086).
+    lineup = json.loads((ROOT / "data" / "lineup.json").read_text())
+    assert listed_count(committed, lineup) == len(every)
+    assert listed_count(committed, {k: v for k, v in lineup.items() if k != "today"}) == len(every)
+    assert listed_count(committed, None) == monitored_count(committed)
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "daily.yml").read_text())
     assert wf["jobs"]["fetch"]["strategy"]["matrix"]["shard"] == (
         "${{ fromJSON(needs.lineup.outputs.shards || needs.slot.outputs.shards) }}"
