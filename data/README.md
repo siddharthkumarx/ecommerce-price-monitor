@@ -24,14 +24,14 @@ configs:
 
 # SteadyData Price Monitor
 
-Daily prices, sale ("compare-at") prices and stock for every product option of 152 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
+Daily prices, sale ("compare-at") prices and stock for every product option of 151 US direct-to-consumer brands on Shopify, monitored daily, with a change log and a monthly price history. Home: [https://steadydata.co/live-data/](https://steadydata.co/live-data/). Collected by [siddharthkumarx/ecommerce-price-monitor](https://github.com/siddharthkumarx/ecommerce-price-monitor); this card is re-rendered after every run.
 
 ## Dataset summary
 
-- **Latest run:** 12 December 2026, 06:17 UTC, status `partial`, 150 of 152 stores updated.
-- **Rows in the latest snapshot:** 76,772 product options: 76,677 read by the run of 12 December 2026 from 150 of 152 stores, 95 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
-- **Stores by category:** apparel 13, audio 16, beauty 16, coffee_tea 21, fitness 13, home_kitchen 10, outdoor 19, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (53 runs for 45 due slots).
+- **Latest run:** 13 December 2026, 06:17 UTC, status `partial`, 150 of 151 stores updated.
+- **Rows in the latest snapshot:** 76,753 product options: 76,658 read by the run of 13 December 2026 from 150 of 151 stores, 95 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
+- **Stores by category:** apparel 13, audio 16, beauty 16, coffee_tea 21, fitness 13, home_kitchen 10, outdoor 18, pet 13, tech_accessories 15, toys_kids 16. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
+- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (54 runs for 46 due slots).
 
 ## Files
 
@@ -139,9 +139,10 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `currency` | object | US-dollar proofs: `proven_today`, `proof_reused` (a proof of the last 7 days), `not_proven`, `signals` (a change signal asked for a new proof) |
 | `edge` | object | The run-wide pace: `runner_refused`, `throttle_events` (429 answers), `witness_pauses`, `class_throttles`, `cooldown_s`, `final_interval_s`, `halted_reason` |
 | `shards` | list of objects | The sequential shards: `shard` ([k, n]), `stores`, `duration_s`, `requests`, `runner_refused` |
-| `guard` | object | The batch guard: `keys` and `holds` (`key`, `message`, and for a count or identity hold `rows_before`, `rows_now`, `ids_sample`), `accepted_after_repeat`, `held_stores`, `matched` (rows compared with the last good data), `price_changed`, `unexplained`, `suspicious` |
+| `guard` | object | The batch guard: `keys` and `holds` (`key`, `message`, and for a count or identity hold `rows_before`, `rows_now`, `ids_sample`; for a rows rise `new_ids`, the lowest new variant ids, and `new_count`, D-084), `accepted_after_repeat`, `held_stores`, `matched` (rows compared with the last good data), `price_changed`, `unexplained`, `suspicious` |
 | `notes` | list of text | Plain notes, such as an accepted catalog shrink |
 | `group_first_day` | object | Only on a new store group's first day (D-080): `first_day`, `stores` (the group), `read` of `counted` stores that were not resting or quarantined, `share`, `rested` (the group, when under 95 % were read: it rests 7 days), `note` |
+| `rows_rise_confirmed` | list of objects | Only when a store's rows rise was backed and published this run (D-084): `store_id`, `rows_before`, `rows_now`, `new_ids_seen_again` (the held run's new variant ids, all read again), `second_source_product` (the new product whose `.js` matched, US dollars proven) |
 | `pace` | object | `slower_next_run`: stores read slower next run, with their delay (s) |
 | `feed` | object | The public feed of this run: `written`, `bytes`, `daily_rows_dropped`, or `why` / `error` when it was not written |
 | `feed_written` | true/false | Whether the run wrote the public feed |
@@ -265,13 +266,13 @@ The state files:
 
 - Public catalog endpoints only (`/products.json`, `/products/<handle>.js`, product pages), requested with `country=US`.
 - robots.txt respected (RFC 9309); one run-wide pace for Shopify's shared edge; a `429` makes the store that sent it wait, and the whole run slows down when 3 stores in a row send one; when 5 stores in a row refuse their catalog, the machine running that part of the run is taken as refused: that part stops at once and no store is blamed for it (D-064); a challenge page stops a store; no proxies, no anti-bot bypass.
-- Honest user agent: `ecommerce-price-monitor/0.1 (+https://siddharthkumar.com)`.
+- Honest user agent: `ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)`.
 
 ## Quality checks (latest run)
 
-- Second-source check: 152 of 152 checked products matched the product `.js` feed exactly.
-- Currency proof: 13 stores showed USD on a product page in this run; 137 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,351; stale compare-at prices below the price ignored: 3,195.
+- Second-source check: 151 of 151 checked products matched the product `.js` feed exactly.
+- Currency proof: 24 stores showed USD on a product page in this run; 126 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,351; stale compare-at prices below the price ignored: 3,202.
 - A run that fails the batch guard is held and not published; the previous good data stays live.
 
 ## Limitations
