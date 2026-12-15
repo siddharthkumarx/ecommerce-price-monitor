@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-14T06:54:38Z",
+  "generated_at": "2026-12-15T06:51:33Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 41,
-  "runs_total": 55,
-  "runs_good": 53,
+  "days_running": 42,
+  "runs_total": 56,
+  "runs_good": 54,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 46,
+    "delivered": 47,
     "complete_share": 0.9,
-    "delivered_complete": 38,
+    "delivered_complete": 39,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 29,
-      "on_time": 29,
+      "slots": 30,
+      "on_time": 30,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 47,
-    "on_time": 29,
+    "slots": 48,
+    "on_time": 30,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,34 +54,34 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261214T061713Z",
-    "started_at": "2026-12-14T06:17:13Z",
+    "run_id": "20261215T061715Z",
+    "started_at": "2026-12-15T06:17:15Z",
     "status": "partial",
-    "duration_s": 2245.8,
+    "duration_s": 2058.5,
     "stores_ok": 150,
     "stores_total": 151,
     "stores_published": 150,
     "stores_stale": 1,
     "stores_ok_share": 0.993,
-    "rows_live": 76765,
-    "rows_observed": 75874,
-    "rows_published": 75874,
-    "rows_carried": 891,
+    "rows_live": 76689,
+    "rows_observed": 76280,
+    "rows_published": 75978,
+    "rows_carried": 711,
     "hold_reasons": [
-      "saint-frank-coffee: rows rose from 95 to 120"
+      "scosche: rows fell from 711 to 302"
     ],
     "stores_not_updated": [
       {
-        "last_ok_at": "2026-12-13T06:17:09Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "fringe-studio"
+        "last_ok_at": "2026-12-14T06:17:13Z",
+        "reason": "held by a check: scosche: rows fell from 711 to 302",
+        "status": "held",
+        "store_id": "scosche"
       }
     ],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 75874,
+  "rows_today": 75978,
   "stores_read_today": 150,
   "stores_listed": 151
 }
