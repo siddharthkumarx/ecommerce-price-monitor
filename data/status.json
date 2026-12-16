@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-13T06:51:30Z",
+  "generated_at": "2026-12-16T06:50:48Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 40,
-  "runs_total": 54,
-  "runs_good": 52,
+  "days_running": 43,
+  "runs_total": 57,
+  "runs_good": 55,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 45,
+    "delivered": 48,
     "complete_share": 0.9,
-    "delivered_complete": 37,
+    "delivered_complete": 40,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 28,
-      "on_time": 28,
+      "slots": 31,
+      "on_time": 31,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 46,
-    "on_time": 28,
+    "slots": 49,
+    "on_time": 31,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,34 +54,27 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261213T061709Z",
-    "started_at": "2026-12-13T06:17:09Z",
-    "status": "partial",
-    "duration_s": 2061.1,
-    "stores_ok": 150,
+    "run_id": "20261216T061710Z",
+    "started_at": "2026-12-16T06:17:10Z",
+    "status": "ok",
+    "duration_s": 2018.9,
+    "stores_ok": 151,
     "stores_total": 151,
-    "stores_published": 150,
-    "stores_stale": 1,
-    "stores_ok_share": 0.993,
-    "rows_live": 76753,
-    "rows_observed": 76778,
-    "rows_published": 76658,
-    "rows_carried": 95,
+    "stores_published": 151,
+    "stores_stale": 0,
+    "stores_ok_share": 1.0,
+    "rows_live": 76289,
+    "rows_observed": 76289,
+    "rows_published": 76289,
+    "rows_carried": 0,
     "hold_reasons": [
-      "saint-frank-coffee: rows rose from 95 to 120"
+      "scosche: rows fell from 711 to 302"
     ],
-    "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-11T06:17:17Z",
-        "reason": "held by a check: saint-frank-coffee: rows rose from 95 to 120",
-        "status": "held",
-        "store_id": "saint-frank-coffee"
-      }
-    ],
+    "stores_not_updated": [],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 76658,
-  "stores_read_today": 150,
+  "rows_today": 76289,
+  "stores_read_today": 151,
   "stores_listed": 151
 }
