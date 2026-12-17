@@ -1,10 +1,10 @@
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 151 US online stores and record every price. 76,289 prices live, all read by the run of 16 December 2026."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 158 US online stores and record every price. 103,433 prices live, all read by the run of 17 December 2026."></picture></p>
 
 # Shopify price monitor
 
-**Every price, sale and stock change from 151 US online stores, monitored daily and delivered as a clean spreadsheet.**
+**Every price, sale and stock change from 158 US online stores, monitored daily and delivered as a clean spreadsheet.**
 
-Latest published run: 16 December 2026, 06:17 UTC. 151 of 151 stores updated, 76,289 prices live, 151 of 151 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
+Latest published run: 17 December 2026, 06:17 UTC. 158 of 158 stores updated, 103,433 prices live, 158 of 158 products checked against a second source matched. Built and run by [SteadyData](https://steadydata.co) (Siddharth Kumar, Founder).
 
 [![Last run](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/last-run.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml)
 [![Days running](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/badges/days-running.json)](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/runs.jsonl)
@@ -19,7 +19,7 @@ Latest published run: 16 December 2026, 06:17 UTC. 151 of 151 stores updated, 76
 
 ## What you get
 
-One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. Real rows from the run of 16 December 2026:
+One row per product option (size, colour) per store, with today's price, the "was" price when it is on sale, and whether it is in stock. Real rows from the run of 17 December 2026:
 
 | Store | Product | Price | Was | In stock |
 |---|---|---:|---:|:---:|
@@ -29,57 +29,57 @@ One row per product option (size, colour) per store, with today's price, the "wa
 | Dustin's Fishtanks | [33 Biggest Mistakes in your Aquarium](https://dustinsfishtanks.com/products/33-biggest-mistakes-in-your-aquarium) | $24.99 | $49.99 | yes |
 | Foamnasium | [Blocksy Mini Clearance (Timeless Classic / Enhanced Marigold)](https://foamnasium.com/products/blocksy-mini-clearance) | $74.50 | $149.00 | yes |
 
-The full table has 76,289 rows: [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://monitor.steadydata.co/).
+The full table has 103,433 rows: [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://monitor.steadydata.co/).
 
 ### What changed today
 
-In the run of 16 December 2026: 382 price drops, 886 price rises, 300 sales started, 283 sales ended, 234 items sold out, 254 items back in stock, 235 new product options, 635 product options removed. The biggest moves:
+In the run of 17 December 2026: 50 price drops, 143 price rises, 18 sales started, 43 sales ended, 205 items sold out, 209 items back in stock, 84 new product options, 209 product options removed. 11 stores joined the data in this run; their 29,622 product options are a starting point, not changes. The biggest moves:
 
 | Store | Product | What changed | Before | Now |
 |---|---|---|---:|---:|
-| Juvia's Place | [Blushed Duo (Vol 1)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Duo (Vol 2)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Duo (Vol 3)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Duo (Vol 4)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Duo (Vol 5)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Duo (Vol 6)](https://www.juviasplace.com/products/blush-duo-blushed) | Price down, Sale started (-50.0%) | $20.00 | $10.00 |
-| Juvia's Place | [Blushed Liquid Blushlighter (Pink Lady Glow)](https://www.juviasplace.com/products/blushed-liquid-blushlighter) | Price down, Sale started (-50.0%) | $18.00 | $9.00 |
-| Juvia's Place | [Blushed Liquid Blushlighter (Barbie Rose Glow)](https://www.juviasplace.com/products/blushed-liquid-blushlighter) | Price down, Sale started (-50.0%) | $18.00 | $9.00 |
+| Scosche | [StrikeLine® HD Premium (Black / 4 -Foot)](https://scosche.com/products/hdci4b-heavy-duty-usb-c-to-lighting-cable) | Price up (+130.1%) | $9.99 | $22.99 |
+| Scosche | [StrikeLine® HD Premium (White / 4 -Foot)](https://scosche.com/products/strikeline-heavy-duty-premium-usb-to-mfi-certified-lightning-charge-sync-braided-cable-cf) | Price up (+130.1%) | $9.99 | $22.99 |
+| Scosche | [PowerFlux™ 50](https://scosche.com/products/hpdcc50wt-50w-usbc-adaptive-power-sharing-home-charger) | Price up (+100.1%) | $19.99 | $39.99 |
+| Juvia's Place | [Blushed Duo (Vol 1)](https://www.juviasplace.com/products/blush-duo-blushed) | Price up, Sale ended (+100.0%) | $10.00 | $20.00 |
+| Juvia's Place | [Blushed Duo (Vol 2)](https://www.juviasplace.com/products/blush-duo-blushed) | Price up, Sale ended (+100.0%) | $10.00 | $20.00 |
+| Juvia's Place | [Blushed Duo (Vol 3)](https://www.juviasplace.com/products/blush-duo-blushed) | Price up, Sale ended (+100.0%) | $10.00 | $20.00 |
+| Juvia's Place | [Blushed Duo (Vol 4)](https://www.juviasplace.com/products/blush-duo-blushed) | Price up, Sale ended (+100.0%) | $10.00 | $20.00 |
+| Juvia's Place | [Blushed Duo (Vol 5)](https://www.juviasplace.com/products/blush-duo-blushed) | Price up, Sale ended (+100.0%) | $10.00 | $20.00 |
 
 Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-151 US online stores in 10 categories, each due to be read once a day. The run of 16 December 2026 updated all 151.
+158 US online stores in 10 categories, each due to be read once a day. The run of 17 December 2026 updated all 158.
 
 | Category | Stores | |
 |---|---:|---|
 | Audio | 16 | 64 Audio, Altec Lansing, American Bass, Aperion Audio, Audeze, Cleer Audio, Crosley, EarPeace, Grado Labs, Hsu Research, HyperX, Linsoul, Magnepan, Puro Sound Labs, Sundown Audio, Tivoli Audio |
-| Apparel | 13 | Autodromo, Bad Birdie, Dagne Dover, Jambys, KREWE, Lady White Co., Linksoul, Myles Apparel, Pair of Thieves, Parker Clay, Railcar Fine Goods, Sunski, Thinx |
+| Apparel | 17 | Autodromo, Bad Birdie, Dagne Dover, Earth Runners, Freda Salvador, Jambys, KREWE, Lady White Co., Lems Shoes, Linksoul, Myles Apparel, Pair of Thieves, Parker Clay, Railcar Fine Goods, Sunski, Taos Footwear, Thinx |
 | Beauty | 16 | Alaffia, Beauty Bakerie, Beautyblender, Camille Rose, Danessa Myricks Beauty, Half Magic, Honest Amish, Innersense Organic Beauty, Jack Black, Jeffree Star Cosmetics, Juvia's Place, Milani Cosmetics, Scotch Porter, Sigma Beauty, True Botanicals, Tula Skincare |
-| Home & kitchen | 10 | Albany Park, Field Company, GIR, Gravity Blanket, Keap, Klean Kanteen, NEST New York, Onsen, Schoolhouse, Sheets & Giggles |
-| Outdoor | 18 | Aer, Astral, Baboon to the Moon, Barebones Living, Big Agnes, Cabeau, Fireside Outdoor, Gordini, Hyperlite Mountain Gear, Pa'lante Packs, Pactimo, Paravel, Renogy, Tenkara USA, Timbuk2, TOAKS, Tortuga, Tower Paddle Boards |
-| Coffee & tea | 21 | AeroPress, Broadsheet Coffee, Cat & Cloud, Dogwood Coffee, Elixr Coffee, Flair Espresso, Floating Leaves Tea, Four Barrel Coffee, Heine Brothers' Coffee, In Pursuit of Tea, Kettl, Madcap Coffee, Mother Tongue Coffee, Numi Organic Tea, Pique, Prodigal, Saint Frank Coffee, Sparrow Coffee, Sweet Bloom Coffee, Verve Coffee Roasters, Vigilante Coffee |
+| Home & kitchen | 9 | Field Company, Gravity Blanket, Keap, Klean Kanteen, NEST New York, Riley Home, Schoolhouse, Sheets & Giggles, The Citizenry |
+| Outdoor | 22 | Aer, Astral, Baboon to the Moon, Barebones Living, Big Agnes, Cabeau, Fireside Outdoor, Gill Marine, Gordini, Hyperlite Mountain Gear, Pa'lante Packs, Pactimo, Paravel, Priority Bicycles, Quest Outfitters, Rad Power Bikes, Renogy, Tenkara USA, Timbuk2, TOAKS, Tortuga, Tower Paddle Boards |
+| Coffee & tea | 21 | AeroPress, Broadsheet Coffee, Cat & Cloud, Dogwood Coffee, Elixr Coffee, Flair Espresso, Floating Leaves Tea, Four Barrel Coffee, Heine Brothers' Coffee, In Pursuit of Tea, Kettl, Madcap Coffee, MEM Tea Imports, Mother Tongue Coffee, Numi Organic Tea, Pique, Prodigal, Sparrow Coffee, Sweet Bloom Coffee, Verve Coffee Roasters, Vigilante Coffee |
 | Fitness | 13 | American Barbell, Elevate Jump Ropes, Gamma Sports, Get RX'd, Hyperwear, JOOLA, OOFOS, Paddletek, Peak Pilates, Saris, SPIbelt, Stamina Products, Vatic Pro |
 | Pet | 13 | Boxiecat, Dustin's Fishtanks, Earthbath, Exotic Nutrition, Fringe Studio, K&H Pet Products, Mighty Paw, Modkat, Natural Farm, P.L.A.Y. Pet Lifestyle and You, Pawstruck, Pupford, The Honest Kitchen |
 | Tech accessories | 15 | Azio, Bandolier, BodyGuardz, CLCKR, Incipio, Juuk Design, Moshi, Pebblebee, PolarPro, Rain Design, Sabrent, Scosche, Tom Bihn, VIVO, Workrite Ergonomics |
 | Toys & kids | 16 | Angel Dear, Baby Brezza, Clixo, Foamnasium, GroVia, HABA USA, Little Partners, Maple Landmark, Mockingbird, Nanit, Newton Baby, Nugget, Snuggle Me Organic, Sphero, Ubbi, WildBird |
 
-20 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
+24 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
 
 ### How the store list stays clean
 
-A store joins the daily list only after 5 clean trial reads in a row: read at our usual pace, with no rate limit, retry or block, US dollars proven and a second source matching its prices. A listed store that is not published on 2 runs in a row for a reason of its own (a rate limit, a block, a move, a check it does not pass) leaves the list at the next run, and a trial graduate takes its place in the same run. A problem of the whole run never takes a store off the list. Only stores whose Terms of Service do not ban robots are read; robots.txt is always obeyed; no store is read faster than our pace or through a proxy. No store has joined from the trial or been taken off the list yet.
+A store joins the daily list only after clean reads at our usual pace, with no rate limit, retry or block, US dollars proven and a second source matching its prices: 5 trial reads in a row, or both reads of a weekly battle for a store with no rate limit or block on record. A listed store that is not published on 2 runs in a row for a reason of its own (a rate limit, a block, a move, a check it does not pass) leaves the list at the next run, and a trial graduate takes its place in the same run. A problem of the whole run never takes a store off the list. Only stores whose Terms of Service do not ban robots are read; robots.txt is always obeyed; no store is read faster than our pace or through a proxy. Since 13 Dec 2026: 0 stores joined from the trial, 11 after both reads of a weekly battle, and 4 were taken off the list.
 
 ## Why you can trust this data
 
-- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 151 of 151 checked products matched exactly.
-- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 17 stores showed US dollars on their page, 134 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row that breaks a rule (such as a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,354 free gifts and $0 items left out on purpose, not held.
+- **Checked against a second source.** Every run reads each store's full product list, then checks one product from every store against a second source on the same store. When a store refuses that check for the day, its last exact match from the past 7 days stands in; a store without one is not published that day. Latest run: 158 of 158 checked products matched exactly.
+- **Real US prices.** Every request asks for US prices, and each store must show US dollars on one of its product pages at least once a week, and again at once when the store moves to another address or most of its prices change together. A store without such a proof from the last 7 days is held: its last good prices stay. Latest run: 36 stores showed US dollars on their page, 122 more used a proof from the last 7 days.
+- **Doubtful data is held back, not guessed.** A row that breaks a rule (such as a sale price above the normal price) is set aside, a store whose catalog suddenly changes (another shop at its address, or more than a fifth of its products gone or added) is held until the next run reads the same catalog again, and a run that looks wrong as a whole is held: yesterday's good data stays live until a clean run replaces it. Latest run: 0 rows set aside, 1,207 free gifts and $0 items left out on purpose, not held.
 - **A store that moved is taken out, not shown stale.** When a store moves to another web address (its pages now open on a different site, or the products we hold are gone from its catalog), its prices and stock leave the live data that same day instead of being shown as current, and it is read again only after its new address has been checked by hand. Its past changes stay in the history. Now: none.
 - **Wholesale and trade-only products are left out.** A price that only approved wholesale or trade buyers can pay is not a shop price, so it never enters the data: a product tagged or named wholesale-only or trade-only, or whose page says it is sold only to approved trade or wholesale customers, is left out. A plain "wholesale" tag on a product sold to everyone, or a "fair trade" coffee, does not count: those stay in.
-- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest; so does a new store group whose first day read under 95 % of the stores. Latest run: 151 of 151 stores updated.
-- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 514 page requests in 33.6 minutes, and no store blocked us.
+- **Nothing silently missing.** A store that could not be read, or that a check held, keeps its last good prices and is marked as not updated, with the day those prices were read, on the dashboard and in `data/status.json`, so you can always tell how fresh a store's prices are; fewer than 90 % of stores updated raises an alert. A store that keeps asking us to slow down (rate limits in 3 runs in a row) rests for 7 days: it is not read, keeps its last good prices, is shown as resting and is read again after the rest; so does a new store group whose first day read under 95 % of the stores. Latest run: 158 of 158 stores updated.
+- **Collected politely.** One store page every few seconds, each store's robots.txt respected; a store that asks us to slow down waits as long as it asks, and the whole run slows down when several stores ask at once. Latest run: 562 page requests in 37.1 minutes, and no store blocked us.
 
 ## How it works
 
@@ -96,7 +96,7 @@ The picture is a screenshot from the run of 8 December 2026; the [live dashboard
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Daily runs from 28 Nov to 11 Dec 2026: a teal dot when at least 90 % of the stores were updated, an amber dot when fewer. Real incident INC-015: on 3 Dec 59 of 117 stores were updated; the fix: a refusal now slows only that store. Due daily runs delivered complete so far: 40 of 49, 8 more in part."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Daily runs from 28 Nov to 11 Dec 2026: a teal dot when at least 90 % of the stores were updated, an amber dot when fewer. Real incident INC-015: on 3 Dec 59 of 117 stores were updated; the fix: a refusal now slows only that store. Due daily runs delivered complete so far: 41 of 50, 8 more in part."></picture></p>
 
 Real problems from building this monitor, with the fix for each. The full write-ups are in [docs/incidents.md](docs/incidents.md).
 
@@ -126,7 +126,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price, "was" price and stock state were first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 40 of 49 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices); 1 was held by the checks and published nothing. Since the on-time trigger took over from GitHub's scheduler, 31 of 31 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.
+Every store is due to be read once a day (a store resting after repeated rate limits is read again after 7 days); the run is due at 06:17 UTC (early morning US time). Each row shows when its current price, "was" price and stock state were first seen, and the [last run badge](https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/workflows/daily.yml) shows the time of the latest run. 41 of 50 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices); 1 was held by the checks and published nothing. Since the on-time trigger took over from GitHub's scheduler, 32 of 32 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
@@ -145,9 +145,9 @@ Send 1-3 competitor links and get up to 1,000 rows and a first change report wit
 
 ## Data dictionary
 
-The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Real values are from the run of 16 December 2026.
+The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/data/latest/snapshot.csv), one row per product option. Real values are from the run of 17 December 2026.
 
-| Field | Type | Meaning | Real value (16 Dec 2026) |
+| Field | Type | Meaning | Real value (17 Dec 2026) |
 |---|---|---|---|
 | `store_id` | text | Store, as listed in `config/stores.yml` | `altec-lansing` |
 | `product_id` | integer | The store's product id | `8213590180122` |
@@ -162,21 +162,21 @@ The latest prices, [`data/latest/snapshot.csv`](https://github.com/siddharthkuma
 
 The daily change log, [`data/changes/YYYY/YYYY-MM-DD.csv`](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes), one row per change:
 
-| Field | Type | Meaning | Real value (16 Dec 2026) |
+| Field | Type | Meaning | Real value (17 Dec 2026) |
 |---|---|---|---|
-| `observed_at` | UTC time | Start of the run that saw the change | `2026-12-16T06:17:10Z` |
-| `store_id` | text | Store | `baboon-to-the-moon` |
-| `product_id` | integer | The store's product id | `4921336234055` |
-| `variant_id` | integer | Product option | `32702167711815` |
-| `handle` | text | Product address, as in the snapshot (empty for a store retired by number) | `dopp-kit` |
-| `product_title` | text | Product name | `Dopp Kit` |
-| `variant_title` | text | Option name | `Navy` |
+| `observed_at` | UTC time | Start of the run that saw the change | `2026-12-17T06:17:09Z` |
+| `store_id` | text | Store | `barebones-living` |
+| `product_id` | integer | The store's product id | `6918170411098` |
+| `variant_id` | integer | Product option | `40411034746970` |
+| `handle` | text | Product address, as in the snapshot (empty for a store retired by number) | `block-tower-lantern` |
+| `product_title` | text | Product name | `Block Tower Lantern` |
+| `variant_title` | text | Option name | `Default Title` |
 | `event` | text | One of: `new`, `removed`, `price_up`, `price_down`, `discount_start`, `discount_end`, `out_of_stock`, `back_in_stock` | `price_down` |
-| `old_price_cents` | integer or empty | Price before, US cents (empty for `new`) | `2900` |
-| `new_price_cents` | integer or empty | Price after, US cents (empty for `removed`) | `1900` |
-| `old_compare_at_cents` | integer or empty | "Was" price before | `2900` |
-| `new_compare_at_cents` | integer or empty | "Was" price after | `2900` |
-| `price_change_pct` | number or empty | Price change in percent, one decimal (rounded half to even), for `price_up` and `price_down` | `-34.5` |
+| `old_price_cents` | integer or empty | Price before, US cents (empty for `new`) | `7999` |
+| `new_price_cents` | integer or empty | Price after, US cents (empty for `removed`) | `7499` |
+| `old_compare_at_cents` | integer or empty | "Was" price before | `9999` |
+| `new_compare_at_cents` | integer or empty | "Was" price after | `9999` |
+| `price_change_pct` | number or empty | Price change in percent, one decimal (rounded half to even), for `price_up` and `price_down` | `-6.3` |
 
 What an event is: a price move, a sale starting or ending (the "was" price going above the price, or no longer), a stock flip, an option seen for the first time or no longer listed. A change of only the "was" price that starts or ends no sale writes no event, and a `new` event does not say whether the option was in stock: the snapshot holds the "was" price and the stock of every live row, and each month-end snapshot in the releases keeps them for that day. The rows of a retired store leave the snapshot without `removed` events.
 
