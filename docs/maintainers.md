@@ -155,6 +155,47 @@ run per slot, and the run records `dispatch.by` "trigger" (on-time accounting).
   `{"ref":"main","inputs":{"slot":"check"}}` (runs nothing). A call at any other
   time skips, so an extra or mistimed call is harmless.
 
+### Red and green on the Actions page (D-088)
+
+A red daily run means nothing was published: it crashed, was held, did not finish, or
+its data commit or its feed failed. A run that published but needs a look (a partial
+run: stores held by a check or not read; or any other alert) ends green with a
+`::warning::` line and a line in the run's summary. The `run-alert` issue,
+`data/status.json`, `data/runs.jsonl`, the badges and the data commit line
+(`data: run <id> (partial)`) say partial exactly as before, and the watchdog, the
+same-day retry and the gate read the run log, never the colour. GitHub's failure email
+now comes only for a red run; the issue comment comes for every alert.
+
+### Site refresh (FX-1213-02)
+
+steadydata.co rebuilds its text from this repository's public feed with the workflow
+`refresh.yml` of the private repository `steadydata-site` (its schedule `30 6-12 * * *`
+fires hours late, so the site fell 10 to 20 hours behind). After a daily run on `main`
+that published (ok or partial) and pushed its data, the daily workflow's `site` job
+waits about 5 minutes (the raw file cache) and starts that workflow once:
+`gh workflow run refresh.yml -R siddharthkumarx/steadydata-site --ref main`. Never after a
+held run, a crash, or a re-run that committed nothing.
+
+- Secret: `SITE_DISPATCH_TOKEN` (repository secret of this repository).
+- Without it, or if GitHub refuses the call (expired token, wrong scope), the job prints
+  a `::notice::` and ends green; the daily run is never failed over it, and the site's
+  own schedule still refreshes it later.
+- The owner makes the token (about 2 minutes):
+  1. GitHub, your picture, Settings, Developer settings, Personal access tokens,
+     Fine-grained tokens, Generate new token.
+  2. Name `F1 site refresh`; expiration 90 days (or the longest your account allows);
+     Resource owner `siddharthkumarx`.
+  3. Repository access: Only select repositories, `steadydata-site` only.
+  4. Permissions, Repository permissions: Actions, Read and write (Metadata read-only is
+     added by GitHub). Nothing else. Generate token and copy it.
+  5. In this repository: Settings, Secrets and variables, Actions, New repository secret,
+     name `SITE_DISPATCH_TOKEN`, paste the token, Add secret.
+  6. Check: the next published daily run's `site` job says "steadydata.co refresh
+     started", and `steadydata-site`'s Actions page shows a `Refresh live numbers` run
+     started by `workflow_dispatch` a few minutes after F1's data commit.
+- Renew it before it expires (same steps, update the secret's value); until then the
+  site falls back to its own late schedule.
+
 ### The weekly owner check (D-074)
 
 Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 minutes:

@@ -15,6 +15,11 @@ Writes ``--out`` only when an alert is needed; the workflow opens or comments on
 ``--proposals`` gets one file: the workflow opens one ``quarantine`` issue from it,
 proposing retirement and a replacement (D-053); nothing is retired or replaced without
 the owner.
+
+``--conclusion <data commit outcome>`` prints instead whether the run published
+(``published=true|false``) and one line for the job's summary (D-088): the daily job
+ends red only when nothing was published, and a run that published (ok or partial, data
+committed, feed written) ends green with a warning; the alert is written as before.
 """
 
 from __future__ import annotations
@@ -289,6 +294,36 @@ def write_proposals(
     return paths
 
 
+PUBLISHED_STATUSES = ("ok", "partial")
+
+
+def conclusion(code: int | None, commit: str, record: dict[str, Any] | None) -> tuple[bool, str]:
+    """Whether the run published, and one line saying so (D-088).
+
+    Red on the Actions page means nothing was published: the run crashed, was held or
+    did not finish, its data commit did not complete, or its public feed was not
+    written. A run that published (ok or partial) ends green; its alert, its record and
+    its data commit line still say partial. Fails closed: anything unknown is red.
+    """
+    if code not in (0, 2) or record is None:
+        return False, "the run crashed, was held or did not finish: nothing was published"
+    status = str(record.get("status") or "")
+    if status not in PUBLISHED_STATUSES:
+        return False, f"the run ended {status or 'without a status'}: nothing was published"
+    if commit != "success":
+        return False, "the data commit did not complete: nothing was published"
+    if (record.get("feed") or {}).get("error"):
+        return False, "the public feed was not written: nothing new was published"
+    line = (
+        f"run {record.get('run_id', '?')} ({status}): {record.get('stores_ok', '?')} of "
+        f"{record.get('stores_total', '?')} stores published"
+    )
+    held = len((record.get("guard") or {}).get("held_stores") or {})
+    if held:
+        line += f", {held} held by a check"
+    return True, line
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=Path("data"))
@@ -297,10 +332,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=Path("alert.md"))
     p.add_argument("--proposals", type=Path, help="write quarantine proposals here (D-073)")
     p.add_argument("--stores", type=Path, default=Path("config/stores.yml"))
+    p.add_argument(
+        "--conclusion",
+        metavar="COMMIT_OUTCOME",
+        help="print whether the run published (D-088), given the data commit step's outcome",
+    )
     a = p.parse_args(argv)
     code = int(a.code) if a.code.strip().isdigit() else None
     runs = read_runs(a.data)
     record = runs[-1] if runs else None
+    if a.conclusion is not None:
+        published, line = conclusion(code, a.conclusion, record)
+        print(f"published={'true' if published else 'false'}")
+        print(f"line={line}")
+        return 0
     if needs_alert(code, record, runs):
         a.out.write_text(render(code, record, a.run_url, runs), encoding="utf-8")
         print(f"alert written to {a.out}")

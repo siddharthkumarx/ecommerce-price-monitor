@@ -1,5 +1,24 @@
 # Build progress
 
+## Continue here (F1 next, branch `f1-next-1217`)
+
+Status: **ON BRANCH `f1-next-1217`, NOT MERGED** (17 Dec 2026), from `main` after the
+data run of 17 Dec. HQ merges after review (main's data files win in a merge).
+
+1. **Site refresh after each published run (FX-1213-02, D-088)** - `done`: the daily
+   workflow's `site` job starts `steadydata-site`'s `refresh.yml` once after a run on
+   `main` that published and pushed. **Owner:** make the token and the secret
+   `SITE_DISPATCH_TOKEN` (`docs/maintainers.md`, "Site refresh"); until then the job
+   prints a notice and the site keeps its late schedule. Watch: the first published run
+   after the secret, its `site` job "refresh started", and a `Refresh live numbers` run
+   on the site's Actions page a few minutes after F1's data commit.
+2. **Red means nothing published (IDEA-1213-01, D-088)** - `done`: a partial run ends
+   green with a `::warning::`; the alert issue, the run record, `status.json`, the badges
+   and the commit line still say partial. No reader of the run's end reads the colour.
+3. **Music gear (Board hq-1212-34, D-089)** - `done`, nothing added: 0 of the vault's
+   battle stores pass D-086's bar; the next step is a survey of music candidates
+   (owner). `tests/test_d088_green_partial.py`.
+
 ## Continue here (F1 Part B, branch `f1-partb-1213`)
 
 Status: **ON BRANCH `f1-partb-1213`, NOT MERGED** (13 Dec 2026). `main` at `3c4a53c` with

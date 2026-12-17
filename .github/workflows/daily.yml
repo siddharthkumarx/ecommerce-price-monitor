@@ -249,6 +249,8 @@ jobs:
       actions: read
     outputs:
       pages: ${{ steps.pages_artifact.outcome }}
+      published: ${{ steps.published.outputs.published }}
+      pushed: ${{ steps.commit.outputs.pushed }}
     env:
       GH_TOKEN: ${{ github.token }}
       BRANCH: ${{ github.ref_name }}
@@ -359,6 +361,7 @@ jobs:
           # short GitHub incident must not lose a day that was read (G-14).
           for wait in 2 4 8 16 32 60 60 0; do
             if git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             git rebase --abort 2> /dev/null || true
@@ -366,6 +369,21 @@ jobs:
           done
           exit 1
 
+      # Whether this run published (D-088): ok or partial, its data committed, its feed
+      # written. The job's colour and the site refresh (the `site` job) follow it.
+      - name: Did this run publish?
+        id: published
+        if: always() && steps.run.outputs.code != ''
+        # No answer leaves `published` empty: the last step then treats the run as not
+        # published (red if an alert was raised), and no site refresh starts.
+        continue-on-error: true
+        env:
+          CODE: ${{ steps.run.outputs.code }}
+          COMMIT: ${{ steps.commit.outcome }}
+        run: |
+          uv run --no-dev python -m pricemon.alert --data data --code "$CODE" --conclusion "$COMMIT" \
+            | tee conclusion.txt
+          grep -E '^(published|line)=' conclusion.txt >> "$GITHUB_OUTPUT"
 
       # The history mirror (D-047): immutable files built from data committed on main,
       # uploaded from main only. A file is uploaded once and never replaced or
@@ -478,11 +496,59 @@ jobs:
             fi
           fi
 
-      - name: Fail the job when an alert was raised
+      # Red means nothing was published (D-088): a crash, a held run, a run that did not
+      # finish, a data commit or a feed that failed. A run that published with an alert
+      # (a partial run: stores held or not read) ends green with a warning; the run-alert
+      # issue, data/status.json, data/runs.jsonl, the badges and the data commit line
+      # ("data: run <id> (partial)") say partial as before. Fails closed: no answer is red.
+      - name: Fail the job when nothing was published
         if: always() && steps.alert.outputs.raised == 'true'
+        env:
+          PUBLISHED: ${{ steps.published.outputs.published }}
+          LINE: ${{ steps.published.outputs.line }}
         run: |
-          echo "::error::daily run failed or was held, see the run-alert issue"
+          if [ "$PUBLISHED" = "true" ]; then
+            echo "::warning::published with an alert, see the run-alert issue: $LINE"
+            echo "### Published with an alert: $LINE (see the run-alert issue)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error::daily run failed or was held, see the run-alert issue: ${LINE:-nothing was published}"
           exit 1
+
+  # Refreshes steadydata.co from the feed this run published (FX-1213-02): the site's own
+  # hourly schedule fires hours late, so its text fell 10 to 20 hours behind. After a run
+  # that published (ok or partial) and pushed its data to main, it starts the site's
+  # `refresh.yml` once, with the secret SITE_DISPATCH_TOKEN (fine-grained, steadydata-site
+  # only, Actions read and write). Never after a held run. No secret, or a refused
+  # dispatch, is a notice: this job never fails the run, and the site's schedule stays.
+  site:
+    needs: run
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.run.outputs.published == 'true' && needs.run.outputs.pushed == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # The site token is the only credential used; this repository's token reads nothing.
+    permissions:
+      contents: read
+    steps:
+      - name: Start the site refresh
+        continue-on-error: true
+        env:
+          SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$SITE_DISPATCH_TOKEN" ]; then
+            echo "::notice::SITE_DISPATCH_TOKEN is not set: steadydata.co refreshes on its own schedule"
+            exit 0
+          fi
+          # The site reads the feed from raw.githubusercontent.com, which caches a file for
+          # up to 5 minutes: wait that out, or the refresh would read the day before.
+          sleep 320
+          export GH_TOKEN="$SITE_DISPATCH_TOKEN"
+          if gh workflow run refresh.yml -R siddharthkumarx/steadydata-site --ref main; then
+            echo "::notice::steadydata.co refresh started (steadydata-site, refresh.yml)"
+          else
+            echo "::notice::the site refresh was refused: steadydata.co refreshes on its own schedule"
+          fi
+          exit 0
 
   # Publishes site/ to GitHub Pages. Off until the repository variable PAGES_ENABLED
   # is "true" and Settings, Pages, Source is "GitHub Actions" (D-026). A held run is

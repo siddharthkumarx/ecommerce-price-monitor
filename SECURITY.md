@@ -19,6 +19,13 @@ named here:
   reads and writes `f1/trial/` the same way, after the daily run. The daily run's
   `lineup` job checks out `f1/trial/` read only (no credentials kept) to see which trial
   stores may join; without the key it changes nothing and the run goes on.
+- `SITE_DISPATCH_TOKEN`: a fine-grained token with Actions read and write on the
+  repository `steadydata-site` only (FX-1213-02). The daily run's `site` job, on `main`
+  only and only after a run that published, uses it for one call: start that
+  repository's `refresh.yml`, so steadydata.co shows the new feed. It can act on that
+  repository's workflows only (start, re-run, cancel, read logs), never push code or
+  reach another repository; without it the job prints a notice and the site keeps its
+  own schedule.
 
 The daily run is started on time by a fine-grained token (Actions read and write on
 this repository only, 90 days) that lives on the owner's server, never in this

@@ -2207,3 +2207,93 @@ Updated tests whose contract changed: a held run's status line, changes lede and
 columns (`test_dashboard_clean.py`, `test_partial_day.py`), a held run writing the feed
 and a held day in `daily` (`test_feed.py`), and `retry.yml`'s permissions
 (`test_grade_security.py`).
+
+## D-088 - Red means nothing was published; the site refreshes after each published run (2026-12-17, HQ task F1, IDEA-1213-01 and FX-1213-02, branch `f1-next-1217`)
+
+**Part B, IDEA-1213-01.** A partial run (stores held or not read, the rest published)
+ended red on the Actions page, as a crash or a held run did, so red no longer meant
+broken: the run of 15 Dec 2026 06:17 published 157 of 158 stores (one held by its rows
+drop) and showed "failure".
+
+- **Who reads the run's end, listed first.** None reads the colour:
+  - the watchdog (`watchdog.yml`, `schedule check`): the run log; a partial run covers its
+    slot (`COVERING_STATUSES`); the Actions API only for runs queued or going;
+  - the same-day retry (`retry.yml`, `schedule retry`, D-087): the run log (status,
+    stores published, the cause of a shortfall) and the run names (", retry"), never the
+    conclusion; a partial run with 150 or more published is not retried, as before;
+  - the slot gate of `daily.yml`: the run log;
+  - the trial lane (`trial.yml`): `workflow_run` `completed`, whatever the conclusion;
+  - the lineup job and `pricemon.uncertain`: the run log and its detail files;
+  - the fleet digest: the data commit line `data: run <id> (partial)`, unchanged;
+  - the battle's minutes count (`battle.actions`) reads the battle's jobs, not the daily
+    run's;
+  - steadydata.co: the public feed only;
+  - docs: `docs/architecture.md` said "fails the job (GitHub's failure email)"; updated.
+    The INC entries are history and stay.
+  No reader needs the red to act, so Part B went ahead.
+- **The rule.** The daily job ends red only when nothing was published: the run crashed,
+  was held or did not finish, its data commit did not complete, or its public feed was
+  not written (`pricemon.alert.conclusion`, run by the step "Did this run publish?"
+  after the data commit). A run that published with an alert (a partial run, or an ok
+  run with any other alert) ends green with a `::warning::` line and a line in the run's
+  summary, such as "run 20261215T061715Z (partial): 157 of 158 stores published, 1 held
+  by a check". Fails closed: no answer from the check is red when an alert was raised.
+- **Unchanged.** Every check and its limits; the run-alert issue and its comment;
+  `data/status.json`, `data/runs.jsonl`, the badges, the feed and the data commit line
+  say partial exactly as before. What changes for the owner: GitHub's failure email comes
+  only for a red run; a partial run is told by the run-alert issue comment.
+
+**Part A, FX-1213-02.** The page text of steadydata.co was 10 to 20 hours behind F1 on
+four days in a row: the site's `refresh.yml` (repository `steadydata-site`, schedule
+`30 6-12 * * *`, with `workflow_dispatch`) fired once a day, in the evening, because
+GitHub starts schedules late (INC-009).
+
+- A new job `site` in `daily.yml`, after `run`, on `main` only: when the run published
+  (ok or partial, as above) and pushed a new data commit, it waits about 5 minutes (the
+  raw file cache the site reads the feed through) and starts the site's workflow once:
+  `gh workflow run refresh.yml -R siddharthkumarx/steadydata-site --ref main`, with the
+  repository secret `SITE_DISPATCH_TOKEN` (fine-grained, `steadydata-site` only, Actions
+  read and write). Never after a held run, a crash or a re-run that committed nothing.
+- No secret, or a refused call: a `::notice::` line; the step cannot fail the run
+  (`continue-on-error`, every path ends 0), and the site keeps its own schedule.
+  `steadydata-site` is not changed (the Repos desk owns it). The owner's steps for the
+  token: `docs/maintainers.md`, "Site refresh".
+- Tests: `tests/test_d088_green_partial.py` (published or not for every end, the real
+  partial run of 15 Dec, the step's colour in bash, every reader, the commit line, the
+  site job's condition, permissions and one call, no secret and a refused call as
+  notices with stand-in `gh` and `sleep` commands, the documents), `tests/test_grade_security.py`
+  (the new job's permissions, the secret named in `SECURITY.md`).
+
+## D-089 - Music gear: no store passes the bar yet (2026-12-17, HQ task F1, Board hq-1212-34, branch `f1-next-1217`)
+
+Board hq-1212-34: music and pro-audio stores are the largest cold-email niche (88 leads);
+real F1 rows on music gear would let those emails show real data. The order: list the
+battle stores that sell guitars, pedals, keyboards, drums, pro audio or DJ gear and pass
+D-086's bar; at least 5 make a new category `music_gear`; fewer join or wait as D-086
+says, near-misses go to the trial; never a store that fails the bar.
+
+- **Read from the vault** (`steadydata-battles`, `f1/`, read only; per-store rows stay
+  there). Of the 269 stores of the battle list and both runs of 10 Dec 2026, 3 sell music
+  or audio gear beyond headphones and home speakers (counted generously: 1 music
+  retailer, 2 hi-fi and valve audio). **0 pass:** the music retailer is a UK shop in
+  pounds, answered 429 in the first run and was held by the content screen in the second;
+  one hi-fi shop is a UK shop (it showed dollars to a US request, but its market is
+  Great Britain); the only US shop in dollars answered 429 to its catalog in both runs
+  (and its recon variant count was capped, so 30 to 5,000 is not proven).
+- **The wider pool.** The vault's candidate pool (3,134 hosts) holds 18 more music-gear
+  hosts (guitars, pedals, strings, synths, DJ gear, pro microphones, music retailers),
+  none in the battle: F1's Terms check read 6 as `ban` and 5 as `none_found` (the bar asks
+  `no_ban`), and 7 were never read (no Terms reading). 3 of the 18 are not US shops.
+- **Counts:** passed 0, joined 0, trial seeds 0. No near-miss is a seed: a trial
+  graduate needs Terms `no_ban` read within 30 days and a US shop in dollars, which only
+  the US hi-fi shop has, and its battle answer was a 429 at our pace on both reads (D-080:
+  a store that refuses our pace is not lifetime-working); it sells hi-fi, not
+  instruments. The trial list lives in the vault, which this task read only.
+- **Nothing changed in the public list:** no `music_gear` category, no store added;
+  158 listed, at least 150 published as before. `config/stores.yml`, `docs/sources.md`,
+  `config/terms-read.yml`, the dashboard, the feed and the category lists are unchanged.
+- **What would give music gear real rows (owner):** a survey of the 7 unread hosts and
+  new US music and pro-audio candidates with F1's Terms check (the battle workflow's
+  `survey` mode), then the next weekly battle; a store with `no_ban` and two clean reads
+  then joins as D-086 says, and 5 or more make the category. No store is read from a
+  maintainer's session.
