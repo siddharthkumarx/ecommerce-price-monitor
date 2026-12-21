@@ -1,0 +1,615 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-12-21T06:17:09Z,altec-lansing,8218407534874,44889270518042,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Hero Blue,price_down,1599,1299,1999,1999,-18.8
+2026-12-21T06:17:09Z,altec-lansing,8218408157466,44889274482970,rockbox-xl,Altec Lansing RockBox XL Speaker,Steel Gray,price_down,19999,12999,19999,19999,-35.0
+2026-12-21T06:17:09Z,altec-lansing,8218408157466,44889274482970,rockbox-xl,Altec Lansing RockBox XL Speaker,Steel Gray,discount_start,19999,12999,19999,19999,
+2026-12-21T06:17:09Z,altec-lansing,8218408157466,44889274515738,rockbox-xl,Altec Lansing RockBox XL Speaker,Red,price_down,19999,12999,,19999,-35.0
+2026-12-21T06:17:09Z,altec-lansing,8218408157466,44889274515738,rockbox-xl,Altec Lansing RockBox XL Speaker,Red,discount_start,19999,12999,,19999,
+2026-12-21T06:17:09Z,altec-lansing,8218408190234,44889274548506,rockbox-xl-2,Altec Lansing RockBox XL 2.0 Party Speaker,Black,price_down,14999,12999,22999,21999,-13.3
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909560529178,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Funky Green,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909560561946,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Groovy Orange,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909560594714,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Pop Pink,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909560627482,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Electric Purple,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909560660250,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Classic Red,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407600410,44909585793306,kid-safe-anc-headphones,Altec Lansing Kid Safe 2-in-1 ANC Headphones,Whiteout Wave Blue,price_down,2499,1999,3499,3499,-20.0
+2026-12-21T06:17:09Z,altec-lansing,8218407534874,45461457895706,kid-safe-2-in-1-bluetooth-and-wired-headphones-two-tone,Altec Lansing Kid Safe 2-In-1 Bluetooth and Wired Headphones (Two-Tone),Princess Pink,price_down,1599,1299,1999,1999,-18.8
+2026-12-21T06:17:09Z,altec-lansing,8425554182426,45635327885594,nanobuds-sport-2-0,Altec Lansing NanoBuds Sport 2.0 Headphones,Black,price_up,2499,3999,4999,4999,60.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681320218,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Gray,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681352986,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Aqua/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681385754,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Black/Royal Blue,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681418522,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Coral Pink/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681451290,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Gray/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681484058,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Periwinkle Blue/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681516826,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Pink,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681549594,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/Teal,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681582362,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Purple/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681615130,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Red/Black,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,price_down,1999,1499,,2499,-25.0
+2026-12-21T06:17:09Z,altec-lansing,9535914803482,49437681647898,hydratrek,Altec Lansing HydraTrek Rugged EVERYTHINGPROOF® Portable Bluetooth Speaker,Sport Green/White,discount_start,1999,1499,,2499,
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,price_down,4999,2999,,4999,-40.0
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810655514,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Coral Pink/White,discount_start,4999,2999,,4999,
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,price_down,4999,2999,,4999,-40.0
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810688282,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Gray/White,discount_start,4999,2999,,4999,
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,price_down,4999,2999,,4999,-40.0
+2026-12-21T06:17:09Z,altec-lansing,9535940231450,49437810721050,hydrawave,Altec Lansing HydraWave EVERYTHINGPROOF® Speaker,Purple/White,discount_start,4999,2999,,4999,
+2026-12-21T06:17:09Z,altec-lansing,9535946916122,49437852827930,hydramotion-2,Altec Lansing HydraMotion 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,price_down,4999,3999,5999,5999,-20.0
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,price_down,6999,3999,,6999,-42.9
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915054362,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Gray,discount_start,6999,3999,,6999,
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,price_down,6999,3999,,6999,-42.9
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915087130,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Royal Blue,discount_start,6999,3999,,6999,
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,price_down,6999,3999,,6999,-42.9
+2026-12-21T06:17:09Z,altec-lansing,9535956123930,49437915119898,hydrajolt-2,Altec Lansing HydraJolt 2.0 EVERYTHINGPROOF® Speaker,Black/Red,discount_start,6999,3999,,6999,
+2026-12-21T06:17:09Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,price_down,6999,3999,,6999,-42.9
+2026-12-21T06:17:09Z,altec-lansing,9693270311194,50807938318618,comfort-q-2-0-headphones-black,Altec Lansing ComfortQ 2.0 Hybrid ANC Wireless Headphones,black-1,discount_start,6999,3999,,6999,
+2026-12-21T06:17:09Z,altec-lansing,10049663926554,51328094404890,soundrover-view-black,Altec Lansing SoundRover View,Black,removed,24999,,29999,,
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,price_down,3999,1999,,3499,-50.0
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51332383965466,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Blue/Black,discount_start,3999,1999,,3499,
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,price_down,3999,1999,,3499,-50.0
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51375650898202,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Pink/White,discount_start,3999,1999,,3499,
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,price_down,3999,1999,,3499,-50.0
+2026-12-21T06:17:09Z,altec-lansing,10050222326042,51375650930970,kid-safe-pro-anc-headphones,Altec Lansing Kid Safe Pro ANC Headphones,Green/Black,discount_start,3999,1999,,3499,
+2026-12-21T06:17:09Z,angel-dear,5610791272604,35947347837084,nap-blanket-grey-elephant,Nap Blanket - Grey Elephant,Default Title,removed,2600,,,,
+2026-12-21T06:17:09Z,angel-dear,9648123085035,48761508298987,ballet-shoes-ribbon-stripe-sleep-bag,Ballet Shoes Ribbon Stripe - Sleep Bag,18/36M,out_of_stock,4160,4160,5200,5200,
+2026-12-21T06:17:09Z,angel-dear,9661364928747,48775711817963,peyote-corduroy-adjustable-pants,Peyote - Adjustable Pants,3T,out_of_stock,3680,3680,4600,4600,
+2026-12-21T06:17:09Z,angel-dear,9661610328299,48776001519851,solid-oxblood-red-2-way-zipper-footie,Solid Oxblood Red - 2 Way Zipper Footie,6/9M,out_of_stock,2880,2880,3600,3600,
+2026-12-21T06:17:09Z,angel-dear,9661658398955,48776068694251,national-parks-adventure-convertible-romper,National Parks Adventure - Convertible Romper,0/3M,removed,2880,,3600,,
+2026-12-21T06:17:09Z,angel-dear,9661658398955,48776068727019,national-parks-adventure-convertible-romper,National Parks Adventure - Convertible Romper,3/6M,removed,2880,,3600,,
+2026-12-21T06:17:09Z,angel-dear,9661658398955,48776068759787,national-parks-adventure-convertible-romper,National Parks Adventure - Convertible Romper,6/12M,removed,2880,,3600,,
+2026-12-21T06:17:09Z,angel-dear,9661658398955,48776068792555,national-parks-adventure-convertible-romper,National Parks Adventure - Convertible Romper,12/18M,removed,2880,,3600,,
+2026-12-21T06:17:09Z,angel-dear,9661658398955,48776068825323,national-parks-adventure-convertible-romper,National Parks Adventure - Convertible Romper,18/24M,removed,2880,,3600,,
+2026-12-21T06:17:09Z,astral,8819237191894,46404959240406,brewer-3-0,Brewer 3.0,Fern Green / M13/ W14,out_of_stock,11200,11200,15000,15000,
+2026-12-21T06:17:09Z,astral,8819237191894,46404959371478,brewer-3-0,Brewer 3.0,Aurora Purple / M6/ W7,out_of_stock,15000,15000,,,
+2026-12-21T06:17:09Z,bad-birdie,10526129455297,48554471162049,topo-aloe-polo,Topo - Aloe,S,out_of_stock,8800,8800,,,
+2026-12-21T06:17:09Z,bad-birdie,10594420916417,48737399242945,cheetah-womens-quarterzip,Velocity Quarterzip - Cheetah,XS,out_of_stock,9800,9800,,,
+2026-12-21T06:17:09Z,bad-birdie,10710283747521,49206087876801,bbmp001-826a-golf-please-core-polo-golf-please,"Golf, Please",XXL,out_of_stock,6160,6160,8800,8800,
+2026-12-21T06:17:09Z,bad-birdie,10710674997441,49207794401473,salt-shaker-black,Salt Shaker - Black,XXL,out_of_stock,8800,8800,,,
+2026-12-21T06:17:09Z,bad-birdie,10774114992321,49410740289729,velocity-hoodie-dark-navy,Velocity Hoodie - Dark Navy,XL,out_of_stock,11000,11000,,,
+2026-12-21T06:17:09Z,bad-birdie,10774115057857,49410740519105,velocity-hoodie-black,Velocity Hoodie - Black,XL,out_of_stock,11000,11000,,,
+2026-12-21T06:17:09Z,bad-birdie,10825629532353,49580664488129,golf-pant-dark-navy-1,Golf Pant - Dark Navy,"34"" / 32""",out_of_stock,11000,11000,,,
+2026-12-21T06:17:09Z,bad-birdie,10867980763329,49839012708545,ridge-performance-polo-stealth-mode-dark,Ridge Performance - Stealth Mode,XXL,out_of_stock,9400,9400,,,
+2026-12-21T06:17:09Z,bad-birdie,10867980828865,49839012872385,velocity-hoodie-stealth-mode-dark,Velocity Hoodie - Stealth Mode,L,out_of_stock,11000,11000,,,
+2026-12-21T06:17:09Z,bad-birdie,10895962079425,49928958607553,kinetic-wind-pullover-baby-blue,Kinetic Wind Pullover - Baby Blue,S,removed,9100,,13000,,
+2026-12-21T06:17:09Z,bad-birdie,10895962079425,49928958640321,kinetic-wind-pullover-baby-blue,Kinetic Wind Pullover - Baby Blue,M,removed,9100,,13000,,
+2026-12-21T06:17:09Z,bad-birdie,10895962079425,49928958673089,kinetic-wind-pullover-baby-blue,Kinetic Wind Pullover - Baby Blue,L,removed,9100,,13000,,
+2026-12-21T06:17:09Z,bad-birdie,10895962079425,49928958705857,kinetic-wind-pullover-baby-blue,Kinetic Wind Pullover - Baby Blue,XL,removed,9100,,13000,,
+2026-12-21T06:17:09Z,bad-birdie,10895962079425,49928958738625,kinetic-wind-pullover-baby-blue,Kinetic Wind Pullover - Baby Blue,XXL,removed,9100,,13000,,
+2026-12-21T06:17:09Z,bad-birdie,10895962505409,49928960770241,velocity-hoodie-deep-forest,Velocity Hoodie - Deep Forest,M,out_of_stock,11000,11000,,,
+2026-12-21T06:17:09Z,bad-birdie,10946569568449,50104076599489,core-polo-legs-for-days-frosty-petal,Legs For Days - Frosty Petal,M,out_of_stock,7040,7040,8800,8800,
+2026-12-21T06:17:09Z,bad-birdie,10946569863361,50104078106817,sl-core-polo-drippity-drip,Drippity Drip - Sleeveless,XL,out_of_stock,8400,8400,,,
+2026-12-21T06:17:09Z,bad-birdie,10946570059969,50104078794945,jacquard-polo-bloom-me-away-blue-mirage,Jacquard Polo - Bloom Me Away - Blue Mirage,L,out_of_stock,6580,6580,9400,9400,
+2026-12-21T06:17:09Z,bad-birdie,10946570387649,50104080433345,ridge-performance-polo-linked-up-prairie-sunset,Ridge Performance - Linked Up - Prairie Sunset,XL,out_of_stock,7520,7520,9400,9400,
+2026-12-21T06:17:09Z,bad-birdie,11009307967681,50370919235777,double-down-skort-flame-scarlet,Double Down Skort - Poppy,S / Poppy,out_of_stock,8800,8800,,,
+2026-12-21T06:17:09Z,bad-birdie,11009315537089,50370976678081,velocity-quarterzip-ditsy-down-dark-forest,Velocity Quarterzip - Ditsy Down - Dark Forest,XS,out_of_stock,9800,9800,,,
+2026-12-21T06:17:09Z,bad-birdie,11009318977729,50371014394049,waffle-quarterzip-black,Waffle Quarterzip - Black,S,removed,12000,,,,
+2026-12-21T06:17:09Z,bad-birdie,11009318977729,50371014426817,waffle-quarterzip-black,Waffle Quarterzip - Black,M,removed,12000,,,,
+2026-12-21T06:17:09Z,bad-birdie,11009318977729,50371014459585,waffle-quarterzip-black,Waffle Quarterzip - Black,L,removed,12000,,,,
+2026-12-21T06:17:09Z,bad-birdie,11009318977729,50371014492353,waffle-quarterzip-black,Waffle Quarterzip - Black,XL,removed,12000,,,,
+2026-12-21T06:17:09Z,bad-birdie,11009318977729,50371014525121,waffle-quarterzip-black,Waffle Quarterzip - Black,XXL,removed,12000,,,,
+2026-12-21T06:17:09Z,bad-birdie,11009320255681,50371023536321,just-add-sand,Just Add Sand,XL,out_of_stock,8800,8800,,,
+2026-12-21T06:17:09Z,bandolier,11045569888292,51431714717732,remi-chain-chrome-magnet-wallet-crossbody-phone-case-tan-croc-chrome-gold,Remi Chain Chrome Magnet Wallet Crossbody Phone Case - Tan Croc/Chrome Gold,18 / iPhone Pro Max,out_of_stock,16800,16800,,,
+2026-12-21T06:17:09Z,bandolier,15528382005284,68190187814948,dani-magnet-crossbody-phone-case-black-gold,Dani Magnet Crossbody Phone Case - Black/Gold,Default Title,out_of_stock,15800,15800,,,
+2026-12-21T06:17:09Z,bandolier,15575450419236,68424165294116,dani-magnet-crossbody-phone-case-black-pewter_duo,Dani Magnet Crossbody Phone Case - Black/Pewter,Default Title,out_of_stock,15800,15800,,,
+2026-12-21T06:17:09Z,barebones-living,1669472551002,39879359627354,forest-lantern,Forest Lantern,Teal,out_of_stock,7679,7679,9599,9599,
+2026-12-21T06:17:09Z,big-agnes,7743321506041,43185513496825,gear-lofts,Gear Lofts,Triangle,out_of_stock,2495,2495,2495,2495,
+2026-12-21T06:17:09Z,bodyguardz,8219481505971,44556723847347,pure-3-edge-iphone-16-pro-max-tempered-glass-screen-protector,Pure 3 Edge Tempered Glass Screen Protector for iPhone 16 Pro Max,Default Title,out_of_stock,4499,4499,,,
+2026-12-21T06:17:09Z,bodyguardz,8219530035379,44556851577011,pure-3-edge-iphone-16-pro-max-2024-clear-w-black-border-replacement,"Pure 3 Edge, iPhone 16 Pro Max 2024, Clear w/Black Border, Replacement",Default Title,out_of_stock,1395,1395,,,
+2026-12-21T06:17:09Z,camille-rose,7740501983381,42971089567893,rosemary-oil-strengthening-hair-scalp-cleanser,Rosemary Oil Strengthening Hair & Scalp Cleanser,Default Title,out_of_stock,1299,1299,,,
+2026-12-21T06:17:09Z,cat-cloud,4675473014886,31505324146790,local-gift-card-for-cafes,Gift Card (local use),50.00,out_of_stock,5000,5000,,,
+2026-12-21T06:17:09Z,cleer-audio,9083714961637,46533040144613,scene-water-resistant-bluetooth-speaker-grey,SCENE,Grey,out_of_stock,6499,6499,9999,9999,
+2026-12-21T06:17:09Z,clixo,9228332957986,48492724486434,super-rainbow,Super Rainbow Pack,Default Title,out_of_stock,7999,7999,8999,8999,
+2026-12-21T06:17:09Z,clixo,9872912810274,50406252970274,mars-rovers-pack-copy,Mars Station Pack,Default Title,out_of_stock,6999,6999,,,
+2026-12-21T06:17:09Z,clixo,15479279059234,68052579582242,super-rainbow-creator-pack,Super Rainbow + Creator Pack,Default Title,out_of_stock,11999,11999,14999,14999,
+2026-12-21T06:17:09Z,dagne-dover,6590694850631,39460918067271,landon-carryall-large-dark-moss-reset,"Landon Carryall in Dark Moss, Large",Default Title,out_of_stock,18000,18000,24000,24000,
+2026-12-21T06:17:09Z,dagne-dover,6684259614791,39743660425287,arlo-tech-organizer-large-camel,"Arlo Tech Organizer in Camel, Large",Default Title,out_of_stock,6000,6000,8000,8000,
+2026-12-21T06:17:09Z,dagne-dover,7623402291271,43042021015623,andre-backpack-dark-moss,Andre Backpack in Dark Moss,Default Title,out_of_stock,15750,15750,21000,21000,
+2026-12-21T06:17:09Z,dagne-dover,9103542583367,49826162966599,mara-keychain-in-fire-escape,Mara Keychain in Fire Escape,Default Title,out_of_stock,3375,3375,4500,4500,
+2026-12-21T06:17:09Z,dustin-s-fishtanks,3875593846828,29208678072364,duckweed-variegated,Azolla,Default Title,out_of_stock,795,795,895,895,
+2026-12-21T06:17:09Z,dustin-s-fishtanks,5533650452630,35441397596310,salvinia-minima-duckweed-fern,Salvinia Minima,Default Title,out_of_stock,795,795,895,895,
+2026-12-21T06:17:09Z,dustin-s-fishtanks,6658537849014,44331168694454,crypt-combo-get-4-crypts-for-19-95-we-pick,"""Crypt Hole"" Combo Get 4 Crypts for $19.95 (We Pick Crypts!)",POTTED,out_of_stock,2495,2495,2995,2995,
+2026-12-21T06:17:09Z,dustin-s-fishtanks,9898997453,44385056555190,anubias-nana-petite,Anubias Nana Petite (Amazing Aquascaping Plant),XL BARE ROOT,out_of_stock,1295,1295,1400,1400,
+2026-12-21T06:17:09Z,elevate-jump-ropes,9777647583573,50242105966933,online-jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,4x 50MIN,price_up,19600,19700,,,0.5
+2026-12-21T06:17:09Z,elevate-jump-ropes,11565126779221,54842693714261,elevate-rope-gift-card,Elevate Rope gift card,"€10,00",price_up,1088,1090,,,0.2
+2026-12-21T06:17:09Z,elevate-jump-ropes,11565126779221,54842693747029,elevate-rope-gift-card,Elevate Rope gift card,"€25,00",price_up,2720,2725,,,0.2
+2026-12-21T06:17:09Z,elevate-jump-ropes,11565126779221,54842693779797,elevate-rope-gift-card,Elevate Rope gift card,"€50,00",price_up,5441,5450,,,0.2
+2026-12-21T06:17:09Z,elevate-jump-ropes,11565126779221,54842693812565,elevate-rope-gift-card,Elevate Rope gift card,"€100,00",price_up,10881,10899,,,0.2
+2026-12-21T06:17:09Z,exotic-nutrition,8346130841916,45230307967292,brisbane-cage,Brisbane Cage,Sandstone Brass,out_of_stock,19599,19599,23799,23799,
+2026-12-21T06:17:09Z,exotic-nutrition,8346155450684,45230385070396,starter-package-for-gliders-brisbane-cage,Brisbane Cage & Starter Pack for Sugar Gliders,Sandstone Brass,out_of_stock,22999,22999,27899,27899,
+2026-12-21T06:17:09Z,freda-salvador,1333322973207,12243665944599,hike-boot-w-shearling,HIKE SHEARLING COMBAT BOOT,6.5 / Black Calf w Shearling,back_in_stock,55000,55000,55000,55000,
+2026-12-21T06:17:09Z,freda-salvador,6563383377984,39312486957120,eda-black-calf-with-shearling,EDA D'ORSAY SNEAKER,10 / Black Calf With Shearling,back_in_stock,36000,36000,36000,36000,
+2026-12-21T06:17:09Z,freda-salvador,6671451258944,39640381521984,jada-black-closed-woven-calf,JADA SQUARE TOE BALLET FLAT,7.5 / Black Closed Woven Calf,back_in_stock,36800,36800,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,6713777127488,39765022474304,elba-hickory-embossed-croc-with-hardware,ELBA PENNY LOAFER,5 / Hickory Embossed Croc with Hardware,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,6713777848384,39765032140864,temi-black-calf-with-shearling,TEMI SHEARLING PENNY LOAFER MULE,9.5 / Black Calf with Shearling,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,6713777848384,39765032206400,temi-black-calf-with-shearling,TEMI SHEARLING PENNY LOAFER MULE,10.5 / Black Calf with Shearling,out_of_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,6726939967552,39799215358016,jada-crimson-red-closed-woven-calf,JADA SQUARE TOE BALLET FLAT,6 / Crimson Red Closed Woven Calf,back_in_stock,36800,36800,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,6766444118080,39860143980608,jada-silver-closed-woven-calf,JADA SQUARE TOE BALLET FLAT,8.5 / Silver Closed Woven Calf,out_of_stock,38800,38800,38800,38800,
+2026-12-21T06:17:09Z,freda-salvador,6824885157952,39937186201664,jada-cow-haircalf,JADA SQUARE TOE BALLET FLAT,7.5 / Cow Haircalf,back_in_stock,38800,38800,38800,38800,
+2026-12-21T06:17:09Z,freda-salvador,6899399753792,40051230638144,brooke-algae-calf-wr,BROOKE RAIN RESISTANT BOOT,7.5 / Algae Calf Water Resistant,back_in_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,6899399819328,40051231490112,brooke-espresso-suede-wr,BROOKE RAIN RESISTANT BOOT,7.5 / Espresso Suede Water Resistant,out_of_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,6899399819328,40051231522880,brooke-espresso-suede-wr,BROOKE RAIN RESISTANT BOOT,8 / Espresso Suede Water Resistant,back_in_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,6899399819328,40051231653952,brooke-espresso-suede-wr,BROOKE RAIN RESISTANT BOOT,10 / Espresso Suede Water Resistant,back_in_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,6899400245312,40051236175936,jada-espresso-closed-woven-calf,JADA SQUARE TOE BALLET FLAT,6.5 / Espresso Closed Woven Calf,out_of_stock,36800,36800,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,6899400245312,40051236274240,jada-espresso-closed-woven-calf,JADA SQUARE TOE BALLET FLAT,8 / Espresso Closed Woven Calf,out_of_stock,36800,36800,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,6899401326656,40051249020992,temi-espresso-spazzolato-with-shearling,TEMI SHEARLING PENNY LOAFER MULE,7 / Espresso Spazzolato With Shearling,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,6899401326656,40051249053760,temi-espresso-spazzolato-with-shearling,TEMI SHEARLING PENNY LOAFER MULE,7.5 / Espresso Spazzolato With Shearling,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7110932660288,40557220855872,camila-sesame-suede,CAMILA FRINGE BOOTIE,10 / Sesame Suede,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7110932693056,40557220921408,celeste-sesame-suede,CELESTE FRINGE LOAFER,6.5 / Sesame Suede,out_of_stock,36800,36800,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,7110932955200,40557222723648,elba-bordeaux-suede-with-hardware,ELBA PENNY LOAFER,6 / Bordeaux Suede With Hardware,back_in_stock,16100,16100,37800,37800,
+2026-12-21T06:17:09Z,freda-salvador,7110933381184,40557226459200,jada-denim-woven-suede,JADA SQUARE TOE BALLET FLAT,7.5 / Denim Woven Suede,back_in_stock,29400,29400,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,7161922945088,40731815444544,sydney-b-w-cow-haircalf,SYDNEY RUCHED PENNY LOAFER,7.5 / B&W Cow Haircalf,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7161922945088,40731815477312,sydney-b-w-cow-haircalf,SYDNEY RUCHED PENNY LOAFER,8 / B&W Cow Haircalf,out_of_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7161922945088,40731815542848,sydney-b-w-cow-haircalf,SYDNEY RUCHED PENNY LOAFER,9 / B&W Cow Haircalf,out_of_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7161933332544,40731954085952,jada-magenta-woven-suede,JADA SQUARE TOE BALLET FLAT,7.5 / Magenta Woven Suede,back_in_stock,23900,23900,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,7161933398080,40731954610240,jada-rosewood-woven-suede,JADA SQUARE TOE BALLET FLAT,8.5 / Rosewood Woven Suede,out_of_stock,29400,29400,36800,36800,
+2026-12-21T06:17:09Z,freda-salvador,7184335274048,40826103889984,sera-stone-mesh,SERA FISHERMAN SANDAL,6.5 / Stone Mesh,out_of_stock,19900,19900,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7184336060480,40826114375744,temi-chestnut-suede-with-hardware,TEMI SUEDE LOAFER MULE,10.5 / Chestnut Suede with Hardware,back_in_stock,37800,37800,37800,37800,
+2026-12-21T06:17:09Z,freda-salvador,7184336453696,40826116472896,tess-black-suede,TESS BELT,0/1 / Black Suede,back_in_stock,25000,25000,25000,25000,
+2026-12-21T06:17:09Z,freda-salvador,7200236699712,40877801537600,sydney-blush-crinkle-calf,SYDNEY RUCHED PENNY LOAFER,9.5 / Blush Crinkle Calf,out_of_stock,37800,37800,37800,37800,
+2026-12-21T06:17:09Z,freda-salvador,7201991655488,40890677166144,brooke-sesame-suede-wr,BROOKE RAIN RESISTANT BOOT,5 / Sesame Suede Water Resistant,back_in_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,7201992376384,40890683031616,elis-leopard-haircalf,ELIS MINI CRESCENT BAG,OS / Leopard Haircalf,out_of_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,7201992802368,40890686210112,inde-moss-suede-combo,INDE SNEAKER,9 / Moss Suede Combo,back_in_stock,35000,35000,35000,35000,
+2026-12-21T06:17:09Z,freda-salvador,7201992933440,40890687881280,jada-leopard-haircalf,JADA SQUARE TOE BALLET FLAT,9.5 / Leopard Haircalf,out_of_stock,38800,38800,38800,38800,
+2026-12-21T06:17:09Z,freda-salvador,7201993097280,40890689552448,lacey-black-calf,LACEY ANKLE BOOT,6.5 / Black Calf,back_in_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7201993097280,40890689781824,lacey-black-calf,LACEY ANKLE BOOT,10 / Black Calf,back_in_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7201993457728,40890693255232,nan-black-buffalo,NAN BOOT,6 / Black Buffalo,back_in_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7201993490496,40890693746752,nan-redwood-buffalo,NAN BOOT,7 / Redwood Buffalo,back_in_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7201993490496,40890693779520,nan-redwood-buffalo,NAN BOOT,7.5 / Redwood Buffalo,back_in_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7201993490496,40890693812288,nan-redwood-buffalo,NAN BOOT,8 / Redwood Buffalo,out_of_stock,59800,59800,59800,59800,
+2026-12-21T06:17:09Z,freda-salvador,7242438606912,41121310146624,shaina-black-embossed-croc,SHAINA BOOT,7 / Black Embossed Croc,back_in_stock,65000,65000,65000,65000,
+2026-12-21T06:17:09Z,freda-salvador,7242438606912,41121310179392,shaina-black-embossed-croc,SHAINA BOOT,7.5 / Black Embossed Croc,back_in_stock,65000,65000,65000,65000,
+2026-12-21T06:17:09Z,freda-salvador,7248216752192,41139892551744,dakota-tobacco-suede-with-shearling,DAKOTA SHEARLING BOOT,6.5 / Tobacco Suede with Shearling,out_of_stock,49800,49800,49800,49800,
+2026-12-21T06:17:09Z,freda-salvador,7248216850496,41139893731392,sydney-silver-crinkle-metallic-calf,SYDNEY RUCHED PENNY LOAFER,8 / Silver Crinkle Metallic Calf,out_of_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7248217079872,41139896647744,elba-brown-haircalf-with-hardware,ELBA PENNY LOAFER,10.5 / Brown Haircalf with Hardware,back_in_stock,39800,39800,39800,39800,
+2026-12-21T06:17:09Z,freda-salvador,7248934797376,41194646175808,jada-brown-metallic-calf,JADA SQUARE TOE BALLET FLAT,6 / Brown Metallic Woven Calf,back_in_stock,38800,38800,38800,38800,
+2026-12-21T06:17:09Z,freda-salvador,7248934797376,41194646372416,jada-brown-metallic-calf,JADA SQUARE TOE BALLET FLAT,9 / Brown Metallic Woven Calf,back_in_stock,38800,38800,38800,38800,
+2026-12-21T06:17:09Z,freda-salvador,7270062555200,41381735333952,nora-light-shearling-denim-combo-3,NORA SHEARLING JACKET,1 / Light Shearling Denim Combo,out_of_stock,99800,99800,99800,99800,
+2026-12-21T06:17:09Z,fringe-studio,9206891577652,48499423445300,utility-monthly-non-dated-planner,Utility Monthly Non-Dated Planner,Single,out_of_stock,2600,2600,,,
+2026-12-21T06:17:09Z,get-rx-d,10203698233639,51366069305639,rx3-tornado-pivot-arms-cable-set-for-phoenix-plate-loaded-cable-tower-copy,RX3 Tornado Pivot Arms Cable Set for Viper Cable Tower,Default Title,out_of_stock,6000,6000,,,
+2026-12-21T06:17:09Z,gill-marine,9452538364121,47834517569753,savona-trainer-black,Savona Sneaker - Black,40,out_of_stock,6750,6750,8995,8995,
+2026-12-21T06:17:09Z,gordini,6806012100693,48891209515327,wrap-around-glove,Toddler's Wrap Around Glove,Triangles / XXS,out_of_stock,3499,3499,,,
+2026-12-21T06:17:09Z,haba-usa,6721288962146,39820916949090,extra-large-starter-blocks-set,Basic Building Blocks 102 Piece Extra Large Wooden Starter Set,Default Title,out_of_stock,14999,14999,,,
+2026-12-21T06:17:09Z,hyperwear,8099254173973,44265235349781,adjustable-soft-kettlebell,SoftBell Adjustable Soft KettleBell,Light Set,out_of_stock,10499,10499,10499,10499,
+2026-12-21T06:17:09Z,hyperx,7006261084317,40998813827229,hyperx-cloud-ii,HyperX Cloud II – Gaming Headset,Black-Red,price_up,5995,5999,7999,7999,0.1
+2026-12-21T06:17:09Z,hyperx,7018524016797,41031679312029,hyperx-solocast-usb-microphone,HyperX SoloCast – USB Microphone,Black,out_of_stock,3999,3999,,,
+2026-12-21T06:17:09Z,hyperx,7018525917341,41031690780829,hyperx-cloud-xbox,HyperX CloudX – Gaming Headset – Xbox,Black-Silver,price_up,4999,5999,5999,,20.0
+2026-12-21T06:17:09Z,hyperx,7018525917341,41031690780829,hyperx-cloud-xbox,HyperX CloudX – Gaming Headset – Xbox,Black-Silver,discount_end,4999,5999,5999,,
+2026-12-21T06:17:09Z,hyperx,7018525917341,41031690780829,hyperx-cloud-xbox,HyperX CloudX – Gaming Headset – Xbox,Black-Silver,out_of_stock,4999,5999,5999,,
+2026-12-21T06:17:09Z,hyperx,7018526179485,41031691239581,hyperx-cloud-alpha,HyperX Cloud Alpha – Gaming Headset,Black-Red,out_of_stock,9999,9999,,,
+2026-12-21T06:17:09Z,hyperx,7018526900381,41031692058781,hyperx-quadcast-s-usb-microphone,HyperX QuadCast S – USB Microphone – RGB Lighting,Black,price_up,9999,11999,11999,,20.0
+2026-12-21T06:17:09Z,hyperx,7018526900381,41031692058781,hyperx-quadcast-s-usb-microphone,HyperX QuadCast S – USB Microphone – RGB Lighting,Black,discount_end,9999,11999,11999,,
+2026-12-21T06:17:09Z,hyperx,7327719325853,42135502422173,hyperx-cloud-alpha-wireless,HyperX Cloud Alpha – Wireless Gaming Headset,Black-Red,price_down,19999,10899,,19999,-45.5
+2026-12-21T06:17:09Z,hyperx,7327719325853,42135502422173,hyperx-cloud-alpha-wireless,HyperX Cloud Alpha – Wireless Gaming Headset,Black-Red,discount_start,19999,10899,,19999,
+2026-12-21T06:17:09Z,hyperx,7592912814237,42982168068253,hyperx-cloud-stinger-2-core-wired-gaming-headset,HyperX Cloud Stinger 2 Core – Gaming Headset,Black,price_down,3578,2999,3999,3999,-16.2
+2026-12-21T06:17:09Z,hyperx,7708691595421,43416224006301,hyperx-pulsefire-haste-2-gaming-mouse,HyperX Pulsefire Haste 2 – Gaming Mouse,Black,price_up,3999,5999,5999,,50.0
+2026-12-21T06:17:09Z,hyperx,7708691595421,43416224006301,hyperx-pulsefire-haste-2-gaming-mouse,HyperX Pulsefire Haste 2 – Gaming Mouse,Black,discount_end,3999,5999,5999,,
+2026-12-21T06:17:09Z,hyperx,7708691595421,43416224071837,hyperx-pulsefire-haste-2-gaming-mouse,HyperX Pulsefire Haste 2 – Gaming Mouse,White,price_down,5999,4999,,5999,-16.7
+2026-12-21T06:17:09Z,hyperx,7708691595421,43416224071837,hyperx-pulsefire-haste-2-gaming-mouse,HyperX Pulsefire Haste 2 – Gaming Mouse,White,discount_start,5999,4999,,5999,
+2026-12-21T06:17:09Z,hyperx,7708691988637,43416225153181,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,White,price_up,6999,8999,8999,,28.6
+2026-12-21T06:17:09Z,hyperx,7708691988637,43416225153181,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,White,discount_end,6999,8999,8999,,
+2026-12-21T06:17:09Z,hyperx,7708691988637,43416225185949,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,Black,price_up,5999,8999,8999,,50.0
+2026-12-21T06:17:09Z,hyperx,7708691988637,43416225185949,hyperx-pulsefire-haste-2-wireless-gaming-mouse,HyperX Pulsefire Haste 2 – Wireless Gaming Mouse,Black,discount_end,5999,8999,8999,,
+2026-12-21T06:17:09Z,hyperx,7739504459933,43512198561949,hyperx-cloud-gaming-earbuds-ii,HyperX Cloud Earbuds II,Red,out_of_stock,2999,2999,4499,4499,
+2026-12-21T06:17:09Z,hyperx,7815793770653,43988492845213,hyperx-pulsefire-mat-gaming-mouse-pad-xl,HyperX Pulsefire Mat - Gaming Mouse Pad - Cloth (XL),Black / XL,price_up,2557,2999,2999,,17.3
+2026-12-21T06:17:09Z,hyperx,7815793770653,43988492845213,hyperx-pulsefire-mat-gaming-mouse-pad-xl,HyperX Pulsefire Mat - Gaming Mouse Pad - Cloth (XL),Black / XL,discount_end,2557,2999,2999,,
+2026-12-21T06:17:09Z,hyperx,7928353292445,44417441988765,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,Black / US Layout,price_down,2716,2499,2999,2999,-8.0
+2026-12-21T06:17:09Z,hyperx,7928353292445,44417442021533,hyperx-pudding-keycaps-2-full-key-set,HyperX Pudding Keycaps 2 – Full Key Set – PBT,White / US Layout,price_down,2815,2499,2999,2999,-11.2
+2026-12-21T06:17:09Z,hyperx,8037170544797,44827739586717,hyperx-alloy-rise-75-mechanical-gaming-keyboard,HyperX Alloy Rise 75 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_down,16999,9999,,16999,-41.2
+2026-12-21T06:17:09Z,hyperx,8037170544797,44827739586717,hyperx-alloy-rise-75-mechanical-gaming-keyboard,HyperX Alloy Rise 75 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,discount_start,16999,9999,,16999,
+2026-12-21T06:17:09Z,hyperx,8226365603997,45263142748317,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,Black,price_up,3998,4999,4999,,25.0
+2026-12-21T06:17:09Z,hyperx,8226365603997,45263142748317,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,Black,discount_end,3998,4999,4999,,
+2026-12-21T06:17:09Z,hyperx,8226365603997,45263142781085,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,White,price_up,3999,4999,4999,,25.0
+2026-12-21T06:17:09Z,hyperx,8226365603997,45263142781085,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,White,discount_end,3999,4999,4999,,
+2026-12-21T06:17:09Z,hyperx,8370379882653,45662621139101,hyperx-cloud-mini-wireless-headset,HyperX Cloud Mini – Wireless Gaming Headset,White,price_up,4002,4999,4999,,24.9
+2026-12-21T06:17:09Z,hyperx,8370379882653,45662621139101,hyperx-cloud-mini-wireless-headset,HyperX Cloud Mini – Wireless Gaming Headset,White,discount_end,4002,4999,4999,,
+2026-12-21T06:17:09Z,hyperx,8445960913053,45943274537117,hyperx-cloud-mix-2-gaming-headset,HyperX Cloud MIX 2 – Gaming Headset,Black,price_up,11899,11999,19999,19999,0.8
+2026-12-21T06:17:09Z,hyperx,8448746061981,45953570504861,hyperx-quadcast-2-s-usb-microphone,HyperX QuadCast 2 S – USB Microphone,Black,price_up,11900,19999,19999,,68.1
+2026-12-21T06:17:09Z,hyperx,8448746061981,45953570504861,hyperx-quadcast-2-s-usb-microphone,HyperX QuadCast 2 S – USB Microphone,Black,discount_end,11900,19999,19999,,
+2026-12-21T06:17:09Z,hyperx,8460037128349,46007426875549,omen-35l-gaming-desktop-gt16-0066m,"OMEN 35L Gaming Desktop GT16-0066m PC, Windows 11 Home, AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 4060, Black",Black,price_up,174999,249999,249999,,42.9
+2026-12-21T06:17:09Z,hyperx,8460037128349,46007426875549,omen-35l-gaming-desktop-gt16-0066m,"OMEN 35L Gaming Desktop GT16-0066m PC, Windows 11 Home, AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 4060, Black",Black,discount_end,174999,249999,249999,,
+2026-12-21T06:17:09Z,hyperx,8467933102237,46039593681053,hyperx-bundle-cloud-alpha-wired-headset-quadcast-2-microphone,"HyperX Bundle - Cloud Alpha Wired Headset, QuadCast 2 Microphone",Black,out_of_stock,14499,14499,24998,24998,
+2026-12-21T06:17:09Z,hyperx,7764616118429,46157527416989,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White-Pink,price_up,6900,6999,9999,9999,1.4
+2026-12-21T06:17:09Z,hyperx,8561645715613,46426553548957,hyperx-pulsefire-saga-pro-wireless-gaming-mouse,HyperX Pulsefire Saga Pro – Wireless Gaming Mouse,Black,price_down,11999,7999,,11999,-33.3
+2026-12-21T06:17:09Z,hyperx,8561645715613,46426553548957,hyperx-pulsefire-saga-pro-wireless-gaming-mouse,HyperX Pulsefire Saga Pro – Wireless Gaming Mouse,Black,discount_start,11999,7999,,11999,
+2026-12-21T06:17:09Z,hyperx,8593798758557,46543343026333,hyperx-pulsefire-fuse-wireless-gaming-mouse,HyperX Pulsefire Fuse – Wireless Gaming Mouse,Black,price_up,3444,4999,4999,,45.2
+2026-12-21T06:17:09Z,hyperx,8593798758557,46543343026333,hyperx-pulsefire-fuse-wireless-gaming-mouse,HyperX Pulsefire Fuse – Wireless Gaming Mouse,Black,discount_end,3444,4999,4999,,
+2026-12-21T06:17:09Z,hyperx,8596166574237,46553525911709,hyperx-pulsefire-saga-gaming-mouse,HyperX Pulsefire Saga – Gaming Mouse,Black,price_up,4800,7999,7999,,66.6
+2026-12-21T06:17:09Z,hyperx,8596166574237,46553525911709,hyperx-pulsefire-saga-gaming-mouse,HyperX Pulsefire Saga – Gaming Mouse,Black,discount_end,4800,7999,7999,,
+2026-12-21T06:17:09Z,hyperx,8603449589917,46592844464285,hyperx-cloud-jet-wireless-gaming-headset,HyperX Cloud Jet – Wireless Gaming Headset,Blue,price_up,3999,7999,7999,,100.0
+2026-12-21T06:17:09Z,hyperx,8603449589917,46592844464285,hyperx-cloud-jet-wireless-gaming-headset,HyperX Cloud Jet – Wireless Gaming Headset,Blue,discount_end,3999,7999,7999,,
+2026-12-21T06:17:09Z,hyperx,8637919690909,46760503935133,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,Black-Red,price_up,12949,12999,17999,17999,0.4
+2026-12-21T06:17:09Z,hyperx,8661557936285,46942625890461,omen-16l-gaming-desktop-tg03-0055m-pc,"OMEN 16L Gaming Desktop TG03-0055m PC, Windows 11 Home, AMD Ryzen™ 5, 16GB RAM, 512GB SSD, AMD Radeon™ RX 7600, Black",Black Metal,price_up,114999,169999,169999,,47.8
+2026-12-21T06:17:09Z,hyperx,8661557936285,46942625890461,omen-16l-gaming-desktop-tg03-0055m-pc,"OMEN 16L Gaming Desktop TG03-0055m PC, Windows 11 Home, AMD Ryzen™ 5, 16GB RAM, 512GB SSD, AMD Radeon™ RX 7600, Black",Black Metal,discount_end,114999,169999,169999,,
+2026-12-21T06:17:09Z,hyperx,8467933102237,47016774860957,hyperx-bundle-cloud-alpha-wired-headset-quadcast-2-microphone,"HyperX Bundle - Cloud Alpha Wired Headset, QuadCast 2 Microphone",Frost,out_of_stock,14499,14499,24998,24998,
+2026-12-21T06:17:09Z,hyperx,8683487953053,47056128508061,hyperx-solocast-2-gaming-usb-condenser-microphone,HyperX SoloCast 2 – USB Microphone,Black,price_up,4498,5499,5999,5999,22.3
+2026-12-21T06:17:09Z,hyperx,8683488018589,47056128540829,hyperx-cloud-alpha-2-wireless-gaming-headset,HyperX Cloud Alpha 2 – Wireless Gaming Headset,Black,price_down,29999,24999,,29999,-16.7
+2026-12-21T06:17:09Z,hyperx,8683488018589,47056128540829,hyperx-cloud-alpha-2-wireless-gaming-headset,HyperX Cloud Alpha 2 – Wireless Gaming Headset,Black,discount_start,29999,24999,,29999,
+2026-12-21T06:17:09Z,hyperx,8683487985821,47056128573597,hyperx-flipcast-streaming-xlr-usb-dynamic-microphone,HyperX FlipCast – USB/XLR Dynamic Microphone,Black,price_up,13799,22999,22999,,66.7
+2026-12-21T06:17:09Z,hyperx,8683487985821,47056128573597,hyperx-flipcast-streaming-xlr-usb-dynamic-microphone,HyperX FlipCast – USB/XLR Dynamic Microphone,Black,discount_end,13799,22999,22999,,
+2026-12-21T06:17:09Z,hyperx,8744349270173,47310091813021,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,White,price_down,12999,9999,,12999,-23.1
+2026-12-21T06:17:09Z,hyperx,8744349270173,47310091813021,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,White,discount_start,12999,9999,,12999,
+2026-12-21T06:17:09Z,hyperx,8753944592541,47322241400989,omen-35l-gaming-desktop-gt17-0050m-pc,"OMEN 35L Gaming Desktop GT17-0050m PC, Windows 11 Home, AMD Ryzen™ 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070 Ti, Stealth Black",Shadow Black,price_up,249999,449999,449999,,80.0
+2026-12-21T06:17:09Z,hyperx,8753944592541,47322241400989,omen-35l-gaming-desktop-gt17-0050m-pc,"OMEN 35L Gaming Desktop GT17-0050m PC, Windows 11 Home, AMD Ryzen™ 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070 Ti, Stealth Black",Shadow Black,discount_end,249999,449999,449999,,
+2026-12-21T06:17:09Z,hyperx,7764616118429,47331550986397,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,White,price_up,6770,6999,9999,9999,3.4
+2026-12-21T06:17:09Z,hyperx,8791875977373,47447396778141,omen-16l-gaming-desktop-tg03-0085t,"OMEN 16L Gaming Desktop TG03-0085t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Snow white",Ceramic White,price_up,209999,299999,299999,,42.9
+2026-12-21T06:17:09Z,hyperx,8791875977373,47447396778141,omen-16l-gaming-desktop-tg03-0085t,"OMEN 16L Gaming Desktop TG03-0085t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5060, Snow white",Ceramic White,discount_end,209999,299999,299999,,
+2026-12-21T06:17:09Z,hyperx,8791876010141,47447396843677,omen-max-gaming-laptop-16-ak0047nr,"OMEN MAX Gaming Laptop 16-ak0047nr 16"", Windows 11 Home, Windows Laptop, AMD Ryzen™ AI 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, WQXGA, Shadow black",Shadow Black,price_down,199999,189999,269999,269999,-5.0
+2026-12-21T06:17:09Z,hyperx,8791875911837,47447396876445,omen-35l-gaming-desktop-gt16-0107t,"OMEN 35L Gaming Desktop GT16-0107t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, Black",Shadow Black Metal,price_down,359999,299999,,359999,-16.7
+2026-12-21T06:17:09Z,hyperx,8791875911837,47447396876445,omen-35l-gaming-desktop-gt16-0107t,"OMEN 35L Gaming Desktop GT16-0107t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, Black",Shadow Black Metal,discount_start,359999,299999,,359999,
+2026-12-21T06:17:09Z,hyperx,8798756634781,47478469623965,hyperx-eve-1800-gaming-keyboard,HyperX Eve 1800 – Gaming Keyboard,Black / US Layout / Membrane,price_up,3999,4999,4999,,25.0
+2026-12-21T06:17:09Z,hyperx,8798756634781,47478469623965,hyperx-eve-1800-gaming-keyboard,HyperX Eve 1800 – Gaming Keyboard,Black / US Layout / Membrane,discount_end,3999,4999,4999,,
+2026-12-21T06:17:09Z,hyperx,8798756667549,47478469755037,hyperx-origins-2-1800-gaming-keyboard,HyperX Origins 2 1800 – Mechanical Gaming Keyboard,Black / Key Travel Distance: 1.8 mm / HyperX Red - Linear,price_up,8999,13999,13999,,55.6
+2026-12-21T06:17:09Z,hyperx,8798756667549,47478469755037,hyperx-origins-2-1800-gaming-keyboard,HyperX Origins 2 1800 – Mechanical Gaming Keyboard,Black / Key Travel Distance: 1.8 mm / HyperX Red - Linear,discount_end,8999,13999,13999,,
+2026-12-21T06:17:09Z,hyperx,8798756765853,47478470246557,hyperx-origins-2-65-gaming-keyboard,HyperX Origins 2 65 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_up,8999,11999,11999,,33.3
+2026-12-21T06:17:09Z,hyperx,8798756765853,47478470246557,hyperx-origins-2-65-gaming-keyboard,HyperX Origins 2 65 – Mechanical Gaming Keyboard,Black / US Layout / HyperX Red - Linear,discount_end,8999,11999,11999,,
+2026-12-21T06:17:09Z,hyperx,8855692542109,47712422920349,hyperx-origins-2-pro-65-gaming-keyboard,HyperX Origins 2 Pro 65 – Magnetic Gaming Keyboard,Black / US Layout / HyperX Red - Linear,price_up,9999,14999,14999,,50.0
+2026-12-21T06:17:09Z,hyperx,8855692542109,47712422920349,hyperx-origins-2-pro-65-gaming-keyboard,HyperX Origins 2 Pro 65 – Magnetic Gaming Keyboard,Black / US Layout / HyperX Red - Linear,discount_end,9999,14999,14999,,
+2026-12-21T06:17:09Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,price_up,39999,49999,49999,,25.0
+2026-12-21T06:17:09Z,hyperx,8875261558941,47766607659165,hyperx-omen-oled-27-inch-qhd-240hz-gaming-monitor-omen-oled-27q,HyperX OMEN OLED 27 inch QHD 240Hz Gaming Monitor - OMEN OLED 27q,Black,discount_end,39999,49999,49999,,
+2026-12-21T06:17:09Z,hyperx,8895638077597,47860061634717,hyperx-cloud-stinger-3-wireless-gaming-headset,HyperX Cloud Stinger 3 – Wireless Gaming Headset,Black,price_up,6999,7999,9999,9999,14.3
+2026-12-21T06:17:09Z,hyperx,8895638110365,47860061733021,hyperx-cloud-stinger-3-wired-gaming-headset,HyperX Cloud Stinger 3 – Gaming Headset,White,price_up,3477,3999,4999,4999,15.0
+2026-12-21T06:17:09Z,hyperx,9006830289053,48714041753757,hyperx-omen-16-inch-gaming-laptop-pc-16-am2935nr,"HyperX OMEN 16 inch Gaming Laptop PC 16-am2935nr 16"", Windows 11 Home, Windows Laptop, Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,price_up,279999,359999,359999,,28.6
+2026-12-21T06:17:09Z,hyperx,9006830289053,48714041753757,hyperx-omen-16-inch-gaming-laptop-pc-16-am2935nr,"HyperX OMEN 16 inch Gaming Laptop PC 16-am2935nr 16"", Windows 11 Home, Windows Laptop, Intel® Core™ Ultra 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black,discount_end,279999,359999,359999,,
+2026-12-21T06:17:09Z,hyperx,9015408165021,48758466150557,hyperx-cloud-alpha-air-open-back-gaming-headset,HyperX Cloud Alpha Air - Open-Back Gaming Headset,Black,price_up,12999,14999,14999,,15.4
+2026-12-21T06:17:09Z,hyperx,9015408165021,48758466150557,hyperx-cloud-alpha-air-open-back-gaming-headset,HyperX Cloud Alpha Air - Open-Back Gaming Headset,Black,discount_end,12999,14999,14999,,
+2026-12-21T06:17:09Z,hyperx,9021256695965,48785646190749,hyperx-solocast-2-pro-gaming-usb-condenser-microphone,HyperX SoloCast 2 Pro - Gaming USB Condenser Microphone,Black,price_down,8999,7999,,8999,-11.1
+2026-12-21T06:17:09Z,hyperx,9021256695965,48785646190749,hyperx-solocast-2-pro-gaming-usb-condenser-microphone,HyperX SoloCast 2 Pro - Gaming USB Condenser Microphone,Black,discount_start,8999,7999,,8999,
+2026-12-21T06:17:09Z,hyperx,9021980147869,48787786858653,hyperx-pulsefire-haste-3-wireless-gaming-mouse,HyperX Pulsefire Haste 3 - Wireless Gaming Mouse,Black,price_down,8999,7999,,8999,-11.1
+2026-12-21T06:17:09Z,hyperx,9021980147869,48787786858653,hyperx-pulsefire-haste-3-wireless-gaming-mouse,HyperX Pulsefire Haste 3 - Wireless Gaming Mouse,Black,discount_start,8999,7999,,8999,
+2026-12-21T06:17:09Z,hyperx,9024641106077,48797805641885,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1731nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,price_up,329999,399999,399999,,21.2
+2026-12-21T06:17:09Z,hyperx,9024641106077,48797805641885,hyperx-omen-max-16-inch-gaming-laptop-pc-16-ah1731nr,"HyperX OMEN MAX 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", Intel® Core™ Ultra 7, 32GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5080, 2.5K, Shadow black",Shadow black aluminum,discount_end,329999,399999,399999,,
+2026-12-21T06:17:09Z,hyperx,9027383099549,48823323525277,hyperx-omen-35l-gaming-desktop-gt18-0732t,"HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal",Black glass bezel,price_up,394999,529999,529999,,34.2
+2026-12-21T06:17:09Z,hyperx,9027383099549,48823323525277,hyperx-omen-35l-gaming-desktop-gt18-0732t,"HyperX OMEN 35L Gaming Desktop GT18-0732t PC, Windows 11 Home, Intel® Core™ Ultra 7, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Shadow black metal",Black glass bezel,discount_end,394999,529999,529999,,
+2026-12-21T06:17:09Z,hyperx,8637919690909,48826137608349,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White-Pink,price_down,17999,14999,,17999,-16.7
+2026-12-21T06:17:09Z,hyperx,8637919690909,48826137608349,hyperx-cloud-iii-s-wireless-gaming-headset,HyperX Cloud III S Wireless – Gaming Headset,White-Pink,discount_start,17999,14999,,17999,
+2026-12-21T06:17:09Z,hyperx,8744349270173,48826137837725,hyperx-cloud-flight-2-wireless-gaming-headset,HyperX Cloud Flight 2 – Wireless Gaming Headset,Lavender,price_up,7999,9999,12999,12999,25.0
+2026-12-21T06:17:09Z,hyperx,9062392266909,48998544048285,hyperx-omen-27-inch-fhd-144hz-gaming-monitor-omen-27e,HyperX OMEN 27 inch FHD 144Hz Gaming Monitor - OMEN 27e,Black,price_up,17599,21999,21999,,25.0
+2026-12-21T06:17:09Z,hyperx,9062392266909,48998544048285,hyperx-omen-27-inch-fhd-144hz-gaming-monitor-omen-27e,HyperX OMEN 27 inch FHD 144Hz Gaming Monitor - OMEN 27e,Black,discount_end,17599,21999,21999,,
+2026-12-21T06:17:09Z,hyperx,9065513255069,49013495595165,hyperx-omen-27-inch-fhd-240hz-gaming-monitor-omen-27-g3,HyperX OMEN 27 inch FHD 240Hz Gaming Monitor - OMEN 27 G3,Black,price_up,19999,24999,24999,,25.0
+2026-12-21T06:17:09Z,hyperx,9065513255069,49013495595165,hyperx-omen-27-inch-fhd-240hz-gaming-monitor-omen-27-g3,HyperX OMEN 27 inch FHD 240Hz Gaming Monitor - OMEN 27 G3,Black,discount_end,19999,24999,24999,,
+2026-12-21T06:17:09Z,hyperx,9065513189533,49013495627933,hyperx-omen-34-inch-wqhd-200hz-curved-gaming-monitor-omen-34c-g3,HyperX OMEN 34 inch WQHD 200Hz Curved Gaming Monitor - OMEN 34c  G3,Black,price_up,22799,37999,37999,,66.7
+2026-12-21T06:17:09Z,hyperx,9065513189533,49013495627933,hyperx-omen-34-inch-wqhd-200hz-curved-gaming-monitor-omen-34c-g3,HyperX OMEN 34 inch WQHD 200Hz Curved Gaming Monitor - OMEN 34c  G3,Black,discount_end,22799,37999,37999,,
+2026-12-21T06:17:09Z,hyperx,9065513222301,49013495660701,hyperx-omen-23-8-inch-fhd-240hz-gaming-monitor-omen-24-g3,HyperX OMEN 23.8 inch FHD 240Hz Gaming Monitor - OMEN 24 G3,Black,price_down,20999,16799,,20999,-20.0
+2026-12-21T06:17:09Z,hyperx,9065513222301,49013495660701,hyperx-omen-23-8-inch-fhd-240hz-gaming-monitor-omen-24-g3,HyperX OMEN 23.8 inch FHD 240Hz Gaming Monitor - OMEN 24 G3,Black,discount_start,20999,16799,,20999,
+2026-12-21T06:17:09Z,hyperx,9065513418909,49013496086685,hyperx-omen-27-inch-uhd-fhd-160hz-320hz-dual-mode-gaming-monitor-omen-27k-g3,HyperX OMEN 27 inch UHD/FHD 160Hz/320Hz Dual Mode Gaming Monitor - OMEN 27k  G3,Black,price_up,22799,37999,37999,,66.7
+2026-12-21T06:17:09Z,hyperx,9065513418909,49013496086685,hyperx-omen-27-inch-uhd-fhd-160hz-320hz-dual-mode-gaming-monitor-omen-27k-g3,HyperX OMEN 27 inch UHD/FHD 160Hz/320Hz Dual Mode Gaming Monitor - OMEN 27k  G3,Black,discount_end,22799,37999,37999,,
+2026-12-21T06:17:09Z,hyperx,15423519883421,67733897543837,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,price_up,189999,249999,249999,,31.6
+2026-12-21T06:17:09Z,hyperx,15423519883421,67733897543837,hyperx-omen-15-inch-gaming-laptop-pc-15-ga0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", Intel® Core™ Ultra 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,discount_end,189999,249999,249999,,
+2026-12-21T06:17:09Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,price_up,259999,329999,329999,,26.9
+2026-12-21T06:17:09Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,discount_end,259999,329999,329999,,
+2026-12-21T06:17:09Z,incipio,14878500225388,52635801518444,duo-for-magsafe-for-iphone-17-pro,Incipio Duo for Magsafe for iPhone 18 Pro / 17 Pro,Black,out_of_stock,2999,2999,,,
+2026-12-21T06:17:09Z,jambys,7182541881429,30318964965461,jambys-1,Jambys,Black / Medium,out_of_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,7196564127829,32820947353685,jamtee,JamTee,Black / Large,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,4843046568021,33002984702037,navy-navy-long-jambys,Navy Long Jambys,Navy / Extra Small,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,6564329685077,39316609990741,cerulean-cerulean-house-hoodie,Cerulean House Hoodie,Cerulean / Extra Extra Large,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,6851631284309,40351525634133,light-gray-heather-navy-jamtee,Salt + Pepper/Navy JamTee,Salt + Pepper / Medium,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,6851631284309,40351525666901,light-gray-heather-navy-jamtee,Salt + Pepper/Navy JamTee,Salt + Pepper / Large,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,6851631284309,40351525765205,light-gray-heather-navy-jamtee,Salt + Pepper/Navy JamTee,Salt + Pepper / 3XL,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,6851821207637,40352018006101,light-gray-heather-navy-long-jambys,Salt + Pepper/Navy Long Jambys,Salt + Pepper / Small,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,6851821207637,40352018038869,light-gray-heather-navy-long-jambys,Salt + Pepper/Navy Long Jambys,Salt + Pepper / Medium,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,6851821207637,40352018104405,light-gray-heather-navy-long-jambys,Salt + Pepper/Navy Long Jambys,Salt + Pepper / Extra Large,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,7377679482965,42437171347541,navyblack-jambys,Navy/Black Jambys,Navy / Medium,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,7377679482965,42437171380309,navyblack-jambys,Navy/Black Jambys,Navy / Large,back_in_stock,6800,6800,6800,6800,
+2026-12-21T06:17:09Z,jambys,7427924230229,42580173553749,the-dad-combo,The Dad Combo - Black,Medium,out_of_stock,11200,11200,13600,13600,
+2026-12-21T06:17:09Z,jambys,7427926917205,42580177616981,the-dad-combo-navy,The Dad Combo - Navy,Medium,back_in_stock,11200,11200,13600,13600,
+2026-12-21T06:17:09Z,jambys,7427926917205,42580177649749,the-dad-combo-navy,The Dad Combo - Navy,Large,back_in_stock,11200,11200,13600,13600,
+2026-12-21T06:17:09Z,jambys,7546532036693,42975691440213,light-gray-heather-navy-house-hoodie,Salt + Pepper/Navy House Hoodie,Salt + Pepper / Small,back_in_stock,9800,9800,9800,9800,
+2026-12-21T06:17:09Z,jambys,8592247488597,46644681048149,salt-pepper-do-not-disturb-bundle,Salt + Pepper - Do Not Disturb Bundle,Small,back_in_stock,16600,16600,19600,19600,
+2026-12-21T06:17:09Z,jambys,8592247488597,46644681080917,salt-pepper-do-not-disturb-bundle,Salt + Pepper - Do Not Disturb Bundle,Medium,back_in_stock,16600,16600,19600,19600,
+2026-12-21T06:17:09Z,jambys,8592247488597,46644681146453,salt-pepper-do-not-disturb-bundle,Salt + Pepper - Do Not Disturb Bundle,Extra Large,back_in_stock,16600,16600,19600,19600,
+2026-12-21T06:17:09Z,jambys,8592255483989,46644692484181,navy-do-not-disturb-set,Navy - Do Not Disturb Set,Extra Small,back_in_stock,16600,16600,19600,19600,
+2026-12-21T06:17:09Z,jambys,8611906158677,46727887421525,the-professional-homebody-salt-pepper,Salt + Pepper - The Professional Homebody Set,Small,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611906158677,46727887454293,the-professional-homebody-salt-pepper,Salt + Pepper - The Professional Homebody Set,Medium,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611906158677,46727887487061,the-professional-homebody-salt-pepper,Salt + Pepper - The Professional Homebody Set,Large,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611906158677,46727887585365,the-professional-homebody-salt-pepper,Salt + Pepper - The Professional Homebody Set,3XL,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611953999957,46728522629205,navy-the-professional-homebody-set,Navy - The Professional Homebody Set,Extra Small,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611953999957,46728522694741,navy-the-professional-homebody-set,Navy - The Professional Homebody Set,Medium,back_in_stock,28000,28000,33200,33200,
+2026-12-21T06:17:09Z,jambys,8611954622549,46728526331989,navy-the-long-weekend-set,Navy - The Long Weekend Set,Extra Small,back_in_stock,13200,13200,16600,16600,
+2026-12-21T06:17:09Z,jambys,8611954622549,46728526397525,navy-the-long-weekend-set,Navy - The Long Weekend Set,Medium,back_in_stock,13200,13200,16600,16600,
+2026-12-21T06:17:09Z,jambys,8611954753621,46728526987349,salt-pepper-the-long-weekend-set,Salt + Pepper - The Long Weekend Set,Small,back_in_stock,13200,13200,16600,16600,
+2026-12-21T06:17:09Z,jambys,8611954753621,46728527020117,salt-pepper-the-long-weekend-set,Salt + Pepper - The Long Weekend Set,Medium,back_in_stock,13200,13200,16600,16600,
+2026-12-21T06:17:09Z,jambys,8611954753621,46728527085653,salt-pepper-the-long-weekend-set,Salt + Pepper - The Long Weekend Set,Extra Large,back_in_stock,13200,13200,16600,16600,
+2026-12-21T06:17:09Z,joola,9142703554774,47442313773270,joola-everyday-sling-bag,JOOLA Everyday Sling Bag,Black / JOOLA Yellow,back_in_stock,2295,2295,4495,4495,
+2026-12-21T06:17:09Z,joola,9142738616534,47442454053078,joola-tour-elite-pro-pickleball-bag,JOOLA Tour Elite Pro Pickleball Bag,Navy,back_in_stock,13995,13995,13995,13995,
+2026-12-21T06:17:09Z,joola,9143026548950,47444136329430,joola-tour-elite-pickleball-bag,JOOLA Tour Elite Pickleball Bag,Latte,back_in_stock,10995,10995,10995,10995,
+2026-12-21T06:17:09Z,joola,9143026548950,47444136362198,joola-tour-elite-pickleball-bag,JOOLA Tour Elite Pickleball Bag,Navy,back_in_stock,10995,10995,10995,10995,
+2026-12-21T06:17:09Z,joola,9143026548950,47444136427734,joola-tour-elite-pickleball-bag,JOOLA Tour Elite Pickleball Bag,White,back_in_stock,10995,10995,10995,10995,
+2026-12-21T06:17:09Z,joola,9143179673814,47444774093014,joola-everyday-backpack,JOOLA Everyday Backpack,Black,back_in_stock,7995,7995,7995,7995,
+2026-12-21T06:17:09Z,joola,9143179673814,47444774125782,joola-everyday-backpack,JOOLA Everyday Backpack,Gravity Gray,back_in_stock,7995,7995,7995,7995,
+2026-12-21T06:17:09Z,joola,9250059878614,47827805995222,joola-graf-pro-v-pickleball-paddle-1,JOOLA Graf Pro V Pickleball Paddle,16mm / Seaside Green,out_of_stock,19995,19995,29995,29995,
+2026-12-21T06:17:09Z,joola,9347412132054,48384169410774,joola-r4lly-mens-pickleball-shoes,FUNKSH1n_PB: R4LLy,White/Midnight Navy / 10,out_of_stock,17995,17995,17995,17995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258569430,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,3XS / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258602198,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XXS / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258634966,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XS / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258667734,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,S / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258700502,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,M / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258733270,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,L / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258766038,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XL / Azul/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258864342,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,3XS / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258897110,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XXS / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258929878,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XS / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258962646,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,S / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062258995414,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,M / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062259028182,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,L / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705769174,50062259060950,hc-gradient-monogram-mens-raglan-ss,HC Gradient Monogram Men's Raglan,XL / Jungle Green/H Logo Sleeves Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259159254,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,3XS / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259192022,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XXS / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259224790,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XS / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259257558,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,S / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259290326,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,M / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259323094,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,L / Azul/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259454166,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,3XS / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259486934,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XXS / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259519702,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XS / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259552470,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,S / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259585238,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,M / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259618006,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,L / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259650774,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XL / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9461705801942,50062259683542,hc-copacabana-mens-raglan-ss,HC Copacabana Men's Raglan,XXL / Tropical Glow/Copacabana,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067605979350,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,3XS / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606012118,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XXS / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606044886,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XS / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606077654,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,S / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606110422,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,M / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606143190,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,L / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606175958,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XL / Azul/HC Monogram Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606274262,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,3XS / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606307030,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XXS / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606339798,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XS / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606372566,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,S / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606405334,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,M / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606438102,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,L / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9464234868950,50067606470870,hc-monogram-mens-crossover-raglan,HC Monogram Men's Crossover Raglan,XL / Tropical Glow/H Logo AO Print,back_in_stock,3995,3995,3995,3995,
+2026-12-21T06:17:09Z,joola,9519878013142,50449035133142,perseus-power-fx-pickleball-paddle,JOOLA Perseus POWER FX Pickleball Paddle,Daydream / 16MM,back_in_stock,17995,17995,17995,17995,
+2026-12-21T06:17:09Z,juvia-s-place,6633618538599,39613263151207,culture-duochrome-liquid-eyeshadow,Culture Duochrome Liquid Eyeshadow,Fula,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6633618538599,39613263183975,culture-duochrome-liquid-eyeshadow,Culture Duochrome Liquid Eyeshadow,Ankara,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6633618538599,39613263216743,culture-duochrome-liquid-eyeshadow,Culture Duochrome Liquid Eyeshadow,Afrochella,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6633618538599,39613263249511,culture-duochrome-liquid-eyeshadow,Culture Duochrome Liquid Eyeshadow,Kenté,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6647495458919,39656297693287,c-est-la-vie-lipstick,C’est La Vie Matte Liquid Lipstick,Default Title,out_of_stock,1300,1300,,,
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40318416322663,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,Ajebo,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40318416355431,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,High Life,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40318416388199,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,Yanga,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40318416420967,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,Cheri Coco,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40323564699751,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,Festive,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,6865550114919,40323564732519,culture-2-liquid-eyeshadow,Culture 2 Liquid Eyeshadow,Wazobia,price_down,900,750,1500,1500,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675559015,nubian-eyeshadow-sticks,Nubian Shadow Stick,Matte Jezebel,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675591783,nubian-eyeshadow-sticks,Nubian Shadow Stick,Matte Morocco,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675624551,nubian-eyeshadow-sticks,Nubian Shadow Stick,Matte Nile,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675657319,nubian-eyeshadow-sticks,Nubian Shadow Stick,Matte Egypt,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675690087,nubian-eyeshadow-sticks,Nubian Shadow Stick,Shimmer Sheba,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675722855,nubian-eyeshadow-sticks,Nubian Shadow Stick,Shimmer Carlota,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281675755623,nubian-eyeshadow-sticks,Nubian Shadow Stick,Shimmer Casablanca,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7237920653415,41281679229031,nubian-eyeshadow-sticks,Nubian Shadow Stick,Shimmer Kemet,price_down,840,700,1400,1400,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082377831,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cream Puffs,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082410599,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cafè Noir,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082443367,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Toasted Cocoa,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082476135,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Mocha,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082508903,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Spiced Chai,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082541671,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Maple Latte,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082574439,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cinnamon Swirl,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082607207,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Caramel Malt,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082639975,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Coffee Cake,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082672743,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Bronzed Brew,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082705511,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Caramel Drizzle,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082738279,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Vanilla Velvet,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7348733345895,41562082771047,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cafè Royale,price_down,1080,900,1800,1800,-16.7
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627814503,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Eye Candy,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627814503,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Eye Candy,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627847271,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Finesse,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627847271,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Finesse,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627880039,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Issa Look,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627880039,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Issa Look,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627912807,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,It Girl,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627912807,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,It Girl,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627945575,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Shock,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7437216579687,41864627945575,culture-single-pigments-and-eyeshadow,Culture Multichrome Shadow,Shock,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857874535,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Blaze,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857874535,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Blaze,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857907303,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Gold Coast,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857907303,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Gold Coast,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857940071,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Heat of Battle,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857940071,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Heat of Battle,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857972839,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Regin,price_down,1500,750,,1500,-50.0
+2026-12-21T06:17:09Z,juvia-s-place,7729762500711,44400857972839,warrior-chrome-gels,Warrior Multi-Use Chrome Gel,Regin,discount_start,1500,750,,1500,
+2026-12-21T06:17:09Z,kettl,15462505742586,67988292403450,beveled-tea-cup-katsufumi-baba,Beveled Tea Cup - Katsufumi Baba,Default Title,out_of_stock,5000,5000,,,
+2026-12-21T06:17:09Z,kettl,9228053381370,68006898467066,class-crafting-the-perfect-matcha-latte,Class | Crafting the Perfect Matcha Latte,12/21 Mon 11:00am,out_of_stock,6000,6000,,,
+2026-12-21T06:17:09Z,kettl,9060143628538,68029671866618,class-the-foundational-flavors-of-japanese-tea-umami-sweetness-biterness,"Class | The Foundational Flavors of Japanese Tea: Umami, Sweetness, Biterness",12/20 Sun 10:00am,removed,9000,,,,
+2026-12-21T06:17:09Z,klean-kanteen,7700784709827,42773641232579,tkwide-twist-cap-with-straw-kit,TKWide Twist Cap with Straw Kit,Black,out_of_stock,1895,1895,,,
+2026-12-21T06:17:09Z,klean-kanteen,14756234101108,54868129415540,classic-arch-loop-cap,Classic Arch Loop Cap,Brittany Blue,back_in_stock,995,995,,,
+2026-12-21T06:17:09Z,lady-white-co,3934004445266,29439473975378,gift-card,Gift Card,$250.00 USD,removed,25000,,,,
+2026-12-21T06:17:09Z,lady-white-co,3934004445266,29439474008146,gift-card,Gift Card,$500.00 USD,removed,50000,,,,
+2026-12-21T06:17:09Z,lady-white-co,3934004445266,29439474073682,gift-card,Gift Card,$100.00 USD,removed,10000,,,,
+2026-12-21T06:17:09Z,lady-white-co,7399159562322,41243549958226,mini-hoodie-heather-grey,MINI HOODIE - HEATHER GREY,S,out_of_stock,23000,23000,,,
+2026-12-21T06:17:09Z,lady-white-co,7578371752018,42396677963858,municipal-t-shirt-pigment-charcoal,MUNICIPAL T-SHIRT - PIGMENT CHARCOAL,M,out_of_stock,8000,8000,,,
+2026-12-21T06:17:09Z,lady-white-co,7578381123666,42396701851730,nep-t-shirt-granite,NEP T-SHIRT - GRANITE,XL,out_of_stock,15000,15000,,,
+2026-12-21T06:17:09Z,lady-white-co,7578383384658,42396708241490,two-button-polo-abyss,TWO BUTTON POLO - ABYSS,S,out_of_stock,20000,20000,,,
+2026-12-21T06:17:09Z,lady-white-co,7578385285202,42396783575122,crater-wool-button-up-brown,CRATER WOOL BUTTON UP - BROWN,M,back_in_stock,37500,37500,,,
+2026-12-21T06:17:09Z,lady-white-co,7662206386258,42746008600658,tri-panel-l-s-t-shirt-pigment-cement,TRI-PANEL L/S T-SHIRT - PIGMENT CEMENT,M,out_of_stock,16000,16000,,,
+2026-12-21T06:17:09Z,lady-white-co,7662211399762,42746020298834,euclid-thermal-pigment-cement,EUCLID THERMAL - PIGMENT CEMENT,M,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lady-white-co,3934004445266,42921309569106,gift-card,Gift Card,"$1,000.00 USD",removed,100000,,,,
+2026-12-21T06:17:09Z,lady-white-co,3934004445266,42921309601874,gift-card,Gift Card,"$1,500.00 USD",removed,150000,,,,
+2026-12-21T06:17:09Z,lems-shoes,6557421043770,39301542182970,mens-chillum,Men's Chillum,Varsity Blue / 7,out_of_stock,13000,13000,,,
+2026-12-21T06:17:09Z,lems-shoes,6557441392698,39301592776762,womens-chillum,Women's Chillum,Varsity Blue / 8.5,out_of_stock,13000,13000,,,
+2026-12-21T06:17:09Z,lems-shoes,6741106065466,39540759953466,mens-outlander-waterproof-boot,Men's Outlander Waterproof Boot,Iceberg / 8.5,out_of_stock,19500,19500,,,
+2026-12-21T06:17:09Z,lems-shoes,6741110456378,39540767129658,womens-outlander-waterproof-boot,Women's Outlander Waterproof Boot,Iceberg / 10,out_of_stock,19500,19500,,,
+2026-12-21T06:17:09Z,lems-shoes,7037702799418,39872870744122,mens-kourt,Men's Kourt,Black Top / 10,out_of_stock,14000,14000,,,
+2026-12-21T06:17:09Z,lems-shoes,7037708075066,39872884277306,womens-kourt,Women's Kourt,Black Top / 11.5,out_of_stock,14000,14000,,,
+2026-12-21T06:17:09Z,lems-shoes,6928037118010,40038109675578,mens-boulder-summit-waterproof,Men's Boulder Summit Waterproof,Coal / 5.5,out_of_stock,21000,21000,,,
+2026-12-21T06:17:09Z,lems-shoes,6928040788026,40038114689082,womens-boulder-summit-waterproof,Women's Boulder Summit Waterproof,Coal / 7,out_of_stock,21000,21000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921486336058,40059570159674,mens-chelsea-boot-waterproof,Men's Chelsea Barefoot Boot Waterproof,Obsidian / 7,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921486336058,40059570192442,mens-chelsea-boot-waterproof,Men's Chelsea Barefoot Boot Waterproof,Obsidian / 7.5,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921486336058,40059570225210,mens-chelsea-boot-waterproof,Men's Chelsea Barefoot Boot Waterproof,Obsidian / 8,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921496657978,40059583004730,womens-chelsea-boot-waterproof,Women's Chelsea Barefoot Boot Waterproof,Obsidian / 8.5,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921496657978,40059583037498,womens-chelsea-boot-waterproof,Women's Chelsea Barefoot Boot Waterproof,Obsidian / 9,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6921496657978,40059583070266,womens-chelsea-boot-waterproof,Women's Chelsea Barefoot Boot Waterproof,Obsidian / 9.5,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,lems-shoes,6746371424314,40319662063674,womens-primal-zen,Women's Primal Zen,Frost / 9,out_of_stock,13000,13000,,,
+2026-12-21T06:17:09Z,lems-shoes,7195802206266,40502603415610,womens-primal-3,Women's Primal 3,Marshmallow (Final Sale) / 11,out_of_stock,6250,6250,12500,12500,
+2026-12-21T06:17:09Z,lems-shoes,7338156359738,40632763220026,mens-chukka-grip,Men's Chukka Grip,Chestnut (Final Sale) / 7,out_of_stock,8250,8250,16500,16500,
+2026-12-21T06:17:09Z,lems-shoes,7338160554042,40632778850362,womens-chukka-grip,Women's Chukka Grip,Chestnut (Final Sale) / 8.5,out_of_stock,8250,8250,16500,16500,
+2026-12-21T06:17:09Z,lems-shoes,7387420262458,40808144568378,womens-trail-blazer,Women's Trail Blazer,Kodiak / 7,out_of_stock,14500,14500,,,
+2026-12-21T06:17:09Z,lems-shoes,7388207153210,40811962368058,mens-trail-blazer,Men's Trail Blazer,Kodiak / 5.5,out_of_stock,14500,14500,,,
+2026-12-21T06:17:09Z,lems-shoes,7538851119162,41395971162170,mens-chelsea-boot-tuff-pro-waterproof,Men's Chelsea Boot Tuff Pro Waterproof,Dark Roast / 7.5,out_of_stock,21500,21500,,,
+2026-12-21T06:17:09Z,lems-shoes,7538864291898,41396087586874,womens-chelsea-boot-tuff-pro-waterproof,Women's Chelsea Boot Tuff Pro Waterproof,Dark Roast / 9,out_of_stock,21500,21500,,,
+2026-12-21T06:17:09Z,linksoul,7407103803467,41629442801739,ls4151-iris,Avalon Waffle Hoodie,iris / m,out_of_stock,11800,11800,11800,11800,
+2026-12-21T06:17:09Z,linksoul,7507902333003,41975836344395,ls4175-navy,Love Brushed Crew,navy / l,out_of_stock,5400,5400,10800,10800,
+2026-12-21T06:17:09Z,linksoul,7626842341451,42228506722379,ls1478-midnight,The Enjoy Every Shot Tee,midnight / xl,out_of_stock,3800,3800,3800,3800,
+2026-12-21T06:17:09Z,linksoul,7725447774283,43017697329227,ls6249-cement,Camino Utility Pant,cement / 34 / 34,out_of_stock,11800,11800,,,
+2026-12-21T06:17:09Z,linsoul,9873543102681,49205585412313,moondrop-evo-ii,MOONDROP EVO II,Default Title,back_in_stock,9999,9999,,,
+2026-12-21T06:17:09Z,linsoul,10554440614105,52420911005913,softears-rsz,SoftEars RSZ,Default Title,new,,41900,,,
+2026-12-21T06:17:09Z,madcap-coffee,15532713574623,68588982010079,driftwood-classic-crew,MADCAP CLASSIC CREW D,Small,out_of_stock,4500,4500,,,
+2026-12-21T06:17:09Z,madcap-coffee,15532735332575,68589383319775,black-sensory-tee,MADCAP SENSORY TEE B,XL,out_of_stock,3200,3200,,,
+2026-12-21T06:17:09Z,madcap-coffee,15532755288287,68589428277471,cream-sensory-tee,MADCAP SENSORY TEE C,XL,out_of_stock,3200,3200,,,
+2026-12-21T06:17:09Z,maple-landmark,10536602370187,51805988552843,customized-nametrain,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-21T06:17:09Z,maple-landmark,10537033040011,51809320829067,customized-nametrain-1,Customized NameTrain,Default Title,removed,5970,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539586945163,51822254096523,customized-nametrain-8,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539606802571,51822422065291,customized-nametrain-21,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539814781067,51823679766667,customized-nametrain-22,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539839684747,51823853174923,customized-nametrain-28,Customized NameTrain,Default Title,removed,1400,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539842076811,51823858319499,customized-nametrain-29,Customized NameTrain,Default Title,removed,6300,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539844468875,51823863496843,customized-nametrain-30,Customized NameTrain,Default Title,removed,700,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539867537547,51824057057419,customized-nametrain-31,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-21T06:17:09Z,maple-landmark,10539917312139,51824372154507,customized-nametrain-34,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-21T06:17:09Z,maple-landmark,10540035211403,51824696983691,customized-nametrain-35,Customized NameTrain,Default Title,removed,700,,,,
+2026-12-21T06:17:09Z,maple-landmark,10540320194699,51826553553035,customized-nametrain-36,Customized NameTrain,Default Title,removed,12600,,,,
+2026-12-21T06:17:09Z,maple-landmark,10540535906443,51827669893259,customized-nametrain-37,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-21T06:17:09Z,maple-landmark,10540536234123,51827670876299,customized-nametrain-38,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-21T06:17:09Z,maple-landmark,10540536758411,51827673202827,customized-nametrain-39,Customized NameTrain,Default Title,removed,7000,,,,
+2026-12-21T06:17:09Z,maple-landmark,10541184286859,51835692613771,customized-nametrain-20,Customized NameTrain,Default Title,new,,2800,,,
+2026-12-21T06:17:09Z,maple-landmark,10541185958027,51835694645387,customized-nametrain-23,Customized NameTrain,Default Title,new,,1400,,,
+2026-12-21T06:17:09Z,maple-landmark,10541600931979,51838529962123,customized-nametrain-24,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-21T06:17:09Z,maple-landmark,10541693337739,51838750032011,customized-nametrain-25,Customized NameTrain,Default Title,new,,9370,,,
+2026-12-21T06:17:09Z,maple-landmark,10541752451211,51838952931467,customized-nametrain-26,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-21T06:17:09Z,maple-landmark,10541754417291,51838968266891,customized-nametrain-27,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-21T06:17:09Z,maple-landmark,10541765197963,51838985863307,customized-nametrain-32,Customized NameTrain,Default Title,new,,5600,,,
+2026-12-21T06:17:09Z,maple-landmark,10541833126027,51840707330187,customized-nametrain-33,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-21T06:17:09Z,maple-landmark,10541947715723,51841579450507,customized-nametrain-40,Customized NameTrain,Default Title,new,,5060,,,
+2026-12-21T06:17:09Z,maple-landmark,10541948240011,51841580236939,customized-nametrain-41,Customized NameTrain,Default Title,new,,4900,,,
+2026-12-21T06:17:09Z,maple-landmark,10541986414731,51841828683915,customized-nametrain-42,Customized NameTrain,Default Title,new,,2800,,,
+2026-12-21T06:17:09Z,maple-landmark,10541989560459,51841838678155,customized-nametrain-43,Customized NameTrain,Default Title,new,,9370,,,
+2026-12-21T06:17:09Z,maple-landmark,10541993525387,51841858863243,customized-nametrain-44,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-21T06:17:09Z,maple-landmark,10542320550027,51844179230859,customized-nametrain-45,Customized NameTrain,Default Title,new,,8450,,,
+2026-12-21T06:17:09Z,maple-landmark,10542322286731,51844184703115,customized-nametrain-46,Customized NameTrain,Default Title,new,,6820,,,
+2026-12-21T06:17:09Z,maple-landmark,10542463811723,51849402286219,customized-nametrain,Customized NameTrain,Default Title,new,,7670,,,
+2026-12-21T06:17:09Z,maple-landmark,10542463844491,51849402351755,customized-nametrain-1,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-21T06:17:09Z,maple-landmark,10542675591307,51849924673675,customized-nametrain-8,Customized NameTrain,Default Title,new,,1400,,,
+2026-12-21T06:17:09Z,maple-landmark,10542728741003,51851036786827,customized-nametrain-21,Customized NameTrain,Default Title,new,,4200,,,
+2026-12-21T06:17:09Z,maple-landmark,10542781071499,51851990139019,customized-nametrain-22,Customized NameTrain,Default Title,new,,6300,,,
+2026-12-21T06:17:09Z,mem-tea-imports,8341012939063,45404195815735,ali-shan,Ali Shan,2 oz,out_of_stock,2300,2300,,,
+2026-12-21T06:17:09Z,mem-tea-imports,8348814541111,45428783284535,blood-orange-hibiscus,Blood Orange Hibiscus,4 oz,out_of_stock,1460,1460,,,
+2026-12-21T06:17:09Z,mem-tea-imports,8348855468343,45429337194807,blue-flower-earl-grey,Blue Flower Earl Grey,Sample,back_in_stock,400,400,,,
+2026-12-21T06:17:09Z,mem-tea-imports,8395944427831,45556876804407,genmai-cha,Genmai Cha,2 oz,out_of_stock,1210,1210,,,
+2026-12-21T06:17:09Z,mem-tea-imports,8439112499511,45687467802935,irish-breakfast-assam-pyramid-teabags,Irish Breakfast: Assam - Pyramid Tea Bags,100 Count Bulk Bag,out_of_stock,5000,5000,,,
+2026-12-21T06:17:09Z,mem-tea-imports,10404064231735,51602288967991,anji-bai-cha,Anji Bai Cha,2 oz,back_in_stock,1950,1950,,,
+2026-12-21T06:17:09Z,milani-cosmetics,1623311188062,15938504622174,conceal-perfect-longwear-concealer,Conceal + Perfect Longwear Concealer,150 Natural Sand,out_of_stock,1199,1199,,,
+2026-12-21T06:17:09Z,milani-cosmetics,6030884765872,37691803762864,supercharged-brightening-undereye-tint,Supercharged Brightening Undereye Tint,120 Peach,out_of_stock,1199,1199,,,
+2026-12-21T06:17:09Z,modkat,5791039941,18362081349,liners-f,Type F Liners,Default Title,out_of_stock,2999,2999,,,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285802177,flip-starter-kit-new,Modkat Flip Starter Kit,White / Gray,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285834945,flip-starter-kit-new,Modkat Flip Starter Kit,White / White,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285867713,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / Gray,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285900481,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / White,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285933249,flip-starter-kit-new,Modkat Flip Starter Kit,Black / Gray,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,modkat,10747082178753,49325285966017,flip-starter-kit-new,Modkat Flip Starter Kit,Black / White,out_of_stock,13947,13947,15497,15497,
+2026-12-21T06:17:09Z,natural-farm,5836652150950,37001988472998,extra-thin-bully-sticks,6 Inch Thin Bully Sticks,"6"" 25-pack",out_of_stock,3999,3999,,,
+2026-12-21T06:17:09Z,nest-new-york,8195121119432,44579839705288,madagascar-vanilla-perfume-oil-set-1,Madagascar Vanilla Perfume Oil Set,Default Title,removed,10900,,13700,,
+2026-12-21T06:17:09Z,nest-new-york,8355853074632,45260467536072,winter-chai-gift-set,Winter Chai Gift Set,Default Title,price_up,10500,15000,15000,,42.9
+2026-12-21T06:17:09Z,nest-new-york,8355853074632,45260467536072,winter-chai-gift-set,Winter Chai Gift Set,Default Title,discount_end,10500,15000,15000,,
+2026-12-21T06:17:09Z,nest-new-york,8358397903048,45267340886216,holiday-birchwood-pine-classic-candle-set-1,Holiday & Birchwood Pine Classic Candle Set,Default Title,removed,6000,,10400,,
+2026-12-21T06:17:09Z,nugget,7576607326408,42809936937160,the-nugget-bamboo,The Nugget® - Bamboo,Default Title,out_of_stock,24900,24900,,,
+2026-12-21T06:17:09Z,nugget,8161551777992,44446147838152,sarahs-silks-lavender-playsilk,Classic Playsilk in Lavender,Default Title,out_of_stock,2000,2000,,,
+2026-12-21T06:17:09Z,oofos,6874936868979,40191960612979,womens-ooahh-slide-sandal-nomad,Women's OOahh Slide Sandal - Nomad,5 / Nomad,out_of_stock,5995,5995,,,
+2026-12-21T06:17:09Z,oofos,8346203521139,45290488299635,mens-oocloog-luxe-clog-moroccan-blue,Men's OOcloog Luxe Clog - Moroccan Blue,3 / Nomad & Moroccan Blue,out_of_stock,8495,8495,,,
+2026-12-21T06:17:09Z,oofos,8369286447219,45380353884275,womens-glide-gray,Women's Glide - Gray,10 / Gray,out_of_stock,9495,9495,,,
+2026-12-21T06:17:09Z,oofos,8391935459443,45461964685427,womens-oomega-posh-mule-black,Women's OOmega Posh Mule - Black,5 / Black,back_in_stock,13995,13995,,,
+2026-12-21T06:17:09Z,oofos,10440603533427,67242263478387,womens-ooahh-limited-slide-sandal-tartan,Women's OOahh Limited Slide Sandal - Tartan,10 / Black & Tartan,out_of_stock,7995,7995,,,
+2026-12-21T06:17:09Z,oofos,10451577471091,67289764593779,mens-ooahh-limited-slide-sandal-tartan,Men's OOahh Limited Slide Sandal - Tartan,8 / Black & Tartan,out_of_stock,7995,7995,,,
+2026-12-21T06:17:09Z,pactimo,8294524518579,44824802951347,mens-range-thermal-cargo-cycling-bib-tights,Men's Range Thermal Cargo Bib Tight,Black / XL,out_of_stock,21000,21000,,,
+2026-12-21T06:17:09Z,pactimo,8431156134067,45302910746803,ascent-socks-12,Ascent Socks,Standard White / M,out_of_stock,2500,2500,,,
+2026-12-21T06:17:09Z,pactimo,8694479618227,46051176284339,alpine-cycling-arm-warmers,Alpine Arm Warmers,Black / M,out_of_stock,5900,5900,,,
+2026-12-21T06:17:09Z,paddletek,9511226245374,68314416939262,tempest-veyra-elongated,Tempest Veyra™ Elongated,16 mm / Tyra Black Signature,out_of_stock,17999,17999,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635343114292,45058800353332,supersoft-classic-fit-crew-neck-tee-dark-teal-shirt-1-pack,SuperSoft Classic Fit Crew Neck Tee (1-Pack),XL / DARK TEAL,out_of_stock,1499,1499,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635345604660,45058808348724,supercool-boxer-briefs-black-underwear-2-pack,SuperFit Sport Boxer Briefs (2-Pack),L / BLACK,out_of_stock,2699,2699,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635346358324,45058812117044,ready-for-everything-supersoft-crew-neck-undershirt-black-shirt-2-pack-100536-0001,Ready For Everything SuperSoft Crew Neck Undershirt (2-Pack),M / BLACK,out_of_stock,2499,2499,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635349274676,45058827026484,supersoft-lounge-pants-black-bottoms-1-pack,SuperSoft Lounge Pants,S / BLACK,removed,2999,,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635349274676,45058827059252,supersoft-lounge-pants-black-bottoms-1-pack,SuperSoft Lounge Pants,M / BLACK,removed,2999,,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635349274676,45058827092020,supersoft-lounge-pants-black-bottoms-1-pack,SuperSoft Lounge Pants,L / BLACK,removed,2999,,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635349274676,45058827124788,supersoft-lounge-pants-black-bottoms-1-pack,SuperSoft Lounge Pants,XL / BLACK,removed,2999,,,,
+2026-12-21T06:17:09Z,pair-of-thieves,7635349274676,45058827157556,supersoft-lounge-pants-black-bottoms-1-pack,SuperSoft Lounge Pants,2XL / BLACK,removed,2999,,,,
+2026-12-21T06:17:09Z,pair-of-thieves,15472365633588,67989706014772,superfit-mesh-boxer-briefs-black-underwear-2-pack-106580-0001,SuperFit Mesh Boxer Briefs (2-Pack),L / BLACK,out_of_stock,2499,2499,,,
+2026-12-21T06:17:09Z,priority-bicycles,10322373640269,50541306118221,priority-coast,PRIORITY COAST,Classic - Step-Through / 1 Speed - $599 / Matte Champagne,out_of_stock,59900,59900,,,
+2026-12-21T06:17:09Z,renogy,8031705104499,43178651582579,400w-lightweight-portable-solar-suitcase,220/400W Lightweight Portable Solar Panel Suitcase,400W (G2) - 1 Pack | Restocking in Early January,back_in_stock,49599,49599,49599,49599,
+2026-12-21T06:17:09Z,renogy,8031717458035,43178667999347,renogy-n-type-solar-panel,100/175/200W N-Type Solar Panel,200W / 1 Piece,back_in_stock,17999,17999,17999,17999,
+2026-12-21T06:17:09Z,riley-home,10393998000401,51467115594001,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / Twin XL / Add Flat Sheet,out_of_stock,22500,22500,,,
+2026-12-21T06:17:09Z,riley-home,10393998000401,51467115626769,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / Twin XL / Without Flat Sheet,out_of_stock,14500,14500,,,
+2026-12-21T06:17:09Z,riley-home,10392270962961,53612787237137,spa-towel-collection,Spa Towel Collection,Ivory / Bath Towel,price_down,6500,6000,,,-7.7
+2026-12-21T06:17:09Z,riley-home,10392270962961,53612787335441,spa-towel-collection,Spa Towel Collection,Ivory / Bath Sheet,price_down,8500,7600,,,-10.6
+2026-12-21T06:17:09Z,riley-home,11185950720273,54374733086993,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 2 Pillowcases + Flat Sheet,out_of_stock,38000,38000,,,
+2026-12-21T06:17:09Z,riley-home,11185950720273,54593094156561,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 4 Pillowcases + Flat Sheet,out_of_stock,44500,44500,,,
+2026-12-21T06:17:09Z,riley-home,11185950720273,54667164647697,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 2 Pillowcases + Without Flat Sheet,out_of_stock,30000,30000,,,
+2026-12-21T06:17:09Z,riley-home,11185950720273,54667164680465,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 4 Pillowcases + Without Flat Sheet,out_of_stock,36500,36500,,,
+2026-12-21T06:17:09Z,schoolhouse,15612144681112,68422642663576,fran-wall-sconce,Fran Wall Sconce,Black Satin,back_in_stock,29900,29900,,,
+2026-12-21T06:17:09Z,schoolhouse,15612144877720,68422644105368,fran-wall-sconce-1,Fran Wall Sconce,Pool Satin,back_in_stock,29900,29900,,,
+2026-12-21T06:17:09Z,schoolhouse,15612144976024,68422644433048,ray-pendant,Ray Pendant,Shell White Satin,back_in_stock,49900,49900,,,
+2026-12-21T06:17:09Z,schoolhouse,15612145238168,68422645612696,luna-pendant-1,Luna Pendant,Laurel Satin,back_in_stock,39900,39900,,,
+2026-12-21T06:17:09Z,schoolhouse,15612145729688,68422649086104,luna-flush-mount-1,Luna Flush Mount,Laurel Satin,back_in_stock,39900,39900,,,
+2026-12-21T06:17:09Z,schoolhouse,15503972106392,68422650429592,otto-flush-mount,Otto Flush Mount,Shell White Gloss,back_in_stock,29900,29900,,,
+2026-12-21T06:17:09Z,scotch-porter,7998224269498,44255066980538,scotch-porter-beard-gro-bundle,Beard Gro Starter Set,Default Title,out_of_stock,2900,2900,3500,3500,
+2026-12-21T06:17:09Z,sigma-beauty,7642430996633,43062642114713,e25-blending-chrome,E25 Blending Brush,Default Title,out_of_stock,2400,2400,,,
+2026-12-21T06:17:09Z,sigma-beauty,7911113457817,43988653670553,e60-large-shader-bunny-blue,E60 Large Shader - Bunny Blue,Default Title,out_of_stock,1120,1120,1700,1700,
+2026-12-21T06:17:09Z,sigma-beauty,8901100765337,48866079080601,signature-eye-set,Signature Eye Set,Ignite - Light caramel matte,out_of_stock,6600,6600,,,
+2026-12-21T06:17:09Z,sigma-beauty,8901100765337,48866079113369,signature-eye-set,Signature Eye Set,Persuade - Light pink beige matte,out_of_stock,6600,6600,,,
+2026-12-21T06:17:09Z,snuggle-me-organic,4379597635641,31303531200569,feeding-support-natural,Feeding Support | Natural,Default Title,out_of_stock,6499,6499,6499,6499,
+2026-12-21T06:17:09Z,stamina-products,10341002412306,52222767038738,reebok-deck,Reebok Deck,Red,out_of_stock,18249,18249,24999,24999,
+2026-12-21T06:17:09Z,taos-footwear,6869332689061,40217564807333,convertawool-24,Convertawool,Charcoal / 43,out_of_stock,15000,15000,,,
+2026-12-21T06:17:09Z,taos-footwear,6869332689061,40217564905637,convertawool-24,Convertawool,Charcoal / 46,out_of_stock,15000,15000,,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024635557,plim-soul-34,Plim Soul,Black/Tan Multi / 7,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024668325,plim-soul-34,Plim Soul,Black/Tan Multi / 8.5,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024701093,plim-soul-34,Plim Soul,Black/Tan Multi / 9 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024733861,plim-soul-34,Plim Soul,Black/Tan Multi / 11,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024766629,plim-soul-34,Plim Soul,Black/Tan Multi / 9.5 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024799397,plim-soul-34,Plim Soul,Black/Tan Multi / 6,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024832165,plim-soul-34,Plim Soul,Black/Tan Multi / 6.5,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024864933,plim-soul-34,Plim Soul,Black/Tan Multi / 7.5,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024930469,plim-soul-34,Plim Soul,Black/Tan Multi / 7 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500024996005,plim-soul-34,Plim Soul,Black/Tan Multi / 8,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025061541,plim-soul-34,Plim Soul,Black/Tan Multi / 8 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025127077,plim-soul-34,Plim Soul,Black/Tan Multi / 9,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025192613,plim-soul-34,Plim Soul,Black/Tan Multi / 9.5,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025225381,plim-soul-34,Plim Soul,Black/Tan Multi / 10,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025258149,plim-soul-34,Plim Soul,Black/Tan Multi / 10.5,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025290917,plim-soul-34,Plim Soul,Black/Tan Multi / 10 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025323685,plim-soul-34,Plim Soul,Black/Tan Multi / 11 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025356453,plim-soul-34,Plim Soul,Black/Tan Multi / 7.5 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,7629266452645,41500025389221,plim-soul-34,Plim Soul,Black/Tan Multi / 8.5 W,removed,7995,,11000,,
+2026-12-21T06:17:09Z,taos-footwear,8957298639013,44836620468389,plim-soul-lux-19,Plim Soul Lux,Brown Croco / 6.5,out_of_stock,17000,17000,,,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058030245,flash-01,Flash,Mahogany / 7,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058063013,flash-01,Flash,Mahogany / 9,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058095781,flash-01,Flash,Mahogany / 8,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058128549,flash-01,Flash,Mahogany / 11,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058161317,flash-01,Flash,Mahogany / 10,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,10454663921829,47412058194085,flash-01,Flash,Mahogany / 6,new,,4995,,16000,
+2026-12-21T06:17:09Z,taos-footwear,8973819609253,47985531158693,banter-3,Banter,Cognac / 10 W,out_of_stock,16500,16500,,,
+2026-12-21T06:17:09Z,taos-footwear,8973819609253,47985531224229,banter-3,Banter,Cognac / 7.5 W,out_of_stock,16500,16500,,,
+2026-12-21T06:17:09Z,taos-footwear,10654852841637,48009836658853,fusion-01,Fusion,Oat/Charcoal Suede Multi / 9.5,out_of_stock,19000,19000,,,
+2026-12-21T06:17:09Z,taos-footwear,10654853005477,48009838166181,headline-1,Headline,Caramel / 8 W,out_of_stock,11995,11995,17000,17000,
+2026-12-21T06:17:09Z,taos-footwear,9324325273765,48016591519909,crave-47,Crave,Brown Vintage Leather / 38 W,out_of_stock,23000,23000,,,
+2026-12-21T06:17:09Z,the-citizenry,2224707797065,20152720392265,stonewashed-linen-sheet-sets,Stonewashed Linen Sheet Set,Graphite Thin Stripe / Queen,out_of_stock,28700,28700,35900,35900,
+2026-12-21T06:17:09Z,the-citizenry,2226010521673,20160138870857,stonewashed-linen-bed-sets,Stonewashed Linen Bed Bundle,Graphite Thin Stripe / Queen,out_of_stock,59900,59900,74900,74900,
+2026-12-21T06:17:09Z,the-citizenry,6611522814139,39602564464827,stonewashed-linen-fitted-sheet,Stonewashed Linen Fitted Sheet,Solid Sand / King,out_of_stock,15100,15100,18900,18900,
+2026-12-21T06:17:09Z,the-citizenry,7646971855035,43321404620987,mihir-hand-knotted-area-rug,Mihir Hand-Knotted Area Rug,6' x 9' / Sand,out_of_stock,112400,112400,172900,172900,
+2026-12-21T06:17:09Z,the-citizenry,7975665762491,46287753052347,inaya-hand-knotted-area-rug,Inaya Hand-Knotted Area Rug,Grey / 8' x 10',out_of_stock,97700,97700,162900,162900,
+2026-12-21T06:17:09Z,the-citizenry,2233405702217,46536892317883,stonewashed-linen-quilt,Stonewashed Linen Quilt,Barley / King/Cal King,out_of_stock,31100,31100,38900,38900,
+2026-12-21T06:17:09Z,the-citizenry,8186239647931,46956479938747,organic-stonewashed-channel-quilt,Organic Stonewashed Percale Channel Quilt,Warm Grey / King/Cal King,out_of_stock,15900,15900,19900,19900,
+2026-12-21T06:17:09Z,the-citizenry,15497278455995,68229585764539,naveta-velvet-gift-bag-1,Naveta Velvet Gift Bag,"Ivory / 33"" x 40""",out_of_stock,5000,5000,9900,9900,
+2026-12-21T06:17:09Z,tom-bihn,5304254791,48934131433661,tool-wrap,Tool Wrap,Cantaloupe 200 Halcyon,out_of_stock,3300,3300,,,
+2026-12-21T06:17:09Z,vatic-pro,10478123974815,50876338077855,saga,Saga (14mm & 16mm) (Includes Paddle Cover),Flash / 16mm / Standard (5.3in),out_of_stock,9999,9999,,,
+2026-12-21T06:17:09Z,vatic-pro,8242646515871,62511990046879,prism,PRISM (14mm & 16mm) (Includes Paddle Cover),V7 / 16mm / Long Handle (5.75in),out_of_stock,9999,9999,,,
+2026-12-21T06:17:09Z,vivo,9894709985556,51011910041876,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 55"" x 28""",out_of_stock,29999,29999,29999,29999,
+2026-12-21T06:17:09Z,wildbird,8256933888066,43795424182338,cindy-cloudblend-footed-pajamas,Cindy - CloudBlend™ Footed Pajamas,0-3 Months,out_of_stock,1960,1960,2800,2800,
+2026-12-21T06:17:09Z,wildbird,8267635458114,43827549831234,calico-pacifier-clip-set,Calico - Pacifier Clip Set,Default Title,out_of_stock,1800,1800,,,
