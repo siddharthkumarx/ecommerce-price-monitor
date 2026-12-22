@@ -2297,3 +2297,32 @@ says, near-misses go to the trial; never a store that fails the bar.
   `survey` mode), then the next weekly battle; a store with `no_ban` and two clean reads
   then joins as D-086 says, and 5 or more make the category. No store is read from a
   maintainer's session.
+
+## D-090 - The check after the daily run is a script (2026-12-23, HQ task Ops, branch `after-run-1223`)
+
+Until now a daily look, not code, checked whether the 06:17 run had reached the feed, the
+dashboard and steadydata.co. The rules of that look are fixed, so it becomes code.
+
+- **`pricemon.afterrun`** (standard library, no store is read) judges one moment: NOT DUE,
+  GREEN, YELLOW or RED. RED: no run by 07:30 UTC, a held or crashed run, no rows, under
+  140 stores, a feed that is not the run's, a page with an empty number or a number that
+  is not the run's. YELLOW: 140 to 149 stores, a store not updated two runs in a row, the
+  site still on the run before after 12:30 UTC, no page readable, a product page broken.
+  A page that could not be read is reported as not read, never as fine.
+- **`afterrun.yml`** starts when `daily` ends, because schedule events arrive 6 to 9 hours
+  late here. Its own schedule lines cover a day on which no daily run started; the
+  watchdog (D-027) still starts such a run, this check only says so.
+- **Said once:** one issue labelled `after-run`, a comment only for a new finding (a marker
+  of the day and the reasons), closed by the next GREEN. RED also ends the job red, so
+  GitHub mails the owner. A check that fails itself is RED.
+- **Who watches the watcher:** the last step starts the owner's daily mail (`daily-mail.yml`
+  in the repository named by the variable `DAILY_MAIL_REPO`) and waits for its end; that
+  mail in turn says when this check did not run. Without the variable or the token the
+  step prints a notice.
+- **Checked on the real data of 18 to 22 Dec 2026** (the data commits, the site's pages and
+  the rebuilt dashboard of each day): five times GREEN with the same numbers as the look of
+  that day: 156 of 158 and 102,509 rows; 158 and 107,885; 158 and 107,868; 158 and 107,831;
+  155 of 158 and 106,573. The held run of 1 Dec is RED with its reason. The real pages
+  corrected two rules: a number inside a hidden part of a page does not count, and a
+  product may be called Infinity.
+- **What it does not do:** judge whether a hold is right, or repair anything.

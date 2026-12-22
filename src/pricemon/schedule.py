@@ -67,6 +67,11 @@ def active_crons() -> tuple[str, ...]:
 # Off the hour and the half hour, like every cron here.
 WATCHDOG_CRONS: tuple[str, ...] = ("47 8 * * *", "47 16 * * *")
 
+# The after-run check (D-090) starts when the daily run ends; these lines are for a day on
+# which no daily run started. GitHub starts them hours late, so the first one, before the
+# slot, usually arrives in the morning; the check says "not due" when it arrives too early.
+AFTERRUN_CRONS: tuple[str, ...] = ("11 0 * * *", "53 7 * * *", "37 12 * * *")
+
 # Honest accounting (INC-009): a slot is on time when a good run started within
 # ON_TIME after it, late when the first good run started later the same UTC day
 # (and before the next slot), missed when no run started in that window.

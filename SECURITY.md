@@ -25,7 +25,9 @@ named here:
   repository's `refresh.yml`, so steadydata.co shows the new feed. It can act on that
   repository's workflows only (start, re-run, cancel, read logs), never push code or
   reach another repository; without it the job prints a notice and the site keeps its
-  own schedule.
+  own schedule. When the owner sets the variable `DAILY_MAIL_REPO`, the token also covers
+  Actions on that one repository, and `afterrun.yml` uses it for one more call: start the
+  owner's daily mail there and read whether it ended (D-090).
 
 The daily run is started on time by a fine-grained token (Actions read and write on
 this repository only, 90 days) that lives on the owner's server, never in this

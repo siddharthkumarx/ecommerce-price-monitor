@@ -1,0 +1,133 @@
+# The check after the daily run (D-090): did today's data reach the feed, the dashboard and
+# steadydata.co? It reads the monitor's own pages, never a store, and pushes nothing.
+# Keep the cron lines identical to AFTERRUN_CRONS in src/pricemon/schedule.py (tested).
+name: after-run check
+
+on:
+  # Right after the daily run, which starts on time: about 07:00 UTC. The late schedule
+  # event of daily.yml, which only skips, starts it once more in the afternoon.
+  workflow_run:
+    workflows: ["daily"]
+    types: [completed]
+    branches: [main]
+  # For a day on which no daily run started at all. GitHub starts these hours late
+  # (INC-009); each one judges the moment it runs at, and before 07:30 UTC it says "not due".
+  schedule:
+    - cron: "11 0 * * *"
+    - cron: "53 7 * * *"
+    - cron: "37 12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: after-run
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    # Reads the data, opens, updates or closes the after-run issue.
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            data/status.json
+            data/runs.jsonl
+            data/public/feed.json
+            src/pricemon
+          sparse-checkout-cone-mode: false
+
+      - name: Check the run, the feed and the pages
+        id: check
+        run: |
+          code=0
+          PYTHONPATH=src python3 -m pricemon.afterrun --data data --pages --wait 1500 \
+            --json after.json --out after.md || code=$?
+          if [ ! -s after.json ]; then
+            echo "::error::the check itself failed (exit $code): nothing was judged"
+            printf 'After-run check: RED\n\nThe check itself failed: nothing was judged.\n\n<!-- after-run failed -->\n' > after.md
+            echo '{"verdict": "RED", "marker": "<!-- after-run failed -->"}' > after.json
+          fi
+          cat after.md >> "$GITHUB_STEP_SUMMARY"
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          report = json.load(open("after.json"))
+          print("verdict=" + report["verdict"])
+          print("marker=" + report["marker"])
+          PY
+
+      # One open issue labelled after-run while something is wrong; the same finding on the
+      # same day is written once; GREEN closes it. GitHub mails the owner for each line.
+      - name: Keep the after-run issue true
+        env:
+          VERDICT: ${{ steps.check.outputs.verdict }}
+          MARKER: ${{ steps.check.outputs.marker }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh() { command gh "$@" -R "$GITHUB_REPOSITORY"; }
+          printf '\nCheck: %s\n' "$RUN_URL" >> after.md
+          number="$(gh issue list --label after-run --state open --json number --jq '.[0].number')"
+          case "$VERDICT" in
+            "NOT DUE") echo "not due yet: nothing to say" ;;
+            GREEN)
+              if [ -n "$number" ]; then
+                gh issue close "$number" --comment "Green again: $(sed -n 3p after.md)"
+              fi ;;
+            YELLOW|RED)
+              gh label create after-run --color D98E14 --description "Today's data did not arrive as it should" --force
+              if [ -z "$number" ]; then
+                gh issue create --title "After-run check: $(head -1 after.md | cut -d' ' -f3-)" --label after-run --body-file after.md
+              elif gh issue view "$number" --json body,comments --jq '.body, .comments[].body' | grep -qF "$MARKER"; then
+                echo "issue $number already says this"
+              else
+                gh issue comment "$number" --body-file after.md
+              fi ;;
+            *) echo "::error::no verdict"; exit 1 ;;
+          esac
+
+      # The next check in the chain: the owner's daily mail, kept in another repository. This
+      # step starts it on time and waits until it has ended, so a mail that never runs is
+      # noticed here. Only on the start by the daily run's end, so once a day.
+      - name: Start the daily mail and see it end
+        if: ${{ !cancelled() && github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' }}
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+          MAIL_REPO: ${{ vars.DAILY_MAIL_REPO }}
+          VERDICT: ${{ steps.check.outputs.verdict }}
+        run: |
+          if [ -z "$MAIL_REPO" ] || [ -z "$GH_TOKEN" ]; then
+            echo "::notice::the daily mail is not connected (variable DAILY_MAIL_REPO, secret SITE_DISPATCH_TOKEN); it runs on its own late schedule"
+            exit 0
+          fi
+          since="$(date -u -d '1 minute ago' +%Y-%m-%dT%H:%M:%SZ)"
+          if ! gh workflow run daily-mail.yml -R "$MAIL_REPO" --ref main -f by=after-run -f verdict="${VERDICT:-RED}"; then
+            echo "::error::the daily mail could not be started (token expired, or its workflow is off)"
+            exit 1
+          fi
+          for _ in $(seq 1 30); do
+            sleep "${PAUSE:-20}"
+            state="$(gh run list -R "$MAIL_REPO" --workflow daily-mail.yml --event workflow_dispatch \
+              --created ">=$since" --limit 1 --json status,conclusion \
+              --jq '.[0] | "\(.status) \(.conclusion)"' || true)"
+            case "$state" in
+              "completed success") echo "the daily mail is out"; exit 0 ;;
+              completed*) echo "::error::the daily mail did not go out ($state)"; exit 1 ;;
+            esac
+          done
+          echo "::error::the daily mail was started but had not ended after 10 minutes"
+          exit 1
+
+      - name: Red when the day is red
+        if: ${{ steps.check.outputs.verdict == 'RED' }}
+        run: |
+          echo "::error::$(grep -m1 '^- RED' after.md || head -1 after.md)"
+          exit 1

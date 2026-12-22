@@ -128,6 +128,11 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   never starts a second retry for a slot (the record's `dispatch.by`, the run name
   "..., retry", and the retry's own gate), and does nothing while a daily run is going.
   A retry covers its slot for the watchdog whatever its end.
+- The check after the run (D-090): `afterrun.yml` starts when `daily` ends and runs
+  `python -m pricemon.afterrun --data data --pages`. One open issue labelled `after-run`
+  means something is wrong today; the next green check closes it. Its own schedule lines
+  are only for a day on which no daily run started. To ask it by hand: Actions,
+  after-run check, Run workflow. A held run is never started again by hand.
 - GitHub Pages: the `pages` job in `daily.yml` deploys `site/` when the repository
   variable `PAGES_ENABLED` is `true` (D-026).
 
@@ -195,6 +200,19 @@ held run, a crash, or a re-run that committed nothing.
      started by `workflow_dispatch` a few minutes after F1's data commit.
 - Renew it before it expires (same steps, update the secret's value); until then the
   site falls back to its own late schedule.
+
+### Daily mail (D-090)
+
+The owner's one mail a day is written by a workflow (`daily-mail.yml`) in another
+repository, because it also reports on things that are not public. `afterrun.yml` starts
+it on time and waits for its end, so a mail that never runs turns this check red.
+
+- Variable: `DAILY_MAIL_REPO` (Settings, Secrets and variables, Actions, Variables):
+  owner and name of that repository. Not set: the check prints a notice and the mail runs
+  on its own, later schedule.
+- The token of `SITE_DISPATCH_TOKEN` must cover that repository too (Actions read and
+  write): edit the token, Repository access, add the repository. The secret's value does
+  not change.
 
 ### The weekly owner check (D-074)
 

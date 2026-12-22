@@ -42,6 +42,7 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `termsread.py` | Terms reading dates (`config/terms-read.yml`), the 90-day due list and its check request, changed readings after a check (D-075). |
 | `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). The run log and the status are written to a temporary file and renamed (D-078). |
 | `dictionary.py` | The data dictionary: every column and field of the files under `data/`, rendered into the README and the dataset card and tested against the committed files (D-078). |
+| `afterrun.py` | The check after the daily run (D-090): compares `status.json`, the public feed and the monitor's own pages, says GREEN, YELLOW, RED or NOT DUE; standard library only, reads no store |
 | `schedule.py` | The cron slots of `daily.yml` and `watchdog.yml` as data (tests keep them equal), the gate that decides every daily trigger (on-time dispatch with `slot`, late schedule events, the watchdog; INC-007, INC-009), and the on-time / late / missed slot accounting. |
 | `feed.py` | The public feed `data/public/feed.json` (`steadydata.feed/v1`), rewritten atomically after every ok or partial run. |
 | `alert.py` | Whether a run needs an alert, and the alert text. |
@@ -268,9 +269,11 @@ with no `runs.jsonl` entry of status `ok`/`partial` within 3 hours after the slo
 | `checks.yml` | `workflow_dispatch` only (D-051) | live checks; commits `checks/results/<id>/` |
 | `daily.yml` | `17 6 * * *` (the Black Friday extra runs ended on 27 Nov 2026, D-031); `workflow_dispatch` | job `timeout-minutes: 45` (D-020), no request after 38 minutes, a `pages` job that deploys `site/` when `vars.PAGES_ENABLED` is `true` (D-026), `concurrency: daily` (no cancel), commits `data/`, uploads Parquet, publishes Sheet, builds `site/`. A run that needs the owner opens or updates a GitHub issue labelled `run-alert`; the job ends red (GitHub's failure email) only when nothing was published (crashed, held, unfinished, data commit or feed failed), and a run that published with an alert, such as a partial run, ends green with a warning (D-088). A `site` job then starts steadydata.co's `refresh.yml` once after a run that published, with `SITE_DISPATCH_TOKEN` (FX-1213-02). A `slot` gate job skips a scheduled run whose slot is already filled (D-027) and runs an on-time dispatch (`slot` time, or `auto` from the owner's own cron) once per slot (D-028, D-030). |
 | `watchdog.yml` | `47 8 * * *`, `47 16 * * *`; `workflow_dispatch` | if no ok, partial or held run started since the latest daily slot and none is queued or running: starts `daily.yml`, opens or updates a `run-alert` issue, fails (INC-007, D-027) |
+| `afterrun.yml` | the end of `daily`; `11 0 * * *`, `53 7 * * *`, `37 12 * * *`; `workflow_dispatch` | judges the day an hour after the slot: the run, the feed, the dashboard and steadydata.co (`pricemon.afterrun`, D-090). Something wrong opens or updates one issue labelled `after-run`, GREEN closes it, RED ends the job red; then it starts the owner's daily mail and waits for its end when `vars.DAILY_MAIL_REPO` names its repository |
 
 Scheduled workflows run on the default branch, `main`. GitHub can start a slot
-hours late or drop it (INC-006, INC-007); the watchdog covers both.
+hours late or drop it (INC-006, INC-007); the watchdog covers both. `afterrun.yml` does not
+depend on that: it starts when the daily run ends.
 
 ## Exit codes of `python -m pricemon.run`
 
