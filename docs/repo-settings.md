@@ -4,27 +4,21 @@
 
 **Description** (under 350 characters):
 
-> Daily price, sale and stock monitor for 100+ US online stores: polite web scraping, prices checked against a second source, full history in CSV and Parquet, and a live dashboard. Python, DuckDB, GitHub Actions. By SteadyData. Built and maintained by Siddharth Kumar, Founder of SteadyData.
+> Live price, sale and stock monitor for US online stores, read once a day and checked against a second source. Open dashboard, CSV and full history. Built by SteadyData: competitor price monitoring for online stores.
 
 **Website:** https://monitor.steadydata.co/
 
-**Topics** (14):
+**Topics** (8):
 
 ```
-web-scraping
 price-monitoring
-price-tracking
+competitor-price-tracking
+competitor-analysis
 ecommerce
 shopify
-competitor-analysis
-data-pipeline
-etl
-python
-duckdb
-parquet
-github-actions
-pydantic
-data-quality
+price-tracking
+web-scraping
+open-data
 ```
 
 Tick "Include in the home page": Releases (data downloads) and Packages off, Deployments on
