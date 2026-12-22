@@ -57,20 +57,13 @@ def _readme_with_a_hostile_store(tmp_path: Path) -> str:
 
 def test_store_text_cannot_write_markdown_on_the_readme(tmp_path: Path) -> None:
     text = _readme_with_a_hostile_store(tmp_path)
-    assert "Free gift" in text  # the product is shown, as text
-    # No line of the README starts with the injected heading, and no table row is cut.
-    assert not any(line.lstrip().startswith("# Injected") for line in text.splitlines())
-    rows = [line for line in text.splitlines() if "Free gift" in line and line.startswith("|")]
-    assert rows
-    assert all(line.rstrip().endswith("|") for line in rows)
+    # The move is shown by store category; no text or link of the store reaches the page.
+    assert "| Audio | Price down (-25.0%) | $40.00 | $30.00 |" in text
+    for hostile in ("Free gift]", "onerror", "Injected", "evil.example", "a.example", "Store A"):
+        assert hostile not in text, hostile
     html = markdown.markdown(text, extensions=["tables"])
-    # The only links into the hostile text are the monitor's own product links.
-    assert 'href="https://evil.example' not in html
     for markup in ("<img src=x", "<h1>Injected", "<strong>bold</strong>", "<code>code</code>"):
         assert markup not in html, markup
-    assert (
-        'href="https://a.example/products/x%29%20%5By%5D%28https%3A%2F%2Fevil.example%2Fh"' in html
-    )
 
 
 def test_md_text_escapes_and_keeps_one_line() -> None:

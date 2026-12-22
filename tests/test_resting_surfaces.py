@@ -126,7 +126,7 @@ def test_feed_counts_resting_stores_without_naming_them(
     assert on_disk["last_run"]["stores_resting"] == 1
 
 
-def test_readme_names_the_resting_store_and_counts_it_apart(
+def test_readme_counts_the_resting_store_apart_and_never_names_it(
     resting_run: tuple[Path, Path, dict[str, Any]],
 ) -> None:
     data, stores, _ = resting_run
@@ -137,9 +137,10 @@ def test_readme_names_the_resting_store_and_counts_it_apart(
     # (D-065): the resting store is not counted as updated.
     assert ", each due to be read once a day. The run of 4 December 2026 updated 1 of 2." in text
     assert (
-        "Resting after repeated rate limits: Takeya (not read until 11 Dec 2026); "
+        "Resting after repeated rate limits: 1 store (not read until 11 Dec 2026); "
         "its last good prices stay live." in text
     )
+    assert "Takeya" not in text
     assert "Latest run: 1 of 2 stores updated; 1 resting." in text
     assert "all read every day" not in text
 

@@ -33,13 +33,15 @@ The full table has 107,665 rows (106,573 read by the run of 22 December 2026, 1,
 
 In the run of 22 December 2026: 17 price drops, 148 price rises, 2 sales started, 58 sales ended, 398 items sold out, 919 items back in stock, 152 new product options, 318 product options removed. The biggest moves:
 
-| Store | Product | What changed | Before | Now |
-|---|---|---|---:|---:|
-| Juvia's Place | [Culture Multichrome Shadow (Eye Candy)](https://www.juviasplace.com/products/culture-single-pigments-and-eyeshadow) | Price up, Sale ended (+100.0%) | $7.50 | $15.00 |
-| Juvia's Place | [Culture Multichrome Shadow (Finesse)](https://www.juviasplace.com/products/culture-single-pigments-and-eyeshadow) | Price up, Sale ended (+100.0%) | $7.50 | $15.00 |
-| Juvia's Place | [Culture Multichrome Shadow (Issa Look)](https://www.juviasplace.com/products/culture-single-pigments-and-eyeshadow) | Price up, Sale ended (+100.0%) | $7.50 | $15.00 |
+| Store category | What changed | Before | Now |
+|---|---|---:|---:|
+| Beauty | Price up, Sale ended (+100.0%) | $7.50 | $15.00 |
+| Outdoor | Price up (+81.8%) | $15.40 | $28.00 |
+| Home & kitchen | Price up (+75.0%) | $40.00 | $70.00 |
+| Audio | Price down (-48.6%) | $358.12 | $183.96 |
+| Coffee & tea | Price up, Sale ended (+42.9%) | $22.40 | $32.00 |
 
-Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
+One row per store category, the biggest move in it. Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
@@ -104,7 +106,6 @@ All of them in plain words: [docs/method.md](docs/method.md#what-broke-and-how-i
 SteadyData builds and runs monitors like this one for any set of online stores or websites.
 
 - **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
-- **Fixed price:** Plans from $99 a month: https://steadydata.co/pricing/
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample](https://steadydata.co/contact/)** · [hello@steadydata.co](mailto:hello@steadydata.co)

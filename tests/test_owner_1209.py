@@ -67,7 +67,10 @@ def test_placeholder_moves_stay_out_of_the_biggest_moves(tmp_path: Path) -> None
     text = render(README, context(cfg.data, stores, PUBLIC))
     moves = text[text.index("The biggest moves:") : text.index("Every change is in the")]
     assert "$99,999.00" not in moves  # the live sample may still show the row as it is
-    assert "| Alpha | [Product" in moves
+    # One row per store category; the store and its product page are never named.
+    assert "Alpha" not in moves
+    assert "](" not in moves
+    assert "| Price down (-20.0%) |" in moves
     assert "-20.0%" in moves
     assert (
         "1 price move of more than 5 times or under a fifth is left out of the biggest "

@@ -35,12 +35,16 @@ The run of {{ f.run_date }} was the first one: it recorded {{ "{:,}".format(f.ch
 {%- elif f.changes or f.changes_left_out -%}
 In the run of {{ f.run_date }}: {{ change_summary }}.{% if q.baseline_rows %} {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.{% endif %}{% if f.changes %} The biggest moves:
 
-| Store | Product | What changed | Before | Now |
-|---|---|---|---:|---:|
-{% for c in f.changes[:3] -%}
-| {{ c.store|md }} | {% if c.url %}[{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}]({{ c.url }}){% else %}{{ c.product|md }}{% if c.variant %} ({{ c.variant|md }}){% endif %}{% endif %} | {{ c.events|join(", ") }}{% if c.pct is not none %} ({{ "%+.1f"|format(c.pct) }}%){% endif %} | {{ c.old_price }} | {{ c.new_price }} |
+| Store category | What changed | Before | Now |
+|---|---|---:|---:|
+{% set seen = namespace(titles=[]) -%}
+{% for c in f.changes -%}
+{% for row in f.store_table if c.store in row.names and row.title not in seen.titles and seen.titles|length < 5 -%}
+{% set seen.titles = seen.titles + [row.title] -%}
+| {{ row.title|md }} | {{ c.events|join(", ") }}{% if c.pct is not none %} ({{ "%+.1f"|format(c.pct) }}%){% endif %} | {{ c.old_price }} | {{ c.new_price }} |
+{% endfor -%}
 {% endfor %}
-{% else %} {% endif %}{% if f.changes_left_out %}{{ f.changes_left_out }} price {{ "move" if f.changes_left_out == 1 else "moves" }} of more than 5 times or under a fifth {{ "is" if f.changes_left_out == 1 else "are" }} left out of the biggest moves: most likely not a real selling price; the change log keeps {{ "it" if f.changes_left_out == 1 else "them" }}. {% endif %}Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
+One row per store category, the biggest move in it. {% else %} {% endif %}{% if f.changes_left_out %}{{ f.changes_left_out }} price {{ "move" if f.changes_left_out == 1 else "moves" }} of more than 5 times or under a fifth {{ "is" if f.changes_left_out == 1 else "are" }} left out of the biggest moves: most likely not a real selling price; the change log keeps {{ "it" if f.changes_left_out == 1 else "them" }}. {% endif %}Every change is in the [daily change log]({{ repo_url }}/tree/{{ pub.branch }}/data/changes).
 {%- elif q.baseline_rows -%}
 In the run of {{ f.run_date }}: {{ change_summary }}. {{ q.stores_added }} {{ "store" if q.stores_added == 1 else "stores" }} joined the data in this run; their {{ "{:,}".format(q.baseline_rows) }} product options are a starting point, not changes.
 {%- else -%}
@@ -49,7 +53,7 @@ No prices, sales or stock changed in the run of {{ f.run_date }}.
 
 ## Stores in the monitor
 
-{{ stores|length }} US online stores in {{ f.store_table|length }} categories, each due to be read once a day. {% if not f.run %}No run has been published yet.{% elif f.complete_read %}The run of {{ f.run_date }} updated all {{ f.stores_covered }}.{% else %}The run of {{ f.run_date }} updated {{ f.stores_published }} of {{ f.stores_covered }}{% if q.not_updated %}; the others keep their last good prices, each marked with the day it was read{% endif %}.{% endif %}{% if q.resting %} Resting after repeated rate limits: {% for r in q.resting %}{{ r.name|md }} (not read until {{ r.until }}){% if not loop.last %}, {% endif %}{% endfor %}; {{ "its" if q.resting|length == 1 else "their" }} last good prices stay live.{% endif %}
+{{ stores|length }} US online stores in {{ f.store_table|length }} categories, each due to be read once a day. {% if not f.run %}No run has been published yet.{% elif f.complete_read %}The run of {{ f.run_date }} updated all {{ f.stores_covered }}.{% else %}The run of {{ f.run_date }} updated {{ f.stores_published }} of {{ f.stores_covered }}{% if q.not_updated %}; the others keep their last good prices, each marked with the day it was read{% endif %}.{% endif %}{% if q.resting %} Resting after repeated rate limits: {{ q.resting|length }} {{ "store" if q.resting|length == 1 else "stores" }} (not read until {{ q.resting|map(attribute="until")|unique|join(", ") }}); {{ "its" if q.resting|length == 1 else "their" }} last good prices stay live.{% endif %}
 
 | Category | Stores |
 |---|---:|
@@ -104,7 +108,6 @@ All of them in plain words: [docs/method.md](docs/method.md#what-broke-and-how-i
 {{ pub.company }} builds and runs monitors like this one for any set of online stores or websites.
 
 - **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
-- **Fixed price:** Plans from $99 a month: {{ pub.pricing }}
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample]({{ pub.contact }})** · [{{ pub.email }}](mailto:{{ pub.email }})

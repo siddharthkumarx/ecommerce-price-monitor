@@ -77,7 +77,10 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
         assert bad not in text, bad
     positions = [text.index(s) for s in SECTIONS]
     assert positions == sorted(positions)
-    assert "Alpha \\| Co" in text  # table cells escaped
+    # Stores by category, never by name or address (the list is config/stores.yml).
+    for named in ("Alpha", "Beta", "alpha.example", "beta.example"):
+        assert named not in text, named
+    assert "| Outdoor | Price down, Sale started (-20.0%) |" in text
     assert "30 price drops, 30 sales started" in text  # What changed today, from the run
     assert all(alt.strip() for alt in re.findall(r'alt="([^"]*)"', text))
     assert "hello@steadydata.co" in text
@@ -92,7 +95,9 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
         "within 48 hours"
     )
     assert f"- **Free sample first:** {offer}." in text
-    assert "Plans from $99 a month: https://steadydata.co/pricing/" in text
+    # Prices are on steadydata.co, not in the README.
+    for price in ("Plans from", "a month", "steadydata.co/pricing"):
+        assert price not in text, price
     for stale in ("20-50", "20\u201350", "freelancer", "Freelancer"):
         assert stale not in text, stale
     assert "founder of SteadyData" not in text  # capital F
