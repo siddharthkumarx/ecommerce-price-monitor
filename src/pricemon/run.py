@@ -120,9 +120,11 @@ from pricemon.outputs import (
     build_status,
     change_log_path,
     detail_path,
+    drop_run_record,
     event_counts,
     iso,
     last_ok_times,
+    newer_run,
     parse_iso,
     published_since_listed,
     read_runs,
@@ -1038,15 +1040,24 @@ def process(
         print(f"public feed not written: {record['feed']['error']}", flush=True)
     record["feed_written"] = bool(record["feed"].get("written"))
     append_run(data, record)
-    write_status(data, build_status(read_runs(data), now))
-    if feed_text is not None:
-        try:
-            write_feed_text(data, feed_text)
-        except Exception as exc:
-            record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
-            print(f"public feed not written: {record['feed']['error']}", flush=True)
-            record["feed_written"] = False
-            amend_last_run(data, {"feed": record["feed"], "feed_written": False})
+    try:
+        write_status(data, build_status(read_runs(data), now))
+        if feed_text is not None:
+            try:
+                write_feed_text(data, feed_text)
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"[:300]
+                record["feed"] = {"written": False, "error": error}
+                print(f"public feed not written: {error}", flush=True)
+                record["feed_written"] = False
+                amend_last_run(data, {"feed": record["feed"], "feed_written": False})
+    except BaseException:
+        # The record is written and the status, or the word that the feed is not, could
+        # not be: the run log would call a run finished whose status and feed still show
+        # the run before. Its record goes, so it is a crashed run like any other: its
+        # files are put back and the day is run again (INC-030).
+        drop_run_record(data, str(record["run_id"]))
+        raise
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
 
@@ -1442,6 +1453,15 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         # the run log keeps one record per run and its counts stay true (G-10).
         print(f"run {run_id} is already recorded as {done['status']}: not processed again")
         return {"ok": EXIT_OK, "partial": EXIT_PARTIAL}.get(str(done["status"]), EXIT_HELD)
+    later = newer_run(cfg.data, run_at)
+    if later is not None:
+        # A run of the past (its job started again after a later run finished): nothing
+        # is read and nothing is written, the later run's data stays as it is (INC-029).
+        print(
+            f"run {run_id} started before run {later['run_id']}, which is recorded as "
+            f"{later['status']}: a run of the past is not processed"
+        )
+        return {"ok": EXIT_OK, "partial": EXIT_PARTIAL}.get(str(later["status"]), EXIT_HELD)
     if cfg.fetch_in:
         # The run started with its first shard: duration and record time from there.
         started -= max(0.0, (datetime.now(UTC) - run_at).total_seconds())

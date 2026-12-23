@@ -28,8 +28,10 @@ number by hand into docs, README, dashboard or SVGs.
   `data/` to it too. Always `git pull --rebase` before you push. The workflows'
   own commits retry their push with `git pull --rebase` (8 tries over about 3 minutes).
 - A job of a daily run that failed can be started again ("Re-run failed jobs"): a run
-  already recorded is not processed twice (D-078). Do not start a fetch shard again
-  after its run was recorded: it would read its stores for nothing.
+  already recorded is not processed twice (D-078), and a run that started before a run
+  already in the log is not processed at all, so an old dead run started again changes
+  nothing (INC-029). Do not start a fetch shard again after its run was recorded: it
+  would read its stores for nothing.
 - Small, meaningful commits (`area: what and why`). Update
   `docs/build-progress.md` after every item.
 - Every file in git stays under 50 MB. The history is the change log in git

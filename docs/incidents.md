@@ -697,3 +697,37 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **Regression tests:** `tests/test_inc028_day_old_answer.py`; 1 Jan in
   `tests/test_storm_replay.py` (with the header: not read; without it, on a day every
   price changed: the `.js` disagrees).
+
+## INC-029 - The job of an old dead run, started again, put yesterday's catalog back (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 20). No recorded run did this.
+- **What the public would have seen.** A second run of 25 Dec died after its pipeline
+  step. The run of 26 Dec published. Then "Re-run failed jobs" was pressed on the dead
+  run: its shard files held the catalog of the 25th, and the run job checks out the
+  branch as it is now. The snapshot went back to the 25th, 56 changes were published the
+  wrong way round into the log of the 25th, the status, the feed and the README named a
+  run of the day before as the latest, and the next day published the real changes of the
+  26th a second time. The one signal was the after-run check with a cause that was not
+  the cause ("no daily run started today").
+- **Fix:** a run that started before a run already in the log (ok, partial or held) is a
+  run of the past and is not processed: nothing is read, nothing is written
+  (`outputs.newer_run`, the second check in `run.run`). A dead run with no later run
+  after it is still processed when its job is started again, as before.
+- **Regression tests:** `tests/test_inc029_run_of_the_past.py` (the first two tests).
+
+## INC-030 - A disk that filled right after the run record left the status and the feed a day behind (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 19), by filling the disk at every
+  write of the pipeline step in turn. INC-018 covered a disk that fills before the record.
+- **What the public would have seen.** The record was written, the status or the feed
+  could not be. The run log said "ok", the new snapshot, change log, README and dashboard
+  were committed, and `status.json` or the feed still showed the run before, all day: the
+  slot counted as covered, so no second run came. The alert said "the last good data
+  stays live", which was not so.
+- **Fix:** the record is taken off the run log again when the status, or the word that
+  the feed was not written, cannot be written after it (`outputs.drop_run_record`, cut
+  in place, which needs no free space). The run is then a crashed run like any other: its
+  files go back and the day is run again. The workflow's own check (`whole`, INC-018)
+  also puts every file back when the status does not show the run log's last record.
+- **Regression tests:** `tests/test_inc029_run_of_the_past.py` (the last three tests);
+  `tests/test_daily_whole.py` (two tests).

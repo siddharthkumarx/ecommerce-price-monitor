@@ -52,7 +52,9 @@ def repo(tmp_path: Path) -> Path:
     (data / "runs.jsonl").write_text(
         json.dumps({"run_id": "20270104T061700Z", "status": "ok"}) + "\n", encoding="utf-8"
     )
-    (data / "status.json").write_text('{"runs_total": 1}\n', encoding="utf-8")
+    (data / "status.json").write_text(
+        '{"runs_total": 1, "last_run": {"run_id": "20270104T061700Z"}}\n', encoding="utf-8"
+    )
     (data / "badges" / "last-run.json").write_text('{"message": "4 Jan"}\n', encoding="utf-8")
     (data / "pace.json").write_text("{}\n", encoding="utf-8")
     (tmp_path / "README.md").write_text("old\n", encoding="utf-8")
@@ -88,7 +90,8 @@ def _half_written(repo: Path) -> None:
 def _record(repo: Path, record: dict[str, Any]) -> None:
     with (repo / "data" / "runs.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record) + "\n")
-    (repo / "data" / "status.json").write_text('{"runs_total": 2}\n', encoding="utf-8")
+    status = {"runs_total": 2, "last_run": {k: record[k] for k in ("run_id", "status")}}
+    (repo / "data" / "status.json").write_text(json.dumps(status) + "\n", encoding="utf-8")
     (repo / "data" / "badges" / "last-run.json").write_text('{"message": "5 Jan"}\n', "utf-8")
 
 
@@ -146,6 +149,37 @@ def test_a_run_with_its_record_is_left_alone(repo: Path, record: dict[str, Any])
     assert out == ""
     assert _git(repo, "status", "--porcelain", "--untracked-files=all") == before
     assert (repo / "data" / "latest" / "snapshot.csv").read_text("utf-8").endswith("a,90\n")
+
+
+@pytest.mark.parametrize("status", ["ok", "crashed"])
+def test_a_record_the_status_does_not_show_is_no_whole_run(repo: Path, status: str) -> None:
+    """INC-030: the disk filled after the record and before the status. The run log says
+    the run finished, the status still shows the run before: everything goes back, the
+    record too, so the day counts as not run and is run again."""
+    _half_written(repo)
+    _record(repo, {"run_id": RUN_ID, "status": status, "error": "x; not put back: pace.json"})
+    (repo / "data" / "status.json").write_text(
+        '{"runs_total": 1, "last_run": {"run_id": "20270104T061700Z"}}\n', encoding="utf-8"
+    )
+    state, out = _run_step(repo)
+    assert state == "state=none"
+    assert "::warning::" in out
+    assert _git(repo, "status", "--porcelain", "--untracked-files=all") == ""
+    assert RUN_ID not in (repo / "data" / "runs.jsonl").read_text("utf-8")
+
+
+def test_a_status_of_a_record_that_went_is_no_whole_run_either(repo: Path) -> None:
+    """The status was written for the "ok" record, the disk filled at the badges, the
+    record was taken back and a crash written down: the status still says "ok"."""
+    _half_written(repo)
+    _record(repo, {"run_id": RUN_ID, "status": "crashed", "error": "OSError: no space"})
+    (repo / "data" / "status.json").write_text(
+        json.dumps({"runs_total": 2, "last_run": {"run_id": RUN_ID, "status": "ok"}}) + "\n",
+        encoding="utf-8",
+    )
+    state, _ = _run_step(repo)
+    assert state == "state=none"
+    assert _git(repo, "status", "--porcelain", "--untracked-files=all") == ""
 
 
 def test_a_run_log_that_cannot_be_read_counts_as_no_record(repo: Path) -> None:
