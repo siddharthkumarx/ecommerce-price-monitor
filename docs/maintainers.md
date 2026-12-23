@@ -90,6 +90,10 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   committed data is rewritten once without its name. A run whose snapshot holds a
   store that is neither listed nor retired stops with an error. `--withdraw` takes a
   store out of the committed data by hand; past run totals are never rewritten.
+- Do not push a hand step on `data/` while the daily run works (06:17 to about 07:00
+  UTC). A run whose data files another commit changed meanwhile is not pushed: its
+  commit step fails, the alert goes out and the retry runs the day again, about two
+  hours late (INC-036).
 - Retired stores: `config/retired.yml` (id, name, category, date, reason).
   `sources.py` keeps them out of `config/stores.yml` and copies the list into it;
   the next run closes their open rows without change events; every surface says

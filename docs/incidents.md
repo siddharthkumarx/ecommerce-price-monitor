@@ -815,3 +815,23 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   and no difference, so no store is named as affected.
 - **Regression tests:** `tests/test_grade_data.py`
   (`test_the_js_check_compares_the_was_price_and_a_difference_is_a_mismatch`).
+
+## INC-036 - A hand step pushed while a run worked was mixed into the run's files (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 18). No recorded run did this; the
+  daily run works from 06:17 to about 06:55 UTC, the middle of the owner's working day.
+- **What the public would have seen.** `pricemon.moved --mark` and `--rebuild` took a
+  store's rows out of the snapshot and were pushed between the run job's checkout and its
+  "Commit data" step. The step's `git pull --rebase -X theirs` merged the two line by
+  line: a snapshot of 3,870 rows next to a status, a feed and a README that said 3,930
+  rows and "64 of 64 stores updated". Nothing said so until the next run.
+- **Fix:** the data files the run wrote come through the rebase exactly as the run wrote
+  them, or the run is not pushed: the step fails, the alert goes out and the retry runs
+  the day again on the new state, the hand step included. A commit on other files (a
+  note, the README, a data file the run did not write) holds nothing back, and a plain
+  conflict is still the run's to win (INC-006).
+- **Cost:** on such a day the run is published by the retry, about two hours late.
+- **Not covered:** a hand step on a file the run did not write (`--mark` alone) takes
+  effect from the next run, as it would if pushed a minute after the run.
+- **Regression tests:** `tests/test_inc036_hand_step_during_run.py` (the workflow's own
+  step, in a small repository with a remote).

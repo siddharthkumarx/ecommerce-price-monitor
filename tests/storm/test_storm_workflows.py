@@ -78,9 +78,8 @@ def test_the_limits_the_machine_enforces_are_the_workflows() -> None:
 def test_the_commit_step_is_taken_from_the_workflow() -> None:
     script = machine.commit_script()
     assert "git add data README.md assets/*.svg" in script
-    assert (
-        'git pull --rebase -X theirs origin "$BRANCH" && git push origin "HEAD:$BRANCH"' in script
-    )
+    pull, push = 'git pull --rebase -X theirs origin "$BRANCH"', 'git push origin "HEAD:$BRANCH"'
+    assert script.index(pull) < script.index(push)
     # The steps after the pipeline run whatever the step before them did.
     steps = {s.get("id") or s.get("name"): s for s in _daily()["jobs"]["run"]["steps"]}
     for key in ("Build dashboard", "Render README and visuals", "commit", "published"):

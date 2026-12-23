@@ -2412,7 +2412,9 @@ store's page is read (INC-024): one request more per store, at the same pace.
 processed (INC-029); a run record whose status could not be written is taken back, and the
 workflow's `whole` step puts every file back when the status does not show the log's last
 record (INC-030). The switch-on rule of D-079 is switched on (INC-035): its condition, 7
-published runs that carry the count, is met by 15, and no store had a difference.
+published runs that carry the count, is met by 15, and no store had a difference. The
+"Commit data" step of `daily.yml` pushes the run only when the data files it wrote came
+through the rebase as the run wrote them (INC-036).
 
 - Tests: `tests/storm/test_storm_*.py`, `tests/test_storm_replay.py` (14 days in the
   normal suite), and one file per incident (`tests/test_inc0*.py`).
