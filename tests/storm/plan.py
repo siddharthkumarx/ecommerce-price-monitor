@@ -196,7 +196,9 @@ _REPLAY_STORES: dict[int, list[tuple[int, tuple[str, ...], dict[str, dict[str, A
     ],
     2: [
         (13, ("currency_geo",), {"currency_geo": {"shape": "catalog"}}),  # INC-019
-        (14, ("currency_geo",), {"currency_geo": {"shape": "page"}}),  # INC-017
+        # INC-017: only the product page shows another currency, on the Saturday this
+        # store's weekly page read is due.
+        (41, ("currency_geo",), {"currency_geo": {"shape": "page"}}),
     ],
     3: [
         (REPLAY_SMALL, ("x100",), {}),  # INC-026
