@@ -489,13 +489,34 @@ def recount(root: Path) -> Recount:
             len(ever - now_listed),
             "the others left before their first published read",
         )
+    m = re.search(r"Latest run: ([\d,]+) rows? set aside", readme)
+    if m:
+        # The detail file lists the first rejected rows of every store that had one.
+        examples = detail.get("reject_examples") or {}
+        if number(m.group(1)) == 0 or not examples:
+            out.claim(
+                "README: rows set aside (stores with a rejected row)",
+                0 if number(m.group(1)) == 0 else "some",
+                0 if not examples else "some",
+                "README.md",
+            )
+        else:
+            out.note(
+                "README: rows set aside",
+                number(m.group(1)),
+                sum(len(v) for v in examples.values()),
+                "the detail file lists the first rejected rows of each store, not all",
+            )
     m = re.search(r"([\d,]+) free gifts and \$0 items left out", readme)
     if m:
+        # A count with nothing behind it in the raw files: the run does not keep the items
+        # it left out, so nobody can count them again. The page stops showing it with the
+        # first run on the template of storm-1223; a page rendered before that still does.
         out.note(
             "README: free gifts and $0 items left out",
             number(m.group(1)),
-            last.get("free_variants"),
-            "the run record's own count: the raw files hold no second count",
+            "-",
+            "cannot be counted again from the raw files: leaves the page (storm-1223)",
         )
     return out
 
