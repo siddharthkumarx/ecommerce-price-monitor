@@ -31,6 +31,11 @@ from pricemon import trade
 
 _SPACE = re.compile(r"\s+")
 
+# What may follow the words of a rule: nothing, a mark, a number, or a word that goes on
+# about the add-on ("by Route", "with Accident Coverage"). Another noun makes it a product:
+# "Protection Plan Journal", "Package Protection Bag", "Donation Tote".
+_TAIL = r"(?=\s*(?:$|[-\u2013:,(|]|(?:with|by|for|from|to|under|via|plans?)\b|\$?\d))"
+
 _ADD_ON = [
     # "Shipping Protection", "Route Package Protection", "ShipInsure Package Protection"
     r"\b(?:shipping|shipment|order|package|parcel|delivery|checkout)\s+(?:protection|insurance)\b",
@@ -42,13 +47,13 @@ _ADD_ON = [
     r"\bextended\s+warrant(?:y|ies)\b",
     r"^warranty\s+(?:claim|plan|extension|upgrade)s?\b",
     # "2 Year Product Repair under $1,000.00 (ACC + PREPAID)", "... Upsell Under $250.00"
-    r"^\d+\s+year\s+product\s+repair\b",
+    r"^\d+\s+year\s+product\s+repair(?:\s+upsell)?\b",
 ]
 _CHARGE = [
     r"\bshipping\s?charges?\b",
     r"^price\s+(?:difference|adjustment)s?\b",
     # "$25 Repair Fee", "Upgrade Fee", "Minimum Denim Service Fee": the title ends there
-    r"\bfee\s*(?:\([^)]*\))?$",
+    r"(?<!\bno )\bfee(?=\s*(?:\([^)]*\))?$)",
     r"^donat(?:ion|e)\b",
     r"^(?:carbon|climate)[- ]neutral\s+(?:order|shipping|shipment|delivery)\b",
 ]
@@ -57,19 +62,22 @@ _NOT_FOR_SALE = [
     r"^\d+\s+test$",
     r"\btest\s+(?:product|listing)\b",
     r"^bundles?\s+test\b",
-    r"\b(?:for\s+)?internal\s+use(?:\s+only)?\b",
+    r"\binternal\s+use(?:\s+only)?\b",
     r"\bdo\s+not\s+(?:buy|purchase|order)\b",
     r"^free\s+gift\b",
     r"[-\u2013(]\s*free\s+gift\)?$",
 ]
+
+
+def _rule(words: list[str]) -> re.Pattern[str]:
+    return re.compile(f"(?:{'|'.join(words)}){_TAIL}", re.IGNORECASE)
+
+
 CART_ADD_ON = "cart add-on"
 _RULES = (
-    (CART_ADD_ON, re.compile("|".join(f"(?:{p})" for p in _ADD_ON), re.IGNORECASE)),
-    ("fee, charge or donation", re.compile("|".join(f"(?:{p})" for p in _CHARGE), re.IGNORECASE)),
-    (
-        "test, internal or free-gift listing",
-        re.compile("|".join(f"(?:{p})" for p in _NOT_FOR_SALE), re.IGNORECASE),
-    ),
+    (CART_ADD_ON, _rule(_ADD_ON)),
+    ("fee, charge or donation", _rule(_CHARGE)),
+    ("test, internal or free-gift listing", _rule(_NOT_FOR_SALE)),
 )
 # "Solar Panel with Extended Warranty": a product that brings one along, not the add-on.
 _COMES_WITH = re.compile(

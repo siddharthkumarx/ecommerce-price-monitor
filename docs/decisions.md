@@ -2340,7 +2340,8 @@ listings. Their prices were read right, but they are not shop prices: they moved
 
 - by title: a named cart add-on, a fee, charge or donation, a test, internal-use or
   free-gift listing; or a product type the add-on apps write (whole value only);
-- a product that comes with one ("Solar Panel with Extended Warranty"), a repair service,
+- another noun after the words makes it a product ("Package Protection Bag", "Donation
+  Tote"); so a product that comes with one ("Solar Panel with Extended Warranty"), a repair service,
   a repair kit, a gift card, a gift box and a sample stay;
 - rows already live leave before the guard compares, with no change event and no
   rows-drop hold, also those of a store that was not read that day and on a held run
@@ -2359,6 +2360,6 @@ trial graduates joined by themselves (160 listed), and five tests stated the cou
 `tests/fixtures/lineup/` (`tests/frozen_list.py`), and a new one keeps the living list
 inside the time budget (3 shards of at most 54 stores and 300 requests each).
 
-- Tests: `tests/test_addons.py` (34 titles that were live, 30 that must stay, the first and
+- Tests: `tests/test_addons.py` (34 titles that were live, 48 that must stay, the first and
   second run under the rule, the rebuild by hand, the living snapshot once a run has
   published under the rule), `tests/test_grade_budgets.py`.
