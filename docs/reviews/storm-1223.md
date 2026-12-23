@@ -560,7 +560,14 @@ judge):
 | Day 19, the disk full at each of 16 points of the process step | wrong totals at 8 of them (the 5th to the 12th write) | 0 at those 8 and at the two beside them |
 | Day 20 in three forms | 56 changes the wrong way round in the first | 0 in all three |
 
-What he found and this branch did not fix is under Decisions 21 to 24.
+What he found and this branch did not fix is under Decisions 21 to 26.
+
+**The merge of `origin/main`.** At the last commit (23 Dec 2026, 21:00 UTC) `main` had not
+moved since `dd6307b`, so there was nothing to merge. This branch changes no file under
+`data/` and none under `checks/`. The run of 24 Dec will add a commit to `main` before
+this branch is merged; it touches only `data/`, the README and the pages, where `main`
+wins. On every push of this branch `ci` and `codeql` ran, and `visuals` once (the README
+template changed); nothing else started.
 
 ## Decisions for Siddharth
 
