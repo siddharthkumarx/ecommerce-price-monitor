@@ -94,6 +94,8 @@ class CurrencyPlan:
     # The date (YYYY-MM-DD) of the store's latest .js cross-check when it matched in
     # the last 7 days (D-070): it stands in when today's .js is refused.
     js_checked: str | None = None
+    # The page that gave the stored proof showed the catalog's prices (INC-019).
+    page_matched: bool = False
 
 
 def price_moves(products: list[dict[str, Any]], prev: Mapping[int, int]) -> tuple[int, int]:
@@ -715,6 +717,36 @@ def converted_mismatch(w: WitnessResult) -> bool:
         return False
 
 
+# The catalog's prices moved together, and the product page, which showed the catalog's
+# prices when it was last read, shows none of them today: the catalog is not the price
+# list a US shopper sees (a catalog converted for this visitor, say), so the page's
+# dollars say nothing about it (INC-019).
+MOVED_AWAY = "the catalog's prices moved and the product page shows none of them"
+PRICES_MOVED = "prices moved on "
+
+
+def page_shows_none(w: WitnessResult) -> bool:
+    """Every price the page's offers gave differs from the catalog's."""
+    return (
+        w.jsonld == "mismatch"
+        and w.jsonld_compared > 0
+        and w.jsonld_price_diffs >= w.jsonld_compared
+    )
+
+
+def moved_away(out: StoreFetch, plan: CurrencyPlan | None) -> bool:
+    """The catalog's prices moved since the live snapshot and a page that agreed with the
+    catalog before agrees with none of them now (INC-019). A store whose page never
+    shows the catalog's prices (a discount app) is not meant: its page proves dollars as
+    before."""
+    return (
+        plan is not None
+        and plan.page_matched
+        and (out.currency_signal or "").startswith(PRICES_MOVED)
+        and any(page_shows_none(w) for w in out.witnesses)
+    )
+
+
 def _currency_decided(
     out: StoreFetch,
     plan: CurrencyPlan | None,
@@ -729,6 +761,11 @@ def _currency_decided(
         # No proof: the page's currency is not the catalog's (INC-017). The store keeps its
         # last good rows, and the stored proof does not stand in (currency.py).
         out.status, out.reason = "held", f"currency not proven: {CONVERTED}"
+        out.currency_check = "not proven"
+        return False
+    if moved_away(out, plan):
+        # No proof either: the page and the catalog show two price lists (INC-019).
+        out.status, out.reason = "held", f"currency not proven: {MOVED_AWAY}"
         out.currency_check = "not proven"
         return False
     if out.currencies:

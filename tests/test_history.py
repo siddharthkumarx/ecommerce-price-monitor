@@ -140,3 +140,59 @@ def test_a_retired_store_is_closed_without_events_and_leaves_the_snapshot(
     kept = merge(con, [row("a", 1, 1000, RUN2)], {"a"}, RUN2)
     assert sorted(v.store_id for v in kept.open_versions) == ["a", "gone"]
     assert kept.closed_versions == []
+
+
+def _named(vid: int, price: int, at: datetime, product: int, handle: str, title: str) -> VariantRow:
+    return VariantRow.model_validate(
+        {
+            "store_id": "a",
+            "product_id": product,
+            "variant_id": vid,
+            "handle": handle,
+            "product_title": title,
+            "variant_title": "One",
+            "price_cents": price,
+            "compare_at_cents": None,
+            "availability": "in_stock",
+            "observed_at": at,
+        }
+    )
+
+
+def test_a_variant_id_used_again_for_another_product_is_removed_and_new(tmp_path: Path) -> None:
+    """INC-020 (storm-1223): the id of a 28.00 tee named a 190.00 lamp the next day, and
+    the lamp was published as a price rise of the tee."""
+    snap = tmp_path / "snapshot.csv"
+    con = connect()
+    load_snapshot(con, snap)
+    first = merge(con, [_named(1, 2800, RUN1, 100, "tee", "Tee")], {"a"}, RUN1)
+    write_snapshot(con, first.open_versions, snap)
+    con = connect()
+    load_snapshot(con, snap)
+    result = merge(con, [_named(1, 19000, RUN2, 200, "lamp", "Lamp")], {"a"}, RUN2)
+    assert [(e.event, e.handle, e.old_price_cents, e.new_price_cents) for e in result.events] == [
+        ("removed", "tee", 2800, None),
+        ("new", "lamp", None, 19000),
+    ]
+    (closed,) = result.closed_versions
+    assert (closed.handle, closed.valid_to) == ("tee", RUN2)
+    (now,) = result.open_versions
+    assert (now.handle, now.price_cents, now.valid_from) == ("lamp", 19000, RUN2)
+
+
+def test_a_product_renamed_moved_or_listed_twice_is_still_the_same_product(tmp_path: Path) -> None:
+    snap = tmp_path / "snapshot.csv"
+    for product, handle, title in (
+        (100, "tee-2027", "Tee 2027"),  # renamed, the same product id
+        (900, "tee", "Tee"),  # a new product id, the same handle and name
+        (900, "tee-copy", "Tee"),  # the same product under a second handle
+        (900, "tee", "Tee, new look"),  # a new id and a new name under its handle
+    ):
+        con = connect()
+        load_snapshot(con, None)
+        first = merge(con, [_named(1, 2800, RUN1, 100, "tee", "Tee")], {"a"}, RUN1)
+        write_snapshot(con, first.open_versions, snap)
+        con = connect()
+        load_snapshot(con, snap)
+        result = merge(con, [_named(1, 2500, RUN2, product, handle, title)], {"a"}, RUN2)
+        assert [e.event for e in result.events] == ["price_down"], (product, handle, title)

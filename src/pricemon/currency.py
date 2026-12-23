@@ -46,7 +46,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import CurrencyPlan, StoreFetch, converted_mismatch
+from pricemon.fetch import MOVED_AWAY, CurrencyPlan, StoreFetch, converted_mismatch
 
 STATE_FILE = "currency.json"
 PROOF_DAYS = 7
@@ -64,6 +64,9 @@ class Proof:
     host: str = ""
     handle: str | None = None
     run_id: str | None = None
+    # Whether that page's prices were the catalog's: match | mismatch | None when the
+    # page gave no prices to compare, or was read before INC-019.
+    page: str | None = None
 
     @property
     def usd(self) -> bool:
@@ -146,6 +149,7 @@ class CurrencyState:
             proof_host=(stored.host or None) if stored else None,
             prev_prices=prev_prices,
             js_checked=self.js_valid(store_id, day),
+            page_matched=stored is not None and stored.page == "match",
         )
 
     def to_json(self) -> dict[str, Any]:
@@ -190,12 +194,21 @@ def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at:
             # Converted prices that differ from the catalog prove no currency of the
             # catalog: the page stays due, as after a page in another currency (INC-017).
             seen = [f"{c} (converted)" for c in seen]
+        compared = {w.jsonld for w in f.witnesses} & {"match", "mismatch"}
+        page = "mismatch" if "mismatch" in compared else ("match" if compared else None)
+        if MOVED_AWAY in (f.reason or ""):
+            # The page showed none of the catalog's moved prices (INC-019): no proof, the
+            # page stays due, and it still counts as a page that agreed before, so the
+            # store is held for as long as the two price lists differ.
+            seen = [f"{c} (not the catalog's prices)" for c in seen]
+            page = "match"
         state.stores[f.store_id] = Proof(
             proven_at=stamp,
             currencies=seen,
             host=f.served_host or f.host,
             handle=next((w.handle for w in f.witnesses if w.currencies or w.theme_currency), None),
             run_id=run_id,
+            page=page,
         )
 
 

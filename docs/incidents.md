@@ -520,3 +520,61 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   repository), `tests/storm/test_storm_workflows.py` (the storm runs the workflow's text).
 - **Detection:** the step's warning in the job log; the job is red (exit code 1) and the
   run alert is raised as before.
+
+## INC-019 - A catalog priced for another visitor was published as dollars (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day. In the 64 recorded runs the
+  new hold would have fired on none of 4,628 store-days (14 price-move signals, 6 pages
+  that showed none of the catalog's prices, never both on one store-day).
+- **What the public would have seen.** For a day a shop answered this visitor's
+  `/products.json` and product `.js` with prices in another price list (converted for the
+  visitor's country), while its product page still showed its US-dollar prices at rate 1.
+  The page said USD, so the store was "proven today" and every row was published at the
+  converted amount, with a price change on every row: 507 wrong prices and 529 false
+  events of one store on one day of the baseline.
+- **Cause:** the US-dollar proof (D-006, D-060, INC-017) asks the page for its currency.
+  INC-017 added "a converted page whose prices differ proves nothing", by the page's own
+  rate; a page at rate 1 next to a converted catalog passed. The second source (`.js`)
+  agreed with the catalog, because both were converted.
+- **Fix:** the proof memory keeps whether the page's prices were the catalog's when it was
+  last read (`data/currency.json`, `page`). When the catalog's prices moved together (the
+  change signal of D-060, which already makes the run read the page) and a page that
+  agreed before shows none of the catalog's prices now, the page proves nothing: the store
+  is held ("currency not proven: the catalog's prices moved and the product page shows
+  none of them"), keeps its last good rows, and its page stays due until the two agree
+  again. A sale the page shows too, and a shop whose page never shows the catalog's
+  prices (a discount app, INC-017), publish as before. A proof stored before this fix has
+  no page result and holds nobody.
+- **Regression tests:** `tests/test_inc019_moved_away.py`.
+- **Detection:** the store's hold reason in the run record and the alert; `currency.not_proven`.
+
+## INC-020 - A variant id used again for another product was published as a price change (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day.
+- **What the public would have seen.** A shop gave the variant id of one product to
+  another product. The history is kept by store and variant id, so the new product's price
+  was published as a price rise or drop of the old one, with sale and stock changes
+  between the two: 9 store-days of the baseline, up to 333 false events on one day.
+- **Fix:** when an id's product id, handle and product title all differ from the row the
+  data holds (`history.other_product`), the old product's option is published as
+  `removed` and the new one's as `new`, and its history starts that day. One of the three
+  alone still means the same product: renamed, listed under a second handle, given a new
+  product id.
+- **Regression tests:** `tests/test_history.py` (the two tests at its end).
+
+## INC-021 - An option listed without a price was published as removed, then as new (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day.
+- **What the public would have seen.** A shop listed an option at "0.00", with no price or
+  with text in place of one, for a day or two. A $0 item is out of scope and any other
+  such row is rejected, so the option gave no row; under the 2 % limit the store still
+  published, and the option's last good row left the data with a `removed` event, then
+  came back as `new`. The README says a doubtful row is held and the last good data stays.
+- **Fix:** the normalizer names the listed options it gave no row for
+  (`NormalizeStats.left_out`). A row the data already holds for such an option stays as
+  it is, with no event, for at most 7 days (`run.KEEP_DAYS`); the run record counts it
+  (`rows_kept`, and per store the day each row was first kept) and says it in its notes.
+  After 7 days, or when the option is no longer listed, it leaves with its `removed`
+  event as before. An option that never had a price gets no row, as before.
+- **Regression tests:** `tests/test_inc021_kept_rows.py`.
+- **Detection:** `rows_kept` and the note "kept: N options of S stores ..." in the run record.

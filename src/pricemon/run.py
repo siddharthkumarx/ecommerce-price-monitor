@@ -41,7 +41,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -127,6 +127,7 @@ from pricemon.outputs import (
     published_since_listed,
     read_runs,
     recorded_run,
+    run_detail,
     write_status,
 )
 from pricemon.pace import (
@@ -674,6 +675,7 @@ def process(
     duplicate_variants = 0
     free_variants = 0
     reject_examples: dict[str, list[str]] = {}
+    no_row: dict[str, set[int]] = {}
     for f in fetches:
         if not f.complete:
             continue
@@ -694,6 +696,7 @@ def process(
         duplicate_variants += stats.duplicates
         compare_at_ignored += stats.compare_at_ignored
         free_variants += stats.free
+        no_row[f.store_id] = stats.left_out
         if stats.examples:
             reject_examples[f.store_id] = stats.examples
 
@@ -748,6 +751,15 @@ def process(
             f.reason = "held by a check: " + "; ".join(held_stores[f.store_id])
     published = {sid: r for sid, r in per_store.items() if sid not in held_stores}
 
+    # Options a published store still lists but gave no row for today (a $0 price, a
+    # price that is no amount): their last good rows stay, for KEEP_DAYS at most (INC-021).
+    kept = (
+        {}
+        if held
+        else kept_rows(no_row, prev, set(published), kept_before(data, history, run_at), run_at)
+    )
+    if kept:
+        notes.append(kept_note(kept))
     events_by_type: dict[str, int] = {}
     rows_live = sum(len(v) for v in prev.values())
     rows_published = 0
@@ -773,11 +785,16 @@ def process(
             set(published),
             run_at,
             retired | gone | bench,
+            {(sid, vid) for sid, ids in kept.items() for vid in ids},
         )
         retired_closed = result.retired_closed - moved_rows - benched_rows
         # No row older than its store's last successful read is published as current
         # (D-082): the merge keeps none, and this check makes sure of it.
-        seen = {sid: {r.variant_id for r in rs} for sid, rs in published.items()}
+        # A kept row was seen too: the store lists it, only its price could not be read.
+        seen = {
+            sid: {r.variant_id for r in rs} | set(kept.get(sid, ()))
+            for sid, rs in published.items()
+        }
         stale_rows = unconfirmed(result.open_versions, seen, retired | gone)
         if stale_rows:
             notes.append(
@@ -911,6 +928,8 @@ def process(
         "reject_examples": reject_examples,
         "compare_at_ignored": compare_at_ignored,
         "free_variants": free_variants,
+        # Rows kept at their last good state: listed today with no usable price (INC-021).
+        "rows_kept": sum(len(ids) for ids in kept.values()),
         "retired_rows_closed": retired_closed,
         "stores_added": stores_added,
         "baseline_rows": baseline_rows,
@@ -960,7 +979,15 @@ def process(
             "unexplained": guard.unexplained,
             "suspicious": guard.suspicious,
         },
-        "stores": [f.report() for f in fetches],
+        "stores": [
+            f.report()
+            | (
+                {"rows_kept": {str(v): day for v, day in sorted(kept[f.store_id].items())}}
+                if f.store_id in kept
+                else {}
+            )
+            for f in fetches
+        ],
         # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
         "notes": notes,
         **({"group_first_day": group} if group else {}),
@@ -1016,6 +1043,66 @@ def process(
             amend_last_run(data, {"feed": record["feed"], "feed_written": False})
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
+
+
+# A listed option without a usable price keeps its last good row this many days; then it
+# leaves the data like any option that is gone (INC-021).
+KEEP_DAYS = 7
+
+
+def kept_before(
+    data: Path, history: list[dict[str, Any]], run_at: datetime
+) -> dict[str, dict[int, str]]:
+    """Store id -> variant id -> the first day its row was kept, from the published runs
+    of the last ``KEEP_DAYS`` days (their detail files)."""
+    out: dict[str, dict[int, str]] = {}
+    since = iso(run_at - timedelta(days=KEEP_DAYS + 1))
+    for r in history:
+        if not r.get("rows_kept") or r.get("status") not in ("ok", "partial"):
+            continue
+        if str(r.get("started_at") or "") < since:
+            continue
+        for s in run_detail(data, r).get("stores") or []:
+            for vid, day in (s.get("rows_kept") or {}).items():
+                mine = out.setdefault(str(s.get("store_id")), {})
+                mine[int(vid)] = min(mine.get(int(vid), str(day)), str(day))
+    return out
+
+
+def kept_rows(
+    left_out: dict[str, set[int]],
+    prev: dict[str, dict[int, PrevVersion]],
+    published: set[str],
+    before: dict[str, dict[int, str]],
+    run_at: datetime,
+) -> dict[str, dict[int, str]]:
+    """The rows that stay as they are today: store id -> variant id -> the first day it
+    was kept. Only a row the data holds, of a store published today, whose option is
+    listed today without a usable row; not for longer than ``KEEP_DAYS``."""
+    today = run_at.date()
+    out: dict[str, dict[int, str]] = {}
+    for sid in sorted(published):
+        held_rows = prev.get(sid) or {}
+        for vid in sorted(left_out.get(sid) or ()):
+            if vid not in held_rows:
+                continue
+            first = (before.get(sid) or {}).get(vid, today.isoformat())
+            try:
+                age = (today - date.fromisoformat(first)).days
+            except ValueError:
+                age = 0
+                first = today.isoformat()
+            if 0 <= age < KEEP_DAYS:
+                out.setdefault(sid, {})[vid] = first
+    return out
+
+
+def kept_note(kept: dict[str, dict[int, str]]) -> str:
+    rows = sum(len(ids) for ids in kept.values())
+    return (
+        f"kept: {rows} options of {len(kept)} stores are listed without a price that can be "
+        f"read ($0 or no amount); their last good rows stay for up to {KEEP_DAYS} days (INC-021)"
+    )
 
 
 def _lineup_today(cfg: RunConfig, run_at: datetime) -> dict[str, Any]:

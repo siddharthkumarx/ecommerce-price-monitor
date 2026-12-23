@@ -129,6 +129,12 @@ RUN_FIELDS: list[Field] = [
         '"Was" prices below the price, or not an amount, dropped (the row stays)',
     ),
     ("free_variants", "integer", "$0 options (free gifts) left out on purpose"),
+    (
+        "rows_kept",
+        "integer",
+        "Live rows kept as they were: their option is listed with no price that can be "
+        "read ($0 or no amount); for 7 days at most, then the row leaves as removed",
+    ),
     ("retired_rows_closed", "integer", "Rows of retired stores taken out of the snapshot"),
     (
         "stores_added",
@@ -339,6 +345,12 @@ DETAIL_FIELDS: list[Field] = [
         "Dropped after 60 days",
     ),
     ("elapsed_s", "number", "Seconds spent on the store"),
+    (
+        "rows_kept",
+        "object",
+        "Only when the run kept rows of the store as they were (see `rows_kept` of the "
+        "run): option id and the day it was first kept",
+    ),
     ("currencies", "list of text", "Currencies its product page showed in this run"),
     (
         "witnesses",
@@ -401,7 +413,8 @@ STATE_FILES: list[Field] = [
         "currency.json",
         "object",
         "`updated_at`, `note`; `stores.<id>`: the latest product-page currency reading "
-        "(`proven_at`, `currencies`, `host`, `handle`, `run_id`); `js_checks.<id>`: the latest "
+        "(`proven_at`, `currencies`, `host`, `handle`, `run_id`, and `page`: whether that "
+        "page's prices were the catalog's, `match` or `mismatch`); `js_checks.<id>`: the latest "
         "product `.js` check (`checked_at`, `result`, `handle`, `run_id`)",
     ),
     (
