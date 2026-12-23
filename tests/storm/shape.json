@@ -1,0 +1,1604 @@
+{
+ "stores": [
+  {
+   "rows": 784,
+   "products": 435,
+   "discounted": 0.946,
+   "in_stock": 0.907,
+   "price_p10": 449,
+   "price_p50": 1324,
+   "price_p90": 6999,
+   "category": "pet"
+  },
+  {
+   "rows": 98,
+   "products": 49,
+   "discounted": 0.224,
+   "in_stock": 0.776,
+   "price_p10": 1500,
+   "price_p50": 2200,
+   "price_p90": 6620,
+   "category": "beauty"
+  },
+  {
+   "rows": 499,
+   "products": 498,
+   "discounted": 0.0,
+   "in_stock": 0.361,
+   "price_p10": 999,
+   "price_p50": 3599,
+   "price_p90": 29999,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 2210,
+   "products": 411,
+   "discounted": 0.45,
+   "in_stock": 0.536,
+   "price_p10": 995,
+   "price_p50": 3495,
+   "price_p90": 17995,
+   "category": "fitness"
+  },
+  {
+   "rows": 2259,
+   "products": 802,
+   "discounted": 0.361,
+   "in_stock": 0.911,
+   "price_p10": 1529,
+   "price_p50": 5099,
+   "price_p90": 58900,
+   "category": "audio"
+  },
+  {
+   "rows": 157,
+   "products": 51,
+   "discounted": 0.146,
+   "in_stock": 0.994,
+   "price_p10": 2099,
+   "price_p50": 2999,
+   "price_p90": 3999,
+   "category": "fitness"
+  },
+  {
+   "rows": 136,
+   "products": 103,
+   "discounted": 0.015,
+   "in_stock": 0.956,
+   "price_p10": 1200,
+   "price_p50": 2550,
+   "price_p90": 5660,
+   "category": "beauty"
+  },
+  {
+   "rows": 96,
+   "products": 93,
+   "discounted": 0.333,
+   "in_stock": 0.917,
+   "price_p10": 580,
+   "price_p50": 1449,
+   "price_p90": 1999,
+   "category": "beauty"
+  },
+  {
+   "rows": 235,
+   "products": 42,
+   "discounted": 0.043,
+   "in_stock": 0.928,
+   "price_p10": 1700,
+   "price_p50": 5900,
+   "price_p90": 24900,
+   "category": "outdoor"
+  },
+  {
+   "rows": 349,
+   "products": 66,
+   "discounted": 0.172,
+   "in_stock": 0.854,
+   "price_p10": 2750,
+   "price_p50": 7495,
+   "price_p90": 30995,
+   "category": "fitness"
+  },
+  {
+   "rows": 2070,
+   "products": 159,
+   "discounted": 0.0,
+   "in_stock": 0.292,
+   "price_p10": 1800,
+   "price_p50": 10000,
+   "price_p90": 35000,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 2752,
+   "products": 446,
+   "discounted": 0.359,
+   "in_stock": 0.572,
+   "price_p10": 2800,
+   "price_p50": 19800,
+   "price_p90": 33660,
+   "category": "apparel"
+  },
+  {
+   "rows": 354,
+   "products": 195,
+   "discounted": 0.079,
+   "in_stock": 0.709,
+   "price_p10": 2900,
+   "price_p50": 31000,
+   "price_p90": 559500,
+   "category": "fitness"
+  },
+  {
+   "rows": 146,
+   "products": 104,
+   "discounted": 0.452,
+   "in_stock": 0.973,
+   "price_p10": 2470,
+   "price_p50": 5800,
+   "price_p90": 15000,
+   "category": "beauty"
+  },
+  {
+   "rows": 151,
+   "products": 48,
+   "discounted": 0.0,
+   "in_stock": 0.828,
+   "price_p10": 2000,
+   "price_p50": 5000,
+   "price_p90": 19995,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 4875,
+   "products": 504,
+   "discounted": 0.683,
+   "in_stock": 0.384,
+   "price_p10": 11900,
+   "price_p50": 23900,
+   "price_p90": 44500,
+   "category": "apparel"
+  },
+  {
+   "rows": 225,
+   "products": 32,
+   "discounted": 0.116,
+   "in_stock": 0.902,
+   "price_p10": 1900,
+   "price_p50": 5290,
+   "price_p90": 14184,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 1278,
+   "products": 257,
+   "discounted": 0.102,
+   "in_stock": 0.938,
+   "price_p10": 2400,
+   "price_p50": 15900,
+   "price_p90": 64900,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 39,
+   "products": 16,
+   "discounted": 0.0,
+   "in_stock": 0.897,
+   "price_p10": 1800,
+   "price_p50": 2900,
+   "price_p90": 13300,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 3620,
+   "products": 493,
+   "discounted": 0.972,
+   "in_stock": 0.654,
+   "price_p10": 7400,
+   "price_p50": 79900,
+   "price_p90": 359100,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 104,
+   "products": 86,
+   "discounted": 0.942,
+   "in_stock": 0.837,
+   "price_p10": 975,
+   "price_p50": 1650,
+   "price_p90": 2700,
+   "category": "beauty"
+  },
+  {
+   "rows": 668,
+   "products": 138,
+   "discounted": 0.0,
+   "in_stock": 0.512,
+   "price_p10": 1499,
+   "price_p50": 2499,
+   "price_p90": 2999,
+   "category": "apparel"
+  },
+  {
+   "rows": 87,
+   "products": 70,
+   "discounted": 0.011,
+   "in_stock": 0.69,
+   "price_p10": 1995,
+   "price_p50": 5500,
+   "price_p90": 65900,
+   "category": "outdoor"
+  },
+  {
+   "rows": 2426,
+   "products": 650,
+   "discounted": 0.078,
+   "in_stock": 0.779,
+   "price_p10": 9800,
+   "price_p50": 12800,
+   "price_p90": 19458,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 325,
+   "products": 181,
+   "discounted": 0.578,
+   "in_stock": 0.557,
+   "price_p10": 795,
+   "price_p50": 1295,
+   "price_p90": 5238,
+   "category": "pet"
+  },
+  {
+   "rows": 379,
+   "products": 274,
+   "discounted": 0.0,
+   "in_stock": 0.939,
+   "price_p10": 500,
+   "price_p50": 2700,
+   "price_p90": 9400,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 305,
+   "products": 109,
+   "discounted": 0.0,
+   "in_stock": 0.344,
+   "price_p10": 2200,
+   "price_p50": 5600,
+   "price_p90": 15650,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 467,
+   "products": 451,
+   "discounted": 0.09,
+   "in_stock": 0.904,
+   "price_p10": 2000,
+   "price_p50": 10000,
+   "price_p90": 207036,
+   "category": "fitness"
+  },
+  {
+   "rows": 3177,
+   "products": 336,
+   "discounted": 0.105,
+   "in_stock": 0.788,
+   "price_p10": 12500,
+   "price_p50": 16000,
+   "price_p90": 20000,
+   "category": "apparel"
+  },
+  {
+   "rows": 1102,
+   "products": 498,
+   "discounted": 0.12,
+   "in_stock": 0.886,
+   "price_p10": 4999,
+   "price_p50": 21999,
+   "price_p90": 59999,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 468,
+   "products": 54,
+   "discounted": 0.254,
+   "in_stock": 0.716,
+   "price_p10": 6800,
+   "price_p50": 6800,
+   "price_p90": 16600,
+   "category": "apparel"
+  },
+  {
+   "rows": 425,
+   "products": 156,
+   "discounted": 0.028,
+   "in_stock": 0.732,
+   "price_p10": 3500,
+   "price_p50": 20000,
+   "price_p90": 231700,
+   "category": "fitness"
+  },
+  {
+   "rows": 1045,
+   "products": 310,
+   "discounted": 0.011,
+   "in_stock": 0.933,
+   "price_p10": 1000,
+   "price_p50": 1500,
+   "price_p90": 5000,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 1380,
+   "products": 127,
+   "discounted": 0.0,
+   "in_stock": 0.976,
+   "price_p10": 7500,
+   "price_p50": 154750,
+   "price_p90": 354470,
+   "category": "audio"
+  },
+  {
+   "rows": 157,
+   "products": 64,
+   "discounted": 0.153,
+   "in_stock": 0.924,
+   "price_p10": 1500,
+   "price_p50": 2400,
+   "price_p90": 3750,
+   "category": "beauty"
+  },
+  {
+   "rows": 181,
+   "products": 143,
+   "discounted": 0.006,
+   "in_stock": 0.856,
+   "price_p10": 1000,
+   "price_p50": 14900,
+   "price_p90": 27480,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 321,
+   "products": 306,
+   "discounted": 0.364,
+   "in_stock": 0.9,
+   "price_p10": 499,
+   "price_p50": 2999,
+   "price_p90": 64999,
+   "category": "fitness"
+  },
+  {
+   "rows": 301,
+   "products": 113,
+   "discounted": 0.0,
+   "in_stock": 0.87,
+   "price_p10": 34,
+   "price_p50": 101,
+   "price_p90": 1777,
+   "category": "outdoor"
+  },
+  {
+   "rows": 213,
+   "products": 81,
+   "discounted": 0.066,
+   "in_stock": 0.991,
+   "price_p10": 293,
+   "price_p50": 1999,
+   "price_p90": 11619,
+   "category": "pet"
+  },
+  {
+   "rows": 701,
+   "products": 227,
+   "discounted": 0.039,
+   "in_stock": 0.736,
+   "price_p10": 1500,
+   "price_p50": 9900,
+   "price_p90": 206497,
+   "category": "outdoor"
+  },
+  {
+   "rows": 520,
+   "products": 120,
+   "discounted": 0.054,
+   "in_stock": 0.988,
+   "price_p10": 5015,
+   "price_p50": 74450,
+   "price_p90": 214400,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 1294,
+   "products": 543,
+   "discounted": 0.216,
+   "in_stock": 0.821,
+   "price_p10": 1680,
+   "price_p50": 3200,
+   "price_p90": 15800,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 302,
+   "products": 245,
+   "discounted": 0.288,
+   "in_stock": 0.98,
+   "price_p10": 1299,
+   "price_p50": 2499,
+   "price_p90": 4999,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 463,
+   "products": 422,
+   "discounted": 0.058,
+   "in_stock": 0.886,
+   "price_p10": 999,
+   "price_p50": 2499,
+   "price_p90": 11999,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 78,
+   "products": 72,
+   "discounted": 0.077,
+   "in_stock": 0.949,
+   "price_p10": 2400,
+   "price_p50": 6800,
+   "price_p90": 20408,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 335,
+   "products": 16,
+   "discounted": 0.0,
+   "in_stock": 1.0,
+   "price_p10": 2400,
+   "price_p50": 11000,
+   "price_p90": 32000,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 145,
+   "products": 30,
+   "discounted": 0.462,
+   "in_stock": 0.848,
+   "price_p10": 3950,
+   "price_p50": 9900,
+   "price_p90": 20700,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 326,
+   "products": 145,
+   "discounted": 0.828,
+   "in_stock": 0.598,
+   "price_p10": 1365,
+   "price_p50": 4598,
+   "price_p90": 8998,
+   "category": "pet"
+  },
+  {
+   "rows": 462,
+   "products": 121,
+   "discounted": 0.0,
+   "in_stock": 0.916,
+   "price_p10": 3000,
+   "price_p50": 35000,
+   "price_p90": 45000,
+   "category": "outdoor"
+  },
+  {
+   "rows": 141,
+   "products": 84,
+   "discounted": 0.007,
+   "in_stock": 0.574,
+   "price_p10": 2895,
+   "price_p50": 12500,
+   "price_p90": 249900,
+   "category": "audio"
+  },
+  {
+   "rows": 169,
+   "products": 67,
+   "discounted": 0.006,
+   "in_stock": 0.781,
+   "price_p10": 750,
+   "price_p50": 2500,
+   "price_p90": 22200,
+   "category": "outdoor"
+  },
+  {
+   "rows": 124,
+   "products": 64,
+   "discounted": 0.145,
+   "in_stock": 0.694,
+   "price_p10": 1600,
+   "price_p50": 3500,
+   "price_p90": 12700,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 867,
+   "products": 170,
+   "discounted": 0.047,
+   "in_stock": 0.702,
+   "price_p10": 3375,
+   "price_p50": 17400,
+   "price_p90": 27200,
+   "category": "outdoor"
+  },
+  {
+   "rows": 215,
+   "products": 79,
+   "discounted": 0.428,
+   "in_stock": 0.484,
+   "price_p10": 1799,
+   "price_p50": 3499,
+   "price_p90": 12999,
+   "category": "audio"
+  },
+  {
+   "rows": 781,
+   "products": 175,
+   "discounted": 0.598,
+   "in_stock": 0.904,
+   "price_p10": 840,
+   "price_p50": 1320,
+   "price_p90": 2480,
+   "category": "beauty"
+  },
+  {
+   "rows": 135,
+   "products": 42,
+   "discounted": 0.526,
+   "in_stock": 0.674,
+   "price_p10": 800,
+   "price_p50": 3000,
+   "price_p90": 10046,
+   "category": "audio"
+  },
+  {
+   "rows": 273,
+   "products": 174,
+   "discounted": 0.0,
+   "in_stock": 0.696,
+   "price_p10": 2800,
+   "price_p50": 6500,
+   "price_p90": 16300,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 272,
+   "products": 70,
+   "discounted": 0.004,
+   "in_stock": 0.963,
+   "price_p10": 2165,
+   "price_p50": 6600,
+   "price_p90": 17995,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 400,
+   "products": 91,
+   "discounted": 0.025,
+   "in_stock": 0.88,
+   "price_p10": 1800,
+   "price_p50": 2800,
+   "price_p90": 12600,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 144,
+   "products": 60,
+   "discounted": 0.0,
+   "in_stock": 0.993,
+   "price_p10": 1599,
+   "price_p50": 19998,
+   "price_p90": 52999,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 107,
+   "products": 31,
+   "discounted": 0.14,
+   "in_stock": 1.0,
+   "price_p10": 291,
+   "price_p50": 1588,
+   "price_p90": 11889,
+   "category": "outdoor"
+  },
+  {
+   "rows": 402,
+   "products": 284,
+   "discounted": 0.43,
+   "in_stock": 0.425,
+   "price_p10": 1499,
+   "price_p50": 4999,
+   "price_p90": 57899,
+   "category": "audio"
+  },
+  {
+   "rows": 393,
+   "products": 21,
+   "discounted": 0.0,
+   "in_stock": 0.997,
+   "price_p10": 2300,
+   "price_p50": 2300,
+   "price_p90": 2750,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 186,
+   "products": 50,
+   "discounted": 0.081,
+   "in_stock": 0.957,
+   "price_p10": 449,
+   "price_p50": 2599,
+   "price_p90": 13530,
+   "category": "pet"
+  },
+  {
+   "rows": 506,
+   "products": 234,
+   "discounted": 0.152,
+   "in_stock": 0.935,
+   "price_p10": 500,
+   "price_p50": 2999,
+   "price_p90": 22696,
+   "category": "fitness"
+  },
+  {
+   "rows": 48,
+   "products": 9,
+   "discounted": 0.0,
+   "in_stock": 0.833,
+   "price_p10": 1949,
+   "price_p50": 9999,
+   "price_p90": 10999,
+   "category": "fitness"
+  },
+  {
+   "rows": 1250,
+   "products": 179,
+   "discounted": 0.103,
+   "in_stock": 0.314,
+   "price_p10": 2300,
+   "price_p50": 7325,
+   "price_p90": 15275,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 365,
+   "products": 107,
+   "discounted": 0.236,
+   "in_stock": 0.523,
+   "price_p10": 1995,
+   "price_p50": 3300,
+   "price_p90": 8999,
+   "category": "fitness"
+  },
+  {
+   "rows": 216,
+   "products": 195,
+   "discounted": 0.787,
+   "in_stock": 0.44,
+   "price_p10": 1720,
+   "price_p50": 10500,
+   "price_p90": 30000,
+   "category": "apparel"
+  },
+  {
+   "rows": 57,
+   "products": 45,
+   "discounted": 0.368,
+   "in_stock": 0.86,
+   "price_p10": 500,
+   "price_p50": 2000,
+   "price_p90": 7500,
+   "category": "beauty"
+  },
+  {
+   "rows": 30,
+   "products": 14,
+   "discounted": 0.0,
+   "in_stock": 0.533,
+   "price_p10": 2209,
+   "price_p50": 3349,
+   "price_p90": 4199,
+   "category": "pet"
+  },
+  {
+   "rows": 1740,
+   "products": 343,
+   "discounted": 0.297,
+   "in_stock": 0.631,
+   "price_p10": 4400,
+   "price_p50": 8800,
+   "price_p90": 11000,
+   "category": "apparel"
+  },
+  {
+   "rows": 424,
+   "products": 119,
+   "discounted": 0.026,
+   "in_stock": 0.887,
+   "price_p10": 1800,
+   "price_p50": 2500,
+   "price_p90": 9800,
+   "category": "apparel"
+  },
+  {
+   "rows": 690,
+   "products": 54,
+   "discounted": 0.0,
+   "in_stock": 0.903,
+   "price_p10": 922,
+   "price_p50": 3900,
+   "price_p90": 156900,
+   "category": "beauty"
+  },
+  {
+   "rows": 58,
+   "products": 50,
+   "discounted": 0.276,
+   "in_stock": 0.983,
+   "price_p10": 2590,
+   "price_p50": 7850,
+   "price_p90": 24910,
+   "category": "beauty"
+  },
+  {
+   "rows": 259,
+   "products": 116,
+   "discounted": 0.0,
+   "in_stock": 0.927,
+   "price_p10": 599,
+   "price_p50": 1499,
+   "price_p90": 7999,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 25,
+   "products": 18,
+   "discounted": 0.48,
+   "in_stock": 0.76,
+   "price_p10": 1500,
+   "price_p50": 35900,
+   "price_p90": 132900,
+   "category": "audio"
+  },
+  {
+   "rows": 565,
+   "products": 164,
+   "discounted": 0.0,
+   "in_stock": 0.75,
+   "price_p10": 2995,
+   "price_p50": 5395,
+   "price_p90": 11995,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 875,
+   "products": 413,
+   "discounted": 0.193,
+   "in_stock": 0.675,
+   "price_p10": 2399,
+   "price_p50": 22499,
+   "price_p90": 102250,
+   "category": "audio"
+  },
+  {
+   "rows": 157,
+   "products": 53,
+   "discounted": 0.35,
+   "in_stock": 0.873,
+   "price_p10": 2800,
+   "price_p50": 6500,
+   "price_p90": 16600,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 661,
+   "products": 472,
+   "discounted": 0.681,
+   "in_stock": 0.638,
+   "price_p10": 1259,
+   "price_p50": 14280,
+   "price_p90": 96494,
+   "category": "audio"
+  },
+  {
+   "rows": 52,
+   "products": 35,
+   "discounted": 0.058,
+   "in_stock": 0.731,
+   "price_p10": 1999,
+   "price_p50": 4499,
+   "price_p90": 19249,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 57,
+   "products": 41,
+   "discounted": 0.0,
+   "in_stock": 0.789,
+   "price_p10": 777,
+   "price_p50": 1497,
+   "price_p90": 3800,
+   "category": "beauty"
+  },
+  {
+   "rows": 127,
+   "products": 23,
+   "discounted": 0.087,
+   "in_stock": 0.984,
+   "price_p10": 1900,
+   "price_p50": 5000,
+   "price_p90": 14000,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 371,
+   "products": 164,
+   "discounted": 0.0,
+   "in_stock": 0.954,
+   "price_p10": 400,
+   "price_p50": 1400,
+   "price_p90": 4659,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 1968,
+   "products": 180,
+   "discounted": 0.275,
+   "in_stock": 0.688,
+   "price_p10": 4499,
+   "price_p50": 7995,
+   "price_p90": 11995,
+   "category": "fitness"
+  },
+  {
+   "rows": 4831,
+   "products": 1208,
+   "discounted": 0.67,
+   "in_stock": 0.7,
+   "price_p10": 1920,
+   "price_p50": 3200,
+   "price_p90": 4400,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 1079,
+   "products": 845,
+   "discounted": 0.0,
+   "in_stock": 0.811,
+   "price_p10": 1395,
+   "price_p50": 3995,
+   "price_p90": 5995,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 1011,
+   "products": 419,
+   "discounted": 0.179,
+   "in_stock": 0.814,
+   "price_p10": 1050,
+   "price_p50": 3750,
+   "price_p90": 16900,
+   "category": "pet"
+  },
+  {
+   "rows": 366,
+   "products": 268,
+   "discounted": 0.0,
+   "in_stock": 0.997,
+   "price_p10": 1000,
+   "price_p50": 2000,
+   "price_p90": 67930,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 4098,
+   "products": 121,
+   "discounted": 0.032,
+   "in_stock": 0.729,
+   "price_p10": 6500,
+   "price_p50": 18500,
+   "price_p90": 49000,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 121,
+   "products": 11,
+   "discounted": 0.033,
+   "in_stock": 0.744,
+   "price_p10": 14900,
+   "price_p50": 22900,
+   "price_p90": 29900,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 119,
+   "products": 65,
+   "discounted": 0.0,
+   "in_stock": 0.966,
+   "price_p10": 3000,
+   "price_p50": 32500,
+   "price_p90": 224500,
+   "category": "audio"
+  },
+  {
+   "rows": 658,
+   "products": 272,
+   "discounted": 0.099,
+   "in_stock": 0.824,
+   "price_p10": 1700,
+   "price_p50": 5300,
+   "price_p90": 14200,
+   "category": "beauty"
+  },
+  {
+   "rows": 102,
+   "products": 25,
+   "discounted": 0.0,
+   "in_stock": 0.765,
+   "price_p10": 4000,
+   "price_p50": 7500,
+   "price_p90": 17400,
+   "category": "apparel"
+  },
+  {
+   "rows": 144,
+   "products": 141,
+   "discounted": 0.181,
+   "in_stock": 0.903,
+   "price_p10": 2249,
+   "price_p50": 6499,
+   "price_p90": 15849,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 230,
+   "products": 27,
+   "discounted": 0.061,
+   "in_stock": 0.217,
+   "price_p10": 1095,
+   "price_p50": 1495,
+   "price_p90": 2600,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 1195,
+   "products": 108,
+   "discounted": 0.995,
+   "in_stock": 0.515,
+   "price_p10": 3840,
+   "price_p50": 7040,
+   "price_p90": 11040,
+   "category": "apparel"
+  },
+  {
+   "rows": 225,
+   "products": 53,
+   "discounted": 0.044,
+   "in_stock": 0.911,
+   "price_p10": 2500,
+   "price_p50": 17500,
+   "price_p90": 54900,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 376,
+   "products": 371,
+   "discounted": 0.098,
+   "in_stock": 0.997,
+   "price_p10": 2600,
+   "price_p50": 7150,
+   "price_p90": 20000,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 71,
+   "products": 71,
+   "discounted": 0.141,
+   "in_stock": 0.887,
+   "price_p10": 1199,
+   "price_p50": 1599,
+   "price_p90": 3600,
+   "category": "beauty"
+  },
+  {
+   "rows": 114,
+   "products": 18,
+   "discounted": 0.64,
+   "in_stock": 0.921,
+   "price_p10": 3450,
+   "price_p50": 7735,
+   "price_p90": 16400,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 358,
+   "products": 245,
+   "discounted": 0.053,
+   "in_stock": 0.615,
+   "price_p10": 1793,
+   "price_p50": 2350,
+   "price_p90": 7500,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 301,
+   "products": 133,
+   "discounted": 0.209,
+   "in_stock": 0.801,
+   "price_p10": 8900,
+   "price_p50": 73600,
+   "price_p90": 247900,
+   "category": "audio"
+  },
+  {
+   "rows": 4093,
+   "products": 135,
+   "discounted": 0.118,
+   "in_stock": 0.69,
+   "price_p10": 6499,
+   "price_p50": 14000,
+   "price_p90": 19500,
+   "category": "apparel"
+  },
+  {
+   "rows": 891,
+   "products": 872,
+   "discounted": 0.219,
+   "in_stock": 0.958,
+   "price_p10": 900,
+   "price_p50": 1500,
+   "price_p90": 2400,
+   "category": "pet"
+  },
+  {
+   "rows": 256,
+   "products": 145,
+   "discounted": 0.043,
+   "in_stock": 0.914,
+   "price_p10": 1500,
+   "price_p50": 5999,
+   "price_p90": 132900,
+   "category": "outdoor"
+  },
+  {
+   "rows": 1020,
+   "products": 164,
+   "discounted": 0.571,
+   "in_stock": 0.982,
+   "price_p10": 9900,
+   "price_p50": 45850,
+   "price_p90": 99900,
+   "category": "outdoor"
+  },
+  {
+   "rows": 181,
+   "products": 127,
+   "discounted": 0.343,
+   "in_stock": 0.757,
+   "price_p10": 820,
+   "price_p50": 4900,
+   "price_p90": 53600,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 825,
+   "products": 239,
+   "discounted": 0.0,
+   "in_stock": 0.744,
+   "price_p10": 8000,
+   "price_p50": 20000,
+   "price_p90": 53500,
+   "category": "apparel"
+  },
+  {
+   "rows": 71,
+   "products": 30,
+   "discounted": 0.155,
+   "in_stock": 0.761,
+   "price_p10": 1999,
+   "price_p50": 3999,
+   "price_p90": 6499,
+   "category": "outdoor"
+  },
+  {
+   "rows": 559,
+   "products": 34,
+   "discounted": 0.0,
+   "in_stock": 0.973,
+   "price_p10": 2000,
+   "price_p50": 4000,
+   "price_p90": 10300,
+   "category": "apparel"
+  },
+  {
+   "rows": 1401,
+   "products": 146,
+   "discounted": 0.0,
+   "in_stock": 0.92,
+   "price_p10": 2499,
+   "price_p50": 6499,
+   "price_p90": 12999,
+   "category": "outdoor"
+  },
+  {
+   "rows": 173,
+   "products": 65,
+   "discounted": 0.538,
+   "in_stock": 0.78,
+   "price_p10": 799,
+   "price_p50": 3499,
+   "price_p90": 9400,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 164,
+   "products": 96,
+   "discounted": 0.0,
+   "in_stock": 0.89,
+   "price_p10": 1799,
+   "price_p50": 3249,
+   "price_p90": 6999,
+   "category": "pet"
+  },
+  {
+   "rows": 408,
+   "products": 211,
+   "discounted": 0.0,
+   "in_stock": 0.782,
+   "price_p10": 3900,
+   "price_p50": 14400,
+   "price_p90": 39996,
+   "category": "audio"
+  },
+  {
+   "rows": 1390,
+   "products": 91,
+   "discounted": 0.191,
+   "in_stock": 0.78,
+   "price_p10": 4200,
+   "price_p50": 12000,
+   "price_p90": 17450,
+   "category": "outdoor"
+  },
+  {
+   "rows": 893,
+   "products": 267,
+   "discounted": 0.019,
+   "in_stock": 0.653,
+   "price_p10": 4999,
+   "price_p50": 9999,
+   "price_p90": 24999,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 357,
+   "products": 343,
+   "discounted": 0.0,
+   "in_stock": 0.98,
+   "price_p10": 29500,
+   "price_p50": 33500,
+   "price_p90": 39500,
+   "category": "apparel"
+  },
+  {
+   "rows": 327,
+   "products": 87,
+   "discounted": 0.009,
+   "in_stock": 0.682,
+   "price_p10": 691,
+   "price_p50": 3499,
+   "price_p90": 19900,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 2557,
+   "products": 359,
+   "discounted": 0.097,
+   "in_stock": 0.854,
+   "price_p10": 4900,
+   "price_p50": 10800,
+   "price_p90": 13000,
+   "category": "apparel"
+  },
+  {
+   "rows": 25,
+   "products": 1,
+   "discounted": 1.0,
+   "in_stock": 0.88,
+   "price_p10": 10985,
+   "price_p50": 13585,
+   "price_p90": 14885,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 290,
+   "products": 191,
+   "discounted": 0.083,
+   "in_stock": 0.852,
+   "price_p10": 499,
+   "price_p50": 3999,
+   "price_p90": 39799,
+   "category": "fitness"
+  },
+  {
+   "rows": 29,
+   "products": 4,
+   "discounted": 0.0,
+   "in_stock": 0.862,
+   "price_p10": 34900,
+   "price_p50": 129500,
+   "price_p90": 249500,
+   "category": "audio"
+  },
+  {
+   "rows": 319,
+   "products": 41,
+   "discounted": 0.182,
+   "in_stock": 0.975,
+   "price_p10": 3195,
+   "price_p50": 11250,
+   "price_p90": 22500,
+   "category": "audio"
+  },
+  {
+   "rows": 217,
+   "products": 93,
+   "discounted": 0.733,
+   "in_stock": 0.806,
+   "price_p10": 2900,
+   "price_p50": 28500,
+   "price_p90": 160000,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 363,
+   "products": 127,
+   "discounted": 0.664,
+   "in_stock": 0.705,
+   "price_p10": 931,
+   "price_p50": 3299,
+   "price_p90": 12959,
+   "category": "outdoor"
+  },
+  {
+   "rows": 608,
+   "products": 61,
+   "discounted": 0.076,
+   "in_stock": 0.967,
+   "price_p10": 458,
+   "price_p50": 7999,
+   "price_p90": 400900,
+   "category": "audio"
+  },
+  {
+   "rows": 273,
+   "products": 244,
+   "discounted": 0.0,
+   "in_stock": 0.828,
+   "price_p10": 3200,
+   "price_p50": 12800,
+   "price_p90": 29800,
+   "category": "apparel"
+  },
+  {
+   "rows": 550,
+   "products": 35,
+   "discounted": 0.0,
+   "in_stock": 0.987,
+   "price_p10": 2300,
+   "price_p50": 5950,
+   "price_p90": 13750,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 4661,
+   "products": 73,
+   "discounted": 0.561,
+   "in_stock": 0.573,
+   "price_p10": 2900,
+   "price_p50": 7700,
+   "price_p90": 9800,
+   "category": "apparel"
+  },
+  {
+   "rows": 345,
+   "products": 63,
+   "discounted": 0.33,
+   "in_stock": 0.928,
+   "price_p10": 3499,
+   "price_p50": 49999,
+   "price_p90": 78899,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 45,
+   "products": 45,
+   "discounted": 0.0,
+   "in_stock": 0.933,
+   "price_p10": 8400,
+   "price_p50": 54400,
+   "price_p90": 131750,
+   "category": "outdoor"
+  },
+  {
+   "rows": 186,
+   "products": 106,
+   "discounted": 0.226,
+   "in_stock": 0.919,
+   "price_p10": 3174,
+   "price_p50": 4999,
+   "price_p90": 6999,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 64,
+   "products": 34,
+   "discounted": 0.031,
+   "in_stock": 0.797,
+   "price_p10": 1000,
+   "price_p50": 2000,
+   "price_p90": 4938,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 1084,
+   "products": 124,
+   "discounted": 0.696,
+   "in_stock": 0.726,
+   "price_p10": 1995,
+   "price_p50": 5195,
+   "price_p90": 9995,
+   "category": "home_kitchen"
+  },
+  {
+   "rows": 141,
+   "products": 114,
+   "discounted": 0.113,
+   "in_stock": 0.979,
+   "price_p10": 350,
+   "price_p50": 2295,
+   "price_p90": 9379,
+   "category": "outdoor"
+  },
+  {
+   "rows": 562,
+   "products": 161,
+   "discounted": 0.098,
+   "in_stock": 0.97,
+   "price_p10": 999,
+   "price_p50": 1299,
+   "price_p90": 1849,
+   "category": "beauty"
+  },
+  {
+   "rows": 13,
+   "products": 9,
+   "discounted": 0.308,
+   "in_stock": 1.0,
+   "price_p10": 659,
+   "price_p50": 2999,
+   "price_p90": 7599,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 449,
+   "products": 202,
+   "discounted": 0.45,
+   "in_stock": 0.811,
+   "price_p10": 1999,
+   "price_p50": 2499,
+   "price_p90": 3499,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 100,
+   "products": 16,
+   "discounted": 0.0,
+   "in_stock": 0.85,
+   "price_p10": 600,
+   "price_p50": 990,
+   "price_p90": 6440,
+   "category": "tech_accessories"
+  },
+  {
+   "rows": 39,
+   "products": 20,
+   "discounted": 0.667,
+   "in_stock": 0.59,
+   "price_p10": 1999,
+   "price_p50": 9999,
+   "price_p90": 19999,
+   "category": "audio"
+  },
+  {
+   "rows": 105,
+   "products": 56,
+   "discounted": 0.352,
+   "in_stock": 0.924,
+   "price_p10": 699,
+   "price_p50": 5000,
+   "price_p90": 19258,
+   "category": "pet"
+  },
+  {
+   "rows": 519,
+   "products": 322,
+   "discounted": 0.039,
+   "in_stock": 0.748,
+   "price_p10": 1199,
+   "price_p50": 3588,
+   "price_p90": 11996,
+   "category": "pet"
+  },
+  {
+   "rows": 212,
+   "products": 128,
+   "discounted": 0.0,
+   "in_stock": 0.943,
+   "price_p10": 1059,
+   "price_p50": 3108,
+   "price_p90": 9999,
+   "category": "pet"
+  },
+  {
+   "rows": 218,
+   "products": 36,
+   "discounted": 0.0,
+   "in_stock": 0.661,
+   "price_p10": 1500,
+   "price_p50": 10000,
+   "price_p90": 24000,
+   "category": "outdoor"
+  },
+  {
+   "rows": 193,
+   "products": 119,
+   "discounted": 0.104,
+   "in_stock": 0.86,
+   "price_p10": 2900,
+   "price_p50": 10500,
+   "price_p90": 24900,
+   "category": "outdoor"
+  },
+  {
+   "rows": 1686,
+   "products": 776,
+   "discounted": 0.035,
+   "in_stock": 1.0,
+   "price_p10": 410,
+   "price_p50": 838,
+   "price_p90": 7700,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 43,
+   "products": 39,
+   "discounted": 0.372,
+   "in_stock": 0.93,
+   "price_p10": 2900,
+   "price_p50": 25000,
+   "price_p90": 44100,
+   "category": "outdoor"
+  },
+  {
+   "rows": 163,
+   "products": 37,
+   "discounted": 0.043,
+   "in_stock": 0.748,
+   "price_p10": 2009,
+   "price_p50": 7500,
+   "price_p90": 49900,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 720,
+   "products": 284,
+   "discounted": 0.206,
+   "in_stock": 0.907,
+   "price_p10": 2997,
+   "price_p50": 17995,
+   "price_p90": 39895,
+   "category": "outdoor"
+  },
+  {
+   "rows": 255,
+   "products": 137,
+   "discounted": 0.012,
+   "in_stock": 0.898,
+   "price_p10": 1000,
+   "price_p50": 2800,
+   "price_p90": 13480,
+   "category": "beauty"
+  },
+  {
+   "rows": 254,
+   "products": 89,
+   "discounted": 0.055,
+   "in_stock": 0.559,
+   "price_p10": 360,
+   "price_p50": 1449,
+   "price_p90": 3950,
+   "category": "pet"
+  },
+  {
+   "rows": 3409,
+   "products": 697,
+   "discounted": 0.375,
+   "in_stock": 0.652,
+   "price_p10": 2995,
+   "price_p50": 7995,
+   "price_p90": 27500,
+   "category": "outdoor"
+  },
+  {
+   "rows": 328,
+   "products": 58,
+   "discounted": 0.976,
+   "in_stock": 1.0,
+   "price_p10": 4543,
+   "price_p50": 9933,
+   "price_p90": 32263,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 186,
+   "products": 73,
+   "discounted": 0.027,
+   "in_stock": 0.817,
+   "price_p10": 1500,
+   "price_p50": 5000,
+   "price_p90": 62994,
+   "category": "coffee_tea"
+  },
+  {
+   "rows": 848,
+   "products": 249,
+   "discounted": 0.103,
+   "in_stock": 0.82,
+   "price_p10": 1299,
+   "price_p50": 30799,
+   "price_p90": 409910,
+   "category": "outdoor"
+  },
+  {
+   "rows": 2122,
+   "products": 1718,
+   "discounted": 0.039,
+   "in_stock": 0.643,
+   "price_p10": 1200,
+   "price_p50": 2999,
+   "price_p90": 10499,
+   "category": "toys_kids"
+  },
+  {
+   "rows": 1076,
+   "products": 221,
+   "discounted": 0.119,
+   "in_stock": 0.552,
+   "price_p10": 2000,
+   "price_p50": 3500,
+   "price_p90": 12250,
+   "category": "beauty"
+  },
+  {
+   "rows": 580,
+   "products": 77,
+   "discounted": 0.053,
+   "in_stock": 0.747,
+   "price_p10": 2499,
+   "price_p50": 7000,
+   "price_p90": 19999,
+   "category": "fitness"
+  }
+ ]
+}

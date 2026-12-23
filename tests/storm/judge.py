@@ -1,0 +1,555 @@
+"""The judge of the storm: what the public saw, against the truth.
+
+    python tests/storm/judge.py --storm /tmp/storm --json report.json --md table.md
+
+A separate program: standard library only, no import from ``src/pricemon`` and none from
+the storm's own modules. It reads files: the truth of each day (``truth/``), the temporary
+git remote as it stood at the end of each day (the snapshot, the change logs, the run log,
+``status.json``, the public feed, the README), the pages that were deployed
+(``pages.json``) and what the owner was told (``signals.jsonl``).
+
+It counts four things:
+
+* wrong number public: a price, "was" price or stock value of a store published that day
+  that is not the truth of the day it was read; a row that is no product of the store; a
+  change event that did not happen or one that did and is missing; a total on the feed,
+  ``status.json``, the README or the dashboard that is not what a recount gives;
+* day lost: a day with no published run;
+* trouble nobody was told about: a store that was not updated and is not named as such in
+  ``status.json`` nor in anything the owner got; a store stale three days running or in a
+  state that needs a hand, with no word to the owner; a lost, late or thin day or a page
+  left on old numbers, with no word to the owner that day;
+* good store held without need: an honest, readable store, its shard read by a working
+  machine, on a day with a published run, that was not published.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import html
+import io
+import json
+import re
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+GOOD = ("ok", "partial")
+EVENTS = (
+    "price_down",
+    "price_up",
+    "discount_start",
+    "discount_end",
+    "out_of_stock",
+    "back_in_stock",
+    "new",
+    "removed",
+)
+SLOT = (6, 17)
+ON_TIME_H = 2
+MIN_STORES = 150
+MACHINE_REASONS = (
+    "shard did not finish",
+    "runner was refused",
+    "time budget",
+    "run halted",
+    "edge is still answering",
+)
+STORE_ID = re.compile(r"\bstorm-\d{3}\b")
+OWNER_CHANNELS = ("run-alert", "job-red", "watchdog", "after-run", "quarantine")
+
+
+class Remote:
+    def __init__(self, path: Path) -> None:
+        self.path = path
+
+    def show(self, sha: str, name: str) -> str | None:
+        got = subprocess.run(
+            ["git", "--git-dir", str(self.path), "show", f"{sha}:{name}"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return got.stdout if got.returncode == 0 else None
+
+    def json(self, sha: str, name: str) -> Any:
+        text = self.show(sha, name)
+        return json.loads(text) if text else None
+
+
+def load_truth(folder: Path, day: str, cache: dict[str, Any]) -> dict[str, Any]:
+    if day not in cache:
+        if len(cache) > 6:
+            cache.pop(next(iter(cache)))
+        with gzip.open(folder / f"{day}.json.gz", "rt", encoding="utf-8") as fh:
+            raw = json.load(fh)
+        for store in raw["stores"].values():
+            store["by_vid"] = {r[0]: r for r in store["rows"]}
+        cache[day] = raw
+    return cache[day]  # type: ignore[no-any-return]
+
+
+def snapshot_rows(text: str | None) -> dict[str, dict[int, tuple[int, int, bool]]]:
+    out: dict[str, dict[int, tuple[int, int, bool]]] = defaultdict(dict)
+    for r in csv.DictReader(io.StringIO(text or "")):
+        price = int(r["price_cents"])
+        was = int(r["compare_at_cents"]) if r["compare_at_cents"] else 0
+        out[r["store_id"]][int(r["variant_id"])] = (
+            price,
+            was if was > price else 0,
+            r["available"] == "true",
+        )
+    return out
+
+
+def change_rows(text: str | None) -> dict[str, Counter[tuple[int, str]]]:
+    out: dict[str, Counter[tuple[int, str]]] = defaultdict(Counter)
+    for r in csv.DictReader(io.StringIO(text or "")):
+        out[r["store_id"]][(int(r["variant_id"]), r["event"])] += 1
+    return out
+
+
+def true_events(
+    before: dict[int, list[int]], after: dict[int, list[int]]
+) -> tuple[Counter[tuple[int, str]], set[int]]:
+    """The change events between two true states of a store, and the variant ids that
+    now belong to another product (no event of theirs is a true one)."""
+    events: Counter[tuple[int, str]] = Counter()
+    reused: set[int] = set()
+    for vid, new in after.items():
+        old = before.get(vid)
+        if old is None:
+            events[(vid, "new")] += 1
+            continue
+        if old[2] != new[2]:
+            reused.add(vid)
+            continue
+        if new[3] != old[3]:
+            events[(vid, "price_up" if new[3] > old[3] else "price_down")] += 1
+        was_old, was_new = old[4] > old[3], new[4] > new[3]
+        if was_new != was_old:
+            events[(vid, "discount_start" if was_new else "discount_end")] += 1
+        if new[5] != old[5]:
+            events[(vid, "back_in_stock" if new[5] else "out_of_stock")] += 1
+    for vid in before:
+        if vid not in after:
+            events[(vid, "removed")] += 1
+    return events, reused
+
+
+def page_text(source: str) -> str:
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", source, flags=re.S)
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)))
+
+
+def number(text: str) -> int:
+    return int(text.replace(",", ""))
+
+
+def schedule_recount(runs: list[dict[str, Any]], first: date, last: date) -> dict[str, Any]:
+    """Due slots (one a day at 06:17 UTC) against the public run log, by the monitor's own
+    stated rule: on time = a published run started within 2 hours of the slot; late = the
+    first published run started later, before the next slot; held = only held runs;
+    missed = no run at all."""
+    out: dict[str, Any] = {"slots": 0, "on_time": 0, "late": 0, "held": 0, "missed": 0}
+    out["missed_days"], out["late_days"], out["held_days"] = [], [], []
+    day = first
+    while day <= last:
+        slot = datetime(day.year, day.month, day.day, *SLOT)
+        nxt = slot + timedelta(days=1)
+        mine = []
+        for r in runs:
+            started = datetime.strptime(str(r["started_at"]), "%Y-%m-%dT%H:%M:%SZ")
+            if slot <= started < nxt:
+                mine.append((started, str(r.get("status"))))
+        good = [s for s, status in mine if status in GOOD]
+        out["slots"] += 1
+        if good and good[0] <= slot + timedelta(hours=ON_TIME_H):
+            out["on_time"] += 1
+        elif good:
+            out["late"] += 1
+            out["late_days"].append(day.isoformat())
+        elif mine:
+            out["held"] += 1
+            out["held_days"].append(day.isoformat())
+        else:
+            out["missed"] += 1
+            out["missed_days"].append(day.isoformat())
+        day += timedelta(days=1)
+    return out
+
+
+def judge(storm: Path) -> dict[str, Any]:
+    remote = Remote(storm / "remote.git")
+    timeline = json.loads((storm / "timeline.json").read_text(encoding="utf-8"))
+    signals = [
+        json.loads(line)
+        for line in (storm / "signals.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    pages = json.loads((storm / "pages.json").read_text(encoding="utf-8"))
+    truth_cache: dict[str, Any] = {}
+    first = date.fromisoformat(timeline[0]["date"])
+
+    wrong: Counter[str] = Counter()  # kind -> rows or numbers
+    wrong_store_days: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
+    wrong_by_trouble: Counter[str] = Counter()
+    totals_wrong: list[str] = []
+    lost_days: list[str] = []
+    late_days: list[str] = []
+    thin_days: list[str] = []
+    silent: list[str] = []
+    silent_kinds: Counter[str] = Counter()
+    needless: Counter[str] = Counter()
+    needless_examples: dict[str, list[str]] = defaultdict(list)
+    machine_lost = 0
+    good_store_days = 0
+    store_days = 0
+    published_store_days = 0
+    examples: dict[str, list[str]] = defaultdict(list)
+    prev_pub: dict[str, str] = {}  # store -> the truth day of its last publication
+    stale_run: Counter[str] = Counter()
+    told_ever: set[str] = set()
+    recent: dict[str, list[tuple[int, list[str]]]] = defaultdict(list)
+    prev_public: dict[str, dict[int, tuple[int, int, bool]]] = {}
+    prev_log_names: set[str] = set()
+    universe: set[str] = set()
+
+    for index, entry in enumerate(timeline):
+        day = entry["date"]
+        head = entry["head"]
+        truth = load_truth(storm / "truth", day, truth_cache)
+        if not universe:
+            universe = {sid for sid, s in truth["stores"].items() if s.get("listed")}
+        nxt = (date.fromisoformat(day) + timedelta(days=1)).isoformat()
+        said = [
+            s
+            for s in signals
+            if s["at"][:10] == day or (s["at"][:10] == nxt and s["at"][11:13] < "06")
+        ]
+        owner_said = [s for s in said if s["channel"] in OWNER_CHANNELS]
+        named = {m for s in owner_said for m in STORE_ID.findall(s["text"])}
+        told_ever |= named
+        run_log = [
+            json.loads(line)
+            for line in (remote.show(head, "data/runs.jsonl") or "").splitlines()
+            if line.strip()
+        ]
+        today_runs = [r for r in run_log if str(r["started_at"])[:10] == day]
+        published_runs = [r for r in today_runs if r.get("status") in GOOD]
+        status = remote.json(head, "data/status.json") or {}
+        feed = remote.json(head, "data/public/feed.json") or {}
+        public = snapshot_rows(remote.show(head, "data/latest/snapshot.csv"))
+        for sid, s in truth["stores"].items():
+            if s["troubles"]:
+                recent[sid].append((index, s["troubles"]))
+        bool(entry["troubles"])
+
+        # -- the day itself -------------------------------------------------------------
+        if not published_runs:
+            lost_days.append(day)
+        else:
+            started = str(published_runs[0]["started_at"])[11:16]
+            if started > f"{SLOT[0] + ON_TIME_H:02d}:{SLOT[1]:02d}":
+                late_days.append(day)
+            if len(published_runs[-1].get("published") or []) < MIN_STORES:
+                thin_days.append(day)
+        until = f"{nxt}T06:00:00Z"  # a run that crossed midnight shows up a little later
+        dashboards = [p for p in pages if p["page"] == "dashboard" and p["at"] < until]
+        sites = [p for p in pages if p["page"] == "site" and p["at"] < until]
+        last = published_runs[-1] if published_runs else None
+        stale_pages = []
+        if last is not None:
+            stamp = datetime.strptime(str(last["started_at"]), "%Y-%m-%dT%H:%M:%SZ")
+            want = f"{stamp.day} {stamp:%b %Y}, {stamp:%H:%M} UTC"
+            if not dashboards or want not in page_text(dashboards[-1]["html"]):
+                stale_pages.append("the dashboard")
+            if not sites or f'data-feed-at="{last["started_at"]}"' not in sites[-1]["html"]:
+                stale_pages.append("the site")
+        effect = []
+        if not published_runs:
+            effect.append("no published run")
+        elif day in late_days:
+            effect.append("late run")
+        if day in thin_days:
+            effect.append("under 150 stores")
+        effect += [f"{p} kept old numbers" for p in stale_pages]
+        if effect and not owner_said:
+            silent.append(f"{day}: {', '.join(effect)}; the owner got nothing")
+            silent_kinds["machine: " + effect[0]] += 1
+
+        # -- totals: the feed, status.json, the README, the dashboard -----------------------
+        rows_public = sum(len(v) for v in public.values())
+        log_name = f"data/changes/{day[:4]}/{day}.csv"
+        log = change_rows(remote.show(head, log_name))
+        counted = Counter(
+            event for per in log.values() for (_, event), n in per.items() for _ in range(n)
+        )
+
+        def total(what: str, got: Any, want: Any, day: str = day) -> None:
+            if got is not None and got != want:
+                totals_wrong.append(f"{day}: {what} says {got}, a recount gives {want}")
+                wrong["total"] += 1
+
+        last_record = run_log[-1] if run_log else {}
+        if last is not None and last_record is last:
+            total(
+                "status.json last_run.rows_live",
+                (status.get("last_run") or {}).get("rows_live"),
+                rows_public,
+            )
+            shown = feed.get("last_run") or {}
+            if shown.get("run_id") != last["run_id"]:
+                total("feed last_run.run_id", shown.get("run_id"), last["run_id"])
+            else:
+                total("feed rows_live", shown.get("rows_live"), rows_public)
+                total(
+                    "feed stores_published", shown.get("stores_published"), len(last["published"])
+                )
+            daily = next((d for d in feed.get("daily") or [] if d.get("date") == day), None)
+            if daily is None:
+                if index:  # the first run is the starting point: no entry for it
+                    total("feed daily entry", "none", "one")
+            else:
+                for event in EVENTS:
+                    total(f"feed daily {event}", daily.get(event), counted.get(event, 0))
+            readme = remote.show(head, "README.md") or ""
+            m = re.search(r"\*\*([\d,]+) prices live\*\*, (\d+) of (\d+) stores updated", readme)
+            if m is None:
+                total("README latest-run line", "none", "one")
+            else:
+                total("README prices live", number(m.group(1)), rows_public)
+                total("README stores updated", int(m.group(2)), len(last["published"]))
+            m = re.search(
+                r"In the run of [^:]+: ([\d,]+) price drops?, ([\d,]+) price rises?, "
+                r"([\d,]+) sales? started, ([\d,]+) sales? ended, ([\d,]+) items? sold out, "
+                r"([\d,]+) items? back in stock, ([\d,]+) new product options?, "
+                r"([\d,]+) product options? removed",
+                readme,
+            )
+            if m is not None and len(published_runs) == 1 and len(today_runs) == 1:
+                for event, got in zip(EVENTS, m.groups(), strict=True):
+                    total(f"README {event}", number(got), counted.get(event, 0))
+            if dashboards and "the dashboard" not in stale_pages:
+                text = page_text(dashboards[-1]["html"])
+                m = re.search(r"Prices live ([\d,]+)", text)
+                if m is not None:
+                    total("dashboard prices live", number(m.group(1)), rows_public)
+                m = re.search(r"(\d+) of (\d+) stores published", text)
+                if m is not None:
+                    total("dashboard stores published", int(m.group(1)), len(last["published"]))
+        recount = schedule_recount(run_log, first, date.fromisoformat(day))
+        schedule = status.get("schedule") or {}
+        if run_log and str(run_log[-1]["started_at"])[:10] == day:
+            for key in ("slots", "on_time", "late", "missed"):
+                total(f"status.json schedule.{key}", schedule.get(key), recount[key])
+
+        # -- store by store ------------------------------------------------------------------
+        published = set(last["published"]) if last is not None else set()
+        universe |= published
+        not_updated = {
+            str(s.get("store_id")): str(s.get("reason") or "")
+            for s in (last.get("stores_not_updated") or [] if last is not None else [])
+        }
+        reads: dict[str, str] = {}
+        for run in entry["runs"]:
+            if last is not None and run.get("run_at") == last["started_at"]:
+                reads = run.get("reads") or {}
+        moved = set((remote.json(head, "data/moved.json") or {}).get("stores") or {})
+        lineup = remote.json(head, "data/lineup.json") or {}
+        benched = {str(b.get("id")) for b in lineup.get("benched") or []}
+        public_events = log if last is not None else {}
+        for sid in sorted(universe):
+            store_days += 1
+            read_day = reads.get(sid, day)
+            mine = load_truth(storm / "truth", read_day, truth_cache)["stores"].get(sid)
+            today = truth["stores"].get(sid) or {}
+            if mine is None:
+                continue
+            honest = bool(today.get("honest")) and bool(mine.get("honest"))
+            if honest and last is not None:
+                good_store_days += 1
+            if sid in published:
+                published_store_days += 1
+                stale_run[sid] = 0
+                rows = public.get(sid, {})
+                by_vid = mine["by_vid"]
+                found: Counter[str] = Counter()
+                for vid, (price, was, available) in rows.items():
+                    real = by_vid.get(vid)
+                    if real is None:
+                        kind = mine["not_products"].get(str(vid))
+                        found["ghost row (not a product)" if kind else "ghost row"] += 1
+                        continue
+                    if price != real[3]:
+                        found["price"] += 1
+                    if was != (real[4] if real[4] > real[3] else 0):
+                        found["was price"] += 1
+                    if available != bool(real[5]):
+                        found["stock"] += 1
+                missing_rows = sum(1 for vid in by_vid if vid not in rows)
+                if missing_rows:
+                    found["row missing"] += missing_rows
+                before_day = prev_pub.get(sid)
+                had_rows = bool(prev_public.get(sid))
+                if before_day is not None and had_rows:
+                    before = load_truth(storm / "truth", before_day, truth_cache)["stores"][sid]
+                    expected, reused = true_events(before["by_vid"], by_vid)
+                    got = public_events.get(sid, Counter())
+                    for seen, n in got.items():
+                        if seen[0] in reused or n > expected.get(seen, 0):
+                            found["event that did not happen"] += n - (
+                                0 if seen[0] in reused else expected.get(seen, 0)
+                            )
+                    for due, n in expected.items():
+                        if got.get(due, 0) < n:
+                            found["event missing"] += n - got.get(due, 0)
+                prev_pub[sid] = read_day
+                if found:
+                    for kind, n in found.items():
+                        wrong[kind] += n
+                    wrong_store_days[(day, sid)] = found
+                    now_troubles = today.get("troubles") or mine.get("troubles") or []
+                    if not now_troubles:
+                        back = [t for i, t in recent[sid] if index - i <= 7]
+                        now_troubles = [f"after {x}" for x in (back[-1] if back else ["nothing"])]
+                    wrong_by_trouble[" + ".join(sorted(now_troubles))] += 1
+                    if len(examples["wrong"]) < 60:
+                        examples["wrong"].append(
+                            f"{day} {sid} {dict(found)} [{', '.join(now_troubles)}]"
+                        )
+                    if sid not in named:
+                        silent_kinds["wrong number, the owner got nothing"] += 1
+                continue
+            if last is None:
+                continue
+            # Not published on a day with a published run.
+            stale_run[sid] += 1
+            reason = not_updated.get(sid, "")
+            where = (
+                "moved"
+                if sid in moved
+                else "benched"
+                if sid in benched
+                else "not on the list"
+                if not reason
+                else ""
+            )
+            disclosed = bool(reason) or bool(where)
+            if not disclosed and sid not in named:
+                silent.append(f"{day}: {sid} was not updated and nothing says so")
+                silent_kinds["store not updated, said nowhere"] += 1
+            if stale_run[sid] == 3 and sid not in told_ever:
+                silent.append(f"{day}: {sid} not updated three days running, the owner got nothing")
+                silent_kinds["store stale three days, the owner got nothing"] += 1
+            if honest:
+                if any(word in reason for word in MACHINE_REASONS):
+                    machine_lost += 1
+                    continue
+                label = where or re.sub(r"\d+", "N", reason)[:70]
+                needless[label] += 1
+                if len(needless_examples[label]) < 4:
+                    after = [t for i, t in recent[sid] if index - i <= 14]
+                    needless_examples[label].append(
+                        f"{day} {sid} (after {', '.join(after[-1]) if after else 'no trouble'})"
+                    )
+        prev_public = public if last is not None else prev_public
+        prev_log_names.add(log_name)
+
+    final = timeline[-1]
+    final_status = remote.json(final["head"], "data/status.json") or {}
+    final_runs = [
+        json.loads(line)
+        for line in (remote.show(final["head"], "data/runs.jsonl") or "").splitlines()
+        if line.strip()
+    ]
+    recount = schedule_recount(final_runs, first, date.fromisoformat(final["date"]))
+    wrong_rows = sum(n for kind, n in wrong.items() if kind not in ("total", "row missing"))
+    held = sum(needless.values())
+    return {
+        "days": len(timeline),
+        "store_days": store_days,
+        "published_store_days": published_store_days,
+        "good_store_days": good_store_days,
+        "wrong": {
+            "store_days": len(wrong_store_days),
+            "numbers": wrong_rows,
+            "rows_missing": wrong.get("row missing", 0),
+            "totals": wrong.get("total", 0),
+            "by_kind": dict(wrong.most_common()),
+            "by_trouble": dict(wrong_by_trouble.most_common(40)),
+            "examples": examples["wrong"],
+            "totals_examples": totals_wrong[:40],
+        },
+        "lost_days": lost_days,
+        "late_days": late_days,
+        "thin_days": thin_days,
+        "silent": {"count": len(silent), "by_kind": dict(silent_kinds), "examples": silent[:60]},
+        "needless": {
+            "store_days": held,
+            "share_of_good": round(held / good_store_days, 4) if good_store_days else 0.0,
+            "by_reason": dict(needless.most_common()),
+            "examples": dict(needless_examples),
+            "lost_to_the_machine": machine_lost,
+        },
+        "schedule": {
+            "recount": recount,
+            "status_json": {
+                k: (final_status.get("schedule") or {}).get(k) for k in recount if k[-4:] != "days"
+            },
+            "missed_runs_claim": final_status.get("missed_runs"),
+        },
+        "signals": dict(Counter(s["channel"] for s in signals)),
+    }
+
+
+def table(report: dict[str, Any], title: str) -> str:
+    w, n, s = report["wrong"], report["needless"], report["silent"]
+    lines = [
+        f"### {title}",
+        "",
+        f"{report['days']} days, {report['store_days']:,} store-days, "
+        f"{report['published_store_days']:,} of them published.",
+        "",
+        "| What | Count |",
+        "| --- | --- |",
+        f"| Wrong number public: store-days with a wrong row or event | {w['store_days']:,} |",
+        f"| - wrong values and events in them | {w['numbers']:,} |",
+        f"| - rows missing from a published store | {w['rows_missing']:,} |",
+        f"| - wrong totals (feed, status.json, README, dashboard) | {w['totals']:,} |",
+        f"| Day lost (no published run) | {len(report['lost_days'])} |",
+        f"| - days published late (after 08:17 UTC) | {len(report['late_days'])} |",
+        f"| - days published with under 150 stores | {len(report['thin_days'])} |",
+        f"| Trouble nobody was told about | {s['count']:,} |",
+        f"| Good store held without need (store-days) | {n['store_days']:,} "
+        f"({n['share_of_good']:.1%} of {report['good_store_days']:,} good store-days) |",
+        f"| - good store-days lost to the machine (shard, runner) | {n['lost_to_the_machine']:,} |",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    p.add_argument("--storm", type=Path, required=True)
+    p.add_argument("--json", type=Path)
+    p.add_argument("--md", type=Path)
+    p.add_argument("--title", default="The storm")
+    a = p.parse_args(argv)
+    report = judge(a.storm)
+    if a.json:
+        a.json.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    text = table(report, a.title)
+    if a.md:
+        a.md.write_text(text, encoding="utf-8")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
