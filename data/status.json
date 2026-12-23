@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-22T06:53:15Z",
+  "generated_at": "2026-12-23T06:53:55Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 49,
-  "runs_total": 63,
-  "runs_good": 61,
+  "days_running": 50,
+  "runs_total": 64,
+  "runs_good": 62,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 54,
+    "delivered": 55,
     "complete_share": 0.9,
-    "delivered_complete": 46,
+    "delivered_complete": 47,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 37,
-      "on_time": 37,
+      "slots": 38,
+      "on_time": 38,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 55,
-    "on_time": 37,
+    "slots": 56,
+    "on_time": 38,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,49 +54,30 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261222T061715Z",
-    "started_at": "2026-12-22T06:17:15Z",
-    "status": "partial",
-    "duration_s": 2160.4,
-    "stores_ok": 155,
-    "stores_total": 158,
-    "stores_published": 155,
-    "stores_stale": 3,
-    "stores_ok_share": 0.981,
-    "rows_live": 107665,
-    "rows_observed": 106970,
-    "rows_published": 106573,
-    "rows_carried": 1092,
+    "run_id": "20261223T061713Z",
+    "started_at": "2026-12-23T06:17:13Z",
+    "status": "ok",
+    "duration_s": 2202.5,
+    "stores_ok": 160,
+    "stores_total": 160,
+    "stores_published": 160,
+    "stores_stale": 0,
+    "stores_ok_share": 1.0,
+    "rows_live": 109845,
+    "rows_observed": 109845,
+    "rows_published": 109845,
+    "rows_carried": 0,
     "hold_reasons": [
       "dagne-dover: rows fell from 466 to 216",
       "nugget: rows fell from 281 to 181"
     ],
     "held_label": null,
-    "next_run_at": "2026-12-23T06:17:00Z",
-    "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-21T06:17:09Z",
-        "reason": "held by a check: dagne-dover: rows fell from 466 to 216",
-        "status": "held",
-        "store_id": "dagne-dover"
-      },
-      {
-        "last_ok_at": "2026-12-21T06:17:09Z",
-        "reason": "/products.json page 1: http 404, not a catalog",
-        "status": "failed",
-        "store_id": "newton-baby"
-      },
-      {
-        "last_ok_at": "2026-12-21T06:17:09Z",
-        "reason": "held by a check: nugget: rows fell from 281 to 181",
-        "status": "held",
-        "store_id": "nugget"
-      }
-    ],
+    "next_run_at": "2026-12-24T06:17:00Z",
+    "stores_not_updated": [],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 106573,
-  "stores_read_today": 155,
-  "stores_listed": 158
+  "rows_today": 109845,
+  "stores_read_today": 160,
+  "stores_listed": 160
 }

@@ -1,6 +1,6 @@
 {
   "schema": "steadydata.feed/v1",
-  "generated_at": "2026-12-22T06:53:15Z",
+  "generated_at": "2026-12-23T06:53:55Z",
   "monitor": {
     "id": "ecommerce-price-monitor",
     "title": "SteadyData Price Monitor",
@@ -8,7 +8,7 @@
     "repo": "https://github.com/siddharthkumarx/ecommerce-price-monitor",
     "dashboard": "https://monitor.steadydata.co/",
     "first_run": "2026-11-04T08:46:55Z",
-    "stores_total": 158,
+    "stores_total": 160,
     "categories": [
       "Apparel",
       "Audio",
@@ -40,11 +40,11 @@
       "beauty": 16,
       "coffee_tea": 21,
       "fitness": 13,
-      "home_kitchen": 9,
+      "home_kitchen": 10,
       "outdoor": 22,
       "pet": 13,
       "tech_accessories": 15,
-      "toys_kids": 16
+      "toys_kids": 17
     },
     "stores_shown_without_name": 0,
     "stores_retired": [
@@ -192,43 +192,40 @@
     "stores_retired_total": 24
   },
   "last_run": {
-    "run_id": "20261222T061715Z",
-    "started_at": "2026-12-22T06:17:15Z",
-    "finished_at": "2026-12-22T06:53:15Z",
-    "status": "partial",
-    "stores_ok": 155,
-    "stores_total": 158,
-    "rows_live": 107665,
-    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/50988738370",
-    "requests": 548,
-    "duration_s": 2160.4,
-    "stores_added": 0,
-    "baseline_rows": 0,
+    "run_id": "20261223T061713Z",
+    "started_at": "2026-12-23T06:17:13Z",
+    "finished_at": "2026-12-23T06:53:55Z",
+    "status": "ok",
+    "stores_ok": 160,
+    "stores_total": 160,
+    "rows_live": 109845,
+    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/51264228361",
+    "requests": 555,
+    "duration_s": 2202.5,
+    "stores_added": 2,
+    "baseline_rows": 2279,
     "stores_resting": 0,
     "resting": [],
-    "stores_published": 155,
-    "stores_stale": 3,
-    "stores_ok_share": 0.981,
+    "stores_published": 160,
+    "stores_stale": 0,
+    "stores_ok_share": 1.0,
     "stale": {
-      "stores": 3,
-      "by_reason": {
-        "held by a check": 2,
-        "other": 1
-      },
+      "stores": 0,
+      "by_reason": {},
       "last_published": {
-        "1 day": 3,
+        "1 day": 0,
         "2 to 7 days": 0,
         "over 7 days": 0,
         "never": 0
       },
-      "oldest_last_ok_at": "2026-12-21T06:17:09Z"
+      "oldest_last_ok_at": null
     },
-    "rows_observed": 106970,
-    "rows_published": 106573,
-    "rows_carried": 1092,
-    "oldest_live_price_days": 1,
+    "rows_observed": 109845,
+    "rows_published": 109845,
+    "rows_carried": 0,
+    "oldest_live_price_days": 0,
     "health": {
-      "healthy": 157,
+      "healthy": 159,
       "slow": 1,
       "stale": 0,
       "resting": 0,
@@ -236,40 +233,40 @@
     }
   },
   "checks": {
-    "rows_validated": 106970,
+    "rows_validated": 109845,
     "rows_rejected": 0,
-    "held_back": 400,
-    "second_source_checks": 175,
-    "second_source_matches": 174,
+    "held_back": 0,
+    "second_source_checks": 176,
+    "second_source_matches": 176,
     "second_source": {
-      "js_checked": 157,
-      "js_matches": 157,
+      "js_checked": 160,
+      "js_matches": 160,
       "js_reused": 0,
-      "jsonld_checked": 18,
-      "jsonld_matches": 17
+      "jsonld_checked": 16,
+      "jsonld_matches": 16
     },
-    "rows_compared_with_last_run": 106817,
+    "rows_compared_with_last_run": 107198,
     "suspicious_price_moves": 0,
     "guard_holds": 2
   },
   "totals": {
-    "days_running": 49,
-    "runs_total": 63,
-    "runs_good": 61,
+    "days_running": 50,
+    "runs_total": 64,
+    "runs_good": 62,
     "runs_held": 2
   },
   "schedule": {
-    "slots": 55,
-    "delivered": 54,
-    "delivered_complete": 46,
+    "slots": 56,
+    "delivered": 55,
+    "delivered_complete": 47,
     "partial": 8,
     "complete_share": 0.9,
     "missed": 0,
     "held": 1,
     "on_time_window_h": 2,
     "on_time_since": "2026-11-22T06:17:00Z",
-    "on_time_slots": 37,
-    "on_time": 37,
+    "on_time_slots": 38,
+    "on_time": 38,
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered."
   },
@@ -321,7 +318,8 @@
     {"date":"2026-12-19","runs":1,"rows_live":107885,"price_down":868,"price_up":539,"discount_start":268,"discount_end":641,"out_of_stock":642,"back_in_stock":276,"new":4514,"removed":178,"baseline_rows":0,"stores_published":158,"stores_total":158},
     {"date":"2026-12-20","runs":1,"rows_live":107868,"price_down":2,"price_up":42,"discount_start":1,"discount_end":30,"out_of_stock":280,"back_in_stock":97,"new":57,"removed":74,"baseline_rows":0,"stores_published":158,"stores_total":158},
     {"date":"2026-12-21","runs":1,"rows_live":107831,"price_down":90,"price_up":49,"discount_start":43,"discount_end":34,"out_of_stock":183,"back_in_stock":124,"new":27,"removed":64,"baseline_rows":0,"stores_published":158,"stores_total":158},
-    {"date":"2026-12-22","runs":1,"rows_live":107665,"price_down":17,"price_up":148,"discount_start":2,"discount_end":58,"out_of_stock":398,"back_in_stock":919,"new":152,"removed":318,"baseline_rows":0,"stores_published":155,"stores_total":158}
+    {"date":"2026-12-22","runs":1,"rows_live":107665,"price_down":17,"price_up":148,"discount_start":2,"discount_end":58,"out_of_stock":398,"back_in_stock":919,"new":152,"removed":318,"baseline_rows":0,"stores_published":155,"stores_total":158},
+    {"date":"2026-12-23","runs":1,"rows_live":109845,"price_down":1178,"price_up":101,"discount_start":564,"discount_end":5,"out_of_stock":208,"back_in_stock":654,"new":2647,"removed":467,"baseline_rows":2279,"stores_published":160,"stores_total":160}
   ],
   "held_run": null,
   "daily_rows_dropped": 0
