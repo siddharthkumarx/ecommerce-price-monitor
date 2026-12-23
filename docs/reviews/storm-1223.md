@@ -446,29 +446,43 @@ step, 45 for the job):
 | The slowest real one (9 Dec, two shards, six rate limits) | 1,291 | 57 % |
 
 **A day when every store answers three times slower**, measured in the storm
-(`uv run python -m tests.storm --calm --days 3 --slow 3 --out DIR`, full size):
+(`uv run python -m tests.storm --calm --days 3 --slow 3 --out DIR`, full size). The real
+run records when each request was sent, not how long its answer took, so the storm's
+answer times are an assumption: 0.15 to 0.6 seconds for a small answer, and 0.35 seconds
+plus 1.2 milliseconds per option for a catalog page (0.67 seconds at the median, 5.9 for
+the largest page). The reader waits 30 seconds for one answer; the stand-in edge keeps
+that limit.
 
 | Answers | Run, day 1 (every page read) | Day 2 | Day 3 | Stores published |
 | --- | --- | --- | --- | --- |
 | as they are | 2,808 s | 2,248 s | 2,297 s | 160 of 160 |
 | 3 times slower | 2,823 s | 2,260 s | 2,318 s | 160 of 160 |
-| 8 times slower | 2,887 s | 2,307 s | 2,373 s | 160 of 160 |
+| 8 times slower | 2,964 s | 2,322 s | 2,320 s | 157 of 160 on days 1 and 2 |
+| 20 times slower | 3,215 s | 2,747 s | 2,056 s | 136 of 160 on days 1 and 2 |
 
-Three times slower costs 12 to 21 seconds a run, eight times slower about a minute. The
+Three times slower costs 12 to 21 seconds a run, and every store is published on time. The
 storm's normal day (2,248 seconds, 557 requests) is the real one (2,171 and 555).
+
+What gives on a slower day is not the clock but the 30 seconds for one answer. From 5
+times slower on, the largest catalog page of the largest store no longer arrives: at 8
+times 3 stores, at 20 times 24 stores are "not updated" with the reason (retries used up,
+no answer in time), the others are published on time, and the longest shard is 1,065
+seconds, under half of its 38 minutes. No day is lost. After two such days in a row those
+stores leave the list by the two-miss rule (Decision 3).
 
 **What does use up the budget** is more requests or a slower pace: a shard would need
 over 600 requests at today's pace (it has about 190), or the gap between requests would
-have to grow more than threefold after rate limits. Then the budget ends the shard in order: no new
-request starts, the stores not read are named with that reason and the others are
-published. That is a day in part, not a lost one. The step limit behind it is not
+have to grow more than threefold after rate limits. Then the budget ends the shard in
+order: no new request starts, the stores not read are named with that reason and the
+others are published. That is a day in part, not a lost one. The step limit behind it is not
 reached: the longest wait that can begin before the budget ends is 120 seconds (a store
 that asks for more is stopped) and one answer of 30, under the three minutes between the
 two limits. In the storm's 60 days no store was stopped by the budget.
 
-**Fixed: nothing.** No measured day loses a store or a day to the clock. Two things about
-time are the owner's to decide (Decisions 5 and 6): the watchdog's first look comes after
-the on-time window, and the last retry look is at 10:13 UTC.
+**Fixed: nothing.** No measured day is lost to the clock, and at three times slower no
+store is. Two things about time are the owner's to decide (Decisions 5 and 6): the
+watchdog's first look comes after the on-time window, and the last retry look is at
+10:13 UTC.
 
 ## EXTRA 4: one page for a buyer
 

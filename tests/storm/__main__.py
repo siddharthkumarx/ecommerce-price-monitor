@@ -77,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"{a.days} days in {time.perf_counter() - started:.0f} s; signals: {len(machine.signals)}"
     )
+    if a.slow != 1.0:
+        print(f"answers slower than the reader's 30 seconds: {machine.edge.timed_out}")
     return 0
 
 

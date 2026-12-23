@@ -50,6 +50,7 @@ def _comma(cents: int) -> str:
 
 
 GHOST = 700_000_000_000_000  # added to the ids of a listing that is no product
+CLIENT_TIMEOUT_S = 30.0  # the reader's own limit for one answer (pricemon.polite)
 
 
 class Edge:
@@ -63,6 +64,7 @@ class Edge:
         self.clock = clock
         self.on_midnight = on_midnight
         self.slow = 1.0  # every answer takes this many times longer
+        self.timed_out = 0  # slowed answers that passed the reader's 30 seconds
         self.kill_at: float | None = None  # storm-monotonic time the runner dies at
         self.requests = 0
         self.by_kind: Counter[str] = Counter()
@@ -97,7 +99,14 @@ class Edge:
         kind = _kind(path)
         self.by_kind[kind] += 1
         wait, answer = self._answer(shop, host, path, url.query, kind, request)
-        await asyncio.sleep(wait * self.slow)
+        if not isinstance(answer, BaseException) and wait * self.slow >= CLIENT_TIMEOUT_S:
+            # The reader gives an answer 30 seconds (``fetch`` builds its client so): a
+            # slower one never arrives.
+            self.timed_out += 1
+            wait, answer = CLIENT_TIMEOUT_S, httpx.ReadTimeout("no answer in time", request=request)
+        else:
+            wait *= self.slow
+        await asyncio.sleep(wait)
         if isinstance(answer, BaseException):
             raise answer
         return answer
