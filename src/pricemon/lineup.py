@@ -207,9 +207,13 @@ def decide(
     retired: Iterable[str] = (),
     trial: Mapping[str, Any] | None = None,
     vault_read: bool = True,
+    terms_read: Mapping[str, date] | None = None,
 ) -> dict[str, Any]:
     """Today's lineup: who is benched, who joins, and the public counts. Run once a day
-    (a second call the same day changes nothing)."""
+    (a second call the same day changes nothing). ``terms_read``: when each listed
+    store's Terms were last read (``config/terms-read.yml``): a store taken off the list
+    keeps that date, so the rule for joining can be applied to it when it comes back
+    from the trial."""
     new = json.loads(json.dumps(empty() | dict(lineup)))
     if (new.get("today") or {}).get("on") == today.isoformat():
         return dict(new)
@@ -217,17 +221,24 @@ def decide(
     by_id = {str(s["id"]): s for s in listed}
     bench = to_bench(by_id, runs, moved)
     retired = set(retired)
-    pool = [
-        dict(g)
-        for g in graduates
-        if str(g["id"]) not in by_id and str(g["id"]) not in retired and _terms_fresh(g, today)
+    ready = [
+        dict(g) for g in graduates if str(g["id"]) not in by_id and str(g["id"]) not in retired
     ]
+    pool = [g for g in ready if _terms_fresh(g, today)]
+    # Graduates kept out by nothing but the age of their Terms reading: said in the
+    # public counts and to the owner, so a list that only shrinks is seen (INC-022).
+    terms_due = len(ready) - len(pool)
+    read_on = _terms_dates(new, terms_read)
     pool.sort(key=_reliability)
     joins: list[dict[str, Any]] = []
     benched: list[dict[str, Any]] = []
     for sid in sorted(bench, key=lambda s: (str(by_id[s].get("category")), s)):
         s = by_id[sid]
-        benched.append(store_entry(s) | {"benched_on": today.isoformat(), "why": bench[sid]})
+        benched.append(
+            store_entry(s)
+            | ({"terms_checked": read_on[sid]} if sid in read_on else {})
+            | {"benched_on": today.isoformat(), "why": bench[sid]}
+        )
         pick = next((g for g in pool if g.get("category") == s.get("category")), None)
         pick = pick or (pool[0] if pool else None)
         if pick is not None:
@@ -279,7 +290,7 @@ def decide(
         alert = f"{count} stores listed, under {MIN_LISTED}, and no trial graduate is ready" + (
             "" if vault_read else " (the trial vault was not read)"
         )
-    new["trial"] = dict(trial or {}) | {"graduates_waiting": len(pool)}
+    new["trial"] = dict(trial or {}) | {"graduates_waiting": len(pool), "terms_due": terms_due}
     new["today"] = {
         "on": on,
         "listed": count,
@@ -292,6 +303,20 @@ def decide(
         **({} if vault_read else {"note": "the trial vault was not read: no store joined"}),
     }
     return dict(new)
+
+
+def _terms_dates(
+    lineup: Mapping[str, Any], terms_read: Mapping[str, date] | None
+) -> dict[str, str]:
+    """Store id -> the day (ISO) its Terms were last read: the record of the listed
+    stores, else the date a store joined with."""
+    out = {
+        str(j["id"]): str(j["terms_checked"])
+        for j in lineup.get("joined") or []
+        if j.get("terms_checked")
+    }
+    out.update({str(sid): day.isoformat() for sid, day in (terms_read or {}).items()})
+    return out
 
 
 def _terms_fresh(g: Mapping[str, Any], today: date) -> bool:
@@ -372,6 +397,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     import yaml  # the project's dependency; the job installs the project
 
+    from pricemon.termsread import READ_FILE, load_read_on
     from pricemon.trial import graduates, public_counts, read_state
 
     raw = yaml.safe_load(a.stores.read_text(encoding="utf-8")) or {}
@@ -391,6 +417,11 @@ def main(argv: list[str] | None = None) -> int:
             vault_read = True
         except (OSError, ValueError, KeyError) as exc:
             print(f"trial vault not read: {type(exc).__name__}", file=sys.stderr)
+    try:
+        terms_read = load_read_on(a.stores.parent / READ_FILE)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"terms record not read: {type(exc).__name__}", file=sys.stderr)
+        terms_read = {}
     new = decide(
         a.on,
         list(raw.get("stores") or []),
@@ -401,6 +432,7 @@ def main(argv: list[str] | None = None) -> int:
         retired=retired,
         trial=counts,
         vault_read=vault_read,
+        terms_read=terms_read,
     )
     path.write_text(dump(new), encoding="utf-8")
     today = new["today"]

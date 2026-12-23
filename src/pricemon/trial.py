@@ -146,6 +146,8 @@ def sync(
             s["origin"] = "benched"
             state["stores"].append(s)
             by_id[sid] = s
+        elif str(b.get("terms_checked") or "") > str(s.get("terms_checked") or ""):
+            s["terms_checked"] = b["terms_checked"]  # read again while it was listed
         s.update(
             {
                 "state": WAITING,

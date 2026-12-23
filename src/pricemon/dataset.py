@@ -11,7 +11,8 @@ last finished month):
   history and the files of past months never change.
 * ``snapshot.csv`` / ``.parquet``: every product option live at the end of the month,
   the committed ``data/latest/snapshot.csv`` of the last commit of the month (git).
-* ``stores.csv`` / ``.parquet``: the stores, listed and retired, with their category.
+* ``stores.csv`` / ``.parquet``: the stores, listed, benched and retired, with their
+  category.
 * ``data_dictionary.csv``, ``LICENSE`` (CC BY-NC 4.0, the licence of ``data/``) and
   ``release.json`` (month, coverage, row counts, SHA-256 of every file).
 
@@ -46,6 +47,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from pricemon import HOME, NAME
+from pricemon.lineup import lineup_path, load_lineup
 from pricemon.moved import moved_ids
 from pricemon.releases import EVENT_COLUMNS, SNAPSHOT_COLUMNS, git_month_snapshot
 from pricemon.stores import category_title, load_retired, load_stores
@@ -152,7 +154,8 @@ DICTIONARY: dict[str, list[Field]] = {
             "text",
             "string",
             "active (monitored daily), moved (moved to another address: not read until its "
-            "new address is checked) or retired (no longer read)",
+            "new address is checked), benched (taken off the daily list after two missed "
+            "runs; it comes back after clean trial reads) or retired (no longer read)",
         ),
         ("retired_on", "date or empty", "datetime", "Day the store was retired"),
         ("website", "text", "url", "Store website; empty for retired stores"),
@@ -161,7 +164,7 @@ DICTIONARY: dict[str, list[Field]] = {
 TABLE_TEXT = {
     "changes": "Every price, sale and stock change, one row per change, one file per month",
     "snapshot": "Every product option live at the end of the release month",
-    "stores": "The stores in the data: name, category, active, moved or retired",
+    "stores": "The stores in the data: name, category, active, moved, benched or retired",
 }
 SIZE_BUCKETS = [
     (1_000, "n<1K"),
@@ -343,6 +346,24 @@ def _stores(stores_yml: Path) -> list[dict[str, Any]]:
         }
         for r in load_retired(stores_yml)
     ]
+    # A store the two-miss rule took off the daily list (D-084 Part B) is neither listed
+    # nor retired: its history stays in the release, as a moved store's does (INC-023).
+    known = {str(r["store_id"]) for r in rows}
+    for b in load_lineup(lineup_path(stores_yml)).get("benched") or []:
+        if str(b["id"]) in known:
+            continue
+        category = str(b.get("category") or "")
+        rows.append(
+            {
+                "store_id": str(b["id"]),
+                "store_name": str(b.get("name") or b["id"]),
+                "category": category,
+                "category_title": category_title(category),
+                "status": "benched",
+                "retired_on": None,
+                "website": f"https://{b['host']}" if b.get("host") else None,
+            }
+        )
     return sorted(rows, key=lambda r: str(r["store_id"]))
 
 

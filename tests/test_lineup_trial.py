@@ -476,6 +476,7 @@ def test_the_lineup_job_writes_counts_only_of_the_trial(tmp_path: Path) -> None:
         "waiting": 0,
         "read_on": "2026-12-12",
         "graduates_waiting": 0,
+        "terms_due": 0,  # a count too (INC-022): graduates that wait for a Terms reading
     }
 
 

@@ -578,3 +578,34 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   event as before. An option that never had a price gets no row, as before.
 - **Regression tests:** `tests/test_inc021_kept_rows.py`.
 - **Detection:** `rows_kept` and the note "kept: N options of S stores ..." in the run record.
+
+## INC-022 - A store taken off the list could never come back (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the real list no store has been taken off by
+  the two-miss rule since it began on 12 Dec, so no real store was affected yet.
+- **What would have happened.** The two-miss rule (D-084 Part B) sends a store back to the
+  trial, and a graduate joins only with a Terms reading of at most 30 days. The entry of a
+  store taken off the list carried no date of its Terms reading, so the rule could never
+  say yes. In the storm 156 stores left the list in 60 days, 12 joined, and 16 were listed
+  on the last day; 4,731 store-days of good stores were not published. The public count
+  "graduates waiting" stayed 0 and nothing told the owner.
+- **Fix:** the entry keeps the date the store's Terms were last read
+  (`config/terms-read.yml`, or the date it joined with), and the trial's state takes it
+  over, so the 30-day rule decides as written. The lineup counts the graduates that wait
+  for nothing but a Terms reading (`data/lineup.json`, `trial.terms_due`, a count), and
+  the weekly owner check says the store list in one line (item 12). The 30-day rule, the
+  two-miss rule and the 20 trial places are unchanged.
+- **Still open, the owner's call:** no run reads Terms. The listed stores' readings are
+  from 27 Nov to 3 Dec, so from 2 Jan a store taken off the list comes back only after its
+  Terms were read again (the weekly survey, D-084).
+- **Regression tests:** `tests/test_inc022_bench_return.py`.
+
+## INC-023 - The monthly dataset stopped once a store was taken off the list (2026-12-23)
+
+- **Found by:** the storm of `storm-1223` (the releases of December and January were not
+  built). The real release of November was built before the two-miss rule existed.
+- **Cause:** the release stops when a store with change events is neither listed nor
+  retired, and a store taken off the list by the two-miss rule is neither.
+- **Fix:** such a store is in the release's `stores` table with the status `benched`, and
+  its history stays, as a moved store's does.
+- **Regression tests:** `tests/test_dataset.py` (the last test).

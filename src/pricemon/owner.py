@@ -111,6 +111,7 @@ def weekly_text(
     terms_due: int | None = None,
     no_rows: Sequence[str] | None = None,
     screenshot: date | None = None,
+    lineup: Mapping[str, Any] | None = None,
 ) -> str:
     """The weekly owner check: numbers only, from the committed data. ``no_rows``:
     the stores the last published run published that have no priced row (None: not
@@ -197,7 +198,32 @@ def weekly_text(
             f"11. README screenshot: from the run of {screenshot:%-d %b %Y}, "
             f"{(today - screenshot).days} days old (`scripts/make_media.sh` renders it again)."
         )
+    if lineup is not None:
+        lines.append(store_list_line(lineup))
     return "\n".join(lines) + "\n"
+
+
+def store_list_line(lineup: Mapping[str, Any]) -> str:
+    """The store list in one line (INC-022): how many stores are listed, how many were
+    taken off and are not back, and how many trial graduates wait for nothing but a
+    Terms reading, which no run can give them."""
+    trial = lineup.get("trial") or {}
+    listed = (lineup.get("today") or {}).get("listed")
+    off = len(lineup.get("benched") or [])
+    due = trial.get("terms_due")
+    text = (
+        f"12. Store list: {listed if listed is not None else 'unknown'} listed; {off} taken "
+        f"off the list and not back; trial: {trial.get('on_trial', 'unknown')} on trial, "
+        f"{trial.get('waiting', 'unknown')} waiting for a place, "
+        f"{trial.get('graduates_waiting', 'unknown')} graduates ready."
+    )
+    if due:
+        text += (
+            f" {due} {'graduate waits' if due == 1 else 'graduates wait'} only for a Terms "
+            "reading of at most 30 days: no run reads Terms, so they join only after the "
+            "survey has read theirs again."
+        )
+    return text
 
 
 def screenshot_day(assets: Path) -> date | None:
@@ -258,6 +284,11 @@ def main(argv: list[str] | None = None) -> int:
     status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
     if a.weekly_out is not None:
         due = terms_due_count(a.config / READ_FILE, a.config / "stores.yml", a.today)
+        lineup_path = a.data / "lineup.json"
+        try:
+            lineup = json.loads(lineup_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            lineup = None
         text = weekly_text(
             runs,
             a.today,
@@ -266,6 +297,7 @@ def main(argv: list[str] | None = None) -> int:
             due,
             stores_without_rows(a.data),
             screenshot_day(a.config.parent / "assets"),
+            lineup if isinstance(lineup, dict) else None,
         )
         a.weekly_out.write_text(text, encoding="utf-8")
         print(f"weekly owner check written to {a.weekly_out}")
