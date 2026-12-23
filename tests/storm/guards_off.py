@@ -88,6 +88,17 @@ GUARDS: tuple[Guard, ...] = (
         "catalog-for-another-visitor",
         "a catalog whose prices moved away from its product page is held (INC-019)",
         Edit(FETCH, "    if moved_away(out, plan):\n", "    if False:\n"),
+        behind=("was-prices-moved-along",),
+        note='since INC-034 the second check holds the same catalog when it has three "was" prices',
+    ),
+    _g(
+        "was-prices-moved-along",
+        'a catalog whose prices and "was" prices moved by one factor, with no page that '
+        "shows them, is held (INC-034)",
+        Edit(FETCH, "    if rescaled(out, plan):\n", "    if False:\n"),
+        behind=("catalog-for-another-visitor",),
+        note="in the 14 days the store's page shows a price, so the first check holds it; "
+        "the case of a page without a price is tests/test_inc034_price_list_in_other_money.py",
     ),
     _g(
         "change-signal",
@@ -156,8 +167,9 @@ GUARDS: tuple[Guard, ...] = (
     ),
     _g(
         "price-factor-small-store",
-        "the same for a store with under 10 matched prices (INC-026)",
+        "the same for a store with under 10 matched prices (INC-026, INC-031)",
         Edit(GUARD, "SMALL_SUSPICIOUS_SHARE = 0.5\n", "SMALL_SUSPICIOUS_SHARE = 2.0\n"),
+        Edit(GUARD, "SMALL_SUSPICIOUS_ROWS = 2\n", "SMALL_SUSPICIOUS_ROWS = 10**9\n"),
     ),
     _g(
         "many-stores-held",

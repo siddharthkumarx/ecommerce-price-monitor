@@ -327,21 +327,21 @@ class Edge:
         return found
 
     def _js(self, shop: Shop, p: Product) -> dict[str, Any]:
-        return {
-            "id": p.pid,
-            "handle": p.handle,
-            "title": p.title,
-            "variants": [
-                {
-                    "id": v.vid,
-                    "price": _times(v.price, factor),
-                    "available": v.available,
-                    "compare_at_price": _times(v.was, factor) if v.was else None,
-                }
-                for v in p.variants
-                for factor in (self._factor(shop, "js", v),)
-            ],
-        }
+        on = shop.active
+        # The shop's two answers come from one backend: an old price below the new one is
+        # in the product .js as it is in the catalog.
+        below = "was_below" in on and p.key in set(on["was_below"].params.get("keys") or [])
+        variants = []
+        for v in p.variants:
+            factor = self._factor(shop, "js", v)
+            price = _times(v.price, factor)
+            was = _times(v.was, factor) if v.was else None
+            if below and was is None:
+                was = max(1, _times(v.price, self._factor(shop, "catalog", v)) * 4 // 5)
+            variants.append(
+                {"id": v.vid, "price": price, "available": v.available, "compare_at_price": was}
+            )
+        return {"id": p.pid, "handle": p.handle, "title": p.title, "variants": variants}
 
     def _page(self, shop: Shop, host: str, p: Product) -> str:
         on = shop.active

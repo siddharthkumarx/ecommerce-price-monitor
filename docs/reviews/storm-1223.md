@@ -1,11 +1,8 @@
 # Storm 1223: 60 days of the daily run against 160 stores that misbehave
 
-**Continue here:** Stages A to D and EXTRA 1 to 4 are done and pushed. Open: the gate
-(`uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest`,
-actionlint on `daily.yml`), one fresh reviewer with 20 bad days of his own (his findings
-fixed with tests, written under "The gate" below), then the merge of the newest
-`origin/main` (main's data files win), the gate again and the last commit
-"DONE storm-1223: ...".
+**Continue here:** everything is done: Stages A to D, EXTRA 1 to 4, the gate, the
+reviewer's 20 days (eight faults fixed, INC-029 to INC-036) and the last storm on the
+fixed code. Left for Siddharth: the 26 decisions at the end, and the merge.
 
 Branch `storm-1223`, from `origin/main` at dd6307b. No request to any store was made: every
 store here is made up and answers from `tests/storm/edge.py`.
@@ -16,8 +13,10 @@ store here is made up and answers from `tests/storm/edge.py`.
 | Store-days published with a wrong number | 202 | 2 |
 | Days lost | 23 | 2 |
 | Troubles nobody was told about | 0 | 0 |
-| Good store-days held without need | 1,239 | 4,480 (the list rule, not a new hold: see Stage C) |
-| Good store-days published | 4,125 | 4,292 |
+| Good store-days held without need | 1,239 | 4,482 (the list rule, not a new hold: see Stage C) |
+| Good store-days published | 4,125 | 4,305 |
+
+Both columns were played again at the last commit, after the reviewer's finds were fixed.
 
 ## Stage A: the storm
 
@@ -160,7 +159,8 @@ number is the storm's, the one-way door is the code's.
 
 ## Stage C: the fixes, and the storm before and after
 
-Eleven faults, each with its incident, its fix and its test (`docs/incidents.md`):
+Nineteen faults, each with its incident, its fix and its test (`docs/incidents.md`). The
+first eleven were found by the storm, the last eight by the reviewer (see "The gate"):
 
 | | What the public would have seen | Fix |
 | --- | --- | --- |
@@ -175,6 +175,14 @@ Eleven faults, each with its incident, its fix and its test (`docs/incidents.md`
 | INC-026 | All prices of a small store times 100 were published | The price check also holds a store with under 10 prices |
 | INC-027 | A store back after two weeks was quarantined before its first read | Only days on the list count |
 | INC-028 | A catalog that said it was a day old was published as today's read | An `Age` header of 20 hours or more: not read today |
+| INC-029 | "Re-run failed jobs" on yesterday's dead run put yesterday's catalog back | A run that started before a published run is not processed |
+| INC-030 | A disk full after the run's record left status or feed a day behind | The record is taken back with the files; the workflow checks the status shows the record |
+| INC-031 | A small store's empty catalog, another shop at its address, or half its prices times 100 were published | An emptied catalog is held at any size; all ids new is held for a day; two wild prices hold a store under 10 |
+| INC-032 | A day-old catalog that said so in another form was read as today's | Every form of `Age`, and the answer's `Date` |
+| INC-033 | One catalog page answered by another shop was published between the store's own | A catalog answered from more than one address is not read |
+| INC-034 | A catalog in another money was published when the page shows no price to compare | Held when the "was" prices moved along with the prices |
+| INC-035 | A "was" price only the catalog had became sale starts | A difference in the "was" price blocks the store that day (D-079, switched on) |
+| INC-036 | A hand step pushed while a run worked was mixed into the run's files | The run is not pushed when its data files changed under it; the retry runs the day again |
 
 Both columns below are the storm at full size (160 stores, seed 1223, 60 days, 630 store
 episodes and 95 machine troubles) with the harness and the judge as they are now: "before" plays the code of `dd6307b`
@@ -182,26 +190,26 @@ episodes and 95 machine troubles) with the harness and the judge as they are now
 
 | What | Code before (dd6307b) | Code now |
 | --- | --- | --- |
-| Store-days played / published | 10,176 / 4,174 | 10,260 / 4,344 |
+| Store-days played / published | 10,176 / 4,174 | 10,260 / 4,354 |
 | **Wrong number public**: store-days with a wrong row or event | **202** | **2** |
 | - wrong values and events in them | 14,031 | 6 |
 | - rows missing from a published store | 279 | 3 |
 | - wrong totals (feed, status.json, README, dashboard) | 4 | 0 |
 | - wrong store-days with no word to the owner | 190 | 2 |
-| Published from a catalog the store served a day old, as today's read: store-days | 17 | 15 |
-| - values in them that were not the day's | 1,177 | 884 |
+| Published from a catalog the store served a day old, as today's read: store-days | 17 | 13 |
+| - values in them that were not the day's | 1,177 | 673 |
 | **Day lost** (no published run) | **23** | **2** |
 | - of them held whole by a check | 21 | 0 |
-| - days published late (after 08:17 UTC) | 10 | 18 |
+| - days published late (after 08:17 UTC) | 10 | 20 |
 | - days published with under 150 stores | 35 | 56 |
 | - monthly dataset releases not built | 2 of 2 | 0 of 2 |
 | **Trouble nobody was told about** | **0** | **0** |
-| Store-days with no trouble of the store's own ("good") / of them published | 9,143 / 4,125 | 9,227 / 4,292 |
-| **Good store held without need**, on days with a published run | **1,239** of 5,626 (22.0 %) | **4,480** of 8,905 (50.3 %) |
-| - good store-days lost to the machine (shard, runner), counted apart | 262 | 133 |
-| Rows kept at their last good value, said in the run record (INC-021) | 0 | 672 |
-| Store-days held by the day-old rule (INC-028) | 0 | 20 |
-| Pairs of store troubles that met on a store that was read | 585 of 595 | 588 of 594 |
+| Store-days with no trouble of the store's own ("good") / of them published | 9,143 / 4,125 | 9,244 / 4,305 |
+| **Good store held without need**, on days with a published run | **1,239** of 5,626 (22.0 %) | **4,482** of 8,922 (50.2 %) |
+| - good store-days lost to the machine (shard, runner), counted apart | 262 | 135 |
+| Rows kept at their last good value, said in the run record (INC-021) | 0 | 297 |
+| Store-days held by the day-old rule (INC-028, INC-032) | 0 | 22 |
+| Pairs of store troubles that met on a store that was read | 585 of 595 | 589 of 595 |
 
 **Why "before" differs from the Stage B table above.** That table was measured with the
 first harness, in which an episode planned on a store that had left the list was never
@@ -219,10 +227,10 @@ not show.
    left the catalog. The products after it moved up one place, so one of them fell
    between two pages and was reported as removed, then as new the day after. Paging by
    page number has this hole for any product removed in the seconds a store is read.
-2. **15 store-days published from a day-old catalog that did not say so** (884 values):
-   the one product checked against the store that day had not changed. With the `Age`
-   header such a catalog is no longer read (INC-028); without it only a wider second
-   check would tell, and that is more requests per store.
+2. **13 store-days published from a day-old catalog that did not say so** (673 values):
+   the one product checked against the store that day had not changed. With an `Age` or
+   a `Date` that says so such a catalog is no longer read (INC-028, INC-032); without
+   them only a wider second check would tell, and that is more requests per store.
 3. **2 days lost** (30 Dec, 7 Jan): nothing started until 23:46 and that one run died. No
    later run of the day can exist.
 
@@ -230,30 +238,30 @@ not show.
 is not a new hold.** The old code published on 37 of the 60 days, this code on 58: the 21
 days it adds are days of trouble, and a day that publishes at all can be late (the
 watchdog's first look is at 08:47, after the on-time window) or thin. Of the good
-store-days of all 60 days, 4,125 of 9,143 were public before and 4,292 of 9,227 now.
+store-days of all 60 days, 4,125 of 9,143 were public before and 4,305 of 9,244 now.
 
 The needless holds are the list rule (D-084), not the checks: a store with two missed
 days of its own leaves the list and comes back through the trial (20 places, five clean
 reads, Terms read in the last 30 days). The storm gives every store about four troubles
 in 60 days, and most last two days. This code takes more stores off the list than the old
-one (411 against 270) for two reasons: the old code held the whole run on 21 days, and a
+one (341 against 212) for two reasons: the old code held the whole run on 21 days, and a
 day held whole is nobody's miss; and where it stopped the run for two stores in another
-currency, this code holds those stores, which is a miss of their own (204 stores left as
-"held by a check", against 74). At most four stores a day can pass the trial, so the list
-shrinks: 18 stores are listed on the last day.
+currency, this code holds those stores, which is a miss of their own (150 stores left as
+"held by a check", against 54). At most four stores a day can pass the trial, so the list
+shrinks: 19 stores are listed on the last day.
 
 | | Before | Now |
 | --- | --- | --- |
-| Stores that left the list in 60 days | 270 | 411 |
-| - of them with no trouble of their own in the three days before | 52 (45 quarantined, INC-027) | 6 |
-| Stores that joined or came back | 190 | 226 |
-| Stores listed on the last day | 76 | 18 |
-| Good store-days not public: off the list (benched) | 915 | 3,821 |
-| - marked as moved, waiting for the weekly look | 149 | 568 |
+| Stores that left the list in 60 days (the lineup record's own journal) | 212 | 341 |
+| - of them with no trouble of their own on that day or the three before | 45 (43 quarantined, INC-027) | 2 |
+| Stores that joined or came back | 128 | 200 |
+| Stores listed on the last day | 76 | 19 |
+| Good store-days not public: off the list (benched) | 915 | 3,790 |
+| - marked as moved, waiting for the weekly look | 149 | 602 |
 | - quarantined | 108 | 0 |
-| - held by an old check (rows fell or rose) | 59 | 87 |
+| - held by an old check (rows fell or rose) | 59 | 86 |
 | - other (dollars not proven, a day-old answer, not on the list) | 8 | 4 |
-| - of all these, held by a hold this branch added | 0 | 2 at most, of 8,905 (the limit of the order is 3 in 100) |
+| - of all these, held by a hold this branch added | 0 | 2 at most, of 8,922 (the limit of the order is 3 in 100) |
 
 So the storm's fourth column is the cost of the two-miss rule at a density of trouble no
 real week has had: the real list has lost no store to it since the rule began on 12 Dec.
@@ -261,9 +269,10 @@ The rule was not changed (see Decisions).
 
 At one eighth of the stores' size (`--scale 8`), which plays in four minutes: 0 wrong
 store-days, 2 days lost, 0 silent. With nobody reading Terms again (`--no-survey`, the
-real state: the Terms readings are of 27 Nov to 3 Dec): 0 wrong store-days, 3 days lost, 0 silent, and the list runs empty:
-160 stores on the first day, 79 on 15 Jan, 7 on 28 Jan, none from 10 Feb (205 stores left,
-12 joined; 2,546 store-days published against 4,356 with a weekly Terms reading).
+real state: the Terms readings are of 27 Nov to 10 Dec): the same 2 wrong store-days, 3
+days lost, 0 silent, and the list runs empty: 160 stores on the first day, 78 on 15 Jan, 8
+on 28 Jan, none from 11 Feb (172 left, 12 joined; 2,529 store-days published against 4,354
+with a weekly Terms reading). Both were played at the last commit.
 
 ## Stage D: the numbers already published
 
@@ -334,21 +343,30 @@ store that was read, the machine troubles bit, every check did its work on its d
 store taken off the list came back, the repository is as it was found. It plays in under
 40 seconds here; the test fails at 60.
 
+**Not in the 14 days:** the eight faults the reviewer found (INC-029 to INC-036). Their
+troubles are not among the storm's 35: a re-run of a dead run of the past, a disk that
+fills at one given write, a hand step pushed during the run, a catalog page from another
+shop, a page without a price, the forms of `Age` and `Date`. Each is held by its own test
+on the real code (named under its incident in `docs/incidents.md`), and the reviewer's
+own plays of them were run again on the fixed code (see "The gate"). Bringing them into
+the storm's plan is open (Decision 26).
+
 ## EXTRA 2: each guard switched off in turn
 
 `uv run python -m tests.storm.guards_off --out DIR` copies the code once, switches one
 guard off in the copy (one edit of one line or block, listed in the file), plays the 14
 days of the suite on it and lets the judge compare. The storm plays the same days every
 time, so any difference in the judge's table is that guard's. A guard that stands behind
-another one is also played with the one in front of it off, and with both off. 35 guards,
-44 plays, 8 minutes.
+another one is also played with the one in front of it off, and with both off. 36 guards,
+47 plays, 8 minutes; played again at the last commit.
 
 | Guard switched off | What it is there for | What the 14 days showed |
 | --- | --- | --- |
 | `currency-store` | a store whose product page shows another currency is held (D-006) | wrong store days 0 -> 9 |
 | `currency-run` | two stores in another currency: every store without a page of this run is held (D-087) | wrong store days 0 -> 1 |
 | `page-converted` | a product page converted to another currency proves nothing (INC-017) | **not noticed** (store-days published 643 -> 643, held without need 53 -> 53): without it the store is held just the same, for the other currency its page shows (D-006); it decides what the proof memory keeps, not what is public |
-| `catalog-for-another-visitor` | a catalog whose prices moved away from its product page is held (INC-019) | wrong store days 0 -> 2 |
+| `catalog-for-another-visitor` | a catalog whose prices moved away from its product page is held (INC-019) | behind `was-prices-moved-along`: with both off, wrong store days 0 -> 2: since INC-034 the second check holds the same catalog when it has three "was" prices |
+| `was-prices-moved-along` | a catalog whose prices and "was" prices moved by one factor, with no page that shows them, is held (INC-034) | behind `catalog-for-another-visitor`: with both off, wrong store days 0 -> 2: in the 14 days the store's page shows a price, so the first check holds it; the case of a page without a price is tests/test_inc034_price_list_in_other_money.py |
 | `change-signal` | prices that move together send the reader to the product page (D-060, INC-026) | wrong store days 0 -> 8 |
 | `weekly-page-read` | every store's product page is read once a week (D-060) | wrong store days 0 -> 3 |
 | `prove-all-after-a-doubt` | after a page that did not prove dollars, every store's page is read (INC-024) | wrong store days 0 -> 2; lost days 0 -> 1 |
@@ -358,9 +376,9 @@ another one is also played with the one in front of it off, and with both off. 3
 | `rise-checks-a-new-product` | a catalog that rose has one of its new products checked against its own .js (D-084) | no wrong number: store-days published 643 -> 636, good store-days held without need 53 -> 60 |
 | `identity` | a store whose option ids are mostly new is held | behind `moved-by-ids`: with both off, wrong store-days on 2027-01-04: 0 -> 1 |
 | `price-factor` | a store whose prices moved by more than 5 times is held | wrong store days 0 -> 6 |
-| `price-factor-small-store` | the same for a store with under 10 matched prices (INC-026) | wrong store days 0 -> 2 |
+| `price-factor-small-store` | the same for a store with under 10 matched prices (INC-026, INC-031) | wrong store days 0 -> 2 |
 | `many-stores-held` | many stores held at once hold the run (store_holds:run) | wrong store days 0 -> 23 |
-| `run-rows-drop` | the run's rows falling by a fifth hold the run (rows_drop:run) | behind `rows-drop`: with both off, wrong store days 2 -> 60: at a second read of such a day each store's shrink is a repeat and accepted, and this check is the one that holds the run (tests/test_models_normalize_guard.py) |
+| `run-rows-drop` | the run's rows falling by a fifth hold the run (rows_drop:run) | behind `rows-drop`: with both off, wrong store days 2 -> 59: at a second read of such a day each store's shrink is a repeat and accepted, and this check is the one that holds the run (tests/test_models_normalize_guard.py) |
 | `run-price-factor` | many prices of the run moving by a factor hold it (suspicious:run) | wrong store days 0 -> 48 |
 | `run-mass-change` | nearly every price changing without a sale holds the run (mass_change:run) | behind `change-signal`: with both off, wrong store days 8 -> 124 |
 | `second-source` | a catalog that disagrees with the product's own .js blocks the store (D-019) | values a day behind 0 -> 60 |
@@ -412,6 +430,13 @@ day:
   (`guard._sale_explains`). On the recorded runs this holds nobody: the check needs 90 in
   100 prices of a run to change, and the most that ever changed is 11.5 in 100.
 
+**Played again after the reviewer's fixes**, two guards were not noticed any more, each
+because a new check now stands beside it: the catalog priced for another visitor (INC-019)
+is also held by the "was" prices that moved along (INC-034), and a small store's prices
+times 100 (INC-026) by the two-wild-prices rule (INC-031). The new check is in the table
+with its pair, and the small-store row switches both parts off. Of the reviewer's eight
+fixes this is the only one the experiment switches off (Decision 26).
+
 **What the experiment showed and this branch did not change** (see Decisions):
 
 - Under a fifth of one store's prices may move by 100 times and are published as that
@@ -440,9 +465,9 @@ step, 45 for the job):
 | A shard | Seconds | Of its 38 minutes |
 | --- | --- | --- |
 | Normal day, real (median of 42) | 678 | 30 % |
-| Normal day in the storm (median of 135) | 704 | 31 % |
+| Normal day in the storm (median of 133) | 721 | 32 % |
 | A day every store's product page is read (the first day; after a doubt, INC-024) | 850 to 894 | 39 % |
-| The slowest of the storm's 60 days | 1,270 | 56 % |
+| The slowest of the storm's 60 days | 1,298 | 57 % |
 | The slowest real one (9 Dec, two shards, six rate limits) | 1,291 | 57 % |
 
 **A day when every store answers three times slower**, measured in the storm
@@ -492,7 +517,50 @@ rule, to one page, and to this file's numbers.
 
 ## The gate
 
-Open: see "Continue here" at the top.
+`uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy`, `uv run pytest` and
+actionlint on `daily.yml` (the one workflow this branch changes) pass at the last commit.
+actionlint prints two notes on the old alert step (SC2016), the same as on `main`.
+
+Then one fresh reviewer, who had seen none of this work, read the code as an outsider in a
+copy of the branch at `5bce03f`, wrote down 20 bad days of his own before he tried any,
+and played each one against the real path. He changed no file under `src/`. No review of
+his review was made; his finds were fixed, each with a test, and his own plays were run
+again on the fixed code.
+
+| | His bad day | On the code he was given | Now |
+| --- | --- | --- | --- |
+| 1 | A store of 15 options answers `{"products": []}` | Published with no rows: 15 `removed`, then 15 `new` | Held, never accepted (INC-031) |
+| 2 | Another shop answers at a small store's address | 13 foreign rows published under its name | Held the first day; from the second day published, as D-067 says for any rebuilt catalog (INC-031; Decision 21) |
+| 3 | A store under 10 options, 3 of 6 or 7 prices times 100 | Published as three price rises | Held (INC-031) |
+| 4 | Catalog and `.js` in another money, a page in dollars that shows no price a program can compare | Every row published times 1.35 | Held, when the catalog has 3 or more "was" prices (INC-034; Decision 22) |
+| 5 | The same on a shop whose page never shows the catalog's prices | Published | Held (INC-034) |
+| 6 | Page 2 of 3 of a catalog redirected to another shop | 250 foreign options published between the store's own | Not read that day (INC-033) |
+| 7 | A day-old catalog that says so as "86400, 17", "86400.0", "+86400", or only by its `Date` | Published as today's read | Not read that day (INC-032) |
+| 8 | Prices as floats, exponents, other digits, with underscores | Read right or rejected | The same |
+| 9 | A "was" price in the catalog that the product `.js` does not have, on 60 options | 60 sale starts that did not happen | Not published that day: the switch-on rule of D-079 is switched on (INC-035) |
+| 10 | The same variant id twice in one page | The first copy kept (D-037), said | The same |
+| 11 | A product split in two, its options keep their ids | One option removed and one new each, as INC-020 defines it | The same: not a fault |
+| 12 | Titles with quotes, line breaks, NUL, "NULL" | Round trip right | The same |
+| 13 | Odd bodies, status 203, 206, 304, `variants: null` | Not read, said | The same |
+| 14 | Other encodings, a byte order mark, a false gzip header | Read right or not read, said | The same |
+| 15 | `robots.txt` changes for a day | Obeyed, said | The same |
+| 16 | `available` as null, text, 1 or 0, missing | Kept or rejected by the rule | The same |
+| 17 | A first run in part, the retry held whole | Right, with the right label | The same |
+| 18 | The owner's hand step (`moved --mark`, `--rebuild`) pushed while the run works | Snapshot of 3,870 rows next to a status, feed and README of 3,930 | The run is not pushed; the retry runs the day again (INC-036) |
+| 19 | The disk fills at each write of the process step in turn | Full after the record: status or feed a day behind all day, the alert untrue | The record is taken back, the files go back, the day is run again (INC-030) |
+| 20 | "Re-run failed jobs" on yesterday's dead run after today's run published | Yesterday's catalog back, 56 changes the wrong way round, published again the day after | A run of the past is not processed (INC-029) |
+
+His plays again, on the code he was given and on the code now (the same plans, the same
+judge):
+
+| His plan | Wrong store-days before | Now |
+| --- | --- | --- |
+| Days 1 to 5, 7, 9, 11, 12, 16 on 64 stores, 6 days | 13, and 4 store-days from a day-old catalog | 3 (two are day 2's second day and its end, one is day 11), and none day-old |
+| Day 4 on 12 shops at once | 4 (the two shops with no price on the page, two days each) | 0 |
+| Day 19, the disk full at each of 16 points of the process step | wrong totals at 8 of them (the 5th to the 12th write) | 0 at those 8 and at the two beside them |
+| Day 20 in three forms | 56 changes the wrong way round in the first | 0 in all three |
+
+What he found and this branch did not fix is under Decisions 21 to 24.
 
 ## Decisions for Siddharth
 
@@ -545,3 +613,27 @@ Taken on the side that holds data back or changes less. Each can be turned by yo
     every push of this branch (they read no store); nothing else started.
 20. **Not played**: 7 pairs of machine troubles cannot meet in one day; 6 pairs of store
     troubles never met on a store that was read.
+21. **Another shop at a small store's address is published from its second day** (the
+    reviewer's day 2). Under 20 options, "all ids new" was decided earlier not to be a
+    move; it is now held for one day (INC-031) and then taken as the store's rebuilt
+    catalog, like every such catalog under D-067. Holding it until your hand step would
+    also hold a small shop that made its options anew. One listed store is that small.
+22. **A converted catalog is still published when the page shows no price and the
+    catalog has under 3 "was" prices** (INC-034 covers the rest). 13 of the 160 listed
+    stores have a product page with no price a program can compare; 4 of them have under
+    3 "was" prices today. A second source of price on such pages needs a look at real
+    pages, which this branch may not request.
+23. **The "was" price check now blocks** (INC-035): your own rule of 9 Dec (D-079), whose
+    condition the recorded runs meet (15 published runs, 2,262 checks, no difference). If
+    you wanted to switch it on yourself, it is one line in `fetch._witness_js`.
+24. **A hand step on `data/` pushed while the run works costs that run** (INC-036): it is
+    not pushed, the retry publishes about two hours late. A run log emptied or cut by a
+    commit from outside the run (a bad merge) is still carried on with: the counts of
+    runs would restart with no word. A check that the status names a run the log holds
+    would catch it; not built, no run can cause it.
+25. **The `Date` rule of INC-032** is as unmeasured as the `Age` rule (Decision 7): a store
+    whose answers carry a date 20 hours old is not read and counts a miss.
+26. **The reviewer's eight troubles are not in the storm's plan.** The checks added for
+    them (INC-029 to INC-036) have their own tests, but the 14 days do not play them and
+    the guard-off experiment switches off only one of them (INC-034). Adding them changes
+    the plan of every pair, so the 60 days would have to be played and counted again.
