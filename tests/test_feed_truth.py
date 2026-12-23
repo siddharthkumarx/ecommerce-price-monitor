@@ -646,3 +646,43 @@ def test_a_cleared_store_that_is_read_a_run_later_is_still_a_starting_point(
     feed = json.loads((cfg.data / "public" / "feed.json").read_text())
     day = feed["daily"][-1]
     assert (day["new"], day["baseline_rows"]) == (30, 30)
+
+
+def test_a_store_marked_on_a_held_day_and_cleared_is_a_starting_point_a_run_later(
+    tmp_path: Path,
+) -> None:
+    """INC-025, the path that put a wrong number out: the store was found moved by a run
+    that was held, a person cleared it, the next run published without it and took it out
+    of the state. For the run after that the last good run before had published the
+    store, so its catalog went out as new products with ``baseline_rows`` 0."""
+    hosts = {
+        "apparel-store": "apparel-store.example",
+        "audio-store": "audio-store.example",
+        "beauty-store": "beauty-store.example",
+    }
+    cfg = _repo(tmp_path, hosts)
+    calm = {"audio-store": catalog(30), "beauty-store": catalog(30)}
+    _go(cfg, 0, {"apparel-store": catalog(30), **calm})
+    renamed = [product(900 + i, [(9000 + i, "5.00", None, True)]) for i in range(30)]
+    at = DAY0 + timedelta(days=1)
+    fetches = [_fetch("apparel-store", renamed, at)]
+    for sid, products in calm.items():  # two stores in another currency: the run is held
+        f = _fetch(sid, products, at)
+        f.witnesses = fetched(sid, [], at, currency="CAD").witnesses
+        fetches.append(f)
+    code, rec = process(cfg, fetches, at, time.monotonic())
+    assert (code, rec["status"]) == (EXIT_HELD, "held")
+    assert set(load_moved(cfg.data)) == {"apparel-store"}
+    args = ["--stores", str(cfg.stores), "--data", str(cfg.data), "--on", "2026-12-11"]
+    assert moved_main(["--clear", "apparel-store", *args]) == 0
+    at = DAY0 + timedelta(days=2)
+    failed = StoreFetch(store_id="apparel-store", host="apparel-store.example", observed_at=at)
+    failed.status, failed.reason = "failed", "retries exhausted: http 503"
+    _, rec = process(
+        cfg, [failed, *(_fetch(sid, p, at) for sid, p in calm.items())], at, time.monotonic()
+    )
+    assert (rec["status"], rec["stores_added"]) == ("partial", [])
+    _, rec = _go(cfg, 3, {"apparel-store": renamed, **calm})
+    assert (rec["stores_added"], rec["baseline_rows"]) == (["apparel-store"], 30)
+    feed = json.loads((cfg.data / "public" / "feed.json").read_text())
+    assert (feed["daily"][-1]["new"], feed["daily"][-1]["baseline_rows"]) == (30, 30)

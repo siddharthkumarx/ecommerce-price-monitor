@@ -605,6 +605,9 @@ class Machine:
         total = len(shards)
         never = plan.pop("shard_never_starts", {}).get("shard")
         dies = plan.pop("shard_dies", {})
+        if dies.get("holding"):
+            # The plan names a store, not a number: the shard that reads it today.
+            dies = dies | {"shard": self._shard_of(str(dies["holding"]), run, total)}
         for k in shards:
             self.clock.advance(35)
             name = f"fetch-{k}"
@@ -1058,6 +1061,23 @@ class Machine:
         trial.write_state(self.vault, state)
 
     # -- the owner's weekly visit ------------------------------------------------------------------
+    def _shard_of(self, sid: str, run: DailyRun, total: int) -> int | None:
+        """The shard of this run that reads the store, as the shard step splits them."""
+        import pricemon.run as run_mod
+        from pricemon.stores import load_stores
+
+        day = datetime.fromisoformat(run.run_at.replace("Z", "+00:00")).date()
+        here = Path.cwd()
+        os.chdir(self.runner)
+        try:
+            listed = load_stores(Path("config/stores.yml"), on=day, skip_moved=True)
+        finally:
+            os.chdir(here)
+        for k in range(1, total + 1):
+            if any(s.id == sid for s in run_mod.shard_stores(listed, day, k, total)):
+                return k
+        return None
+
     def _owner_visit(self) -> None:
         """Once a week a person looks: a moved store gets its new address, a store found
         at its old address is cleared, a shop that is gone is retired. The documented

@@ -2363,3 +2363,40 @@ inside the time budget (3 shards of at most 54 stores and 300 requests each).
 - Tests: `tests/test_addons.py` (34 titles that were live, 48 that must stay, the first and
   second run under the rule, the rebuild by hand, the living snapshot once a run has
   published under the rule), `tests/test_grade_budgets.py`.
+
+## D-092 - The storm: 60 played days against stores and a machine that misbehave (2026-12-23, owner's night order, branch `storm-1223`)
+
+**What was built.** `tests/storm/` plays the real daily path (the lineup step, the shards
+one after the other, the process step, the commit step of `daily.yml` as it is written
+there, the pages, the after-run check, the retry looks, the watchdog, the weekly trial and
+the monthly dataset) against 160 made-up stores in the shape of the snapshot of 23 Dec, on a
+clock the test sets, with a temporary git remote and no network. 24 Dec 2026 to 21 Feb
+2027. 35 store troubles and 14 machine troubles; every pair of two store troubles is one
+episode. A second program (`tests/storm/judge.py`, standard library only, no import from
+`src/pricemon`) compares what the public sees with the truth after every day.
+`python -m tests.storm --out DIR`, then `python tests/storm/judge.py --storm DIR`.
+
+**What it found and what was fixed:** INC-018 to INC-027 in `docs/incidents.md`. The table
+before and after is in `docs/reviews/storm-1223.md`.
+
+**New holds, and what they hold on the 64 recorded runs:**
+
+| Hold | Since | Real store-days it would have held |
+| --- | --- | --- |
+| Catalog priced for another visitor than the product page (`currency:<id>`) | INC-019 | 0 of 4,628 |
+| A variant id that now names another product (`identity:<id>`) | INC-020 | 0 |
+| Under 10 matched prices and more than half moved over 5 times (`suspicious:<id>`) | INC-026 | 0 of 4,375 |
+
+An option the shop lists with no price keeps its last good row for 7 days at most
+(INC-021): a held row, named in the run's detail file (`rows_kept`), not a new hold.
+
+**Not changed:** the pace of any store, robots and Terms rules, the retry rule (one a day,
+90 minutes after the run), the two-miss rule and the 20 trial places, the 30-day Terms
+rule, the run-wide currency check and its limits, every older check and its limit, the
+definitions of on time, late, held and missed.
+
+**The time cost:** on a day after a store's product page did not prove US dollars, every
+store's page is read (INC-024): one request more per store, at the same pace.
+
+- Tests: `tests/storm/test_storm_*.py`, `tests/test_storm_replay.py` (14 days in the
+  normal suite), and one file per incident (`tests/test_inc0*.py`).

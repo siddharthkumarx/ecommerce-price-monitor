@@ -171,6 +171,103 @@ def build(seed: int = 1223, days: int = DAYS, stores: int = LISTED) -> Plan:
     return plan
 
 
+# -- the short storm of the test suite ------------------------------------------------------
+REPLAY_DAYS = 14  # 24 Dec 2026 to 6 Jan 2027
+REPLAY_STORES = 64  # two shards
+REPLAY_POOL = 2
+REPLAY_SMALL = 7  # this store takes the shape of the one with 13 rows
+REPLAY_SHAPE = {REPLAY_SMALL: 139}
+
+# day index -> (store number, troubles, what the plan fixes about them). Every trouble that
+# was ever published wrong is here, with the incident or decision that found it, and the
+# other store troubles once each.
+_REPLAY_STORES: dict[int, list[tuple[int, tuple[str, ...], dict[str, dict[str, Any]]]]] = {
+    1: [
+        (2, ("sale_start",), {}),
+        (3, ("was_below",), {}),  # an old price below the new one
+        (4, ("id_reused",), {}),  # INC-020
+        (5, ("price_zero",), {}),  # INC-021
+        (6, ("price_null",), {}),  # INC-021
+        (REPLAY_SMALL, ("halves",), {}),  # 13 rows -> 6: a small store for day 3
+        (8, ("addon",), {}),  # D-091
+        (9, ("wholesale",), {}),  # D-083
+        (10, ("test_listing",), {}),  # D-091
+        (11, ("gift_card",), {}),
+    ],
+    2: [
+        (13, ("currency_geo",), {"currency_geo": {"shape": "catalog"}}),  # INC-019
+        (14, ("currency_geo",), {"currency_geo": {"shape": "page"}}),  # INC-017
+    ],
+    3: [
+        (REPLAY_SMALL, ("x100",), {}),  # INC-026
+        (17, ("x100",), {}),
+        (18, ("div100",), {}),
+    ],
+    4: [
+        # Monday: the run marks it as moved (D-082), the weekly visit clears it that
+        # evening, and Tuesday's first run loses the shard that reads it: INC-025.
+        (12, ("vid_anew",), {}),
+        (19, ("halves",), {}),
+        (20, ("doubles",), {}),
+    ],
+    5: [(39, ("h503",), {"h503": {"passing": False}})],
+    6: [(15, ("currency_all",), {}), (16, ("currency_all",), {})],  # INC-024
+    7: [
+        (21, ("price_text",), {}),  # INC-021
+        (22, ("price_comma",), {}),
+        (23, ("two_handles",), {}),
+        (24, ("stale_feed",), {}),
+    ],
+    9: [
+        (25, ("h429",), {"h429": {"passing": False}}),  # INC-012
+        (26, ("challenge200",), {}),
+        (27, ("cut_json",), {}),
+        (28, ("html_json",), {}),
+    ],
+    10: [
+        (29, ("empties",), {}),
+        (30, ("comes_back",), {}),
+        (31, ("pid_anew",), {}),
+        (32, ("sale_flip",), {}),
+        (33, ("sale_end",), {}),
+    ],
+    11: [
+        (34, ("redirect_other",), {"redirect_other": {"gone": False}}),
+        (35, ("password",), {}),
+        (36, ("closed",), {}),
+        (37, ("moved_domain",), {}),
+        (38, ("slow60",), {"slow60": {"passing": False}}),
+    ],
+}
+_REPLAY_MACHINE: dict[int, dict[str, dict[str, Any]]] = {
+    1: {"run_twice": {}},
+    2: {"disk_full": {"after": 2}},  # INC-018
+    3: {"run_not_at_all": {}},  # INC-007: the watchdog starts the day
+    4: {"push_race": {"shape": "data", "rejects": 2}},  # INC-006
+    # INC-016: a half run with right totals; and the half that is missing holds the store
+    # that was cleared the evening before, so the retry is the first run to publish it
+    # (INC-025).
+    5: {"shard_dies": {"holding": f"storm-{12:03d}", "after_s": 5}},
+    7: {"midnight": {}},  # the run of 31 Dec starts at 23:46 and ends in 2027
+    8: {"stop_before_commit": {}},  # the run stops between the feed and the pages
+    9: {"run_late": {"at": (7, 48)}, "pages_fail": {}},  # INC-009, INC-011
+    10: {"shard_never_starts": {"shard": 1}, "site_refresh_fails": {}},
+    11: {"afterrun_fails": {"shape": "crash"}},
+    12: {"two_runs": {}},
+    13: {"artifact_missing": {"shard": 1}},
+}
+
+
+def replay() -> Plan:
+    """The 14 days of ``tests/test_storm_replay.py``."""
+    episodes = [
+        Episode(day, f"storm-{no:03d}", troubles, {name: {} for name in troubles} | params)
+        for day, entries in sorted(_REPLAY_STORES.items())
+        for no, troubles, params in entries
+    ]
+    return Plan(episodes, {day: dict(troubles) for day, troubles in _REPLAY_MACHINE.items()})
+
+
 def active_days(plan: Plan, days: int = DAYS) -> dict[str, set[int]]:
     """The days each store trouble is under way on some store."""
     out: dict[str, set[int]] = {name: set() for name in TROUBLES}

@@ -656,3 +656,21 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   to under 0.2 or over 5 times the last good price (`guard.SMALL_SUSPICIOUS_SHARE`), and
   it trips the change signal when every one of its prices moved (one page read).
 - **Regression tests:** `tests/test_inc026_small_store.py`.
+
+## INC-027 - A store that came back after two weeks was quarantined before its first read (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the real list no store has come back from
+  the trial after 14 days yet. Over all 64 recorded runs the new rule gives the same state
+  for every store (7,611 store states).
+- **What would have happened.** Quarantine (D-073) counted the days since a store was last
+  published, also the days it was off the list: taken off by the two-miss rule, marked as
+  moved, retired. A store that was away for 14 days or more was quarantined on the day it
+  came back, before any read: it was read on its weekday only, missed two runs "for a
+  reason of its own", and the two-miss rule took it off again. In the storm all 93 stores
+  that came back after 14 days left again exactly 2 days later, and the list fell from
+  160 to 7 stores in 60 days.
+- **Fix:** only days on the list count. A good run that names every store it covered and
+  does not name this one starts the store's time again with the next run that covers it
+  (`health.store_health`). A held run and a record that names no stores start nothing.
+- **Not changed:** the 14 days, the weekly read of a quarantined store, the two-miss rule.
+- **Regression tests:** `tests/test_inc027_back_on_the_list.py`.

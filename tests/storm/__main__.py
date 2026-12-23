@@ -27,6 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--seed", type=int, default=1223)
     p.add_argument("--calm", action="store_true", help="no troubles at all")
     p.add_argument(
+        "--replay",
+        action="store_true",
+        help="the 14 days of the test suite: every trouble that was ever published wrong",
+    )
+    p.add_argument(
         "--no-survey",
         action="store_true",
         help="nobody reads the Terms of the stores on the trial again",
@@ -47,8 +52,21 @@ def main(argv: list[str] | None = None) -> int:
     import pricemon
 
     print(f"code: {Path(pricemon.__file__).resolve().parents[2]}", flush=True)
-    plan = plans.Plan() if a.calm else plans.build(a.seed)
-    world = World(seed=a.seed, scale=a.scale, episodes=plan.episodes, days=a.days)
+    if a.replay:
+        plan, a.days = plans.replay(), plans.REPLAY_DAYS
+        world = World(
+            seed=a.seed,
+            scale=a.scale,
+            episodes=plan.episodes,
+            stores=plans.REPLAY_STORES,
+            pool=plans.REPLAY_POOL,
+            days=a.days,
+            shape_of=plans.REPLAY_SHAPE,
+            follow_readers=False,
+        )
+    else:
+        plan = plans.Plan() if a.calm else plans.build(a.seed)
+        world = World(seed=a.seed, scale=a.scale, episodes=plan.episodes, days=a.days)
     machine = Machine(a.out, world, seed=a.seed, troubles=plan.machine, survey=not a.no_survey)
     machine.setup()
     machine.play(a.days)

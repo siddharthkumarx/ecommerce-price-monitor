@@ -332,14 +332,20 @@ class World:
         stores: int = LISTED,
         pool: int = POOL,
         days: int = DAYS,
+        shape_of: dict[int, int] | None = None,
+        follow_readers: bool = True,
     ) -> None:
+        """``shape_of``: store number -> the number of the store whose shape it takes, so
+        a small world can hold a chosen store (the one with 13 rows is number 139).
+        ``follow_readers`` False: every episode is played on the store the plan names."""
         self.seed = seed
+        self.follow_readers = follow_readers
         self.scale = scale
         self.days = days
         shape = json.loads(SHAPE.read_text(encoding="utf-8"))["stores"]
         self.shops: dict[str, Shop] = {}
         for no in range(1, stores + pool + 1):
-            spec = scaled(shape[(no - 1) % len(shape)], scale)
+            spec = scaled(shape[((shape_of or {}).get(no, no) - 1) % len(shape)], scale)
             if no > stores:
                 # A store on the trial is a small, calm one.
                 spec = spec | {
@@ -370,7 +376,7 @@ class World:
         self.day = day
         self.day_index = (day - FIRST_DAY).days
         idx = self.day_index
-        placed = self._place(idx, readable)
+        placed = self._place(idx, readable if self.follow_readers else None)
         for episode, shop in placed:
             if "stale_feed" in episode.troubles:
                 shop.keep_yesterday = True
@@ -637,6 +643,13 @@ class World:
                 "gone": shop.gone,
                 "honest": shop.honest(),
                 "troubles": sorted(shop.active),
+                # Options the shop serves today with no price a reader can take.
+                "no_price": sorted(
+                    vid
+                    for name in ("price_text", "price_comma", "price_zero", "price_null")
+                    if name in shop.active
+                    for vid in shop.active[name].params.get("vids") or []
+                ),
                 "rows": [] if shop.gone else rows,
                 "not_products": {
                     str(v.vid): p.kind

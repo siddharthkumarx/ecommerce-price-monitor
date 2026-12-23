@@ -223,6 +223,8 @@ def judge(storm: Path) -> dict[str, Any]:
     needless_examples: dict[str, list[str]] = defaultdict(list)
     machine_lost = 0
     good_store_days = 0
+    good_all = 0  # store-days of a store with no trouble, lost days included
+    good_published = 0
     store_days = 0
     published_store_days = 0
     examples: dict[str, list[str]] = defaultdict(list)
@@ -232,6 +234,13 @@ def judge(storm: Path) -> dict[str, Any]:
     # run's detail file names these rows: they are held rows, compared again when read.
     kept_since: dict[tuple[str, int], str] = {}
     kept_rows = 0
+    # (store, variant id) of options the shop listed for the first time with no price a
+    # reader can take: the monitor has nothing to publish for them until one is shown.
+    left_out: set[tuple[str, int]] = set()
+    left_out_rows = 0
+    # Stores published since they came on the list (or came back to it): the rows of any
+    # other store are a starting point, not new products.
+    in_stint: set[str] = set()
     stale_run: Counter[str] = Counter()
     told_ever: set[str] = set()
     recent: dict[str, list[tuple[int, list[str]]]] = defaultdict(list)
@@ -331,11 +340,11 @@ def judge(storm: Path) -> dict[str, Any]:
         counted = Counter(
             event for per in log.values() for (_, event), n in per.items() for _ in range(n)
         )
-        # The rows of a store with nothing public before this day: its starting point.
+        # The rows of a store not published since it came on the list: its starting point.
         starting = sum(
             n
             for sid, per in log.items()
-            if not prev_public.get(sid)
+            if sid not in in_stint
             for (_, event), n in per.items()
             if event == "new"
         )
@@ -434,6 +443,8 @@ def judge(storm: Path) -> dict[str, Any]:
             honest = bool(today.get("honest")) and bool(mine.get("honest"))
             if honest and last is not None:
                 good_store_days += 1
+            good_all += int(honest)
+            good_published += int(honest and sid in published)
             if sid in published:
                 published_store_days += 1
                 stale_run[sid] = 0
@@ -456,7 +467,17 @@ def judge(storm: Path) -> dict[str, Any]:
                         found["was price"] += 1
                     if available != bool(real[5]):
                         found["stock"] += 1
-                missing_rows = sum(1 for vid in by_vid if vid not in rows)
+                no_price = set(mine.get("no_price") or [])
+                before_rows = prev_public.get(sid) or {}
+                left_today = {
+                    vid
+                    for vid in by_vid
+                    if vid not in rows
+                    and vid in no_price
+                    and (vid not in before_rows or (sid, vid) in left_out)
+                }
+                left_out_rows += len(left_today)
+                missing_rows = sum(1 for vid in by_vid if vid not in rows and vid not in left_today)
                 if missing_rows:
                     found["row missing"] += missing_rows
                 before_day = prev_pub.get(sid)
@@ -477,6 +498,13 @@ def judge(storm: Path) -> dict[str, Any]:
                             was_then[vid] = shown
                         if vid in kept_today and shown is not None:
                             now[vid] = shown
+                    # An option left out so far is new on the day its price is shown.
+                    for vid in left_today:
+                        now.pop(vid, None)
+                        was_then.pop(vid, None)
+                    for s_, vid in left_out:
+                        if s_ == sid and vid in rows:
+                            was_then.pop(vid, None)
                     expected = true_events(was_then, now)
                     got = public_events.get(sid, Counter())
                     for seen, n in got.items():
@@ -489,6 +517,9 @@ def judge(storm: Path) -> dict[str, Any]:
                     kept_since.setdefault((sid, vid), before_day or read_day)
                 for gone in [k for k in kept_since if k[0] == sid and k[1] not in kept_today]:
                     del kept_since[gone]
+                left_out -= {k for k in left_out if k[0] == sid}
+                left_out |= {(sid, vid) for vid in left_today}
+                in_stint.add(sid)
                 prev_pub[sid] = read_day
                 if found:
                     for kind, n in found.items():
@@ -521,6 +552,8 @@ def judge(storm: Path) -> dict[str, Any]:
                 if not reason
                 else ""
             )
+            if where:
+                in_stint.discard(sid)  # off the list: it starts again when it is back
             disclosed = bool(reason) or bool(where)
             if not disclosed and sid not in named:
                 silent.append(f"{day}: {sid} was not updated and nothing says so")
@@ -563,6 +596,8 @@ def judge(storm: Path) -> dict[str, Any]:
         "store_days": store_days,
         "published_store_days": published_store_days,
         "good_store_days": good_store_days,
+        "good_all": good_all,
+        "good_published": good_published,
         "wrong": {
             "store_days": len(wrong_store_days),
             "numbers": wrong_rows,
@@ -576,6 +611,7 @@ def judge(storm: Path) -> dict[str, Any]:
             "totals_examples": totals_wrong[:40],
         },
         "kept_rows": kept_rows,
+        "left_out_rows": left_out_rows,
         "lost_days": lost_days,
         "held_days": [d for d in lost_days if d in held_days],
         "late_days": late_days,
@@ -598,6 +634,8 @@ def judge(storm: Path) -> dict[str, Any]:
         "signals": dict(Counter(s["channel"] for s in signals)),
         "met": {
             "store_troubles_played": len(singles_played),
+            "store_troubles": sorted(singles_played),
+            "machine_troubles": sorted({t for e in timeline for t in e["troubles"]}),
             "store_pairs_in_the_truth": len(met_planned),
             "store_pairs_on_a_store_that_was_read": len(met_played),
             "store_pairs_never_read": sorted(" + ".join(p) for p in met_planned - met_played),
@@ -662,7 +700,9 @@ def table(report: dict[str, Any], title: str) -> str:
         f"### {title}",
         "",
         f"{report['days']} days, {report['store_days']:,} store-days, "
-        f"{report['published_store_days']:,} of them published.",
+        f"{report['published_store_days']:,} of them published. A store had no trouble of its "
+        f"own on {report.get('good_all', 0):,} store-days; "
+        f"{report.get('good_published', 0):,} of those were published.",
         "",
         "| What | Count |",
         "| --- | --- |",
@@ -671,6 +711,8 @@ def table(report: dict[str, Any], title: str) -> str:
         f"| - rows missing from a published store | {w['rows_missing']:,} |",
         f"| - rows kept at their last good value, said in the run record (not counted "
         f"wrong) | {report.get('kept_rows', 0):,} |",
+        f"| - new options the shop listed without a price, left out until one is shown (not "
+        f"counted wrong) | {report.get('left_out_rows', 0):,} |",
         f"| - wrong totals (feed, status.json, README, dashboard) | {w['totals']:,} |",
         f"| - wrong store-days with no word to the owner | {w['untold']:,} |",
         f"| - monthly dataset: wrong row counts | {len(d['wrong'])} |",
