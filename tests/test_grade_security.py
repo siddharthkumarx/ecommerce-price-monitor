@@ -245,6 +245,8 @@ WRITERS = {
     ("daily.yml", "pages"): {"pages": "write", "id-token": "write"},
     ("checks.yml", "run"): {"contents": "write", "issues": "write", "actions": "read"},
     ("watchdog.yml", "check"): {"contents": "read", "actions": "write", "issues": "write"},
+    # Keeps the after-run issue true (D-090); reads the monitor's own pages, no store.
+    ("afterrun.yml", "check"): {"contents": "read", "issues": "write"},
     # Starts the one same-day retry of the daily run (D-087); reads no store.
     ("retry.yml", "retry"): {"contents": "read", "actions": "write"},
     ("codeql.yml", "analyze"): {"contents": "read", "security-events": "write"},
