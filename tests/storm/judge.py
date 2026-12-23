@@ -81,6 +81,15 @@ class Remote:
         text = self.show(sha, name)
         return json.loads(text) if text else None
 
+    def names(self, sha: str, folder: str) -> list[str]:
+        got = subprocess.run(
+            ["git", "--git-dir", str(self.path), "ls-tree", "-r", "--name-only", sha, folder],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        return got.stdout.split() if got.returncode == 0 else []
+
 
 def load_truth(folder: Path, day: str, cache: dict[str, Any]) -> dict[str, Any]:
     if day not in cache:
@@ -116,18 +125,20 @@ def change_rows(text: str | None) -> dict[str, Counter[tuple[int, str]]]:
 
 def true_events(
     before: dict[int, list[int]], after: dict[int, list[int]]
-) -> tuple[Counter[tuple[int, str]], set[int]]:
-    """The change events between two true states of a store, and the variant ids that
-    now belong to another product (no event of theirs is a true one)."""
+) -> Counter[tuple[int, str]]:
+    """The change events between two true states of a store. A variant id that names
+    another product is one option removed and one new, nothing else."""
     events: Counter[tuple[int, str]] = Counter()
-    reused: set[int] = set()
     for vid, new in after.items():
         old = before.get(vid)
         if old is None:
             events[(vid, "new")] += 1
             continue
         if old[2] != new[2]:
-            reused.add(vid)
+            # The id names another product now: one option left, another arrived. A price,
+            # sale or stock change between the two is no true event.
+            events[(vid, "removed")] += 1
+            events[(vid, "new")] += 1
             continue
         if new[3] != old[3]:
             events[(vid, "price_up" if new[3] > old[3] else "price_down")] += 1
@@ -139,7 +150,7 @@ def true_events(
     for vid in before:
         if vid not in after:
             events[(vid, "removed")] += 1
-    return events, reused
+    return events
 
 
 def page_text(source: str) -> str:
@@ -219,6 +230,14 @@ def judge(storm: Path) -> dict[str, Any]:
     prev_public: dict[str, dict[int, tuple[int, int, bool]]] = {}
     prev_log_names: set[str] = set()
     universe: set[str] = set()
+    wrong_by_day: Counter[str] = Counter()
+    # Which troubles met: on a store that was read that day, on one day of the machine,
+    # and a store's trouble on a day of a machine trouble.
+    met_planned: set[tuple[str, str]] = set()
+    met_played: set[tuple[str, str]] = set()
+    met_machine: set[tuple[str, str]] = set()
+    met_cross: set[tuple[str, str]] = set()
+    singles_played: set[str] = set()
 
     for index, entry in enumerate(timeline):
         day = entry["date"]
@@ -245,10 +264,22 @@ def judge(storm: Path) -> dict[str, Any]:
         status = remote.json(head, "data/status.json") or {}
         feed = remote.json(head, "data/public/feed.json") or {}
         public = snapshot_rows(remote.show(head, "data/latest/snapshot.csv"))
+        asked = {sid for r in entry["runs"] for sid in (r.get("reads") or {})}
+        machine_today = sorted(entry["troubles"])
+        met_machine.update(
+            (a, b) for i, a in enumerate(machine_today) for b in machine_today[i + 1 :]
+        )
         for sid, s in truth["stores"].items():
-            if s["troubles"]:
-                recent[sid].append((index, s["troubles"]))
-        bool(entry["troubles"])
+            if not s["troubles"]:
+                continue
+            recent[sid].append((index, s["troubles"]))
+            mine_today = sorted(s["troubles"])
+            pairs = {(a, b) for i, a in enumerate(mine_today) for b in mine_today[i + 1 :]}
+            met_planned |= pairs
+            if sid in asked:
+                met_played |= pairs
+                singles_played.update(mine_today)
+                met_cross.update((m, t) for m in machine_today for t in mine_today)
 
         # -- the day itself -------------------------------------------------------------
         if not published_runs:
@@ -411,13 +442,11 @@ def judge(storm: Path) -> dict[str, Any]:
                 had_rows = bool(prev_public.get(sid))
                 if before_day is not None and had_rows:
                     before = load_truth(storm / "truth", before_day, truth_cache)["stores"][sid]
-                    expected, reused = true_events(before["by_vid"], by_vid)
+                    expected = true_events(before["by_vid"], by_vid)
                     got = public_events.get(sid, Counter())
                     for seen, n in got.items():
-                        if seen[0] in reused or n > expected.get(seen, 0):
-                            found["event that did not happen"] += n - (
-                                0 if seen[0] in reused else expected.get(seen, 0)
-                            )
+                        if n > expected.get(seen, 0):
+                            found["event that did not happen"] += n - expected.get(seen, 0)
                     for due, n in expected.items():
                         if got.get(due, 0) < n:
                             found["event missing"] += n - got.get(due, 0)
@@ -426,12 +455,13 @@ def judge(storm: Path) -> dict[str, Any]:
                     for kind, n in found.items():
                         wrong[kind] += n
                     wrong_store_days[(day, sid)] = found
+                    wrong_by_day[day] += 1
                     now_troubles = today.get("troubles") or mine.get("troubles") or []
                     if not now_troubles:
                         back = [t for i, t in recent[sid] if index - i <= 7]
                         now_troubles = [f"after {x}" for x in (back[-1] if back else ["nothing"])]
                     wrong_by_trouble[" + ".join(sorted(now_troubles))] += 1
-                    if len(examples["wrong"]) < 60:
+                    if len(examples["wrong"]) < 400:
                         examples["wrong"].append(
                             f"{day} {sid} {dict(found)} [{', '.join(now_troubles)}]"
                         )
@@ -494,6 +524,8 @@ def judge(storm: Path) -> dict[str, Any]:
             "rows_missing": wrong.get("row missing", 0),
             "totals": wrong.get("total", 0),
             "by_kind": dict(wrong.most_common()),
+            "by_day": dict(sorted(wrong_by_day.items())),
+            "untold": silent_kinds.get("wrong number, the owner got nothing", 0),
             "by_trouble": dict(wrong_by_trouble.most_common(40)),
             "examples": examples["wrong"],
             "totals_examples": totals_wrong[:40],
@@ -517,11 +549,66 @@ def judge(storm: Path) -> dict[str, Any]:
             "missed_runs_claim": final_status.get("missed_runs"),
         },
         "signals": dict(Counter(s["channel"] for s in signals)),
+        "met": {
+            "store_troubles_played": len(singles_played),
+            "store_pairs_in_the_truth": len(met_planned),
+            "store_pairs_on_a_store_that_was_read": len(met_played),
+            "store_pairs_never_read": sorted(" + ".join(p) for p in met_planned - met_played),
+            "machine_pairs": len(met_machine),
+            "machine_with_store": len(met_cross),
+        },
+        "dataset": dataset_check(storm, remote, timeline),
     }
+
+
+def dataset_check(storm: Path, remote: Remote, timeline: list[dict[str, Any]]) -> dict[str, Any]:
+    """The monthly dataset releases the storm asked for: built or not, and the row counts
+    of a built one against the change logs and the month's last snapshot in the remote."""
+    path = storm / "datasets.json"
+    asked = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    out: dict[str, Any] = {"asked": len(asked), "built": 0, "not_built": [], "wrong": []}
+    for entry in asked:
+        release = entry.get("release")
+        if entry.get("code") != 0:
+            out["not_built"].append(f"{entry['on']}: {str(entry.get('said'))[:160]}")
+            continue
+        out["built"] += 1
+        if not release:
+            continue  # built, and the storm kept no word of its counts
+        month = str(release["release"])
+        rows = release.get("rows") or {}
+        left_out = int((release.get("snapshot") or {}).get("rows_left_out") or 0)
+        last = [t for t in timeline if t["date"][:7] <= month]
+        if not last:
+            continue
+        head = last[-1]["head"]
+        names = [
+            n
+            for n in remote.names(head, "data/changes")
+            if n.endswith(".csv") and n.rsplit("/", 1)[-1][:7] <= month
+        ]
+        events = sum(
+            sum(n for per in change_rows(remote.show(head, name)).values() for n in per.values())
+            for name in names
+        )
+        if rows.get("changes") != events:
+            out["wrong"].append(
+                f"{month}: the release says {rows.get('changes')} change events, "
+                f"the logs hold {events}"
+            )
+        public = snapshot_rows(remote.show(head, "data/latest/snapshot.csv"))
+        live = sum(len(v) for v in public.values())
+        if int(rows.get("snapshot") or 0) + left_out != live:
+            out["wrong"].append(
+                f"{month}: the release holds {rows.get('snapshot')} snapshot rows and left out "
+                f"{left_out}, the month's last snapshot has {live}"
+            )
+    return out
 
 
 def table(report: dict[str, Any], title: str) -> str:
     w, n, s = report["wrong"], report["needless"], report["silent"]
+    d, m = report["dataset"], report["met"]
     lines = [
         f"### {title}",
         "",
@@ -534,13 +621,22 @@ def table(report: dict[str, Any], title: str) -> str:
         f"| - wrong values and events in them | {w['numbers']:,} |",
         f"| - rows missing from a published store | {w['rows_missing']:,} |",
         f"| - wrong totals (feed, status.json, README, dashboard) | {w['totals']:,} |",
+        f"| - wrong store-days with no word to the owner | {w['untold']:,} |",
+        f"| - monthly dataset: wrong row counts | {len(d['wrong'])} |",
         f"| Day lost (no published run) | {len(report['lost_days'])} |",
         f"| - days published late (after 08:17 UTC) | {len(report['late_days'])} |",
         f"| - days published with under 150 stores | {len(report['thin_days'])} |",
+        f"| - monthly dataset releases not built | {len(d['not_built'])} of {d['asked']} |",
         f"| Trouble nobody was told about | {s['count']:,} |",
         f"| Good store held without need (store-days) | {n['store_days']:,} "
         f"({n['share_of_good']:.1%} of {report['good_store_days']:,} good store-days) |",
         f"| - good store-days lost to the machine (shard, runner) | {n['lost_to_the_machine']:,} |",
+        "",
+        f"Troubles that met: {m['store_troubles_played']} store troubles played on a store "
+        f"that was read; {m['store_pairs_on_a_store_that_was_read']} of "
+        f"{m['store_pairs_in_the_truth']} pairs of store troubles met on a store that was "
+        f"read that day; {m['machine_pairs']} pairs of machine troubles shared a day; "
+        f"{m['machine_with_store']} meetings of a machine trouble with a store trouble.",
         "",
     ]
     return "\n".join(lines)

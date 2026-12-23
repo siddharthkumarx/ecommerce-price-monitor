@@ -1,9 +1,12 @@
 # Storm 1223: 60 days of the daily run against 160 stores that misbehave
 
-**Continue here:** Stage A (tests/storm/) and Stage D (scripts/recount.py) are done. Next:
-the full-size baseline (`uv run python -m tests.storm --days 60 --out <dir>`, then `python
-tests/storm/judge.py --storm <dir>`), commit its table below as Stage B, then Stage C fixes
-in the order wrong numbers, silence, lost days, needless holds.
+**Continue here:** Stage A (tests/storm/), Stage B (the baseline table below) and Stage D
+(scripts/recount.py) are done. Next: Stage C, in the order of the list under "What the
+baseline found": INC-018 first (the step `whole` in daily.yml, `tests/test_daily_whole.py`),
+then the variant id used again, the catalog priced for another visitor, the options listed
+without a price, the monthly dataset, then silence, lost days and needless holds. After the
+fixes: the same storm again (`uv run python -m tests.storm --days 60 --out <dir>`, then
+`python tests/storm/judge.py --storm <dir>`), then EXTRA 1 to 4, the gate and the reviewer.
 
 Branch `storm-1223`, from `origin/main` at dd6307b. No request to any store was made: every
 store here is made up and answers from `tests/storm/edge.py`.
@@ -69,6 +72,79 @@ A trouble of one run is used up by the run it hits: a retry that day is clean.
 - Store with machine: each of the 35 store troubles is under way on at least one day of
   each of the 14 machine troubles (490 pairs).
 - The first day, 24 Dec, is calm: it is the starting point.
+
+## Stage B: the baseline, before any change
+
+The storm at full size (160 stores, 109,845 rows on the first day, seed 1223) on the code
+of `dd6307b`, judged by `tests/storm/judge.py`. 60 days took 18 minutes.
+
+| What | Count |
+| --- | --- |
+| **Wrong number public**: store-days with a wrong row or event | **233** |
+| - wrong values and events in them | 18,614 (13,247 events missing, 3,455 events that did not happen, 1,386 prices, 510 "was" prices, 9 stock values, 7 rows of no product) |
+| - rows missing from a published store | 217 |
+| - wrong totals (feed, status.json, README, dashboard) | 0 |
+| - wrong store-days with no word to the owner | 210 |
+| **Day lost** (no published run) | **2** (30 Dec, 7 Jan) |
+| - days published late (after 08:17 UTC) | 19 |
+| - days published with under 150 stores | 56 |
+| - monthly dataset releases not built | 2 of 2 |
+| **Trouble nobody was told about** (a store not updated and named nowhere, a store stale three days, a lost, late or thin day or a page on old numbers, with no word to the owner) | **0** |
+| **Good store held without need** (store-days) | **4,847**, 55.7 % of 8,708 good store-days |
+| - of them: benched 4,731, marked moved 55, rows fell 23, rows rose 17, dollars never proven 19, other 2 | |
+| - good store-days lost to the machine (shard, runner), counted apart | 73 |
+
+10,260 store-days were played (171 stores a day on average: the 160 and the stores of the
+trial that joined), 3,839 of them published. The schedule numbers of `status.json` equal
+a recount from the run log on every day (60 due, 39 on time, 19 late, 2 missed). The owner
+got 193 signals: 74 run alerts, 72 after-run checks, 24 red jobs, 12 weekly checks, 11
+watchdog starts.
+
+**Which troubles met.** All 35 store troubles were played on a store that was read. Of the
+595 pairs of store troubles the plan holds, 308 met on a store that was read that day: the
+other 287 were planned on a store that had been taken off the list by then and never came
+back (see the bench below). All 84 pairs of machine troubles that can meet shared a day,
+and 444 of the 490 meetings of a machine trouble with a store trouble happened on a store
+that was read. The storm after the fixes has to play all 595: an episode whose store is
+off the list will move to a store that is on it.
+
+### What the baseline found
+
+Wrong numbers, in the order they are fixed:
+
+1. **A run that crashed on a full disk published half of itself (188 of the 233
+   store-days fall on the four days after such a crash).** On 30 Dec, 30 Jan, 12 Feb and
+   15 Feb the pipeline wrote the new snapshot,
+   could not write the rest, could not put its files back and could not write its crash
+   record. The later steps of the job then committed the new snapshot under the message of
+   the run before, with no change log and no record. The next run found the new prices
+   already in the data and published no change for them: 121 store-days were wrong on
+   31 Dec alone.
+2. **A variant id used again for another product** was published as a price, sale and
+   stock change between the two products (9 store-days, up to 333 false events a day).
+3. **A catalog priced for this visitor only** (the page still in dollars at rate 1) was
+   published as dollars: 507 wrong prices and 529 false events of one store on 31 Dec.
+4. **An option listed with a price of 0, with no price or with text** left the data as
+   "removed" and came back as "new" (15 to 67 rows a day of the stores it hit), though the
+   store listed it all the time.
+5. **The monthly dataset was not built** on 1 Jan and 1 Feb: the release stops when a
+   store with change events is neither listed nor retired, and a store taken off the list
+   by the two-miss rule is neither.
+
+Lost and late days: both lost days are days on which nothing started until 23:46 and that
+one run died (a full disk on 30 Dec, a runner that stopped before the commit on 7 Jan); no
+later run of the day could exist. The 19 late days are the machine's: a start that came
+late or not at all. The watchdog's first look is at 08:47, after the on-time window ends
+at 08:17, so a day it rescues is always late.
+
+Needless holds: 4,731 of the 4,847 store-days are stores taken off the list after two
+missed runs (the owner's rule of D-084) that never came back. 156 stores were taken off in
+60 days and 12 joined; on the last day 16 stores were listed, 20 were on the trial and 136
+waited for a place. A store taken off the list carries no date of its Terms reading, and a
+store joins only with a reading of at most 30 days, so none of them could ever join again;
+nothing told the owner. The storm is much denser than real days (156 two-day troubles in
+60 days; the real list has had none since the rule began on 12 Dec), so the size of the
+number is the storm's, the one-way door is the code's.
 
 ## Stage D: the numbers already published
 
