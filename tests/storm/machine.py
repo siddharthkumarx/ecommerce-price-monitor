@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import contextlib
 import errno
+import hashlib
 import io
 import json
 import os
@@ -61,6 +62,21 @@ MACHINE_TROUBLES: dict[str, str] = {
     "midnight": "midnight",
 }
 MACHINE_FAMILIES = tuple(dict.fromkeys(MACHINE_TROUBLES.values()))
+
+
+def outside() -> str:
+    """A fingerprint of the files of this repository a run could write: the storm must
+    leave every one of them as it found it."""
+    digest = hashlib.sha256()
+    for name in ("config", "data", "assets", "site", "README.md", "work"):
+        path = REPO / name
+        files = sorted(p for p in path.rglob("*") if p.is_file()) if path.is_dir() else [path]
+        for item in files:
+            if item.is_file():
+                digest.update(str(item.relative_to(REPO)).encode())
+                digest.update(str(item.stat().st_size).encode())
+                digest.update(str(item.stat().st_mtime_ns).encode())
+    return digest.hexdigest()
 
 
 def commit_script() -> str:
@@ -294,6 +310,15 @@ class Machine:
     def play(self, days: int) -> None:
         import pricemon.afterrun as afterrun
 
+        before = outside()
+        try:
+            self._play(days, afterrun)
+        finally:
+            if outside() != before:
+                raise RuntimeError("the storm changed a file of this repository")
+
+    def _play(self, days: int, afterrun: Any) -> None:
+
         real_look = afterrun.look
 
         def look(status: Any, feed: Any, previous: Any, wait_s: int, clock: Any) -> Any:
@@ -308,7 +333,7 @@ class Machine:
             )
 
         with storm_time(self.clock, self.seed, self.edge.client):
-            afterrun.look = look  # type: ignore[assignment]
+            afterrun.look = look
             try:
                 for index in range(days):
                     self.day(index)
@@ -993,8 +1018,12 @@ class Machine:
                         "the shop is gone",
                         "--stores",
                         str(stores_path),
+                        "--retired",
+                        str(self.owner / "config" / "retired.yml"),
                         "--data",
                         str(data),
+                        "--on",
+                        self.clock.now().date().isoformat(),
                     ],
                 )
                 done.append(f"{sid} retired ({code})")

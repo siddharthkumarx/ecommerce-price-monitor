@@ -290,6 +290,14 @@ def judge(storm: Path) -> dict[str, Any]:
         counted = Counter(
             event for per in log.values() for (_, event), n in per.items() for _ in range(n)
         )
+        # The rows of a store with nothing public before this day: its starting point.
+        starting = sum(
+            n
+            for sid, per in log.items()
+            if not prev_public.get(sid)
+            for (_, event), n in per.items()
+            if event == "new"
+        )
 
         def total(what: str, got: Any, want: Any, day: str = day) -> None:
             if got is not None and got != want:
@@ -318,6 +326,8 @@ def judge(storm: Path) -> dict[str, Any]:
             else:
                 for event in EVENTS:
                     total(f"feed daily {event}", daily.get(event), counted.get(event, 0))
+                if len(today_runs) == 1:
+                    total("feed daily baseline_rows", daily.get("baseline_rows"), starting)
             readme = remote.show(head, "README.md") or ""
             m = re.search(r"\*\*([\d,]+) prices live\*\*, (\d+) of (\d+) stores updated", readme)
             if m is None:
@@ -334,7 +344,9 @@ def judge(storm: Path) -> dict[str, Any]:
             )
             if m is not None and len(published_runs) == 1 and len(today_runs) == 1:
                 for event, got in zip(EVENTS, m.groups(), strict=True):
-                    total(f"README {event}", number(got), counted.get(event, 0))
+                    # A store's first rows are a starting point, not new product options.
+                    shown_new = counted.get(event, 0) - (starting if event == "new" else 0)
+                    total(f"README {event}", number(got), shown_new)
             if dashboards and "the dashboard" not in stale_pages:
                 text = page_text(dashboards[-1]["html"])
                 m = re.search(r"Prices live ([\d,]+)", text)
