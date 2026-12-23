@@ -544,7 +544,8 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   none of them"), keeps its last good rows, and its page stays due until the two agree
   again. A sale the page shows too, and a shop whose page never shows the catalog's
   prices (a discount app, INC-017), publish as before. A proof stored before this fix has
-  no page result and holds nobody.
+  no page result and holds nobody; every store's page is read again within 7 days, so a
+  week after the merge every proof has one.
 - **Regression tests:** `tests/test_inc019_moved_away.py`.
 - **Detection:** the store's hold reason in the run record and the alert; `currency.not_proven`.
 
@@ -609,3 +610,49 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **Fix:** such a store is in the release's `stores` table with the status `benched`, and
   its history stays, as a moved store's does.
 - **Regression tests:** `tests/test_dataset.py` (the last test).
+
+## INC-024 - Two stores in another currency stopped the whole run, day after day (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, once its shards read the price and currency
+  memory as a real run does. No recorded run ever had a non-USD page (0 of 64 runs).
+- **What would have happened.** Two stores with a non-USD product page in one run point to
+  the runner's location (D-006), and then only a page read by that run vouches for a store
+  (D-087). Since D-060 a store's page is read once a week, so on any day about six stores
+  in seven have no page of that run; more than half of the stores pointed to is a fault,
+  and the whole run is held. The retry read the same pages and was held too, and so was
+  the next day, until the two stores left the list: 20 of 60 days of the storm ended held,
+  with no new data. Each held day started on time, so `on_time` stayed full.
+- **Fix:** a store whose product page did not prove US dollars (another currency, a
+  converted page, a catalog away from its page) makes every store's page due on the next
+  runs, for as long as that page was read in the last 3 days (`currency.DOUBT_DAYS`). A
+  second such store then meets stores that this run proved: the two are held, the others
+  publish. When two stores turn on the same day, the 06:17 run is still held and the
+  retry publishes. The run's notes say when every page was due.
+- **Not changed:** the check itself, its limits and what it holds. A run in which most
+  pages show another currency is held whole, as before. A store's pace is the same; the
+  run sends one request more per store on such a day (about 3 minutes per shard).
+- **Regression tests:** `tests/test_inc024_prove_all.py`.
+
+## INC-025 - A store cleared after a move came back as "new products" (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. The real list has cleared one store so far, and
+  it was read on the next run.
+- **What the public would have seen.** A store marked as moved and cleared by hand starts
+  again from nothing: its rows are a starting point, not new products. It left the moved
+  state with the next published run, also when that run did not publish the store itself
+  (not read, failed, held by a check). The run after it then counted the whole catalog as
+  new: 98 of the "141 new" of one storm day, with `baseline_rows` 0.
+- **Fix:** the store stays in the state until a run publishes it.
+- **Regression tests:** `tests/test_feed_truth.py` (the last test).
+
+## INC-026 - All prices of a small store times 100 were published (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the recorded runs the new rule holds nobody:
+  one store had under 10 options (20 store-days) and never such a move.
+- **What the public would have seen.** A store with 6 options answered with every price
+  times 100, and six price rises went out. The price-factor check needed 10 matched
+  prices, and so did the change signal that sends the reader to the product page.
+- **Fix:** a store with under 10 matched prices is held when more than half of them moved
+  to under 0.2 or over 5 times the last good price (`guard.SMALL_SUSPICIOUS_SHARE`), and
+  it trips the change signal when every one of its prices moved (one page read).
+- **Regression tests:** `tests/test_inc026_small_store.py`.

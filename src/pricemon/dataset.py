@@ -318,7 +318,7 @@ def _clean_snapshot(con: duckdb.DuckDBPyConnection, table: str, known: set[str])
     return dropped
 
 
-def _stores(stores_yml: Path) -> list[dict[str, Any]]:
+def _stores(stores_yml: Path, today: date | None = None) -> list[dict[str, Any]]:
     # A moved store's history stays in the release; it is not counted as monitored
     # until its new address is set by hand (D-082).
     moved = moved_ids(stores_yml)
@@ -332,7 +332,8 @@ def _stores(stores_yml: Path) -> list[dict[str, Any]]:
             "retired_on": None,
             "website": s.base_url,
         }
-        for s in load_stores(stores_yml)
+        # The list of the release's own day: a store that joined before it is listed.
+        for s in load_stores(stores_yml, on=today)
     ]
     rows += [
         {
@@ -551,7 +552,7 @@ def build(
         raise ExportError(f"{month} is not over yet (today is {today.isoformat()})")
     public = load_public(public_path)
     end = next_month_start(month)
-    stores = _stores(stores_yml)
+    stores = _stores(stores_yml, today)
     known = {str(s["store_id"]) for s in stores}
 
     days: dict[str, list[Path]] = {}

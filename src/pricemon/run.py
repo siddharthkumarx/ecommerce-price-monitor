@@ -848,6 +848,9 @@ def process(
     # The US-dollar proof memory (D-060): every product page read in this run, held or
     # not (a non-USD page keeps its store's page due until it shows USD again).
     proofs = load_currency(data)
+    doubted = proofs.doubted(run_at.date())
+    if doubted:
+        notes.append(doubt_note(doubted))
     update_currency(proofs, fetches, run_at)
     if cfg.stores.exists():
         listed = {s.id for s in load_stores(cfg.stores, on=run_at.date(), skip_moved=True)}
@@ -998,11 +1001,14 @@ def process(
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
-    # A store back at its new address leaves the state with the first published run;
-    # a held run keeps it there, so the next run still starts it again from nothing.
-    if held and back:
+    # A store back at its new address leaves the state with the first run that
+    # publishes it. A held run, and a run that did not publish that store (not read,
+    # failed, held by a check), keep it there, so the run that does publish it still
+    # starts it again from nothing: a starting point, not new products (INC-025).
+    waiting = [sid for sid in back if held or sid not in published]
+    if waiting:
         before = load_moved(data)
-        moved = {**moved, **{sid: before[sid] for sid in back if sid in before}}
+        moved = {**moved, **{sid: before[sid] for sid in waiting if sid in before}}
     save_moved(data, moved, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     # When the next run is due (D-087): the same-day retry, or the next daily slot. The
@@ -1095,6 +1101,16 @@ def kept_rows(
             if 0 <= age < KEEP_DAYS:
                 out.setdefault(sid, {})[vid] = first
     return out
+
+
+def doubt_note(doubted: list[str]) -> str:
+    """The run log's note when every store's product page was due (INC-024)."""
+    n = len(doubted)
+    return (
+        f"currency: the last product page of {n} store{'s' if n != 1 else ''} did not prove "
+        f"US dollars ({', '.join(doubted[:5])}{', ...' if n > 5 else ''}); every store's page "
+        "was due in this run"
+    )
 
 
 def kept_note(kept: dict[str, dict[int, str]]) -> str:

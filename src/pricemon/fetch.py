@@ -73,7 +73,8 @@ FetchStatus = Literal["ok", "failed", "mismatch", "excluded", "resting", "held",
 
 # A change signal (D-060): this share of a store's matched variants (at least
 # SHIFT_MIN) changed price since the live snapshot, the way a currency switch would
-# look. A sitewide sale can trip it too; the cost is one product-page read.
+# look. A sitewide sale can trip it too; the cost is one product-page read. A store with
+# fewer matched variants trips it when every one of them changed price (INC-026).
 SHIFT_SHARE = 0.5
 SHIFT_MIN = 10
 
@@ -110,6 +111,13 @@ def price_moves(products: list[dict[str, Any]], prev: Mapping[int, int]) -> tupl
             if price_to_cents(v.get("price")) != old:
                 moved += 1
     return moved, matched
+
+
+def prices_shifted(moved: int, matched: int) -> bool:
+    """Whether a store's prices moved together since the live snapshot (D-060)."""
+    if matched >= SHIFT_MIN:
+        return moved >= SHIFT_SHARE * matched
+    return matched > 0 and moved == matched
 
 
 @dataclass
@@ -593,7 +601,7 @@ async def _fetch(
         return
     if plan is not None and plan.prev_prices and out.currency_signal is None:
         moved, matched = price_moves(out.products, plan.prev_prices)
-        if matched >= SHIFT_MIN and moved >= SHIFT_SHARE * matched:
+        if prices_shifted(moved, matched):
             out.currency_signal = f"prices moved on {moved} of {matched} variants"
     await _witness_phase(session, store, day, out, plan)
 

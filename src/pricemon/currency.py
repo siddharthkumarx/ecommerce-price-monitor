@@ -53,6 +53,11 @@ PROOF_DAYS = 7
 WEEKDAYS = 7
 JS_MEMORY_DAYS = 7
 JS_KEY = "js_checks"
+# While the latest product page of a listed store, read at most this many days ago, did
+# not prove US dollars, every store's page is read (INC-024). Two such stores in one run
+# point to the runner's location (D-006, D-087), and then only a page read by that run
+# vouches for a store: without it the whole run is held.
+DOUBT_DAYS = 3
 
 
 @dataclass
@@ -125,6 +130,15 @@ class CurrencyState:
         age = (day - proof.day).days
         return proof if 0 <= age <= PROOF_DAYS else None
 
+    def doubted(self, day: date) -> list[str]:
+        """The stores whose latest product page did not prove US dollars, when it was read
+        within ``DOUBT_DAYS`` days before ``day`` (INC-024)."""
+        return sorted(
+            sid
+            for sid, proof in self.stores.items()
+            if not proof.usd and 0 <= (day - proof.day).days <= DOUBT_DAYS
+        )
+
     def due(self, store_id: str, day: date) -> str | None:
         """Why the store's product page must be read on ``day``; None if not due."""
         proof = self.stores.get(store_id)
@@ -136,6 +150,9 @@ class CurrencyState:
             return f"proof of {proof.day.isoformat()} expired"
         if proof.day < last_slot_day(store_id, day):
             return "weekly re-proof"
+        others = [sid for sid in self.doubted(day) if sid != store_id]
+        if others:
+            return f"the last page of {others[0]} did not prove US dollars: every page is read"
         return None
 
     def plan(

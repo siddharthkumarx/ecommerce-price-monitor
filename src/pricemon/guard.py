@@ -65,6 +65,10 @@ SUSPICIOUS_HIGH = 5.0
 RUN_SUSPICIOUS_SHARE = 0.05
 STORE_SUSPICIOUS_SHARE = 0.20
 STORE_SUSPICIOUS_MIN = 10
+# A store with fewer matched prices than that is held when more than this share of them
+# moved by such a factor (INC-026): all the prices of a small store times or divided by
+# 100 were published before, because no check counted under 10 prices.
+SMALL_SUSPICIOUS_SHARE = 0.5
 MASS_CHANGE_SHARE = 0.90
 RUN_MATCHED_MIN = 200
 REJECT_SHARE = 0.02
@@ -292,9 +296,11 @@ def check_batch(
         result.price_changed += stats.price_changed
         result.unexplained += stats.unexplained
         result.suspicious += stats.suspicious
-        if (
-            stats.matched >= STORE_SUSPICIOUS_MIN
-            and stats.suspicious / stats.matched > STORE_SUSPICIOUS_SHARE
+        share = stats.suspicious / stats.matched if stats.matched else 0.0
+        if share > (
+            STORE_SUSPICIOUS_SHARE
+            if stats.matched >= STORE_SUSPICIOUS_MIN
+            else SMALL_SUSPICIOUS_SHARE
         ):
             result.holds.append(
                 Hold(

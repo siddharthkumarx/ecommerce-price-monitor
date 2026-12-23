@@ -613,3 +613,36 @@ def test_the_command_needs_a_reason_to_mark(tmp_path: Path) -> None:
         )
     done, changed = rebuild(cfg.data, cfg.stores, [], DAY0)  # nothing committed yet
     assert (done.rows_before, done.rows_after, changed) == (0, 0, [])
+
+
+def test_a_cleared_store_that_is_read_a_run_later_is_still_a_starting_point(
+    tmp_path: Path,
+) -> None:
+    """INC-025 (storm-1223): a store cleared by hand left the moved state with the next
+    published run, also when that run did not publish the store itself (its read failed).
+    The run after it then published the whole catalog as new products: 98 of the day's
+    "141 new" in the storm."""
+    hosts = {"apparel-store": "apparel-store.example", "audio-store": "audio-store.example"}
+    cfg = _repo(tmp_path, hosts)
+    _go(cfg, 0, {"apparel-store": catalog(30), "audio-store": catalog(30)})
+    renamed = [product(900 + i, [(9000 + i, "5.00", None, True)]) for i in range(30)]
+    _go(cfg, 1, {"apparel-store": renamed, "audio-store": catalog(30)})
+    args = ["--stores", str(cfg.stores), "--data", str(cfg.data), "--on", "2026-12-11"]
+    assert moved_main(["--clear", "apparel-store", *args]) == 0
+    # The run after the clearing publishes, but the store itself gives no answer.
+    at = DAY0 + timedelta(days=2)
+    failed = StoreFetch(store_id="apparel-store", host="apparel-store.example", observed_at=at)
+    failed.status, failed.reason = "failed", "retries exhausted: http 503"
+    _, rec = process(cfg, [failed, _fetch("audio-store", catalog(30), at)], at, time.monotonic())
+    assert rec["status"] == "partial"
+    assert rec["stores_added"] == []
+    assert load_moved(cfg.data)["apparel-store"].cleared == "2026-12-11"  # still waiting
+    assert moved_ids(cfg.stores) == set()  # and still read
+    # The next run reads it: a starting point of 30 rows, no new products.
+    _, rec = _go(cfg, 3, {"apparel-store": renamed, "audio-store": catalog(30)})
+    assert (rec["stores_added"], rec["baseline_rows"]) == (["apparel-store"], 30)
+    assert rec["events"]["new"] == 30
+    assert not (cfg.data / MOVED_FILE).exists()
+    feed = json.loads((cfg.data / "public" / "feed.json").read_text())
+    day = feed["daily"][-1]
+    assert (day["new"], day["baseline_rows"]) == (30, 30)
