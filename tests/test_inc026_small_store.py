@@ -64,9 +64,9 @@ def test_a_small_store_whose_prices_all_moved_by_a_wild_factor_is_held(factor: f
 
 def test_one_price_of_one_is_held_and_half_of_them_are_not() -> None:
     assert _check([1999], [199900]) == ["small: 1 of 1 prices moved below 0.2x or above 5.0x"]
-    # Half is not more than half: one wild row of two, or three of six, publish as before.
+    # One wild row of several is the store's own statement and publishes as before.
     assert _check([1999, 2999], [199900, 2999]) == []
-    assert _check([1000] * 6, [100000, 100000, 100000, 1000, 1000, 1000]) == []
+    assert _check([1000] * 6, [100000, 1000, 1000, 1000, 1000, 1000]) == []
     assert _check([1000] * 6, [100000, 100000, 100000, 100000, 1000, 1000]) == [
         "small: 4 of 6 prices moved below 0.2x or above 5.0x"
     ]

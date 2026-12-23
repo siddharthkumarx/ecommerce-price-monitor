@@ -227,7 +227,8 @@ RUN_FIELDS: list[Field] = [
         "summary",
         "object",
         "Counts over the per-store reports: `js_checked`, `js_match`, `js_compare_at_diffs` "
-        '("was" prices that differed in the product `.js`; recorded, not blocking), '
+        '("was" prices that differed in the product `.js`: a mismatch, the store is not '
+        "published that day), "
         "`js_reused`, `jsonld_checked`, `jsonld_match`, `usd_stores`, `usd_reused`, `blocked`, "
         "`variants_held_back`, `variants_held`",
     ),
@@ -389,7 +390,7 @@ WITNESS_FIELDS: list[Field] = [
     (
         "js_compare_at_diffs",
         "integer",
-        'Options whose "was" price differed (recorded, not a mismatch)',
+        'Options whose "was" price differed (a mismatch, like a price that differed)',
     ),
     ("jsonld", "text", "The page's JSON-LD: `match`, `mismatch`, `no_offers`, `missing`"),
     ("jsonld_compared", "integer", "Offers compared"),

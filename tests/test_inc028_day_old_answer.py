@@ -8,13 +8,22 @@ prices under today's date, and no price change on the day it happened.
 from __future__ import annotations
 
 import asyncio
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
+from email.utils import format_datetime
 
 import httpx
+import pytest
 
 from pricemon import feed, lineup
 from pricemon.battle.fakeshop import FakeShops, ShopSpec, VirtualClock
-from pricemon.fetch import OLD_ANSWER, STALE_ANSWER_S, StoreFetch, answer_age_s, fetch_store
+from pricemon.fetch import (
+    OLD_ANSWER,
+    STALE_ANSWER_S,
+    StoreFetch,
+    answer_age_s,
+    answer_made_s,
+    fetch_store,
+)
 from pricemon.polite import PoliteConfig, StoreSession
 from pricemon.stores import Store
 
@@ -80,11 +89,88 @@ def test_an_answer_without_the_header_is_read_as_before() -> None:
 
 
 def test_a_header_that_is_no_number_decides_nothing() -> None:
-    for raw in ("", "soon", "-5", "1e9", "86400, 86400"):
+    for raw in ("", "soon", "-5", "1e9", "0x15180", "86 400", "86400s"):
         assert answer_age_s(httpx.Response(200, headers={"Age": raw})) is None
     assert answer_age_s(httpx.Response(200, headers={"Age": " 90000 "})) == 90000
     out, _ = _read("yesterday")
     assert out.status == "ok"
+
+
+@pytest.mark.parametrize(
+    "raw", ["86400, 17", "17, 86400", "86400.0", "+86400", "86400,", "soon, 86400", "86400."]
+)
+def test_an_age_in_another_shape_is_the_same_age(raw: str) -> None:
+    """INC-032: two caches on the way each add a value, and some write it as a decimal."""
+    assert answer_age_s(httpx.Response(200, headers={"Age": raw})) == 86400
+    out, asked = _read(raw)
+    assert out.status == "failed"
+    assert out.reason == f"{OLD_ANSWER} 24 hours old (its Age header)"
+    assert asked.count("/products.json") == 1
+
+
+def test_two_age_headers_are_read_as_one() -> None:
+    resp = httpx.Response(200, headers=[("Age", "86400"), ("Age", "17")])
+    assert answer_age_s(resp) == 86400
+    assert answer_age_s(httpx.Response(200, headers=[("Age", "17"), ("Age", "40")])) == 40
+
+
+def _dated(made: datetime | str | None) -> StoreFetch:
+    """One read of a shop whose catalog answer carries ``made`` in its Date header."""
+    shops = FakeShops([ShopSpec(host=HOST, products=20)])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        resp = shops(request)
+        if request.url.path == "/products.json" and made is not None:
+            resp.headers["Date"] = made if isinstance(made, str) else format_datetime(made, True)
+        return resp
+
+    clock = VirtualClock()
+    session = StoreSession(
+        client=httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+        base_url=f"https://{HOST}",
+        config=PoliteConfig(delay_s=4.0, jitter_s=0.0),
+        sleep=clock.sleep,
+        clock=clock.clock,
+    )
+    return asyncio.run(clock.drive(fetch_store(session, STORE, DAY)))
+
+
+def test_an_answer_made_a_day_ago_by_its_own_date_is_not_read_today() -> None:
+    """INC-032: no Age header, but the answer says when it was made."""
+    out = _dated(datetime.now(UTC) - timedelta(hours=24, minutes=5))
+    assert out.status == "failed"
+    assert out.reason == f"{OLD_ANSWER} 24 hours old (its Date header)"
+    assert out.products == []
+    assert out.catalog_age_s is None  # the Age the answer stated: it stated none
+
+
+def test_an_answer_made_today_is_read_whatever_its_date_looks_like() -> None:
+    for made in (
+        None,
+        datetime.now(UTC),
+        datetime.now(UTC) - timedelta(hours=19),
+        datetime.now(UTC) + timedelta(hours=30),  # a clock ahead of ours is not an old answer
+        "yesterday",
+        "",
+    ):
+        out = _dated(made)
+        assert out.status == "ok", made
+        assert len(out.products) == 20
+
+
+def test_the_date_rule_reads_the_header_as_http_writes_it() -> None:
+    now = datetime(2026, 12, 23, 6, 17, tzinfo=UTC)
+    resp = httpx.Response(200, headers={"Date": "Tue, 22 Dec 2026 06:17:00 GMT"})
+    assert answer_made_s(resp, now) == 86400
+    assert answer_made_s(httpx.Response(200, headers={"Date": "22 Dec 2026 06:17:00"}), now) == (
+        86400
+    )
+    assert answer_made_s(httpx.Response(200), now) is None
+    assert (
+        answer_made_s(httpx.Response(200, headers={"Date": "Wed, 23 Dec 2026 07:00:00 GMT"}), now)
+        == 0
+    )
+    assert STALE_ANSWER_S == 20 * 3600
 
 
 def test_the_shard_file_carries_the_age() -> None:

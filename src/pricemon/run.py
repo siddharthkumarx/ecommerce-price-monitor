@@ -202,13 +202,18 @@ class RunConfig:
     currency: CurrencyState | None = None
     # The live snapshot's prices per store, for the price-level change signal (D-060).
     prev_prices: dict[str, dict[int, int]] = field(default_factory=dict)
+    # Its "was" prices per store, for the options that have one (INC-034).
+    prev_was: dict[str, dict[int, int]] = field(default_factory=dict)
 
 
 def currency_plans(cfg: RunConfig, stores: list[Store], day: Any) -> dict[str, CurrencyPlan]:
     """Each store's currency plan for the day (D-060); empty without the memory."""
     if cfg.currency is None:
         return {}
-    return {s.id: cfg.currency.plan(s.id, day, cfg.prev_prices.get(s.id)) for s in stores}
+    return {
+        s.id: cfg.currency.plan(s.id, day, cfg.prev_prices.get(s.id), cfg.prev_was.get(s.id))
+        for s in stores
+    }
 
 
 def load_memories(cfg: RunConfig) -> None:
@@ -217,6 +222,7 @@ def load_memories(cfg: RunConfig) -> None:
     cfg.min_delays = load_min_delays(cfg.stores.parent / STORE_PACE_FILE)
     cfg.currency = load_currency(cfg.data)
     cfg.prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
+    cfg.prev_was = load_prev_prices(cfg.data / "latest" / "snapshot.csv", "compare_at_cents")
 
 
 def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:

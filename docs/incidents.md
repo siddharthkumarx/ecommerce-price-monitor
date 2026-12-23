@@ -731,3 +731,87 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   also puts every file back when the status does not show the run log's last record.
 - **Regression tests:** `tests/test_inc029_run_of_the_past.py` (the last three tests);
   `tests/test_daily_whole.py` (two tests).
+
+## INC-031 - A small store went out empty, as another shop, or with three of seven prices times 100 (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his days 1, 2 and 3). No recorded run did this.
+- **What the public would have seen.** Every check of a store's catalog began at 20 rows,
+  and the price check under 10 rows needed more than half of the prices. A store with 15
+  options whose catalog answered `{"products": []}` was published with no rows: 15
+  `removed`, then 15 `new` the day after. Another shop's 13 options were published under a
+  small store's name. Three of seven prices times 100 went out as three price rises.
+- **Fix:** at any size, an empty catalog is held and never accepted (R-15); a catalog with
+  not one option of the last good one is held, and accepted when the next run reads the
+  same new catalog (D-067; from 20 rows on such a store is a moved store, D-082); two or
+  more prices that moved by more than 5 times or under a fifth hold the store when they
+  are over a fifth of its prices (`guard.SMALL_SUSPICIOUS_ROWS`). A small store that only
+  shrank, or kept one option, publishes as before.
+- **Cost on the recorded runs:** none. No store under 20 rows (45 store-days) lost every
+  row or every id; no store under 10 rows (24 store-days) had two such prices on one day.
+- **Not covered:** another shop that answers at a small store's address two days running
+  is published on the second day, like every rebuilt catalog under D-067.
+- **Regression tests:** `tests/test_inc031_small_store_catalog.py`;
+  `tests/test_inc026_small_store.py`; one test of `tests/test_feed_truth.py` changed (a
+  small store with all its options made anew publishes on its second read, not its first).
+
+## INC-032 - A day-old catalog that said so in another shape was published (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 7).
+- **What the public would have seen.** INC-028 read the `Age` header only as one plain
+  number. Two caches on the way give two values ("86400, 17"), some write "86400.0" or
+  "+86400", and a cache that adds no `Age` still passes on the `Date` its answer was made.
+  In each of these shapes yesterday's catalog was published as today's read.
+- **Fix:** the largest value of the `Age` header counts, in any of these shapes
+  (`fetch.answer_age_s`); an answer whose own `Date` is 20 hours or more before the read is
+  not read either (`fetch.answer_made_s`). A date in the future, or one that cannot be
+  read, decides nothing.
+- **Cost on the recorded runs:** not known. Neither header was recorded before INC-028;
+  `catalog_age_s` in the per-store reports shows the `Age` from the first run after a merge.
+- **Regression tests:** `tests/test_inc028_day_old_answer.py` (the tests that name INC-032).
+
+## INC-033 - One page of a catalog came from another shop (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 6).
+- **What the public would have seen.** The second of three catalog pages was redirected to
+  another shop. The move rule needs every catalog answer to come from the other address
+  (D-082), so the other shop's 250 options were published under the store's name, between
+  the store's own.
+- **Fix:** the pages of one catalog come from one address, or the catalog is not read that
+  day (`fetch.MIXED_ADDRESSES`). `www.` and the bare name are one address, as before.
+- **Cost on the recorded runs:** none (4,571 catalog reads, none from more than one address).
+- **Regression tests:** `tests/test_inc033_catalog_two_addresses.py`.
+
+## INC-034 - A converted catalog was published when the product page showed no price (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his days 4 and 5).
+- **What the public would have seen.** A shop's catalog and product `.js` answered in
+  another money (times 1.35) while its product page still said US dollars. INC-019 holds
+  such a store only when its page showed the catalog's prices before. A page with no price
+  a program can compare never did, so every row went out times 1.35. 13 of the 160 listed
+  stores have such a page.
+- **Fix:** a sale moves the price and leaves the "was" price; a price list in another
+  money moves both by one factor. When a store's prices moved together, at least 3 "was"
+  prices (and four in five of those that can be compared) moved by the factor of their
+  price, and no product page of today shows the catalog's prices, the store's dollars are
+  not proven and it keeps its last good rows (`fetch.rescaled`). A page that shows the new
+  prices settles it: that is the store's price list.
+- **Cost on the recorded runs:** none. 13 store-days had a store-wide price move; 1,679 of
+  their moved options had a "was" price before and after, and not one of those moved.
+- **Not covered:** a store whose page shows no price and whose catalog has under 3 "was"
+  prices (4 of those 13 stores today). A second source of price on such pages needs a look
+  at real pages, which this branch may not request.
+- **Regression tests:** `tests/test_inc034_price_list_in_other_money.py`.
+
+## INC-035 - A wrong "was" price in the catalog alone was published (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 9).
+- **What the public would have seen.** The catalog showed a "was" price on 60 options that
+  the product `.js` did not have. The difference was counted and nothing else: 60 sale
+  starts that did not happen.
+- **Fix:** the switch-on rule of D-079, decided by the owner on 9 Dec 2026, is switched on:
+  a "was" price that differs between the product `.js` and the catalog is a mismatch like a
+  price that differs, and the store is not published that day. The rule asked for 7
+  published runs that carry the count; there are 15 (9 to 23 Dec 2026), with 2,262 checks
+  and no difference, so no store is named as affected.
+- **Regression tests:** `tests/test_grade_data.py`
+  (`test_the_js_check_compares_the_was_price_and_a_difference_is_a_mismatch`).

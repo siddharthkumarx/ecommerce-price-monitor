@@ -2377,7 +2377,8 @@ episode. A second program (`tests/storm/judge.py`, standard library only, no imp
 `python -m tests.storm --out DIR`, then `python tests/storm/judge.py --storm DIR`.
 
 **What it found and what was fixed:** INC-018 to INC-028 in `docs/incidents.md`. The table
-before and after is in `docs/reviews/storm-1223.md`.
+before and after is in `docs/reviews/storm-1223.md`. One fresh reviewer then made 20 bad
+days of his own: INC-029 to INC-035, and what was left open, in the same two files.
 
 **New holds, and what they hold on the 64 recorded runs:**
 
@@ -2388,6 +2389,13 @@ before and after is in `docs/reviews/storm-1223.md`.
 | Under 10 matched prices and more than half moved over 5 times (`suspicious:<id>`) | INC-026 | 0 of 4,375 |
 | A catalog answer that says it is 20 hours old or more (`Age` header): the store is not updated | INC-028 | not known: no recorded run kept an answer's headers. The age is recorded from now on (`catalog_age_s`) |
 | A row on sale before and after whose "was" price moved with its price is no longer "explained by a sale" in the run-wide check of prices that all change at once (`mass_change:run`) | the guard-off experiment | 0: the check needs 90 in 100 of a run's prices to change; the most that ever changed in one recorded run is 11.5 in 100 (2 Dec) |
+| An empty catalog of a store under 20 rows (`rows_drop:<id>`), never accepted | INC-031 | 0 of 45 store-days of such stores |
+| Not one option of a small store's last good catalog (`identity:<id>`), accepted at the repeat | INC-031 | 0 of 45 |
+| Under 10 matched prices, two or more of them and over a fifth moved over 5 times (`suspicious:<id>`) | INC-031 | 0 of 24 |
+| A catalog answer whose `Age` has several values or a decimal, or whose own `Date` is 20 hours old: the store is not updated | INC-032 | not known, as for INC-028 |
+| The pages of a catalog answered from more than one address: the store is not updated | INC-033 | 0 of 4,571 catalog reads |
+| Prices moved together, the "was" prices by the same factor, and no product page shows the catalog's prices (`currency not proven`) | INC-034 | 0 of 13 store-days with a store-wide price move |
+| A "was" price that differs between the product `.js` and the catalog (the switch-on rule of D-079) | INC-035 | 0 of 2,262 checks in 15 published runs |
 
 An option the shop lists with no price keeps its last good row for 7 days at most
 (INC-021): a held row, named in the run's detail file (`rows_kept`), not a new hold.
@@ -2399,6 +2407,12 @@ definitions of on time, late, held and missed.
 
 **The time cost:** on a day after a store's product page did not prove US dollars, every
 store's page is read (INC-024): one request more per store, at the same pace.
+
+**After the reviewer:** a run that started before a run already in the log is not
+processed (INC-029); a run record whose status could not be written is taken back, and the
+workflow's `whole` step puts every file back when the status does not show the log's last
+record (INC-030). The switch-on rule of D-079 is switched on (INC-035): its condition, 7
+published runs that carry the count, is met by 15, and no store had a difference.
 
 - Tests: `tests/storm/test_storm_*.py`, `tests/test_storm_replay.py` (14 days in the
   normal suite), and one file per incident (`tests/test_inc0*.py`).

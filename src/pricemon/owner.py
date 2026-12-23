@@ -187,8 +187,8 @@ def weekly_text(
             "9. Stores published with no priced row: "
             + (", ".join(f"`{s}`" for s in no_rows) if no_rows else "none.")
         )
-    # The product .js "was" price against /products.json (G-08): recorded, not
-    # blocking until 7 published runs carry the count (the switch-on rule of D-079).
+    # The product .js "was" price against /products.json (G-08): a difference is a
+    # mismatch of the store (the switch-on rule of D-079, switched on with INC-035).
     was_diffs = sum(int((r.get("summary") or {}).get("js_compare_at_diffs") or 0) for r in good)
     lines.append(f'10. "was" price differences in the second-source check this week: {was_diffs}.')
     # The README's dashboard picture is rendered by hand (scripts/make_media.sh): its

@@ -46,7 +46,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import MOVED_AWAY, CurrencyPlan, StoreFetch, converted_mismatch
+from pricemon.fetch import MOVED_AWAY, RESCALED, CurrencyPlan, StoreFetch, converted_mismatch
 
 STATE_FILE = "currency.json"
 PROOF_DAYS = 7
@@ -156,7 +156,11 @@ class CurrencyState:
         return None
 
     def plan(
-        self, store_id: str, day: date, prev_prices: Mapping[int, int] | None = None
+        self,
+        store_id: str,
+        day: date,
+        prev_prices: Mapping[int, int] | None = None,
+        prev_was: Mapping[int, int] | None = None,
     ) -> CurrencyPlan:
         proof = self.valid(store_id, day)
         stored = self.stores.get(store_id)
@@ -165,6 +169,7 @@ class CurrencyState:
             proof=proof.day.isoformat() if proof else None,
             proof_host=(stored.host or None) if stored else None,
             prev_prices=prev_prices,
+            prev_was=prev_was,
             js_checked=self.js_valid(store_id, day),
             page_matched=stored is not None and stored.page == "match",
         )
@@ -219,6 +224,10 @@ def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at:
             # store is held for as long as the two price lists differ.
             seen = [f"{c} (not the catalog's prices)" for c in seen]
             page = "match"
+        elif RESCALED in (f.reason or ""):
+            # The whole price list was multiplied and no page showed it (INC-034): the
+            # page's dollars are no proof of this catalog, and the page stays due.
+            seen = [f"{c} (not the catalog's prices)" for c in seen]
         state.stores[f.store_id] = Proof(
             proven_at=stamp,
             currencies=seen,
@@ -281,18 +290,17 @@ def seed_from_runs(runs: Iterable[Mapping[str, Any]]) -> CurrencyState:
     return state
 
 
-def load_prev_prices(snapshot: Path) -> dict[str, dict[int, int]]:
+def load_prev_prices(snapshot: Path, column: str = "price_cents") -> dict[str, dict[int, int]]:
     """The live snapshot's prices: store id -> variant id -> cents (for the change
-    signal). Empty when there is no snapshot."""
+    signal). Empty when there is no snapshot. With ``column="compare_at_cents"``, its
+    "was" prices, for the options that have one (INC-034)."""
     out: dict[str, dict[int, int]] = {}
     if not snapshot.exists():
         return out
     with snapshot.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             try:
-                out.setdefault(row["store_id"], {})[int(row["variant_id"])] = int(
-                    row["price_cents"]
-                )
+                out.setdefault(row["store_id"], {})[int(row["variant_id"])] = int(row[column])
             except (KeyError, TypeError, ValueError):
                 continue
     return out

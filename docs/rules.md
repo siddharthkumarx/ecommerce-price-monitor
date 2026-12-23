@@ -114,10 +114,11 @@ and D-036.
   product of the day's order, at most 3 (INC-013). Deferred checks are retried in up
   to 2 rounds at the end of the shard (INC-014, D-063).
 - **The "was" price is compared too (D-078).** The `.js` check also compares the "was"
-  price of every shared option with the catalog's and records the differences; they
-  do not block a store yet. After 7 published runs that carry the count, a difference
-  blocks the store like a price difference (owner, 9 Dec 2026; the switch-on rule is in
-  D-079).
+  price of every shared option with the catalog's and records the differences. A
+  difference blocks the store like a price difference: it is not published that day and
+  is listed as "second source disagreed" (owner, 9 Dec 2026; the switch-on rule of D-079,
+  met by the 15 published runs of 9 to 23 Dec 2026 with no difference in 2,262 checks,
+  and switched on with INC-035).
 - **`.js` memory (D-070).** When a store's `.js` answers 429, its exact `.js` match of
   the last 7 days stands in, named with its date, and the store is not asked again
   that day. Only with a valid US-dollar proof and no change signal; a mismatch

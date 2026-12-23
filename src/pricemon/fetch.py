@@ -24,18 +24,21 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import traceback
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
 from typing import Any, Literal
 from urllib.parse import quote
 
 import httpx
 
 from pricemon.addons import shop_products
+from pricemon.moved import site
 from pricemon.normalize import slim_product
 from pricemon.polite import (
     RobotsDisallowed,
@@ -92,6 +95,9 @@ class CurrencyPlan:
     # The live snapshot's prices of this store (variant id -> cents), for the
     # price-level change signal.
     prev_prices: Mapping[int, int] | None = None
+    # The live snapshot's "was" prices of this store (variant id -> cents), for the
+    # check that tells a sale from a price list in another money (INC-034).
+    prev_was: Mapping[int, int] | None = None
     # The date (YYYY-MM-DD) of the store's latest .js cross-check when it matched in
     # the last 7 days (D-070): it stands in when today's .js is refused.
     js_checked: str | None = None
@@ -128,8 +134,8 @@ class WitnessResult:
     js_compared: int = 0
     js_price_diffs: int = 0
     js_stock_diffs: int = 0
-    # Shared variants whose "was" price differs between the .js and /products.json:
-    # recorded, not a mismatch, until the owner makes it one (grade review G-08).
+    # Shared variants whose "was" price differs between the .js and /products.json: a
+    # mismatch like a price difference (D-079, switched on with INC-035).
     js_compare_at_diffs: int = 0
     jsonld: str = "missing"  # match | mismatch | no_offers | missing
     jsonld_compared: int = 0
@@ -351,13 +357,43 @@ STALE_ANSWER_S = 20 * 3600
 OLD_ANSWER = "not read today: its catalog answer is"
 
 
+_AGE = re.compile(r"\+?([0-9]+)(?:\.[0-9]*)?")
+
+
 def answer_age_s(resp: httpx.Response) -> int | None:
-    """The seconds a cache held the answer, from its ``Age`` header; None without one."""
-    raw = resp.headers.get("Age", "").strip()
-    return int(raw) if raw.isascii() and raw.isdigit() else None
+    """The seconds a cache held the answer, from its ``Age`` header; None without one.
+    Two caches on the way can each add a value ("86400, 17"): the largest counts, and a
+    value written "86400.0" or "+86400" is still that number (INC-032)."""
+    ages = [
+        int(found.group(1))
+        for part in resp.headers.get("Age", "").split(",")
+        if (found := _AGE.fullmatch(part.strip()))
+    ]
+    return max(ages) if ages else None
+
+
+def answer_made_s(resp: httpx.Response, now: datetime) -> int | None:
+    """The seconds since the answer was made, by its own ``Date`` header; None when it
+    carries none that can be read. A cache that adds no ``Age`` still passes on the day
+    its answer was made (INC-032)."""
+    try:
+        made = parsedate_to_datetime(resp.headers.get("Date", ""))
+    except (TypeError, ValueError):
+        return None
+    if made.tzinfo is None:
+        made = made.replace(tzinfo=UTC)
+    return max(0, int((now - made).total_seconds()))
+
+
+# The pages of one catalog come from one address. When one page of several is answered
+# by another address (a redirect of that page alone), the rows read are two shops' rows
+# under one store's name (INC-033). Every page from another address is a moved store,
+# which ``pricemon.moved`` decides (D-082).
+MIXED_ADDRESSES = "/products.json: its pages were answered from more than one address"
 
 
 async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
+    served: set[str] = set()
     for page in range(1, MAX_PAGES + 1):
         resp = await session.get("/products.json", {"limit": PAGE_LIMIT, "page": page})
         out.pages = page
@@ -365,11 +401,19 @@ async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
         if resp.status_code != 200 or not is_products_payload(data):
             out.reason = f"/products.json page {page}: http {resp.status_code}, not a catalog"
             return False
+        served.add(site(resp.url.host))
+        if len(served) > 1:
+            out.reason = f"{MIXED_ADDRESSES} ({', '.join(sorted(served))})"
+            return False
         age = answer_age_s(resp)
         if age is not None:
             out.catalog_age_s = max(out.catalog_age_s or 0, age)
         if age is not None and age >= STALE_ANSWER_S:
             out.reason = f"{OLD_ANSWER} {age // 3600} hours old (its Age header)"
+            return False
+        made = answer_made_s(resp, out.observed_at)
+        if made is not None and made >= STALE_ANSWER_S:
+            out.reason = f"{OLD_ANSWER} {made // 3600} hours old (its Date header)"
             return False
         batch = data["products"]
         out.products.extend(slim_product(p) for p in batch if isinstance(p, dict))
@@ -409,7 +453,10 @@ async def _witness_js(session: StoreSession, product: dict[str, Any], w: Witness
             price_to_cents(catalog[vid].get("compare_at_price")) or None
         ):
             w.js_compare_at_diffs += 1
-    if not w.js_compared or w.js_price_diffs or w.js_stock_diffs:
+    # A "was" price difference is a mismatch like a price difference (the switch-on rule
+    # of D-079, switched on with INC-035: 15 published runs carried the count, 2,262
+    # checks, none differed).
+    if not w.js_compared or w.js_price_diffs or w.js_stock_diffs or w.js_compare_at_diffs:
         w.js = "mismatch"
     else:
         w.js = "match"
@@ -765,6 +812,63 @@ def page_shows_none(w: WitnessResult) -> bool:
     )
 
 
+# The catalog's prices moved together and its "was" prices moved by the same factor. A
+# sale moves the price and leaves the "was" price where it is (on every recorded day of a
+# store-wide price move up to 23 Dec 2026 not one "was" price moved along); a price list
+# in another money moves both. A product page that shows the catalog's prices today
+# settles it: the US shopper sees them. Without one (a page with no price to compare, or
+# one that never shows the catalog's prices), the page's dollars say nothing about this
+# catalog (INC-034).
+RESCALED = (
+    'the catalog\'s prices and "was" prices moved by one factor and no product page '
+    "shows the catalog's prices"
+)
+WAS_ALONG_MIN = 3
+WAS_ALONG_SHARE = 0.8
+# Converted prices are rounded one by one (to .00 or .99), so the two factors of one
+# option differ a little, more on a cheap one.
+WAS_ALONG_TOLERANCE = 0.05
+
+
+def was_moved_along(
+    products: list[dict[str, Any]], prev_prices: Mapping[int, int], prev_was: Mapping[int, int]
+) -> tuple[int, int]:
+    """(options whose "was" price moved by the factor of their price, options whose price
+    moved and that had a "was" price before and have one now)."""
+    along = both = 0
+    for p in products:
+        for v in p.get("variants") or []:
+            if not _plain_id(v.get("id")):
+                continue
+            old, old_was = prev_prices.get(v["id"]), prev_was.get(v["id"])
+            now, now_was = (
+                price_to_cents(v.get("price")),
+                price_to_cents(v.get("compare_at_price")),
+            )
+            if not old or not old_was or not now or not now_was or now == old:
+                continue
+            both += 1
+            if (
+                now_was != old_was
+                and abs((now_was / old_was) / (now / old) - 1) <= WAS_ALONG_TOLERANCE
+            ):
+                along += 1
+    return along, both
+
+
+def rescaled(out: StoreFetch, plan: CurrencyPlan | None) -> bool:
+    """The catalog's prices moved since the live snapshot, the "was" prices moved by the
+    same factor, and no product page of today shows the catalog's prices (INC-034)."""
+    if plan is None or not plan.prev_prices or not plan.prev_was:
+        return False
+    if not (out.currency_signal or "").startswith(PRICES_MOVED):
+        return False
+    if any(w.jsonld == "match" for w in out.witnesses):
+        return False
+    along, both = was_moved_along(out.products, plan.prev_prices, plan.prev_was)
+    return along >= WAS_ALONG_MIN and along >= WAS_ALONG_SHARE * both
+
+
 def moved_away(out: StoreFetch, plan: CurrencyPlan | None) -> bool:
     """The catalog's prices moved since the live snapshot and a page that agreed with the
     catalog before agrees with none of them now (INC-019). A store whose page never
@@ -797,6 +901,11 @@ def _currency_decided(
     if moved_away(out, plan):
         # No proof either: the page and the catalog show two price lists (INC-019).
         out.status, out.reason = "held", f"currency not proven: {MOVED_AWAY}"
+        out.currency_check = "not proven"
+        return False
+    if rescaled(out, plan):
+        # Nor here: the whole price list was multiplied, and no page shows it (INC-034).
+        out.status, out.reason = "held", f"currency not proven: {RESCALED}"
         out.currency_check = "not proven"
         return False
     if out.currencies:

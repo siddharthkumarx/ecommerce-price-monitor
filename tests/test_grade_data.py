@@ -213,17 +213,19 @@ def _fetch(mutate: Any = None) -> StoreFetch:
     return asyncio.run(fetch_store(session, STORE, DAY))
 
 
-def test_the_js_check_compares_the_was_price_and_only_records_a_difference() -> None:
+def test_the_js_check_compares_the_was_price_and_a_difference_is_a_mismatch() -> None:
     clean = _fetch()
     assert clean.status == "ok"
-    assert [w.js_compare_at_diffs for w in clean.witnesses] == [0]
+    assert [(w.js, w.js_compare_at_diffs) for w in clean.witnesses] == [("match", 0)]
     # The product .js shows another "was" price than /products.json for every option.
     out = _fetch(_was_price_in_js(999_999))
-    (w,) = out.witnesses
+    w = out.witnesses[0]
     assert w.js_compare_at_diffs == w.js_compared >= 1
-    # Recorded, not blocking (as a JSON-LD price difference since D-019): the price
-    # and the stock matched, so the store publishes.
-    assert (out.status, w.js) == ("ok", "match")
+    assert (w.js_price_diffs, w.js_stock_diffs) == (0, 0)
+    # A mismatch like a price difference (the switch-on rule of D-079, INC-035): the
+    # store is not published and is listed as "second source disagreed".
+    assert (out.status, w.js) == ("mismatch", "mismatch")
+    assert out.reason == f"{w.handle}: .js mismatch"
     assert out.report()["witnesses"][0]["js_compare_at_diffs"] == w.js_compare_at_diffs
 
 

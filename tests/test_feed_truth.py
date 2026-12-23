@@ -411,12 +411,22 @@ def test_a_row_older_than_its_stores_last_successful_read_is_never_current() -> 
 
 def test_old_rows_of_a_store_read_today_never_survive_the_run(tmp_path: Path) -> None:
     """The committed snapshot holds rows of 4 Nov; today's successful read of the store has
-    other option ids (the products were split by colour): no row of 4 Nov stays live."""
+    other option ids (the products were split by colour): no row of 4 Nov stays live.
+    Since INC-031 a catalog with not one option of the last good one is held for a day,
+    as another shop at the address would look the same; the same catalog read again the
+    next day is the store's (D-067)."""
     cfg = _repo(tmp_path, {"apparel-store": "apparel-store.example"})
     snap = cfg.data / "latest" / "snapshot.csv"
     snap.parent.mkdir(parents=True)
     snap.write_text((FIXTURES / "snapshot_since_nov4.csv").read_text())
     split_by_colour = [product(70 + i, [(7000 + i, "78.00", None, i % 2 == 0)]) for i in range(5)]
+    first = datetime(2026, 12, 10, 6, 17, 17, tzinfo=UTC)
+    _code, held = process(
+        cfg, [_fetch("apparel-store", split_by_colour, first)], first, time.monotonic()
+    )
+    assert held["guard"]["held_stores"] == ["apparel-store"]
+    assert held["guard"]["keys"] == ["identity:apparel-store"]
+    assert len(_snapshot_rows(cfg)) == 4  # the last good rows, named as not updated
     at = datetime(2026, 12, 11, 6, 17, 17, tzinfo=UTC)
     _code, rec = process(cfg, [_fetch("apparel-store", split_by_colour, at)], at, time.monotonic())
     rows = _snapshot_rows(cfg)

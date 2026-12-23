@@ -230,9 +230,9 @@ Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 mi
 8. Terms re-reads due (`uv run python -m pricemon.termsread --due --today <date>
    --request checks/request.yml`, then start the checks workflow by hand).
 9. Stores published with no priced row (every product free): retire or keep.
-10. "Was" price differences found by the second-source check (recorded, not
-    blocking; after 7 published runs of the count it becomes blocking, by the
-    switch-on rule of D-079).
+10. "Was" price differences found by the second-source check (a difference blocks
+    the store that day, like a price difference: the switch-on rule of D-079, switched
+    on with INC-035).
 11. The age of the README's dashboard screenshot (`scripts/make_media.sh` renders it
     and the social preview again; upload the preview in Settings after it changed).
 
