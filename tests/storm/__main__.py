@@ -36,6 +36,9 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="nobody reads the Terms of the stores on the trial again",
     )
+    p.add_argument(
+        "--slow", type=float, default=1.0, help="every answer takes this many times longer"
+    )
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)
     if argv is None and os.environ.get("PYTHONHASHSEED") != "0":
@@ -68,6 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         plan = plans.Plan() if a.calm else plans.build(a.seed)
         world = World(seed=a.seed, scale=a.scale, episodes=plan.episodes, days=a.days)
     machine = Machine(a.out, world, seed=a.seed, troubles=plan.machine, survey=not a.no_survey)
+    machine.edge.slow = a.slow
     machine.setup()
     machine.play(a.days)
     print(

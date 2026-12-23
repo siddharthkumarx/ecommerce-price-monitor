@@ -371,6 +371,12 @@ DETAIL_FIELDS: list[Field] = [
     ("currency_signal", "text", "A change signal that asked for a new proof"),
     ("class_wide_429s", "integer", "429 answers given while several stores were refused"),
     ("js_memory", "text", "Date of the `.js` match that stood in for a refused check"),
+    (
+        "catalog_age_s",
+        "integer",
+        "Seconds a cache had held the catalog's oldest answer, from its `Age` header; empty "
+        "when no answer carried one. From 20 hours on the store is not published that run",
+    ),
 ]
 
 WITNESS_FIELDS: list[Field] = [

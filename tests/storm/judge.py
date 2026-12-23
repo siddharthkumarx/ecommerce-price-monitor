@@ -103,14 +103,45 @@ def load_truth(folder: Path, day: str, cache: dict[str, Any]) -> dict[str, Any]:
     return cache[day]  # type: ignore[no-any-return]
 
 
+def shows(row: tuple[int, int, bool], real: list[Any] | None) -> bool:
+    """Whether a public row (price, was price, in stock) is the truth's row."""
+    return real is not None and row == (
+        real[3],
+        real[4] if real[4] > real[3] else 0,
+        bool(real[5]),
+    )
+
+
+def across_midnight(
+    rows: dict[int, tuple[int, int, bool]], then: dict[int, Any], after: dict[int, Any]
+) -> dict[int, Any]:
+    """The truth of a store read while the day changed: its first catalog pages showed the
+    old day, its later ones the new. A public row is held against the day it shows, the old
+    one when in doubt; an option that only one of the two days has is not owed, an option
+    of both days is."""
+    out: dict[int, Any] = {}
+    for vid in set(then) | set(after):
+        old, new = then.get(vid), after.get(vid)
+        row = rows.get(vid)
+        if row is None:
+            if old is not None and new is not None:
+                out[vid] = old
+        elif old is not None and (new is None or shows(row, old) or not shows(row, new)):
+            out[vid] = old
+        elif new is not None:
+            out[vid] = new
+    return out
+
+
 def snapshot_rows(text: str | None) -> dict[str, dict[int, tuple[int, int, bool]]]:
     out: dict[str, dict[int, tuple[int, int, bool]]] = defaultdict(dict)
     for r in csv.DictReader(io.StringIO(text or "")):
         price = int(r["price_cents"])
         was = int(r["compare_at_cents"]) if r["compare_at_cents"] else 0
+        # A "was" price below the price is shown as it is: the monitor must not publish one.
         out[r["store_id"]][int(r["variant_id"])] = (
             price,
-            was if was > price else 0,
+            was if was != price else 0,
             r["available"] == "true",
         )
     return out
@@ -215,6 +246,7 @@ def judge(storm: Path) -> dict[str, Any]:
     totals_wrong: list[str] = []
     lost_days: list[str] = []
     held_days: list[str] = []  # lost days on which a run ended held by a check
+    rightly_held: list[str] = []  # held whole on a day most stores lied
     late_days: list[str] = []
     thin_days: list[str] = []
     silent: list[str] = []
@@ -238,6 +270,13 @@ def judge(storm: Path) -> dict[str, Any]:
     # reader can take: the monitor has nothing to publish for them until one is shown.
     left_out: set[tuple[str, int]] = set()
     left_out_rows = 0
+    # Stores read while the day changed: what their public rows are held against.
+    mixed: dict[str, dict[int, Any]] = {}
+    mixed_store_days = 0
+    # Published from the catalog of the day before: what the store answered, not its day.
+    day_old_days = 0
+    day_old_values = 0
+    day_old_examples: list[dict[str, Any]] = []
     # Stores published since they came on the list (or came back to it): the rows of any
     # other store are a starting point, not new products.
     in_stint: set[str] = set()
@@ -299,9 +338,16 @@ def judge(storm: Path) -> dict[str, Any]:
                 met_cross.update((m, t) for m in machine_today for t in mine_today)
 
         # -- the day itself -------------------------------------------------------------
-        if not published_runs:
+        on_list = [s for s in truth["stores"].values() if s.get("listed")]
+        lying = sum(1 for s in on_list if not s.get("honest"))
+        held_today = any(r.get("status") == "held" for r in today_runs)
+        if not published_runs and held_today and lying * 2 > len(on_list):
+            # More than half of the stores did not show their truth: a day that is held
+            # whole is the right answer, and the public was told "held".
+            rightly_held.append(day)
+        elif not published_runs:
             lost_days.append(day)
-            if any(r.get("status") == "held" for r in today_runs):
+            if held_today:
                 held_days.append(day)
         else:
             started = str(published_runs[0]["started_at"])[11:16]
@@ -376,8 +422,7 @@ def judge(storm: Path) -> dict[str, Any]:
             else:
                 for event in EVENTS:
                     total(f"feed daily {event}", daily.get(event), counted.get(event, 0))
-                if len(today_runs) == 1:
-                    total("feed daily baseline_rows", daily.get("baseline_rows"), starting)
+                total("feed daily baseline_rows", daily.get("baseline_rows"), starting)
             readme = remote.show(head, "README.md") or ""
             m = re.search(r"\*\*([\d,]+) prices live\*\*, (\d+) of (\d+) stores updated", readme)
             if m is None:
@@ -419,9 +464,14 @@ def judge(storm: Path) -> dict[str, Any]:
             for s in (last.get("stores_not_updated") or [] if last is not None else [])
         }
         reads: dict[str, str] = {}
+        crossed = False
         for run in entry["runs"]:
             if last is not None and run.get("run_at") == last["started_at"]:
                 reads = run.get("reads") or {}
+                crossed = str(run.get("ended") or "")[:10] > str(run.get("run_at"))[:10]
+        after_truth: dict[str, Any] = {}
+        if crossed and (storm / "truth" / f"{nxt}.json.gz").exists():
+            after_truth = load_truth(storm / "truth", nxt, truth_cache)["stores"]
         moved = set((remote.json(head, "data/moved.json") or {}).get("stores") or {})
         lineup = remote.json(head, "data/lineup.json") or {}
         benched = {str(b.get("id")) for b in lineup.get("benched") or []}
@@ -450,6 +500,10 @@ def judge(storm: Path) -> dict[str, Any]:
                 stale_run[sid] = 0
                 rows = public.get(sid, {})
                 by_vid = mine["by_vid"]
+                if read_day == day and sid in after_truth:
+                    by_vid = across_midnight(rows, by_vid, after_truth[sid]["by_vid"])
+                    if by_vid != mine["by_vid"]:
+                        mixed_store_days += 1
                 kept_today = {v for v in kept_by_store.get(sid, set()) if v in rows}
                 kept_rows += len(kept_today)
                 found: Counter[str] = Counter()
@@ -463,10 +517,32 @@ def judge(storm: Path) -> dict[str, Any]:
                         continue
                     if price != real[3]:
                         found["price"] += 1
+                    elif mine.get("usd") is False:
+                        # The same number, but the shop's prices are not US dollars today.
+                        found["price in another currency"] += 1
                     if was != (real[4] if real[4] > real[3] else 0):
                         found["was price"] += 1
                     if available != bool(real[5]):
                         found["stock"] += 1
+                if read_day < day and today.get("by_vid") is not None:
+                    # The store served the catalog of the day before and the monitor
+                    # published it as today's read: every value that is not today's.
+                    now_true = today["by_vid"]
+                    behind = sum(
+                        1
+                        for vid, (price, was, available) in rows.items()
+                        if vid not in kept_today
+                        and (
+                            (real := now_true.get(vid)) is None
+                            or price != real[3]
+                            or was != (real[4] if real[4] > real[3] else 0)
+                            or available != bool(real[5])
+                        )
+                    ) + sum(1 for vid in now_true if vid not in rows)
+                    day_old_days += 1
+                    day_old_values += behind
+                    if behind and len(day_old_examples) < 40:
+                        day_old_examples.append({"day": day, "store": sid, "values": behind})
                 no_price = set(mine.get("no_price") or [])
                 before_rows = prev_public.get(sid) or {}
                 left_today = {
@@ -485,7 +561,7 @@ def judge(storm: Path) -> dict[str, Any]:
                 if before_day is not None and had_rows:
                     before = load_truth(storm / "truth", before_day, truth_cache)["stores"][sid]
                     # A kept row is compared with the day it shows, once it is read again.
-                    was_then = dict(before["by_vid"])
+                    was_then = dict(mixed.pop(sid, None) or before["by_vid"])
                     now = dict(by_vid)
                     for vid in {v for (s_, v) in kept_since if s_ == sid} | kept_today:
                         shown_day = kept_since.get((sid, vid), before_day)
@@ -521,6 +597,9 @@ def judge(storm: Path) -> dict[str, Any]:
                 left_out |= {(sid, vid) for vid in left_today}
                 in_stint.add(sid)
                 prev_pub[sid] = read_day
+                mixed.pop(sid, None)
+                if by_vid is not mine["by_vid"]:
+                    mixed[sid] = by_vid
                 if found:
                     for kind, n in found.items():
                         wrong[kind] += n
@@ -610,9 +689,16 @@ def judge(storm: Path) -> dict[str, Any]:
             "examples": examples["wrong"],
             "totals_examples": totals_wrong[:40],
         },
+        "read_across_midnight": mixed_store_days,
+        "day_old": {
+            "store_days": day_old_days,
+            "values": day_old_values,
+            "examples": day_old_examples,
+        },
         "kept_rows": kept_rows,
         "left_out_rows": left_out_rows,
         "lost_days": lost_days,
+        "rightly_held_days": rightly_held,
         "held_days": [d for d in lost_days if d in held_days],
         "late_days": late_days,
         "thin_days": thin_days,
@@ -713,11 +799,19 @@ def table(report: dict[str, Any], title: str) -> str:
         f"wrong) | {report.get('kept_rows', 0):,} |",
         f"| - new options the shop listed without a price, left out until one is shown (not "
         f"counted wrong) | {report.get('left_out_rows', 0):,} |",
+        f"| - store-days read while the day changed, each row held against the day it shows "
+        f"(not counted wrong) | {report.get('read_across_midnight', 0):,} |",
+        f"| - store-days published from a catalog the store served a day old, as today's read "
+        f"(counted apart) | {report.get('day_old', {}).get('store_days', 0):,} |",
+        f"| - values in them that were not the day's | "
+        f"{report.get('day_old', {}).get('values', 0):,} |",
         f"| - wrong totals (feed, status.json, README, dashboard) | {w['totals']:,} |",
         f"| - wrong store-days with no word to the owner | {w['untold']:,} |",
         f"| - monthly dataset: wrong row counts | {len(d['wrong'])} |",
         f"| Day lost (no published run) | {len(report['lost_days'])} |",
         f"| - of them held whole by a check | {len(report.get('held_days', []))} |",
+        f"| - days held whole on which most stores did not show their truth (not counted "
+        f"lost) | {len(report.get('rightly_held_days', []))} |",
         f"| - days published late (after 08:17 UTC) | {len(report['late_days'])} |",
         f"| - days published with under 150 stores | {len(report['thin_days'])} |",
         f"| - monthly dataset releases not built | {len(d['not_built'])} of {d['asked']} |",

@@ -122,6 +122,9 @@ def test_no_wrong_number_is_public(played: Played) -> None:
 def test_no_day_is_lost_and_nothing_is_silent(played: Played) -> None:
     assert played.report["days"] == plans.REPLAY_DAYS
     assert played.report["lost_days"] == []
+    # The last day is held whole, and rightly: no shop showed its whole catalog.
+    assert played.report["rightly_held_days"] == ["2027-01-06"]
+    assert played.report["day_old"]["values"] == 0
     assert played.report["silent"]["examples"] == []
     # The month ended inside the 14 days: its dataset was asked for once, and built.
     assert played.report["dataset"]["asked"] == 1
@@ -144,9 +147,39 @@ def test_the_machine_troubles_did_bite(played: Played) -> None:
     tuesday = played.timeline[5]["runs"]
     assert "runner died" in tuesday[0]["shards"].values()
     assert len([r for r in played.runs_of(5) if r["status"] in ("ok", "partial")]) == 2
-    # Two stores in another currency on one day: the first run is held, the retry
-    # publishes (D-087, INC-024).
-    assert [r["status"] for r in played.runs_of(6)] == ["held", "partial"]
+    # Monday: the shard that reads three stores dies in the first run. The second run
+    # sees two of them in another currency and is held whole (D-087, INC-024), and it is
+    # the run that marks the third as moved: no run publishes before it is cleared
+    # (INC-025).
+    assert [r["status"] for r in played.runs_of(4)] == ["partial", "held"]
+    # The day every catalog was priced for a visitor from abroad, read twice: only the two
+    # stores that joined the list that day, and were not part of it, are public.
+    abroad = played.runs_of(6)
+    assert [r["status"] for r in abroad] == ["partial", "partial"]
+    listed = {f"storm-{no:03d}" for no in range(1, plans.REPLAY_STORES + 1)}
+    for run in abroad:
+        assert len(run["published"]) == 2
+        assert not set(run["published"]) & listed
+    # A part of the prices of many stores times 100: the run-wide check holds exactly the
+    # stores it points to, and the others are published (D-087).
+    some = {f"storm-{no:03d}" for no in plans.REPLAY_SOME_TIMES_100}
+    (jan2,) = played.runs_of(9)
+    assert jan2["status"] == "partial"
+    assert not some & set(jan2["published"])
+    assert any(
+        "run-wide check suspicious:run" in note and f"the {len(some)} stores it points to" in note
+        for note in jan2["notes"]
+    ), jan2["notes"]
+    # The last day: every catalog ends early for our reader. So many stores are held at
+    # once that the whole run is (store_holds:run), and nothing of the day is public.
+    last_day = played.runs_of(13)
+    assert [r["status"] for r in last_day] == ["crashed", "held"]
+    assert "store_holds:run" in [h["key"] for h in last_day[-1]["guard"]["holds"]]
+    # Three stores in another currency with the same numbers: the first run is held, the
+    # second publishes without the three.
+    same = {f"storm-{no:03d}" for no in plans.REPLAY_SAME_NUMBERS}
+    assert [r["status"] for r in played.runs_of(12)] == ["held", "partial"]
+    assert not same & set(played.runs_of(12)[-1]["published"])
     # The run of 31 Dec started at 23:46 and ended in 2027.
     year_end = played.runs_of(7)[-1]
     assert str(year_end["started_at"]).startswith("2026-12-31T23:")
@@ -160,14 +193,32 @@ def test_every_check_did_its_work(played: Played) -> None:
         f"suspicious:{small}",  # INC-026: all prices of a 6-row store times 100
         "suspicious:storm-017",  # times 100
         "suspicious:storm-018",  # divided by 100
-        "currency:storm-015",  # another currency
-        "currency:storm-016",
-        "currency:run",  # two at once: contained to the two (D-087, INC-024)
+        *(f"currency:storm-{no:03d}" for no in plans.REPLAY_TURNED),  # another currency
+        "currency:run",  # two at once: the run is held whole (D-087, INC-024)
+        "suspicious:run",  # a part of many stores' prices times 100
         "rejects:storm-021",  # prices as text
         "rows_drop:storm-019",  # the catalog halves
         "rows_rise:storm-020",  # the catalog doubles
+        "currency:storm-043",  # another currency at the same numbers, on its page day
+        "currency:storm-044",
+        "currency:storm-047",  # the third: held with the run, then by its own page
+        "rows_drop:storm-045",  # a catalog that ends early
     ):
         assert key in holds, key
+    day_old = f"storm-{plans.REPLAY_DAY_OLD:03d}"
+    # A catalog a day old on the day every price changed: behind a cache that says so in
+    # its Age header it is not read (INC-028); without one, the product's own .js
+    # disagrees (D-019).
+    assert any("its catalog answer is 24 hours old" in w for w in played.not_updated("storm-024"))
+    assert any(".js mismatch" in w for w in played.not_updated(day_old)), played.not_updated(
+        day_old
+    )
+    # A catalog that lists every product twice, the second time under ids that are no
+    # product on the storefront: the product checked is a new one, and it is not there.
+    copies = f"storm-{plans.REPLAY_COPIES:03d}"
+    assert any("no second-source check" in w for w in played.not_updated(copies)), (
+        played.not_updated(copies)
+    )
     # A catalog priced for another visitor than the product page (INC-019), and a product
     # page converted to another currency (INC-017): held, with the reason said.
     assert any("the product page shows none of them" in w for w in played.not_updated("storm-013"))
@@ -180,6 +231,7 @@ def test_every_check_did_its_work(played: Played) -> None:
         "storm-012: moved, none of the",  # D-082: every id is new
         "storm-012: back at its address",  # cleared by hand
         "storm-037: moved, its address answers from",  # D-082: the shop moved
+        "storm-034: moved, none of the",  # D-082: another shop at the store's address
         "every store's page was due in this run",  # INC-024
     ):
         assert said in notes, said

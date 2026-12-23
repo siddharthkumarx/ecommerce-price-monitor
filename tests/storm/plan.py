@@ -176,6 +176,21 @@ REPLAY_DAYS = 14  # 24 Dec 2026 to 6 Jan 2027
 REPLAY_STORES = 64  # two shards
 REPLAY_POOL = 2
 REPLAY_SMALL = 7  # this store takes the shape of the one with 13 rows
+# Three stores of the 14 days: the weekly page read of the first two falls on day 12, that
+# of the third does not (``pricemon.currency.last_slot_day``).
+REPLAY_SAME_NUMBERS = (43, 44, 47)
+# Two stores that the shard of store 12 reads on the first Monday (28 Dec).
+REPLAY_TURNED = (15, 52)
+# Stores with no trouble of their own in the 14 days: on 2 Jan a part of each one's prices
+# is shown times 100, under the limit of one store and over the limit of the run.
+REPLAY_SOME_TIMES_100 = (1, 2, 3, 8, 14, 16, 40, 42, 46, 48, 50, 51, 53, 54, *range(55, 65))
+REPLAY_SOME_SHARE = 0.15
+# A store whose own trouble is long over on 4 Jan, for the catalog of listings that are no
+# products; and the stores whose catalog ends at three products in five on the last day.
+REPLAY_COPIES = 11
+REPLAY_SHORT_MOST = 46
+# A store with nothing on sale, so that a sale on everything changes every price.
+REPLAY_DAY_OLD = 49
 REPLAY_SHAPE = {REPLAY_SMALL: 139}
 
 # day index -> (store number, troubles, what the plan fixes about them). Every trouble that
@@ -211,20 +226,65 @@ _REPLAY_STORES: dict[int, list[tuple[int, tuple[str, ...], dict[str, dict[str, A
         (12, ("vid_anew",), {}),
         (19, ("halves",), {}),
         (20, ("doubles",), {}),
+        # Two stores turn to another currency at once, and the run that sees it is held
+        # whole (D-087, INC-024). They are read by the same shard as the store above, and
+        # that shard dies in the day's first run: so the second run is the one that is
+        # held, it marks the store above as moved, and no run publishes between that and
+        # the visit that clears it. That is the day INC-025 needs.
+        *((no, ("currency_all",), {}) for no in REPLAY_TURNED),
     ],
     5: [(39, ("h503",), {"h503": {"passing": False}})],
-    6: [(15, ("currency_all",), {}), (16, ("currency_all",), {})],  # INC-024
+    # The runner is taken for a visitor from abroad: every shop prices its catalog for
+    # him, at a rate no price check of one store trips, while its product page stays as
+    # it was. Nothing of that day may be public (the day of the run-wide checks).
+    6: [
+        (
+            no,
+            ("currency_geo",),
+            {"currency_geo": {"shape": "catalog", "currency": "CAD", "rate": 1.35}},
+        )
+        for no in range(1, REPLAY_STORES + 1)
+    ],
     7: [
         (21, ("price_text",), {}),  # INC-021
         (22, ("price_comma",), {}),
         (23, ("two_handles",), {}),
-        (24, ("stale_feed",), {}),
+    ],
+    8: [
+        # Two catalogs a day old, on the day every price of the shop changed. The first
+        # sits behind a cache that holds the product's own .js as well and says so in its
+        # Age header: the header is the only thing that tells (INC-028). The second says
+        # nothing, and the product's own .js is the only thing that tells (D-019).
+        (
+            24,
+            ("sale_start", "stale_feed"),
+            {"sale_start": {"share": 1.0}, "stale_feed": {"headers": True, "js": True}},
+        ),
+        (
+            REPLAY_DAY_OLD,
+            ("sale_start", "stale_feed"),
+            {"sale_start": {"share": 1.0}, "stale_feed": {"headers": False, "extra_days": -1}},
+        ),
     ],
     9: [
         (25, ("h429",), {"h429": {"passing": False}}),  # INC-012
         (26, ("challenge200",), {}),
         (27, ("cut_json",), {}),
         (28, ("html_json",), {}),
+        # A catalog that is whole JSON but ends early, in the morning: three products in
+        # five. The day has one run.
+        (45, ("cut_json",), {"cut_json": {"where": "short", "until": 12, "passing": False}}),
+        # A part of the prices of many shops is shown times 100, for one day. No shop has
+        # enough of them for its own check; together they are more than 5 in 100 of the
+        # run, and the run-wide check holds exactly these shops (D-087).
+        *(
+            (
+                no,
+                ("x100",),
+                {"x100": {"share": REPLAY_SOME_SHARE, "shape": "all", "extra_days": -1}},
+            )
+            for no in REPLAY_SOME_TIMES_100
+        ),
     ],
     10: [
         (29, ("empties",), {}),
@@ -234,28 +294,71 @@ _REPLAY_STORES: dict[int, list[tuple[int, tuple[str, ...], dict[str, dict[str, A
         (33, ("sale_end",), {}),
     ],
     11: [
-        (34, ("redirect_other",), {"redirect_other": {"gone": False}}),
+        # Another shop answers at the store's own address for two days.
+        (34, ("redirect_other",), {"redirect_other": {"gone": False, "shape": "same_host"}}),
         (35, ("password",), {}),
         (36, ("closed",), {}),
         (37, ("moved_domain",), {}),
         (38, ("slow60",), {"slow60": {"passing": False}}),
+        # The catalog lists every product twice, the second time under new ids that are
+        # no product on the storefront: a rise nothing backs (D-084).
+        (REPLAY_COPIES, ("doubles",), {"doubles": {"shape": "copies"}}),
+    ],
+    12: [
+        # Three shops turn to another currency and keep their numbers, so no price moves.
+        # Two have their weekly page read that day; the third is held only because two
+        # stores at once make every unproven store suspect (D-087).
+        # For one day: the last day has a trouble of its own.
+        *(
+            (
+                no,
+                ("currency_all",),
+                {"currency_all": {"currency": "CAD", "rate": 1.0, "extra_days": -2}},
+            )
+            for no in REPLAY_SAME_NUMBERS
+        ),
+    ],
+    # The last day: every shop's catalog ends early for our reader, most of them at three
+    # products in five, the others at 17 in 20, which no check of one store minds. So
+    # many stores held at once hold the whole run (store_holds:run), and nothing of that
+    # day is public.
+    13: [
+        (
+            no,
+            ("cut_json",),
+            {
+                "cut_json": {
+                    "where": "short",
+                    "keep": 0.6 if no <= REPLAY_SHORT_MOST else 0.85,
+                    "passing": False,
+                }
+            },
+        )
+        for no in range(1, REPLAY_STORES + 1)
     ],
 }
 _REPLAY_MACHINE: dict[int, dict[str, dict[str, Any]]] = {
     1: {"run_twice": {}},
     2: {"disk_full": {"after": 2}},  # INC-018
     3: {"run_not_at_all": {}},  # INC-007: the watchdog starts the day
-    4: {"push_race": {"shape": "data", "rejects": 2}},  # INC-006
+    # INC-006, and the shard that reads the three stores of Monday dies in the first run.
+    4: {
+        "push_race": {"shape": "data", "rejects": 2},
+        "shard_dies": {
+            "holding": [f"storm-{no:03d}" for no in (12, *REPLAY_TURNED)],
+            "after_s": 5,
+        },
+    },
     # INC-016: a half run with right totals; and the half that is missing holds the store
     # that was cleared the evening before, so the retry is the first run to publish it
     # (INC-025).
     5: {"shard_dies": {"holding": f"storm-{12:03d}", "after_s": 5}},
+    6: {"two_runs": {}},  # the day every catalog is priced for a visitor from abroad
     7: {"midnight": {}},  # the run of 31 Dec starts at 23:46 and ends in 2027
     8: {"stop_before_commit": {}},  # the run stops between the feed and the pages
     9: {"run_late": {"at": (7, 48)}, "pages_fail": {}},  # INC-009, INC-011
     10: {"shard_never_starts": {"shard": 1}, "site_refresh_fails": {}},
     11: {"afterrun_fails": {"shape": "crash"}},
-    12: {"two_runs": {}},
     13: {"artifact_missing": {"shard": 1}},
 }
 

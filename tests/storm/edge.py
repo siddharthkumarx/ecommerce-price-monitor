@@ -49,6 +49,9 @@ def _comma(cents: int) -> str:
     return f"{whole:,}.{part:02d}" if whole >= 1000 else f"{whole},{part:02d}"
 
 
+GHOST = 700_000_000_000_000  # added to the ids of a listing that is no product
+
+
 class Edge:
     def __init__(
         self,
@@ -142,6 +145,10 @@ class Edge:
         if kind in ("product .js", "product page"):
             handle = path.removeprefix("/products/").removesuffix(".js")
             found = self._by_handle(shop, source).get(handle)
+            stale = on.get("stale_feed")
+            if stale is not None and stale.params.get("js") and shop.yesterday is not None:
+                # The cache that holds the catalog a day old holds the products too.
+                found = next((p for p in shop.yesterday if p.handle == handle), None)
             if found is None:
                 return text(404, "Not Found")
             if kind == "product .js":
@@ -171,10 +178,20 @@ class Edge:
         if "html_json" in on:
             return 0.4, httpx.Response(200, text=PLAIN_HTML, request=request)
         listed = self._listed(shop, source)
+        if (
+            "cut_json" in on
+            and on["cut_json"].params.get("where") == "short"
+            and self.clock.now().hour < int(on["cut_json"].params.get("until", 24))
+        ):
+            # The answer is whole JSON, but the list ends early: three products in five
+            # (or the share ``keep``), until an hour of the day. A catalog short at two
+            # reads is the shop's own statement, and the monitor takes it as one (D-041).
+            keep = float(on["cut_json"].params.get("keep", 0.6))
+            listed = listed[: max(1, int(len(listed) * keep))]
         items = listed[(page - 1) * PAGE : page * PAGE]
         wait = 0.35 + 0.0012 * sum(len(p["variants"]) for p in items)
         body = json.dumps({"products": items}, separators=(",", ":"))
-        if "cut_json" in on:
+        if "cut_json" in on and on["cut_json"].params.get("where") != "short":
             last = max(1, -(-len(listed) // PAGE))
             if page == (1 if on["cut_json"].params.get("where") == "first" else last):
                 return wait, httpx.Response(
@@ -207,14 +224,15 @@ class Edge:
         for name in ("price_text", "price_comma", "price_zero", "price_null"):
             if name in on:
                 odd |= dict.fromkeys(on[name].params.get("vids") or [], name)
-        factor = self._factor(shop, "catalog")
         listed = []
         for p in products:
             variants = []
             for v in p.variants:
+                factor = self._factor(shop, "catalog", v)
                 price = _times(v.price, factor)
                 was = _times(v.was, factor) if v.was else None
-                if p.key in below:
+                if p.key in below and was is None:
+                    # An old price below the new one; a sale that started since is shown.
                     was = max(1, price * 4 // 5)
                 shown: str | None = money(price)
                 shape = odd.get(v.vid)
@@ -251,11 +269,23 @@ class Edge:
                 listed.extend([copy, entry] if p.key % 2 == 0 else [entry, copy])
             else:
                 listed.append(entry)
+        if "doubles" in on and on["doubles"].params.get("shape") == "copies":
+            # Every product once more under ids of its own: listings that are no products.
+            listed += [
+                entry
+                | {
+                    "id": int(entry["id"]) + GHOST,
+                    "handle": f"{entry['handle']}-2",
+                    "variants": [v | {"id": int(v["id"]) + GHOST} for v in entry["variants"]],
+                }
+                for entry in list(listed)
+            ]
         self._cache[(shop.sid, "catalog")] = (shop.version, listed)
         return listed
 
-    def _factor(self, shop: Shop, where: str) -> float:
-        """What a true US-dollar amount is multiplied by in ``where`` (catalog, js, page)."""
+    def _factor(self, shop: Shop, where: str, v: Variant) -> float:
+        """What a true US-dollar amount of this option is multiplied by in ``where``
+        (catalog, js, page)."""
         on = shop.active
         factor = 1.0
         if "currency_all" in on:
@@ -267,7 +297,11 @@ class Edge:
             if converted:
                 factor *= float(geo.params["rate"])
         for name, by in (("x100", 100.0), ("div100", 0.01)):
-            if name in on and (on[name].params.get("shape", "all") == "all" or where == "catalog"):
+            if name not in on:
+                continue
+            # ``share``: only that part of the shop's options shows the wrong amounts.
+            hit = (v.vid * 37) % 100 < float(on[name].params.get("share", 1.0)) * 100
+            if hit and (on[name].params.get("shape", "all") == "all" or where == "catalog"):
                 factor *= by
         return factor
 
@@ -284,7 +318,6 @@ class Edge:
         return found
 
     def _js(self, shop: Shop, p: Product) -> dict[str, Any]:
-        factor = self._factor(shop, "js")
         return {
             "id": p.pid,
             "handle": p.handle,
@@ -297,19 +330,19 @@ class Edge:
                     "compare_at_price": _times(v.was, factor) if v.was else None,
                 }
                 for v in p.variants
+                for factor in (self._factor(shop, "js", v),)
             ],
         }
 
     def _page(self, shop: Shop, host: str, p: Product) -> str:
         on = shop.active
-        factor = self._factor(shop, "page")
         code, rate = "USD", "1.0"
         if "currency_all" in on:
             code = str(on["currency_all"].params["currency"])
         geo = on.get("currency_geo")
         if geo is not None and geo.params.get("shape") in ("all", "page"):
             code, rate = str(geo.params["currency"]), str(geo.params["rate"])
-        offers = [_offer(host, p, v, factor, code) for v in p.variants]
+        offers = [_offer(host, p, v, self._factor(shop, "page", v), code) for v in p.variants]
         ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "offers": offers})
         return (
             f'<html><head><script type="application/ld+json">{ld}</script>'

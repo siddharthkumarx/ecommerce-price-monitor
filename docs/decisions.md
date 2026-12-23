@@ -2376,7 +2376,7 @@ episode. A second program (`tests/storm/judge.py`, standard library only, no imp
 `src/pricemon`) compares what the public sees with the truth after every day.
 `python -m tests.storm --out DIR`, then `python tests/storm/judge.py --storm DIR`.
 
-**What it found and what was fixed:** INC-018 to INC-027 in `docs/incidents.md`. The table
+**What it found and what was fixed:** INC-018 to INC-028 in `docs/incidents.md`. The table
 before and after is in `docs/reviews/storm-1223.md`.
 
 **New holds, and what they hold on the 64 recorded runs:**
@@ -2386,13 +2386,15 @@ before and after is in `docs/reviews/storm-1223.md`.
 | Catalog priced for another visitor than the product page (`currency:<id>`) | INC-019 | 0 of 4,628 |
 | A variant id that now names another product (`identity:<id>`) | INC-020 | 0 |
 | Under 10 matched prices and more than half moved over 5 times (`suspicious:<id>`) | INC-026 | 0 of 4,375 |
+| A catalog answer that says it is 20 hours old or more (`Age` header): the store is not updated | INC-028 | not known: no recorded run kept an answer's headers. The age is recorded from now on (`catalog_age_s`) |
+| A row on sale before and after whose "was" price moved with its price is no longer "explained by a sale" in the run-wide check of prices that all change at once (`mass_change:run`) | the guard-off experiment | 0: the check needs 90 in 100 of a run's prices to change; the most that ever changed in one recorded run is 11.5 in 100 (2 Dec) |
 
 An option the shop lists with no price keeps its last good row for 7 days at most
 (INC-021): a held row, named in the run's detail file (`rows_kept`), not a new hold.
 
 **Not changed:** the pace of any store, robots and Terms rules, the retry rule (one a day,
 90 minutes after the run), the two-miss rule and the 20 trial places, the 30-day Terms
-rule, the run-wide currency check and its limits, every older check and its limit, the
+rule, the run-wide currency check and its limits, the limit of every older check, the
 definitions of on time, late, held and missed.
 
 **The time cost:** on a day after a store's product page did not prove US dollars, every

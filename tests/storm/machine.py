@@ -606,8 +606,13 @@ class Machine:
         never = plan.pop("shard_never_starts", {}).get("shard")
         dies = plan.pop("shard_dies", {})
         if dies.get("holding"):
-            # The plan names a store, not a number: the shard that reads it today.
-            dies = dies | {"shard": self._shard_of(str(dies["holding"]), run, total)}
+            # The plan names stores, not a number: the one shard that reads them today.
+            named = dies["holding"]
+            named = [named] if isinstance(named, str) else list(named)
+            reads = {sid: self._shard_of(str(sid), run, total) for sid in named}
+            if len(set(reads.values())) != 1:
+                raise RuntimeError(f"the plan wants one shard to read {reads} on {run.run_at}")
+            dies = dies | {"shard": reads[named[0]]}
         for k in shards:
             self.clock.advance(35)
             name = f"fetch-{k}"

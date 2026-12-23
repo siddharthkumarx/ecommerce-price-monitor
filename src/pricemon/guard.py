@@ -95,6 +95,16 @@ class PrevVersion:
         return self.compare_at_cents is not None and self.compare_at_cents > self.price_cents
 
 
+def _sale_explains(old: PrevVersion, row: VariantRow) -> bool:
+    """Whether a sale explains a price change: it sets a compare-at price, and its end
+    removes it. A row on sale before and after whose "was" price moved as well is not
+    explained by its sale: its list price changed, as when every amount of a catalog is
+    converted to another currency (storm-1223, D-092)."""
+    if not (row.discounted or old.discounted):
+        return False
+    return not (row.discounted and old.discounted and row.compare_at_cents != old.compare_at_cents)
+
+
 @dataclass(frozen=True)
 class Hold:
     key: str
@@ -287,8 +297,7 @@ def check_batch(
             stats.matched += 1
             if row.price_cents != old.price_cents:
                 stats.price_changed += 1
-                # A sale sets a compare-at price (and its end removes it): explained.
-                if not (row.discounted or old.discounted):
+                if not _sale_explains(old, row):
                     stats.unexplained += 1
                 if _suspicious(old.price_cents, row.price_cents):
                     stats.suspicious += 1

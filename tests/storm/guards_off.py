@@ -1,15 +1,22 @@
 """Switch each guard off in turn, in a copy of the code: the storm must notice.
 
     uv run python -m tests.storm.guards_off --out DIR [--only NAME ...] [--jobs 3]
+        [--keep] [--sixty]
 
 For every guard below: a copy of this checkout with one edit that switches the guard off,
 the 14 days of ``tests/test_storm_replay.py`` played on the copy, and the judge's verdict
 beside the verdict on the code as it is. A guard is noticed when the judge finds a wrong
-number, a lost day, a silent trouble or a missing dataset that the whole code does not
-have. A guard nobody notices has no day in the storm that only it stands in front of: it
-gets one in ``tests.storm.plan.replay``, or the table says why it cannot.
+number, a value a day behind, a lost day, a silent trouble or a missing dataset that the
+whole code does not have.
 
-Nothing here touches this checkout: the copies live under ``--out``.
+Some guards stand behind another one: with the first in place, the second never has to
+act. Such a guard names the one in front of it (``behind``); the storm is then played with
+the front guard off, and again with both off, and the guard is noticed when the second
+play is worse than the first. A guard nobody notices either way has no day in the 14, and
+``note`` says why.
+
+The copies are made once, from the checkout as it is when the program starts, and live
+under ``--out``. Nothing here touches this checkout.
 """
 
 from __future__ import annotations
@@ -41,10 +48,12 @@ class Guard:
     name: str
     what: str  # what the guard is there for, in plain words
     edits: tuple[Edit, ...] = field(default_factory=tuple)
+    behind: tuple[str, ...] = ()  # the guards in front of it
+    note: str = ""  # why its loss cannot show in a public number
 
 
-def _g(name: str, what: str, *edits: Edit) -> Guard:
-    return Guard(name, what, tuple(edits))
+def _g(name: str, what: str, *edits: Edit, behind: tuple[str, ...] = (), note: str = "") -> Guard:
+    return Guard(name, what, tuple(edits), behind, note)
 
 
 GUARD = "src/pricemon/guard.py"
@@ -72,6 +81,8 @@ GUARDS: tuple[Guard, ...] = (
         Edit(
             FETCH, "    if any(converted_mismatch(w) for w in out.witnesses):\n", "    if False:\n"
         ),
+        note="without it the store is held just the same, for the other currency its page "
+        "shows (D-006); it decides what the proof memory keeps, not what is public",
     ),
     _g(
         "catalog-for-another-visitor",
@@ -91,7 +102,11 @@ GUARDS: tuple[Guard, ...] = (
     _g(
         "weekly-page-read",
         "every store's product page is read once a week (D-060)",
-        Edit("src/pricemon/currency.py", "PROOF_DAYS = 7\n", "PROOF_DAYS = 10**6\n"),
+        Edit(
+            "src/pricemon/currency.py",
+            "        if proof.day < last_slot_day(store_id, day):\n",
+            "        if False:\n",
+        ),
     ),
     _g(
         "prove-all-after-a-doubt",
@@ -104,6 +119,7 @@ GUARDS: tuple[Guard, ...] = (
         Edit(
             GUARD, "        if seen and n_rejected / seen > REJECT_SHARE:\n", "        if False:\n"
         ),
+        behind=("kept-rows",),
     ),
     _g(
         "rows-drop",
@@ -114,11 +130,23 @@ GUARDS: tuple[Guard, ...] = (
         "rows-rise",
         "a store whose rows rise by more than a fifth is held until backed (D-084)",
         Edit(GUARD, "STORE_ROWS_RISE = 0.20\n", "STORE_ROWS_RISE = 1e9\n"),
+        behind=("rise-checks-a-new-product",),
+    ),
+    _g(
+        "rise-checks-a-new-product",
+        "a catalog that rose has one of its new products checked against its own .js (D-084)",
+        Edit(
+            "src/pricemon/fetch.py",
+            "        if rows > len(prev) * (1 + RISE_SHARE):\n",
+            "        if False:\n",
+        ),
+        behind=("rows-rise",),
     ),
     _g(
         "identity",
         "a store whose option ids are mostly new is held",
         Edit(GUARD, "        if identity is not None:\n", "        if False:\n"),
+        behind=("moved-by-ids",),
     ),
     _g(
         "price-factor",
@@ -145,6 +173,10 @@ GUARDS: tuple[Guard, ...] = (
         "run-rows-drop",
         "the run's rows falling by a fifth hold the run (rows_drop:run)",
         Edit(GUARD, "    if before and now < before * (1 - RUN_ROWS_DROP):\n", "    if False:\n"),
+        behind=("rows-drop",),
+        note="at a second read of such a day each store's shrink is a repeat and accepted, "
+        "and this check is the one that holds the run "
+        "(tests/test_models_normalize_guard.py)",
     ),
     _g(
         "run-price-factor",
@@ -154,6 +186,7 @@ GUARDS: tuple[Guard, ...] = (
             "        if suspicious / matched > RUN_SUSPICIOUS_SHARE:\n",
             "        if False:\n",
         ),
+        behind=("price-factor",),
     ),
     _g(
         "run-mass-change",
@@ -161,6 +194,7 @@ GUARDS: tuple[Guard, ...] = (
         Edit(
             GUARD, "        if unexplained / matched > MASS_CHANGE_SHARE:\n", "        if False:\n"
         ),
+        behind=("change-signal",),
     ),
     _g(
         "second-source",
@@ -211,6 +245,7 @@ GUARDS: tuple[Guard, ...] = (
             "        if now and not (now & held_ids):\n",
             "        if False:\n",
         ),
+        behind=("identity",),
     ),
     _g(
         "cleared-store-waits",
@@ -225,6 +260,8 @@ GUARDS: tuple[Guard, ...] = (
             "        stale_rows = unconfirmed(result.open_versions, seen, retired | gone)\n",
             "        stale_rows = []\n",
         ),
+        note="a second look after the merge: it stops the run when a row older than its "
+        "store's last read stayed live, which the merge itself never left in the 14 days",
     ),
     _g(
         "stale-compare-at",
@@ -234,6 +271,9 @@ GUARDS: tuple[Guard, ...] = (
             "            if compare_at is not None and price is not None and compare_at < price:\n",
             "            if False:\n",
         ),
+        note="without it such a row fails the row model's own rule (a 'was' price is never "
+        "below the price), the store has too many rejected rows and is held: its loss shows "
+        "as good stores held, not as a wrong number",
     ),
     _g(
         "challenge-page",
@@ -242,6 +282,17 @@ GUARDS: tuple[Guard, ...] = (
             "src/pricemon/polite.py",
             "    for marker, reason in _CHALLENGE_MARKERS:\n        if marker in lowered:\n",
             "    for marker, reason in _CHALLENGE_MARKERS:\n        if False:\n",
+        ),
+        note="a rule of manners, not of numbers: without it the store still fails as "
+        "'not a catalog', after more requests to a shop that asked us to stop",
+    ),
+    _g(
+        "day-old-answer",
+        "a catalog answer that says it is a day old is not read today (INC-028)",
+        Edit(
+            FETCH,
+            "        if age is not None and age >= STALE_ANSWER_S:\n",
+            "        if False:\n",
         ),
     ),
     _g(
@@ -263,6 +314,10 @@ GUARDS: tuple[Guard, ...] = (
             'isinstance(r.get("published"), list):\n',
             "        if False:\n",
         ),
+        note="a store has to be off the list for two weeks before it comes back, which 14 "
+        "days cannot hold. The 60 days at one eighth of the size (--sixty) show its loss: "
+        "store-days published 4,356 -> 3,479, good store-days held without need 4,518 -> "
+        "5,716",
     ),
     _g(
         "bench-return",
@@ -336,14 +391,21 @@ def apply(target: Path, guard: Guard) -> None:
         path.write_text(text[:at] + edit.new + text[at + len(edit.old) :], encoding="utf-8")
 
 
-def play(out: Path, guard: Guard | None) -> dict[str, Any]:
-    name = guard.name if guard else "whole"
+KEEP = False  # --keep: the played days and the changed copy stay, to look into
+# What is played: the 14 days of the suite, or with --sixty the 60 days at one eighth of
+# the stores' size, for a guard whose trouble needs more than two weeks.
+DAYS_PLAYED = ["--replay", "--scale", "40"]
+
+
+def play(out: Path, off: tuple[Guard, ...]) -> dict[str, Any]:
+    """The 14 days on a copy of ``out/base`` with these guards switched off."""
+    name = "+".join(g.name for g in off) or "whole"
     code = out / name / "code"
     storm = out / name / "storm"
     if (out / name).exists():
         shutil.rmtree(out / name)
-    copy_code(code)
-    if guard is not None:
+    shutil.copytree(out / "base", code)
+    for guard in off:
         apply(code, guard)
     env = os.environ | {
         "PYTHONHASHSEED": "0",
@@ -351,13 +413,13 @@ def play(out: Path, guard: Guard | None) -> dict[str, Any]:
         "PYTHONPATH": str(code / "src"),
     }
     played = subprocess.run(
-        [sys.executable, "-m", "tests.storm", "--replay", "--scale", "40", "--out", str(storm)],
+        [sys.executable, "-m", "tests.storm", *DAYS_PLAYED, "--out", str(storm)],
         cwd=REPO,
         env=env,
         capture_output=True,
         text=True,
     )
-    result: dict[str, Any] = {"guard": name, "what": guard.what if guard else "", "crashed": ""}
+    result: dict[str, Any] = {"off": name, "crashed": ""}
     if played.returncode != 0:
         result["crashed"] = (played.stderr or played.stdout).strip().splitlines()[-1][:200]
         return result
@@ -382,8 +444,10 @@ def play(out: Path, guard: Guard | None) -> dict[str, Any]:
     r = json.loads(report.read_text(encoding="utf-8"))
     result |= {
         "wrong_store_days": r["wrong"]["store_days"],
+        "wrong_by_day": r["wrong"]["by_day"],
         "wrong_values": r["wrong"]["numbers"],
         "wrong_totals": r["wrong"]["totals"],
+        "values_a_day_behind": r["day_old"]["values"],
         "lost_days": len(r["lost_days"]),
         "silent": r["silent"]["count"],
         "dataset_not_built": len(r["dataset"]["not_built"]) + len(r["dataset"]["wrong"]),
@@ -391,35 +455,69 @@ def play(out: Path, guard: Guard | None) -> dict[str, Any]:
         "needless": r["needless"]["store_days"],
         "published": r["published_store_days"],
     }
-    shutil.rmtree(storm, ignore_errors=True)  # the report stays, the played days go
-    shutil.rmtree(code, ignore_errors=True)
+    if not KEEP:
+        shutil.rmtree(storm, ignore_errors=True)  # the report stays, the played days go
+        shutil.rmtree(code, ignore_errors=True)
     return result
 
 
-NOTICED = ("wrong_store_days", "wrong_totals", "lost_days", "silent", "dataset_not_built")
+NOTICED = (
+    "wrong_store_days",
+    "wrong_totals",
+    "values_a_day_behind",
+    "lost_days",
+    "silent",
+    "dataset_not_built",
+)
 
 
-def noticed(whole: dict[str, Any], off: dict[str, Any]) -> list[str]:
-    if off.get("crashed"):
-        return ["the storm stopped: " + str(off["crashed"])]
-    return [f"{k.replace('_', ' ')} {whole[k]} -> {off[k]}" for k in NOTICED if off[k] > whole[k]]
+def noticed(before: dict[str, Any], after: dict[str, Any]) -> list[str]:
+    """What the judge's table shows of a guard's loss. The storm plays the same days every
+    time, so any difference is the guard's. A loss that moves a wrong store-day to another
+    day, or shows only as fewer store-days published and more good stores held without
+    need, is said as that."""
+    if after.get("crashed"):
+        return ["the storm stopped: " + str(after["crashed"])]
+    seen = [
+        f"{k.replace('_', ' ')} {before[k]} -> {after[k]}" for k in NOTICED if after[k] > before[k]
+    ]
+    if not seen:
+        # The same count on other days: a store-day that was right is wrong now.
+        was, now = before["wrong_by_day"], after["wrong_by_day"]
+        seen = [
+            f"wrong store-days on {day}: {was.get(day, 0)} -> {n}"
+            for day, n in sorted(now.items())
+            if n > was.get(day, 0)
+        ]
+    if not seen and (
+        after["needless"] > before["needless"] or after["published"] < before["published"]
+    ):
+        seen = [
+            f"no wrong number: store-days published {before['published']} -> "
+            f"{after['published']}, good store-days held without need {before['needless']} -> "
+            f"{after['needless']}"
+        ]
+    return seen
 
 
-def table(whole: dict[str, Any], results: list[dict[str, Any]]) -> str:
+def table(rows: list[dict[str, Any]]) -> str:
     lines = [
         "| Guard switched off | What it is there for | What the 14 days showed |",
         "| --- | --- | --- |",
     ]
-    for r in results:
-        seen = noticed(whole, r)
-        if seen:
-            shown = "; ".join(seen)
+    for r in rows:
+        if r["alone"]:
+            shown = "; ".join(r["alone"])
+        elif r["behind"]:
+            shown = f"behind `{'`, `'.join(r['front'])}`: with both off, " + "; ".join(r["behind"])
         else:
+            a, b = r["base"], r["off"]
             shown = (
-                "**not noticed** (store-days published "
-                f"{whole['published']} -> {r['published']}, held without need "
-                f"{whole['needless']} -> {r['needless']})"
+                f"**not noticed** (store-days published {a['published']} -> {b['published']}, "
+                f"held without need {a['needless']} -> {b['needless']})"
             )
+        if r["note"]:
+            shown += ": " + r["note"]
         lines.append(f"| `{r['guard']}` | {r['what']} | {shown} |")
     return "\n".join(lines) + "\n"
 
@@ -429,19 +527,54 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--only", nargs="*", default=[])
     p.add_argument("--jobs", type=int, default=3)
+    p.add_argument("--keep", action="store_true", help="keep the played days of every copy")
+    p.add_argument("--sixty", action="store_true", help="play the 60 days, not the 14")
     a = p.parse_args(argv)
+    global KEEP, DAYS_PLAYED
+    KEEP = a.keep
+    if a.sixty:
+        DAYS_PLAYED = ["--days", "60", "--scale", "8"]
     a.out.mkdir(parents=True, exist_ok=True)
+    if (a.out / "base").exists():
+        shutil.rmtree(a.out / "base")
+    copy_code(a.out / "base")
+    by_name = {g.name: g for g in GUARDS}
     guards = [g for g in GUARDS if not a.only or g.name in a.only]
-    whole = play(a.out, None)
+    # Every set of guards that has to be played: none, each alone, each front, each pair.
+    sets: dict[tuple[str, ...], dict[str, Any]] = {(): {}}
+    for g in guards:
+        sets[(g.name,)] = {}
+        if g.behind:
+            sets[g.behind] = {}
+            sets[(*g.behind, g.name)] = {}
+    with ThreadPoolExecutor(max_workers=a.jobs) as pool:
+        played = pool.map(lambda names: play(a.out, tuple(by_name[n] for n in names)), sets)
+        for names, result in zip(sets, played, strict=True):
+            sets[names] = result
+    whole = sets[()]
     if whole.get("crashed"):
         print("the whole code did not play:", whole["crashed"])
         return 1
-    with ThreadPoolExecutor(max_workers=a.jobs) as pool:
-        results = list(pool.map(lambda g: play(a.out, g), guards))
+    rows = []
+    for g in guards:
+        alone = sets[(g.name,)]
+        row = {
+            "guard": g.name,
+            "what": g.what,
+            "note": g.note,
+            "front": list(g.behind),
+            "base": whole,
+            "off": alone,
+            "alone": noticed(whole, alone),
+            "behind": [],
+        }
+        if g.behind and not row["alone"]:
+            row["behind"] = noticed(sets[g.behind], sets[(*g.behind, g.name)])
+        rows.append(row)
     (a.out / "guards.json").write_text(
-        json.dumps({"whole": whole, "off": results}, indent=1), encoding="utf-8"
+        json.dumps({"whole": whole, "guards": rows}, indent=1), encoding="utf-8"
     )
-    text = table(whole, results)
+    text = table(rows)
     (a.out / "guards.md").write_text(text, encoding="utf-8")
     print(text)
     return 0

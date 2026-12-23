@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import importlib
+import pickle
 import pkgutil
 import random
 import selectors
@@ -27,6 +28,8 @@ import types
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta, tzinfo
 from typing import Any
+
+import yaml
 
 import pricemon
 
@@ -215,6 +218,20 @@ def storm_time(clock: StormClock, seed: int, client_factory: Any) -> Iterator[St
     put(run_mod, "EdgeGuard", Guard)
     put(run_mod, "StoreSession", Session)
     put(run_mod, "make_client", client_factory)
+    # One process plays what the workflow runs as hundreds: each of them reads the store
+    # list anew, and parsing that YAML was more than half of the storm's time. The same
+    # text gives the same answer here, as a copy of its own each time.
+    parsed: dict[str, bytes] = {}
+    parse = yaml.safe_load
+
+    def safe_load(stream: Any) -> Any:
+        if not isinstance(stream, str):
+            return parse(stream)
+        if stream not in parsed:
+            parsed[stream] = pickle.dumps(parse(stream))
+        return pickle.loads(parsed[stream])
+
+    put(yaml, "safe_load", safe_load)
     previous_policy = asyncio.get_event_loop_policy()
     previous_clock = _CLOCK
     asyncio.set_event_loop_policy(_Policy(clock))

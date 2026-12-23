@@ -1,17 +1,18 @@
 # Storm 1223: 60 days of the daily run against 160 stores that misbehave
 
 **Continue here:** Stages A, B and D are done; Stage C is done as far as INC-018 to
-INC-027 (`docs/incidents.md`, D-092), each with its test, all pushed. EXTRA 1 is done
-(`tests/test_storm_replay.py`). Open, in this order: (1) the before and after table at
-full size: `uv run python -m tests.storm --days 60 --out DIR` on this code and, for
-"before", with `STORM_CODE=<a checkout of dd6307b> PYTHONPATH=<it>/src`, then
-`python tests/storm/judge.py --storm DIR`; write both tables into this file in place of
-the Stage B table's note; (2) EXTRA 2: `uv run python -m tests.storm.guards_off --out DIR`,
-give every guard the table calls "not noticed" a day in `tests.storm.plan.replay`;
-(3) EXTRA 3: the run's time, with `--slow 3`; (4) EXTRA 4: `docs/reliability.md`;
-(5) the gate, one fresh reviewer with 20 bad days, his findings fixed with tests;
-(6) merge the newest `origin/main` (main's data files win), the gate again, the last commit
-"DONE storm-1223: ...".
+INC-028 (`docs/incidents.md`, D-092), each with its test, all pushed. EXTRA 1 is done
+(`tests/test_storm_replay.py`); EXTRA 2 is done (`tests/storm/guards_off.py`: 31 of 35
+guards show their loss in the 14 days, the other 4 say why not; its table goes into this
+file). Open, in this order: (1) the before and after table at full size:
+`uv run python -m tests.storm --days 60 --out DIR` on this code and, for "before", with
+`STORM_CODE=<a checkout of dd6307b> PYTHONPATH=<it>/src`, then
+`python tests/storm/judge.py --storm DIR`; write both into this file; (2) EXTRA 3: the
+run's time (`--calm --days 3 --slow 3`: three times slower answers add under half a minute
+to a run, the pace sets the time); (3) EXTRA 4: `docs/reliability.md` and
+`tests/test_reliability_page.py`; (4) the gate, one fresh reviewer with 20 bad days, his
+findings fixed with tests; (5) merge the newest `origin/main` (main's data files win), the
+gate again, the last commit "DONE storm-1223: ...".
 
 Branch `storm-1223`, from `origin/main` at dd6307b. No request to any store was made: every
 store here is made up and answers from `tests/storm/edge.py`.

@@ -674,3 +674,26 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   (`health.store_health`). A held run and a record that names no stores start nothing.
 - **Not changed:** the 14 days, the weekly read of a quarantined store, the two-miss rule.
 - **Regression tests:** `tests/test_inc027_back_on_the_list.py`.
+
+## INC-028 - A catalog that said it was a day old was published as today's read (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, when its judge began to count a store's
+  published day against the day itself and not against what the store had answered. No
+  recorded run kept an answer's headers, so how often real stores send such an answer is
+  not known; from this change on the age is recorded (`catalog_age_s` in the run detail).
+- **What the public would have seen.** A cache in front of a shop answered `/products.json`
+  with the catalog of the day before, and said so: `Age: 86400`. The monitor published it
+  with today's date: yesterday's prices and stock as "read today", and the day's real
+  price changes one day late. In the storm, 26 store-days were published this way in 60
+  days (2,970 values that were not the day's).
+- **Fix:** a catalog answer whose `Age` header says a cache has held it for 20 hours or
+  more is not a read of today (`fetch.STALE_ANSWER_S`): the store is "not updated", with
+  the reason "its catalog answer is 24 hours old (its Age header)", it keeps its last
+  good rows under their own date, and no further request goes to it in that run. The
+  feed's reason is `catalog answer a day old`. Two such days in a row are two misses of
+  the store's own, like any other (D-084).
+- **Not covered:** a day-old catalog that carries no such header. The check of one
+  product's own `.js` each day (D-019) sees it only when that product changed.
+- **Regression tests:** `tests/test_inc028_day_old_answer.py`; 1 Jan in
+  `tests/test_storm_replay.py` (with the header: not read; without it, on a day every
+  price changed: the `.js` disagrees).

@@ -132,7 +132,9 @@ compares the run with the last good run and **holds** it when:
   one store (at least 10), move by a suspicious factor (new price below 0.2x or above 5x
   the old price), which points at a unit or parsing error rather than a sale;
 - more than 90 % of all matched variants (at least 200) change price with no
-  compare-at price on either side (a sale explains itself, D-017);
+  compare-at price on either side (a sale explains itself, D-017); a variant on sale
+  before and after whose compare-at price moved with its price is not explained by its
+  sale (D-092);
 - the currency proof fails (above) or validation rejects more than 2 % of rows.
 
 **Per-store holds (D-062).** A hold about one store (`currency:<id>`,

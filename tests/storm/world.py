@@ -531,8 +531,11 @@ class World:
         elif name == "closed":
             a.params.setdefault("shape", rng.choice(("html", "402")))
         elif name == "doubles":
-            for _ in range(len(plain)):
-                shop.products.append(_new_product(shop, spec, rng.choice((1, 2, 3))))
+            # ``shape`` "copies": the catalog lists every product a second time under new
+            # ids, and no such product is on the storefront. The truth does not change.
+            if a.params.get("shape") != "copies":
+                for _ in range(len(plain)):
+                    shop.products.append(_new_product(shop, spec, rng.choice((1, 2, 3))))
         elif name == "halves":
             gone = {p.key for p in plain[1::2]}
             shop.products = [p for p in shop.products if p.key not in gone]

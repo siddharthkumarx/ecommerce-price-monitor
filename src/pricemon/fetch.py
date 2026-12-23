@@ -188,6 +188,9 @@ class StoreFetch:
     # Today's .js was refused and the store's .js match of this date (YYYY-MM-DD, the
     # last 7 days) stands in (D-070); None when the .js was read today or not needed.
     js_memory: str | None = None
+    # The oldest ``Age`` header of the catalog's answers, in seconds; None when no answer
+    # carried one (INC-028).
+    catalog_age_s: int | None = None
 
     @property
     def complete(self) -> bool:
@@ -245,6 +248,7 @@ class StoreFetch:
             "currency_signal": self.currency_signal,
             "class_wide_429s": self.class_wide_429s,
             "js_memory": self.js_memory,
+            "catalog_age_s": self.catalog_age_s,
         }
 
 
@@ -340,6 +344,19 @@ def _json(resp: httpx.Response) -> Any:
         return None
 
 
+# A catalog answer whose own ``Age`` header says a cache has held it this long is not a
+# read of today: the run before came 24 hours ago, so the answer is the catalog that run
+# read, or an older one. Publishing it would date yesterday's prices today (INC-028).
+STALE_ANSWER_S = 20 * 3600
+OLD_ANSWER = "not read today: its catalog answer is"
+
+
+def answer_age_s(resp: httpx.Response) -> int | None:
+    """The seconds a cache held the answer, from its ``Age`` header; None without one."""
+    raw = resp.headers.get("Age", "").strip()
+    return int(raw) if raw.isascii() and raw.isdigit() else None
+
+
 async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
     for page in range(1, MAX_PAGES + 1):
         resp = await session.get("/products.json", {"limit": PAGE_LIMIT, "page": page})
@@ -347,6 +364,12 @@ async def _catalog(session: StoreSession, out: StoreFetch) -> bool:
         data = _json(resp)
         if resp.status_code != 200 or not is_products_payload(data):
             out.reason = f"/products.json page {page}: http {resp.status_code}, not a catalog"
+            return False
+        age = answer_age_s(resp)
+        if age is not None:
+            out.catalog_age_s = max(out.catalog_age_s or 0, age)
+        if age is not None and age >= STALE_ANSWER_S:
+            out.reason = f"{OLD_ANSWER} {age // 3600} hours old (its Age header)"
             return False
         batch = data["products"]
         out.products.extend(slim_product(p) for p in batch if isinstance(p, dict))

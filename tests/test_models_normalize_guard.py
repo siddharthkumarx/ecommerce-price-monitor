@@ -190,6 +190,50 @@ def test_sitewide_sale_with_compare_at_is_not_a_mass_change() -> None:
     assert not result.held
 
 
+def test_a_short_catalog_in_most_stores_is_held_at_the_first_and_the_second_read() -> None:
+    """Six stores in ten serve three rows in five, the others 17 in 20, which no check of
+    one store minds. The first read is held because so many stores are held at once; at
+    the second read each store's shrink is a repeat and accepted, and the run's own row
+    count holds it (storm-1223: the day of ``store_holds:run`` and ``rows_drop:run``)."""
+    stores = [f"s{k}" for k in range(10)]
+    prev = {s: _prev(dict.fromkeys(range(1, 101), 1000)) for s in stores}
+    cur = {
+        s: [_row(i, 1000, store=s) for i in range(1, 61 if k < 6 else 86)]
+        for k, s in enumerate(stores)
+    }
+    first = check_batch(cur, prev, {}, {})
+    assert sorted(first.held_stores) == stores[:6]
+    assert [h.key for h in first.faults] == ["store_holds:run"]
+    assert first.held
+    before = [{"key": h.key, "message": h.message, "rows_now": h.rows_now} for h in first.holds]
+    second = check_batch(cur, prev, {}, {}, before)
+    assert [h.key for h in second.accepted] == [f"rows_drop:{s}" for s in stores[:6]]
+    assert [h.key for h in second.faults] == ["rows_drop:run"]
+    assert second.held
+
+
+def test_a_sale_does_not_explain_a_price_whose_was_price_moved_too() -> None:
+    """Every amount of a catalog times 1.35, as when it is priced for a visitor from
+    abroad: the rows on sale move with their "was" price, and no sale explains that."""
+    prev = {"s": {i: PrevVersion(price_cents=3000, compare_at_cents=5000) for i in range(1, 251)}}
+    cur = {"s": [_row(i, 4050, compare_at_cents=6750) for i in range(1, 251)]}
+    result = check_batch(cur, prev, {}, {})
+    assert result.price_changed == 250
+    assert result.unexplained == 250
+    assert [h.key for h in result.run_holds] == ["mass_change:run"]
+
+
+def test_a_sale_that_deepens_or_ends_is_still_explained() -> None:
+    prev = {"s": {i: PrevVersion(price_cents=3000, compare_at_cents=5000) for i in range(1, 251)}}
+    deeper = {"s": [_row(i, 2500, compare_at_cents=5000) for i in range(1, 251)]}
+    ended = {"s": [_row(i, 5000) for i in range(1, 251)]}
+    for cur in (deeper, ended):
+        result = check_batch(cur, prev, {}, {})
+        assert result.price_changed == 250
+        assert result.unexplained == 0
+        assert not result.held
+
+
 def test_run_wide_shares_need_a_minimum_sample() -> None:
     prev = {"s": _prev(dict.fromkeys(range(1, 6), 5000))}
     cur = {"s": [_row(i, 4000) for i in range(1, 6)]}
