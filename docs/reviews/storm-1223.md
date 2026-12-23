@@ -1,12 +1,17 @@
 # Storm 1223: 60 days of the daily run against 160 stores that misbehave
 
-**Continue here:** Stage A (tests/storm/), Stage B (the baseline table below) and Stage D
-(scripts/recount.py) are done. Next: Stage C, in the order of the list under "What the
-baseline found": INC-018 first (the step `whole` in daily.yml, `tests/test_daily_whole.py`),
-then the variant id used again, the catalog priced for another visitor, the options listed
-without a price, the monthly dataset, then silence, lost days and needless holds. After the
-fixes: the same storm again (`uv run python -m tests.storm --days 60 --out <dir>`, then
-`python tests/storm/judge.py --storm <dir>`), then EXTRA 1 to 4, the gate and the reviewer.
+**Continue here:** Stages A, B and D are done; Stage C is done as far as INC-018 to
+INC-027 (`docs/incidents.md`, D-092), each with its test, all pushed. EXTRA 1 is done
+(`tests/test_storm_replay.py`). Open, in this order: (1) the before and after table at
+full size: `uv run python -m tests.storm --days 60 --out DIR` on this code and, for
+"before", with `STORM_CODE=<a checkout of dd6307b> PYTHONPATH=<it>/src`, then
+`python tests/storm/judge.py --storm DIR`; write both tables into this file in place of
+the Stage B table's note; (2) EXTRA 2: `uv run python -m tests.storm.guards_off --out DIR`,
+give every guard the table calls "not noticed" a day in `tests.storm.plan.replay`;
+(3) EXTRA 3: the run's time, with `--slow 3`; (4) EXTRA 4: `docs/reliability.md`;
+(5) the gate, one fresh reviewer with 20 bad days, his findings fixed with tests;
+(6) merge the newest `origin/main` (main's data files win), the gate again, the last commit
+"DONE storm-1223: ...".
 
 Branch `storm-1223`, from `origin/main` at dd6307b. No request to any store was made: every
 store here is made up and answers from `tests/storm/edge.py`.
