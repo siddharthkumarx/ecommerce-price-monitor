@@ -39,7 +39,10 @@ from tests.storm.edge import Edge, ShardKilled
 from tests.storm.world import FIRST_DAY, Shop, World
 
 REPO = Path(__file__).resolve().parents[2]
-WORKFLOWS = REPO / ".github" / "workflows"
+# The code the storm plays: this repository, or another checkout of it (STORM_CODE, with
+# PYTHONPATH on its src) for the storm's "before" table. Workflows and templates are its.
+CODE = Path(os.environ.get("STORM_CODE") or REPO).resolve()
+WORKFLOWS = CODE / ".github" / "workflows"
 BOT = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
 STEP_LIMIT_S = 41 * 60  # "Read this shard's stores" and "Run pipeline": timeout-minutes: 41
 JOB_LIMIT_S = 45 * 60
@@ -141,12 +144,17 @@ class Machine:
         troubles: dict[int, dict[str, dict[str, Any]]] | None = None,
         owner_weekday: int | None = 0,
         say: Callable[[str], None] = print,
+        survey: bool = True,
     ) -> None:
         self.root = root
         self.world = world
         self.seed = seed
         self.troubles = troubles or {}
         self.owner_weekday = owner_weekday
+        # The weekly survey reads the Terms of the stores on the trial again (D-084: a
+        # graduate with a reading over 30 days old "waits for the survey to read it
+        # again"). False: nobody does, and a store off the list stays off after 30 days.
+        self.survey = survey
         self.say = say
         self.clock = StormClock(datetime.combine(FIRST_DAY, time(0, 0), UTC))
         self.edge = Edge(world, self.clock, on_midnight=self._roll)
@@ -221,9 +229,21 @@ class Machine:
         (seed / "data").mkdir()
         (seed / "assets").mkdir()
         (seed / "data" / ".gitkeep").write_text("", encoding="utf-8")
+        # The monthly release ships the data licence: the real file, as the repo has it.
+        shutil.copy(REPO / "data" / "LICENSE", seed / "data" / "LICENSE")
         listed = [s for s in self.world.shops.values() if s.listed]
         (seed / "config" / "stores.yml").write_text(stores_yml(listed), encoding="utf-8")
         (seed / "config" / "store-pace.yml").write_text("min_delay_s: {}\n", encoding="utf-8")
+        # When each listed store's Terms were read: 21 or 26 days before the first day, as
+        # old as the real record is on 24 Dec 2026 (its dates are 27 Nov to 3 Dec).
+        (seed / "config" / "terms-read.yml").write_text(
+            "read_on:\n"
+            + "".join(
+                f"  {s.sid}: {FIRST_DAY - timedelta(days=21 if s.no % 4 == 0 else 26)}\n"
+                for s in listed
+            ),
+            encoding="utf-8",
+        )
         (seed / "README.md").write_text("# storm\n", encoding="utf-8")
         (seed / "notes.md").write_text("notes\n", encoding="utf-8")
         self._git(seed, "init", "-q", "-b", "main")
@@ -273,10 +293,15 @@ class Machine:
         self, main: Callable[[list[str]], int], argv: list[str], **env: str
     ) -> tuple[int, str]:
         """``python -m <module> <argv>``: the exit code and what it printed. An exception
-        is a failed step (exit 1); a killed runner goes on up."""
+        is a failed step (exit 1); a killed runner goes on up. Like every step of a
+        workflow it runs in the runner's checkout: the shard step names no ``--data`` and
+        reads the price, pace and currency memories from ``data`` there."""
         out = io.StringIO()
         saved = {k: os.environ.get(k) for k in env}
         os.environ.update(env)
+        here = Path.cwd()
+        if self.runner.is_dir():
+            os.chdir(self.runner)
         try:
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(self._log):
                 try:
@@ -287,6 +312,7 @@ class Machine:
                     traceback.print_exc(file=self._log)
                     code = 1
         finally:
+            os.chdir(here)
             for key, value in saved.items():
                 if value is None:
                     os.environ.pop(key, None)
@@ -303,8 +329,20 @@ class Machine:
     def _roll(self, day: date) -> None:
         if day <= self.world.day:
             return
-        self.world.begin_day(day)
+        self.world.begin_day(day, self._readable())
         self.world.write_truth(self.truth)
+
+    def _readable(self) -> set[str] | None:
+        """The stores of the last published run in the remote: the ones a trouble that
+        starts today will meet a reader on. None before the first published run."""
+        text = self.show(self.head(), "data/runs.jsonl") or ""
+        for line in reversed(text.splitlines()):
+            if not line.strip():
+                continue
+            run = json.loads(line)
+            if run.get("status") in ("ok", "partial") and run.get("published"):
+                return {str(sid) for sid in run["published"]}
+        return None
 
     def _push(self, at: datetime, kind: str, **data: Any) -> None:
         self._seq += 1
@@ -702,7 +740,7 @@ class Machine:
                     "--stores",
                     stores,
                     "--templates",
-                    str(REPO / "templates"),
+                    str(CODE / "templates"),
                     "--out",
                     str(work),
                 ],
@@ -1027,6 +1065,7 @@ class Machine:
         import pricemon.moved as moved
         import pricemon.retire as retire
 
+        self._survey()
         self._git(self.owner, "fetch", "-q", "origin")
         self._git(self.owner, "checkout", "-q", "-f", "-B", "main", "origin/main")
         data = self.owner / "data"
@@ -1095,7 +1134,30 @@ class Machine:
         self._git(self.owner, "push", "-q", "origin", "main")
         self._log.write("owner visit: " + "; ".join(done) + "\n")
 
+    def _survey(self) -> None:
+        """The weekly survey reads the Terms of every store on the trial again (they are
+        made-up stores: no page bans a reader), so its reading is never over 7 days old."""
+        import pricemon.trial as trial
+
+        if not self.survey or not (self.vault / trial.STATE_FILE).exists():
+            return
+        state = trial.read_state(self.vault)
+        today = self.clock.now().date().isoformat()
+        read = 0
+        for s in state["stores"]:
+            if s.get("state") in (trial.ON_TRIAL, trial.WAITING):
+                s["terms"], s["terms_checked"] = "no_ban", today
+                read += 1
+        trial.write_state(self.vault, state)
+        self._log.write(f"survey: the Terms of {read} stores on the trial read again\n")
+
     def finish(self) -> None:
+        (self.root / "episodes.json").write_text(
+            json.dumps(
+                {"moved": self.world.moved_episodes, "not_played": self.world.unplayed}, indent=1
+            ),
+            encoding="utf-8",
+        )
         (self.root / "signals.jsonl").write_text(
             "".join(json.dumps(s) + "\n" for s in self.signals), encoding="utf-8"
         )

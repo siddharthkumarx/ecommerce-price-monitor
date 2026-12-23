@@ -163,32 +163,34 @@ def number(text: str) -> int:
 
 
 def schedule_recount(runs: list[dict[str, Any]], first: date, last: date) -> dict[str, Any]:
-    """Due slots (one a day at 06:17 UTC) against the public run log, by the monitor's own
-    stated rule: on time = a published run started within 2 hours of the slot; late = the
-    first published run started later, before the next slot; held = only held runs;
-    missed = no run at all."""
+    """Due slots (one a day at 06:17 UTC) against the public run log, by the rule the data
+    dictionary states: on time = the slot's first run, published or held, started within
+    2 hours; late = its first published run started later, the same UTC day; held = its
+    only runs were held; missed = no run at all. A slot whose held run started on time
+    and whose published run came later is both on time and late."""
     out: dict[str, Any] = {"slots": 0, "on_time": 0, "late": 0, "held": 0, "missed": 0}
     out["missed_days"], out["late_days"], out["held_days"] = [], [], []
     day = first
     while day <= last:
         slot = datetime(day.year, day.month, day.day, *SLOT)
-        nxt = slot + timedelta(days=1)
+        nxt = datetime(day.year, day.month, day.day) + timedelta(days=1)  # its UTC day ends
         mine = []
         for r in runs:
             started = datetime.strptime(str(r["started_at"]), "%Y-%m-%dT%H:%M:%SZ")
-            if slot <= started < nxt:
+            if slot <= started < nxt and r.get("status") in (*GOOD, "held"):
                 mine.append((started, str(r.get("status"))))
         good = [s for s, status in mine if status in GOOD]
         out["slots"] += 1
-        if good and good[0] <= slot + timedelta(hours=ON_TIME_H):
+        window = slot + timedelta(hours=ON_TIME_H)
+        if mine and min(s for s, _ in mine) <= window:
             out["on_time"] += 1
-        elif good:
+        if good and good[0] > window:
             out["late"] += 1
             out["late_days"].append(day.isoformat())
-        elif mine:
+        if not good and mine:
             out["held"] += 1
             out["held_days"].append(day.isoformat())
-        else:
+        elif not good:
             out["missed"] += 1
             out["missed_days"].append(day.isoformat())
         day += timedelta(days=1)
@@ -212,6 +214,7 @@ def judge(storm: Path) -> dict[str, Any]:
     wrong_by_trouble: Counter[str] = Counter()
     totals_wrong: list[str] = []
     lost_days: list[str] = []
+    held_days: list[str] = []  # lost days on which a run ended held by a check
     late_days: list[str] = []
     thin_days: list[str] = []
     silent: list[str] = []
@@ -224,6 +227,11 @@ def judge(storm: Path) -> dict[str, Any]:
     published_store_days = 0
     examples: dict[str, list[str]] = defaultdict(list)
     prev_pub: dict[str, str] = {}  # store -> the truth day of its last publication
+    # (store, variant id) -> the truth day its public row shows, while the monitor keeps
+    # the row as it was because the shop lists the option without a price (INC-021). The
+    # run's detail file names these rows: they are held rows, compared again when read.
+    kept_since: dict[tuple[str, int], str] = {}
+    kept_rows = 0
     stale_run: Counter[str] = Counter()
     told_ever: set[str] = set()
     recent: dict[str, list[tuple[int, list[str]]]] = defaultdict(list)
@@ -284,6 +292,8 @@ def judge(storm: Path) -> dict[str, Any]:
         # -- the day itself -------------------------------------------------------------
         if not published_runs:
             lost_days.append(day)
+            if any(r.get("status") == "held" for r in today_runs):
+                held_days.append(day)
         else:
             started = str(published_runs[0]["started_at"])[11:16]
             if started > f"{SLOT[0] + ON_TIME_H:02d}:{SLOT[1]:02d}":
@@ -407,6 +417,13 @@ def judge(storm: Path) -> dict[str, Any]:
         lineup = remote.json(head, "data/lineup.json") or {}
         benched = {str(b.get("id")) for b in lineup.get("benched") or []}
         public_events = log if last is not None else {}
+        detail = (
+            remote.json(head, f"data/{last['detail']}") if last and last.get("detail") else None
+        ) or {}
+        kept_by_store = {
+            str(s.get("store_id")): {int(v) for v in (s.get("rows_kept") or {})}
+            for s in detail.get("stores") or []
+        }
         for sid in sorted(universe):
             store_days += 1
             read_day = reads.get(sid, day)
@@ -422,8 +439,12 @@ def judge(storm: Path) -> dict[str, Any]:
                 stale_run[sid] = 0
                 rows = public.get(sid, {})
                 by_vid = mine["by_vid"]
+                kept_today = {v for v in kept_by_store.get(sid, set()) if v in rows}
+                kept_rows += len(kept_today)
                 found: Counter[str] = Counter()
                 for vid, (price, was, available) in rows.items():
+                    if vid in kept_today:
+                        continue  # held as it was, and the run record says so
                     real = by_vid.get(vid)
                     if real is None:
                         kind = mine["not_products"].get(str(vid))
@@ -442,7 +463,21 @@ def judge(storm: Path) -> dict[str, Any]:
                 had_rows = bool(prev_public.get(sid))
                 if before_day is not None and had_rows:
                     before = load_truth(storm / "truth", before_day, truth_cache)["stores"][sid]
-                    expected = true_events(before["by_vid"], by_vid)
+                    # A kept row is compared with the day it shows, once it is read again.
+                    was_then = dict(before["by_vid"])
+                    now = dict(by_vid)
+                    for vid in {v for (s_, v) in kept_since if s_ == sid} | kept_today:
+                        shown_day = kept_since.get((sid, vid), before_day)
+                        shown = load_truth(storm / "truth", shown_day, truth_cache)["stores"][sid][
+                            "by_vid"
+                        ].get(vid)
+                        if shown is None:
+                            was_then.pop(vid, None)
+                        else:
+                            was_then[vid] = shown
+                        if vid in kept_today and shown is not None:
+                            now[vid] = shown
+                    expected = true_events(was_then, now)
                     got = public_events.get(sid, Counter())
                     for seen, n in got.items():
                         if n > expected.get(seen, 0):
@@ -450,6 +485,10 @@ def judge(storm: Path) -> dict[str, Any]:
                     for due, n in expected.items():
                         if got.get(due, 0) < n:
                             found["event missing"] += n - got.get(due, 0)
+                for vid in kept_today:
+                    kept_since.setdefault((sid, vid), before_day or read_day)
+                for gone in [k for k in kept_since if k[0] == sid and k[1] not in kept_today]:
+                    del kept_since[gone]
                 prev_pub[sid] = read_day
                 if found:
                     for kind, n in found.items():
@@ -500,9 +539,15 @@ def judge(storm: Path) -> dict[str, Any]:
                     needless_examples[label].append(
                         f"{day} {sid} (after {', '.join(after[-1]) if after else 'no trouble'})"
                     )
-        prev_public = public if last is not None else prev_public
+        # What the public saw before the next day: the snapshot of this head, also when no
+        # run published (a held run still takes a moved store's rows out of the live data).
+        prev_public = public
         prev_log_names.add(log_name)
 
+    episodes_path = storm / "episodes.json"
+    episodes = (
+        json.loads(episodes_path.read_text(encoding="utf-8")) if episodes_path.exists() else {}
+    )
     final = timeline[-1]
     final_status = remote.json(final["head"], "data/status.json") or {}
     final_runs = [
@@ -530,7 +575,9 @@ def judge(storm: Path) -> dict[str, Any]:
             "examples": examples["wrong"],
             "totals_examples": totals_wrong[:40],
         },
+        "kept_rows": kept_rows,
         "lost_days": lost_days,
+        "held_days": [d for d in lost_days if d in held_days],
         "late_days": late_days,
         "thin_days": thin_days,
         "silent": {"count": len(silent), "by_kind": dict(silent_kinds), "examples": silent[:60]},
@@ -556,6 +603,8 @@ def judge(storm: Path) -> dict[str, Any]:
             "store_pairs_never_read": sorted(" + ".join(p) for p in met_planned - met_played),
             "machine_pairs": len(met_machine),
             "machine_with_store": len(met_cross),
+            "episodes_played_on_another_store": len(episodes.get("moved") or []),
+            "episodes_not_played": len(episodes.get("not_played") or []),
         },
         "dataset": dataset_check(storm, remote, timeline),
     }
@@ -620,10 +669,13 @@ def table(report: dict[str, Any], title: str) -> str:
         f"| Wrong number public: store-days with a wrong row or event | {w['store_days']:,} |",
         f"| - wrong values and events in them | {w['numbers']:,} |",
         f"| - rows missing from a published store | {w['rows_missing']:,} |",
+        f"| - rows kept at their last good value, said in the run record (not counted "
+        f"wrong) | {report.get('kept_rows', 0):,} |",
         f"| - wrong totals (feed, status.json, README, dashboard) | {w['totals']:,} |",
         f"| - wrong store-days with no word to the owner | {w['untold']:,} |",
         f"| - monthly dataset: wrong row counts | {len(d['wrong'])} |",
         f"| Day lost (no published run) | {len(report['lost_days'])} |",
+        f"| - of them held whole by a check | {len(report.get('held_days', []))} |",
         f"| - days published late (after 08:17 UTC) | {len(report['late_days'])} |",
         f"| - days published with under 150 stores | {len(report['thin_days'])} |",
         f"| - monthly dataset releases not built | {len(d['not_built'])} of {d['asked']} |",
@@ -636,7 +688,9 @@ def table(report: dict[str, Any], title: str) -> str:
         f"that was read; {m['store_pairs_on_a_store_that_was_read']} of "
         f"{m['store_pairs_in_the_truth']} pairs of store troubles met on a store that was "
         f"read that day; {m['machine_pairs']} pairs of machine troubles shared a day; "
-        f"{m['machine_with_store']} meetings of a machine trouble with a store trouble.",
+        f"{m['machine_with_store']} meetings of a machine trouble with a store trouble. "
+        f"{m['episodes_played_on_another_store']} episodes were played on another store than "
+        f"planned (theirs was off the list), {m['episodes_not_played']} found no store.",
         "",
     ]
     return "\n".join(lines)

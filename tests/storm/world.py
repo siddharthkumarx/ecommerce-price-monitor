@@ -26,7 +26,7 @@ import gzip
 import itertools
 import json
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -331,9 +331,11 @@ class World:
         episodes: list[Episode] | None = None,
         stores: int = LISTED,
         pool: int = POOL,
+        days: int = DAYS,
     ) -> None:
         self.seed = seed
         self.scale = scale
+        self.days = days
         shape = json.loads(SHAPE.read_text(encoding="utf-8"))["stores"]
         self.shops: dict[str, Shop] = {}
         for no in range(1, stores + pool + 1):
@@ -356,12 +358,22 @@ class World:
         self.day_index = -1
         self.day = FIRST_DAY - timedelta(days=1)
         self.log: list[dict[str, Any]] = []  # what happened, for the truth files
+        # Episodes that were played on another store than the plan's, and why.
+        self.moved_episodes: list[dict[str, Any]] = []
+        self.unplayed: list[dict[str, Any]] = []
 
     # -- the calendar ---------------------------------------------------------------
-    def begin_day(self, day: date) -> None:
+    def begin_day(self, day: date, readable: set[str] | None = None) -> None:
+        """``readable``: the stores the monitor published in its last run (None: all).
+        An episode whose store is not among them is played on a store that is, so that
+        every pair of troubles meets a reader (:meth:`_place`)."""
         self.day = day
         self.day_index = (day - FIRST_DAY).days
         idx = self.day_index
+        placed = self._place(idx, readable)
+        for episode, shop in placed:
+            if "stale_feed" in episode.troubles:
+                shop.keep_yesterday = True
         for shop in self.shops.values():
             if shop.keep_yesterday:
                 shop.yesterday = copy.deepcopy(shop.products)
@@ -370,10 +382,54 @@ class World:
                 self._ordinary(shop, idx)
             self._steps(shop, idx)
             shop.version += 1
-        for episode in self.episodes.get(idx, []):
-            shop = self.shops[episode.sid]
+        for episode, shop in placed:
             for name in episode.troubles:
                 self.start(shop, name, idx, dict(episode.params.get(name) or {}))
+
+    def _place(self, idx: int, readable: set[str] | None) -> list[tuple[Episode, Shop]]:
+        """Today's episodes, each with the store it is played on: its own when the monitor
+        still reads it, else the first calm store it reads (a fixed order per day), with
+        no episode of its own within three days. With no such store the episode waits a
+        day; on the last day it is written down as not played."""
+        out: list[tuple[Episode, Shop]] = []
+        taken: set[str] = set()
+        order: list[Shop] | None = None
+        for episode in self.episodes.get(idx, []):
+            shop = self.shops[episode.sid]
+            if readable is None or (shop.sid in readable and shop.sid not in taken):
+                out.append((episode, shop))
+                taken.add(shop.sid)
+                continue
+            if order is None:
+                order = sorted(self.shops.values(), key=lambda s: s.no)
+                random.Random(f"{self.seed}|place|{idx}").shuffle(order)
+            near = {
+                e.sid for d in range(idx - 3, idx + 4) for e in self.episodes.get(d, []) if d != idx
+            } | {e.sid for e in self.episodes.get(idx, []) if e is not episode}
+            other = next(
+                (
+                    s
+                    for s in order
+                    if s.sid in readable
+                    and s.sid not in taken
+                    and s.sid not in near
+                    and not s.active
+                    and not s.gone
+                    and s.honest()
+                ),
+                None,
+            )
+            note = {"day": idx, "planned": episode.sid, "troubles": list(episode.troubles)}
+            if other is None:
+                if idx + 1 < self.days:
+                    self.episodes.setdefault(idx + 1, []).append(replace(episode, day=idx + 1))
+                else:
+                    self.unplayed.append(note)
+                continue
+            self.moved_episodes.append(note | {"played_on": other.sid})
+            out.append((replace(episode, sid=other.sid), other))
+            taken.add(other.sid)
+        return out
 
     def _expire(self, shop: Shop, idx: int) -> None:
         for name, a in list(shop.active.items()):
