@@ -1255,7 +1255,8 @@ once a week. A store without either is not published that day and keeps its last
 looks wrong is held and the last good data stays live. A store that moved to another web address leaves
 the live data that day instead of showing old stock as current, and is read again once its new address is
 checked by hand. Products sold only to approved wholesale or trade customers are left out: their prices
-are not shop prices.{esc(method_numbers(last_good))}</p>
+are not shop prices. So are protection plans, warranties sold as add-ons, fees, donations and test listings
+in a store's catalog: they are not products a shopper compares.{esc(method_numbers(last_good))}</p>
 <p class="note">Data: <a href="{RAW_URL}/data/latest/snapshot.csv">latest snapshot (CSV)</a>,
 <a href="{REPO_URL}/tree/main/data/changes">daily change logs</a>,
 <a href="{REPO_URL}/releases">daily history (Parquet)</a>,

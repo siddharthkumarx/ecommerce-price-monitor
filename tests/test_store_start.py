@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from pricemon.stores import STORE_START_FILE, load_retired, load_stores
+from tests import frozen_list
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "stores.yml"
 
@@ -47,17 +48,18 @@ def test_an_unset_date_or_an_unknown_store_is_refused(tmp_path: Path) -> None:
         load_stores(stores, date(2026, 12, 6))
 
 
-def test_the_batch_enters_on_10_and_11_dec_at_154_stores() -> None:
+def test_the_batch_enters_on_10_and_11_dec_at_154_stores(tmp_path: Path) -> None:
     """The committed config (owner, 9 Dec 2026, D-080: 150+ now, lifetime-working stores
     only): jones-natural-chews (D-079), takeya and darc-sport (chronic 429s) retired on
     9 Dec; 114 stores until 9 Dec, group 1 (19) from 10 Dec, group 2 (21) from 11 Dec:
     154 stores, the public list at 150 or more."""
+    config = frozen_list.config(tmp_path)
     retired = {r.id: r.retired_on for r in load_retired(CONFIG)}
     for sid in ("jones-natural-chews", "takeya", "darc-sport"):
         assert retired[sid] == date(2026, 12, 9)
 
     def listed(on: date) -> int:
-        return len(load_stores(CONFIG, on))
+        return len(load_stores(config, on))
 
     # D-084 (12 Dec 2026): advanced-elements (group 2), assault-fitness and
     # richer-poorer (group 0, moved) retired: 112, 131 and 151 today.
@@ -76,7 +78,7 @@ def test_the_batch_enters_on_10_and_11_dec_at_154_stores() -> None:
     assert listed(date(2026, 12, 13)) == 158
     assert listed(date(2027, 1, 1)) == 158
     # broadsheet-coffee (Terms not found) waits for group 2.
-    ids10 = {s.id for s in load_stores(CONFIG, date(2026, 12, 10))}
+    ids10 = {s.id for s in load_stores(config, date(2026, 12, 10))}
     assert "broadsheet-coffee" not in ids10
     assert "autodromo" in ids10
 

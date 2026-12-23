@@ -298,9 +298,10 @@ uv run python -m pricemon.readme                      # README.md + data/README.
 uv run python -m pricemon.feed                        # data/public/feed.json from runs.jsonl + status.json
 uv run python -m pricemon.moved --mark <id> --reason "<why>"   # a store that moved, by hand (D-082)
 uv run python -m pricemon.moved --clear <id>          # a moved store found still at its address
-uv run python -m pricemon.moved --rebuild [--catalog fetch-N.json ...]   # drop moved and trade-only
-                                                      # rows from data/latest/snapshot.csv, then status + feed
-                                                      # (D-082, D-083; offline; measured run totals kept)
+uv run python -m pricemon.moved --rebuild [--catalog fetch-N.json ...]   # drop moved, trade-only and
+                                                      # add-on rows from data/latest/snapshot.csv, then status
+                                                      # + feed (D-082, D-083, D-091; offline; measured run
+                                                      # totals kept)
 uv run python -m pricemon.uncertain [--runs 14]       # listed stores with a 429, block, hold, move,
                                                       # currency doubt or own miss (D-086; offline)
 uv run python -m pricemon.termsread --seed            # config/terms-read.yml from checks/results (D-075)

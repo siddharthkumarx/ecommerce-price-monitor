@@ -2297,3 +2297,39 @@ says, near-misses go to the trial; never a store that fails the bar.
   `survey` mode), then the next weekly battle; a store with `no_ban` and two clean reads
   then joins as D-086 says, and 5 or more make the category. No store is read from a
   maintainer's session.
+
+## D-091 - Add-ons, fees and test listings never enter the public data (2026-12-23, HQ audit, branch `clean-rows-1223`)
+
+**What the audit found.** 1,964 of the 109,845 live rows of run 20261223T061713Z (1.8 %) are
+not products a shopper compares: 1,922 options of shipping protection, protection plans and
+extended warranties (cart apps add one option per cart value or price band; 524 of
+tivoli-audio's 608 rows, 398 of danessa-myricks-beauty's 690, 250 of renogy's 848), 22 fees,
+shipping charges, price differences and donations, and 20 test, internal or free-gift
+listings. Their prices were read right, but they are not shop prices: they moved a store's row count, its change counts and its price range.
+
+**The rule** (`src/pricemon/addons.py`), applied where D-083 is applied:
+
+- by title: a named cart add-on, a fee, charge or donation, a test, internal-use or
+  free-gift listing; or a product type the add-on apps write (whole value only);
+- a product that comes with one ("Solar Panel with Extended Warranty"), a repair service,
+  a repair kit, a gift card, a gift box and a sample stay;
+- rows already live leave before the guard compares, with no change event and no
+  rows-drop hold, also those of a store that was not read that day and on a held run
+  (`add-ons: N options of P items left out ...` in the run's notes). Past events stay in
+  the history.
+
+**Not changed:** every check and its limits, the store list, the trade-only rule. Gift
+cards stay (81 stores list one); 64-audio's "Variant for price N" configurator options
+stay (they are what its product pages charge). A product at a stand-in price ($0.01 or
+$99,999.00, 8 live rows) stays with the price its page shows, and keeps out of the README's
+biggest moves (decision 8 of 9 Dec).
+
+**Tests tied to the living list.** `main` had 5 red tests since the run of 23 Dec: two
+trial graduates joined by themselves (160 listed), and five tests stated the counts of
+13 Dec on `data/lineup.json`. Those tests now read the list of 13 Dec from
+`tests/fixtures/lineup/` (`tests/frozen_list.py`), and a new one keeps the living list
+inside the time budget (3 shards of at most 54 stores and 300 requests each).
+
+- Tests: `tests/test_addons.py` (34 titles that were live, 30 that must stay, the first and
+  second run under the rule, the rebuild by hand, the living snapshot once a run has
+  published under the rule), `tests/test_grade_budgets.py`.

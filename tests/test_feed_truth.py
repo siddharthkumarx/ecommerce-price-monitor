@@ -346,8 +346,8 @@ def test_a_held_run_still_takes_a_moved_stores_rows_out(tmp_path: Path) -> None:
     assert not any(line.startswith("apparel-store,") for line in _snapshot_rows(cfg))
     assert len(_snapshot_rows(cfg)) == 60
     assert rec["notes"][-1] == (
-        "held run: 44 rows of moved stores or trade-only products left the live data anyway "
-        "(D-082, D-083)"
+        "held run: 44 rows of moved stores, trade-only products or add-ons "
+        "left the live data anyway (D-082, D-083, D-091)"
     )
     assert set(load_moved(cfg.data)) == {"apparel-store"}
 

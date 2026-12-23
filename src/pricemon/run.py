@@ -48,6 +48,7 @@ from typing import Any
 import httpx
 
 from pricemon import __version__
+from pricemon.addons import shop_products, split, title_reason
 from pricemon.currency import (
     CurrencyState,
     keep_listed,
@@ -162,8 +163,7 @@ from pricemon.stores import (
     unlisted_ids,
 )
 from pricemon.trade import row_reason as trade_row_reason
-from pricemon.trade import split as trade_split
-from pricemon.trade import variant_count as trade_variants
+from pricemon.trade import variant_count
 
 EXIT_OK, EXIT_CRASHED, EXIT_PARTIAL, EXIT_HELD = 0, 1, 2, 3
 _SNAPSHOT_IDS = "SELECT DISTINCT store_id FROM prev"
@@ -572,36 +572,58 @@ def _moved_stores(
     return moved, today, back, notes
 
 
-def _drop_trade_only(
-    con: Any, fetches: list[StoreFetch]
-) -> tuple[dict[str, list[dict[str, Any]]], int]:
-    """The trade-only products of each store read (D-083), and the live rows of
-    trade-only products taken out of the previous data: those of the products just
-    read, and those whose title or handle says so for every store."""
-    left: dict[str, list[dict[str, Any]]] = {}
-    keys: set[tuple[str, int]] = set()
+Products = dict[str, list[dict[str, Any]]]
+
+
+def _product_keys(left: Products) -> set[tuple[str, int]]:
+    return {
+        (sid, int(p["id"]))
+        for sid, ps in left.items()
+        for p in ps
+        if isinstance(p.get("id"), int) and not isinstance(p.get("id"), bool)
+    }
+
+
+def _drop_left_out(con: Any, fetches: list[StoreFetch]) -> tuple[Products, int, Products, int]:
+    """The trade-only products (D-083) and the add-ons, fees and test listings (D-091)
+    of each store read, each with the live rows taken out of the previous data: those of
+    the products just read, and those whose title (or handle) says so for every store."""
+    trade: Products = {}
+    others: Products = {}
     for f in fetches:
         if not f.complete:
             continue
-        out = trade_split(f.products)[1]
-        if out:
-            left[f.store_id] = out
-            keys |= {
-                (f.store_id, int(p["id"]))
-                for p in out
-                if isinstance(p.get("id"), int) and not isinstance(p.get("id"), bool)
-            }
-    keys |= {(s, p) for s, p, h, t in prev_products(con) if trade_row_reason(h, t)}
-    return left, drop_products(con, keys)
+        _, trade_only, addons = split(f.products)
+        if trade_only:
+            trade[f.store_id] = trade_only
+        if addons:
+            others[f.store_id] = addons
+    live = prev_products(con)
+    trade_keys = _product_keys(trade)
+    trade_keys |= {(s, p) for s, p, h, t in live if trade_row_reason(h, t)}
+    other_keys = _product_keys(others) | {(s, p) for s, p, _, t in live if title_reason(t)}
+    trade_rows = drop_products(con, trade_keys)
+    other_rows = drop_products(con, other_keys)
+    return trade, trade_rows, others, other_rows
 
 
-def trade_note(left: dict[str, list[dict[str, Any]]], dropped: int) -> str:
+def trade_note(left: Products, dropped: int) -> str:
     products = sum(len(ps) for ps in left.values())
     text = (
-        f"trade-only: {trade_variants(p for ps in left.values() for p in ps)} options of "
+        f"trade-only: {variant_count(p for ps in left.values() for p in ps)} options of "
         f"{products} products left out (sold only to trade or wholesale customers, D-083)"
     )
     return text + (f"; {dropped} of their rows left the live data" if dropped else "")
+
+
+def addon_note(left: Products, dropped: int) -> str:
+    products = sum(len(ps) for ps in left.values())
+    text = (
+        f"add-ons: {variant_count(p for ps in left.values() for p in ps)} options of "
+        f"{products} items left out (protection plans, fees, donations, test listings: "
+        "nothing a shopper compares, D-091)"
+    )
+    return text + (f"; {dropped} rows left the live data" if dropped else "")
 
 
 def witnessed(fetches: Iterable[StoreFetch]) -> dict[str, set[int]]:
@@ -643,7 +665,8 @@ def process(
     gone = set(moved)
     # Trade-only products never enter the public data (D-083); their rows already live
     # leave it now, without change events.
-    trade_left, trade_dropped = _drop_trade_only(con, fetches)
+    # So do the add-ons, fees and test listings of a catalog (D-091).
+    trade_left, trade_dropped, addons_left, addons_dropped = _drop_left_out(con, fetches)
     rows: list[VariantRow] = []
     per_store: dict[str, list[VariantRow]] = {}
     rejected: dict[str, int] = {}
@@ -656,7 +679,7 @@ def process(
             continue
         try:
             store_rows, stats = normalize_products(
-                f.store_id, trade_split(f.products)[0], f.observed_at
+                f.store_id, shop_products(f.products), f.observed_at
             )
         except Exception as exc:
             # One store's catalog broke validation itself: that store keeps its last
@@ -711,6 +734,8 @@ def process(
     notes = [*moved_notes]
     if trade_left or trade_dropped:
         notes.append(trade_note(trade_left, trade_dropped))
+    if addons_left or addons_dropped:
+        notes.append(addon_note(addons_left, addons_dropped))
     notes += [shrink_note(h) for h in guard.accepted]
     notes += [shrink_note(h) for h in run_holds] if run_accepted else []
     notes += contained_notes(guard)
@@ -782,14 +807,16 @@ def process(
     else:
         # A held run publishes nothing new, but the rows of a moved store (and rows of
         # a store back at a new address still held from its old one) and of
-        # trade-only products still leave the live data that day (D-082, D-083).
+        # trade-only products and add-ons still leave the live data that day (D-082, D-083,
+        # D-091).
         carried = prev_rows(con)
         keep = [v for v in carried if v.store_id not in gone and v.store_id not in back]
-        if len(keep) < len(carried) or trade_dropped:
+        left_out = trade_dropped + addons_dropped
+        if len(keep) < len(carried) or left_out:
             write_snapshot(con, keep, snapshot)
             notes.append(
-                f"held run: {len(carried) - len(keep) + trade_dropped} rows of moved stores "
-                "or trade-only products left the live data anyway (D-082, D-083)"
+                f"held run: {len(carried) - len(keep) + left_out} rows of moved stores, "
+                "trade-only products or add-ons left the live data anyway (D-082, D-083, D-091)"
             )
 
     # Pace memory for the next run (D-056), updated for held runs too: it is about

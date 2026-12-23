@@ -16,10 +16,12 @@ import yaml
 
 from pricemon.alert import needs_alert, render
 from pricemon.feed import MAX_BYTES, RESTING_SHOWN, _resting, build_feed, fit
+from pricemon.lineup import lineup_path, load_lineup
 from pricemon.outputs import build_status, split_record
 from pricemon.run import shard_stores
 from pricemon.schedule import shard_plan
 from pricemon.stores import load_stores
+from tests import frozen_list
 from tests.test_run_log import _day
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -221,27 +223,27 @@ def test_resting_stores_cannot_push_the_feed_past_its_limit(tmp_path: Path) -> N
     assert dropped > 0
 
 
-def _catalog_pages() -> dict[str, int]:
+def _catalog_pages(config: Path) -> dict[str, int]:
     """Requests a store needs on a plain day, from its recon product count: robots.txt,
     the catalog pages (250 products a page, the last one short or empty), one ``.js``
     check and one product page (the US-dollar proof, due on a store's first day and
     once a week, D-060: counted every day, the heavier case)."""
-    raw = yaml.safe_load((ROOT / "config" / "stores.yml").read_text(encoding="utf-8"))
+    raw = yaml.safe_load(config.read_text(encoding="utf-8"))
     # The stores that joined through data/lineup.json carry their counts there (D-086).
-    lineup = json.loads((ROOT / "data" / "lineup.json").read_text(encoding="utf-8"))
+    lineup = load_lineup(lineup_path(config))
     every = list(raw["stores"]) + list(lineup.get("joined") or [])
     return {str(s["id"]): 1 + int(s["recon_products"]) // 250 + 1 + 2 for s in every}
 
 
-def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
+def _heaviest_shard(config: Path, on: date, days: int) -> tuple[int, int]:
     """(stores, requests): the most stores and the most requests of one shard over
     ``days`` daily orders from ``on``."""
-    need = _catalog_pages()
+    need = _catalog_pages(config)
     most, load = 0, 0
     for n in range(days):
         day = on + timedelta(days=n)
-        listed = load_stores(ROOT / "config" / "stores.yml", day)
-        shards = len(shard_plan(len(load_stores(ROOT / "config" / "stores.yml", date.max))))
+        listed = load_stores(config, day)
+        shards = len(shard_plan(len(load_stores(config, date.max))))
         for k in range(1, shards + 1):
             part = shard_stores(listed, day, k, shards)
             most = max(most, len(part))
@@ -249,39 +251,51 @@ def _heaviest_shard(on: date, days: int) -> tuple[int, int]:
     return most, load
 
 
-def test_the_final_list_is_the_one_the_budgets_are_pinned_at() -> None:
+def test_the_final_list_is_the_one_the_budgets_are_pinned_at(tmp_path: Path) -> None:
     """D-080: 154 stores from 11 Dec 2026 (40 new, three retired). D-084: three more
     retired on 12 Dec 2026, 151 listed. D-086: four uncertain stores retired and eleven
     joined on 13 Dec 2026, 158 listed; the budgets above use 160, the most the list may
     hold."""
     from pricemon.lineup import MAX_LISTED
 
-    assert len(load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 13))) == 158
+    assert len(load_stores(frozen_list.config(tmp_path), date(2026, 12, 13))) == 158
     assert STORES == MAX_LISTED >= 158
 
 
-def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today() -> None:
+def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today(tmp_path: Path) -> None:
     """Time budget (D-020, D-033): one shard per 60 stores, read one after another; no
     new store request after 38 minutes. The 2-shard runs of 7 to 9 Dec 2026 (58 or 59
     stores a shard, about 200 requests) took 12 to 22 minutes. The final list reads in 3
     shards; over the next 30 daily orders, its heaviest shard (from 10 Dec, group 1 in,
     and from 11 Dec, the whole list) has fewer stores and needs fewer requests than the
     heaviest of today's 2-shard list on the same model."""
+    config = frozen_list.config(tmp_path)
     stores_now, load_now = 0, 0
-    need = _catalog_pages()
-    base = load_stores(ROOT / "config" / "stores.yml", date(2026, 12, 9))
+    need = _catalog_pages(config)
+    base = load_stores(config, date(2026, 12, 9))
     for n in range(30):
         day = date(2026, 12, 9) + timedelta(days=n)
         for k in (1, 2):
             part = shard_stores(base, day, k, 2)
             stores_now = max(stores_now, len(part))
             load_now = max(load_now, sum(need[s.id] for s in part))
-    assert len(shard_plan(len(load_stores(ROOT / "config" / "stores.yml", date.max)))) == 3
+    assert len(shard_plan(len(load_stores(config, date.max)))) == 3
     for on in (date(2026, 12, 10), date(2026, 12, 11), date(2026, 12, 13)):
-        stores, load = _heaviest_shard(on, 30)
+        stores, load = _heaviest_shard(config, on, 30)
         assert stores < stores_now
         assert load < load_now
     # D-086: at most 160 stores, still 3 shards of at most 54 (the 3-shard runs of 11 to
     # 13 Dec 2026 read 50 to 52 stores a shard in 11 to 18 minutes).
     assert shard_plan(STORES) == [1, 2, 3]
     assert -(-STORES // 3) <= 54 < stores_now
+
+
+def test_the_living_list_fits_the_time_budget_of_a_shard() -> None:
+    """The list of today, whoever joined since: 3 shards of at most 54 stores, and no
+    shard above 300 requests in the next 30 daily orders. The slowest 2-shard run of 7 to
+    9 Dec 2026 read about 200 requests in 22 minutes, so 300 end inside the 38 minutes."""
+    config = ROOT / "config" / "stores.yml"
+    joined = [str(j["joined_on"]) for j in load_lineup(lineup_path(config))["joined"]]
+    stores, load = _heaviest_shard(config, date.fromisoformat(max(joined)), 30)
+    assert stores <= 54
+    assert load <= 300

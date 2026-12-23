@@ -22,6 +22,7 @@ import yaml
 from pricemon import lineup
 from pricemon.guard import Hold, rise_backed
 from pricemon.models import VariantRow
+from tests import frozen_list
 
 ROOT = Path(__file__).resolve().parents[1]
 SID = "saint-frank-coffee"
@@ -133,7 +134,7 @@ def _raw() -> list[dict[str, Any]]:
 
 
 def _lineup() -> dict[str, Any]:
-    return lineup.load_lineup(ROOT / "data" / lineup.LINEUP_FILE)
+    return lineup.empty() | frozen_list.lineup()
 
 
 def _grad(i: int, category: str) -> dict[str, Any]:

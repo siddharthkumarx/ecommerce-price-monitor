@@ -28,7 +28,7 @@ from tests.test_outputs import fetched, product
 
 D0 = datetime(2026, 12, 1, 6, 17, tzinfo=UTC)
 EVIL_TITLE = (
-    "Free gift](https://evil.example/x) <img src=x onerror=alert(1)> **bold** `code` "
+    "Tote bag](https://evil.example/x) <img src=x onerror=alert(1)> **bold** `code` "
     "[again _under_ ~~gone~~ $x$ see https://evil.example/plain and www.evil.example"
 )
 EVIL_VARIANT = "Red\n\n# Injected heading\n\n[click](https://evil.example/v) | cell"
@@ -57,10 +57,10 @@ def _readme_with_a_hostile_store(tmp_path: Path) -> str:
 
 def test_store_text_cannot_write_markdown_on_the_readme(tmp_path: Path) -> None:
     text = _readme_with_a_hostile_store(tmp_path)
-    assert "Free gift" in text  # the product is shown, as text
+    assert "Tote bag" in text  # the product is shown, as text
     # No line of the README starts with the injected heading, and no table row is cut.
     assert not any(line.lstrip().startswith("# Injected") for line in text.splitlines())
-    rows = [line for line in text.splitlines() if "Free gift" in line and line.startswith("|")]
+    rows = [line for line in text.splitlines() if "Tote bag" in line and line.startswith("|")]
     assert rows
     assert all(line.rstrip().endswith("|") for line in rows)
     html = markdown.markdown(text, extensions=["tables"])

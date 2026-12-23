@@ -390,14 +390,18 @@ class Rebuilt:
     trade_products: int
     rows_before: int
     rows_after: int
+    addon_rows: int = 0
+    addon_products: int = 0
 
 
 def rebuild_snapshot(
     snapshot: Path, gone: set[str], catalogs: Mapping[str, list[dict[str, Any]]]
 ) -> Rebuilt:
-    """Drop the rows of moved stores and the trade-only rows from the snapshot file
+    """Drop the rows of moved stores, the trade-only rows and the add-ons, fees and test
+    listings (D-091) from the snapshot file
     (no change events: these rows were never the stores' public stock). The file is
     written as the daily run writes it, so the rows kept are unchanged byte for byte."""
+    from pricemon import addons
     from pricemon.history import (
         connect,
         drop_products,
@@ -427,6 +431,17 @@ def rebuild_snapshot(
     present = {(r.store_id, r.product_id) for r in rows}
     trade &= present
     trade_rows = drop_products(con, trade)
+    others = {
+        (sid, int(p["id"]))
+        for sid, ps in catalogs.items()
+        for p in ps
+        if sid not in gone and addons.product_reason(p)
+    }
+    others |= {
+        (s, p) for s, p, _, t in prev_products(con) if s not in gone and addons.title_reason(t)
+    }
+    others = (others & present) - trade
+    addon_rows = drop_products(con, others)
     keep = [r for r in prev_rows(con) if r.store_id not in gone]
     write_snapshot(con, keep, snapshot)
     return Rebuilt(
@@ -435,13 +450,15 @@ def rebuild_snapshot(
         trade_products=len(trade),
         rows_before=len(rows),
         rows_after=len(keep),
+        addon_rows=addon_rows,
+        addon_products=len(others),
     )
 
 
 def rebuild(
     data: Path, stores_path: Path, catalogs: Iterable[Path], now: datetime
 ) -> tuple[Rebuilt, list[Path]]:
-    """Apply D-082 and D-083 to the committed data: the snapshot, a note on the last run
+    """Apply D-082, D-083 and D-091 to the committed data: the snapshot, a note on the last run
     (its measured totals stay as they were), the status and the public feed."""
     from pricemon.feed import publish
     from pricemon.outputs import amend_last_run, build_status, read_runs, write_status
@@ -464,9 +481,13 @@ def rebuild(
             bits.append(
                 f"{done.trade_rows} rows of {done.trade_products} trade-only products left out"
             )
+        if done.addon_rows:
+            bits.append(
+                f"{done.addon_rows} rows of add-ons, fees and test listings left out (D-091)"
+            )
         if bits:
             text = (
-                f"rebuilt by hand on {now:%Y-%m-%d} under D-082 and D-083: "
+                f"rebuilt by hand on {now:%Y-%m-%d} under D-082, D-083 and D-091: "
                 + "; ".join(bits)
                 + "; the run's measured totals are unchanged"
             )
@@ -516,6 +537,7 @@ def main(argv: list[str] | None = None) -> int:
     for sid, n in sorted(done.moved_rows.items()):
         print(f"{sid}: {n} rows left the live data (moved)")
     print(f"trade-only: {done.trade_rows} rows of {done.trade_products} products left out")
+    print(f"add-ons: {done.addon_rows} rows of {done.addon_products} items left out")
     print(f"snapshot rows: {done.rows_before} -> {done.rows_after}")
     for path in changed:
         print(f"rewritten: {path}")

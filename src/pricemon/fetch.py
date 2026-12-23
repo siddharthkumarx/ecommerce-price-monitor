@@ -35,6 +35,7 @@ from urllib.parse import quote
 
 import httpx
 
+from pricemon.addons import shop_products
 from pricemon.normalize import slim_product
 from pricemon.polite import (
     RobotsDisallowed,
@@ -45,7 +46,6 @@ from pricemon.polite import (
 )
 from pricemon.screen import screen_content
 from pricemon.stores import Store
-from pricemon.trade import split as trade_split
 from pricemon.witness import (
     is_products_payload,
     jsonld_currencies,
@@ -257,11 +257,11 @@ RISE_MIN = 20
 
 
 def new_variant_ids(products: list[dict[str, Any]], prev: Mapping[int, int]) -> set[int]:
-    """The variant ids of the shop products (trade-only left out, D-083) not in the live
-    data."""
+    """The variant ids of the shop products (trade-only, D-083, and add-ons, D-091, left
+    out) not in the live data."""
     return {
         int(v["id"])
-        for p in trade_split(products)[0]
+        for p in shop_products(products)
         for v in p.get("variants") or []
         if isinstance(v, dict) and _plain_id(v.get("id")) and int(v["id"]) not in prev
     }
@@ -280,7 +280,7 @@ def witness_order(
     Otherwise the day's sample, unchanged."""
     ordered = sample_products(products, store_id, day, len(products))
     if prev and len(prev) >= RISE_MIN:
-        shop = trade_split(products)[0]
+        shop = shop_products(products)
         rows = sum(
             1
             for p in shop
