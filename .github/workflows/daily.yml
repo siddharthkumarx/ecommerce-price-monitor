@@ -305,6 +305,46 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "pipeline exit code $code"
 
+      # Only a run that wrote its record publishes files (INC-018). A run that died before
+      # its record, or that crashed and could not put its files back (a full disk), leaves
+      # a new snapshot with no change log and no record: the steps below would draw it and
+      # commit it under the name of the run before. Its files go back to the last commit
+      # here; the run log and the status stay when the crash could be written down.
+      - name: Put back the files of a run without a record
+        id: whole
+        if: always() && steps.run.outputs.code != ''
+        env:
+          RUN_AT: ${{ needs.slot.outputs.run_at }}
+        run: |
+          run_id="${RUN_AT//[-:]/}"
+          state="$(RUN_ID="$run_id" python3 -c '
+          import json, os
+
+          state = "none"
+          for line in open("data/runs.jsonl", encoding="utf-8"):
+              if not line.strip():
+                  continue
+              run = json.loads(line)
+              if run.get("run_id") != os.environ["RUN_ID"]:
+                  continue
+              torn = run.get("status") == "crashed" and "not put back" in str(run.get("error"))
+              state = "whole" if state == "whole" or not torn else "torn"
+          print(state)
+          ' 2> /dev/null || echo none)"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          if [ "$state" = "whole" ]; then exit 0; fi
+          keep='^data/(runs\.jsonl|status\.json|badges/.*)$'
+          if [ "$state" = "none" ]; then keep='^$'; fi
+          git status --porcelain --untracked-files=all -- data \
+            | cut -c4- | { grep -Ev "$keep" || true; } | while IFS= read -r path; do
+              if git cat-file -e "HEAD:$path" 2> /dev/null; then
+                git checkout -q HEAD -- "$path"
+              else
+                rm -f -- "$path"
+              fi
+            done
+          echo "::warning::run $run_id left no whole record ($state): the files it wrote were put back"
+
       - name: Publish Google Sheet
         # main only, like the mirror (D-074, review R-10).
         if: github.ref == 'refs/heads/main' && (steps.run.outputs.code == '0' || steps.run.outputs.code == '2')

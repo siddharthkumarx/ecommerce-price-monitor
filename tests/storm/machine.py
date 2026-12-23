@@ -79,13 +79,21 @@ def outside() -> str:
     return digest.hexdigest()
 
 
-def commit_script() -> str:
-    """The bash of the ``Commit data`` step, as ``daily.yml`` has it."""
+def step_script(step_id: str) -> str | None:
+    """The bash of a step of the ``run`` job, as ``daily.yml`` has it; None without it."""
     workflow = yaml.safe_load((WORKFLOWS / "daily.yml").read_text(encoding="utf-8"))
     for step in workflow["jobs"]["run"]["steps"]:
-        if step.get("id") == "commit":
+        if step.get("id") == step_id:
             return str(step["run"])
-    raise LookupError("daily.yml has no step with the id commit")
+    return None
+
+
+def commit_script() -> str:
+    """The bash of the ``Commit data`` step, as ``daily.yml`` has it."""
+    script = step_script("commit")
+    if script is None:
+        raise LookupError("daily.yml has no step with the id commit")
+    return script
 
 
 @dataclass
@@ -159,6 +167,8 @@ class Machine:
         self._markers: set[str] = set()
         self._quarantined: set[str] = set()
         self._commit = commit_script()
+        # Since INC-018: the step that puts back the files of a run without a record.
+        self._whole = step_script("whole")
         self.timeline: list[dict[str, Any]] = []
         self.datasets: list[dict[str, Any]] = []
         self._log: io.StringIO = io.StringIO()
@@ -657,6 +667,20 @@ class Machine:
             self._after(run, plan)
             return
         failed_steps = []
+        if self._whole is not None:
+            # step: Put back the files of a run without a record (the workflow's own bash)
+            output.write_text("", encoding="utf-8")
+            put_back = subprocess.run(
+                ["bash", "-e", "-o", "pipefail", "-c", self._whole],
+                cwd=work,
+                env=self._env(RUN_AT=run.run_at, GITHUB_OUTPUT=str(output)),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self._log.write(put_back.stdout + put_back.stderr)
+            if put_back.returncode != 0:
+                failed_steps.append("Put back the files of a run without a record")
         site_out = work / "site"
         built, _ = self._call(
             site.main, ["--data", data, "--stores", stores, "--out", str(site_out)]
@@ -695,7 +719,7 @@ class Machine:
         output.write_text("", encoding="utf-8")
         (self.root / "slept").write_text("", encoding="utf-8")
         done = subprocess.run(
-            ["bash", "-e", "-c", self._commit],
+            ["bash", "-e", "-o", "pipefail", "-c", self._commit],
             cwd=work,
             env=self._env(BRANCH="main", GITHUB_OUTPUT=str(output)),
             capture_output=True,
@@ -952,9 +976,17 @@ class Machine:
             )
         finally:
             os.chdir(here)
-        self.datasets.append(
-            {"on": self.clock.now().date().isoformat(), "code": code, "said": out.strip()}
-        )
+        entry: dict[str, Any] = {
+            "on": self.clock.now().date().isoformat(),
+            "code": code,
+            "said": out.strip(),
+        }
+        manifest = self.root / "dataset" / "huggingface" / "release.json"
+        if code == 0 and manifest.exists():
+            entry["release"] = json.loads(manifest.read_text(encoding="utf-8"))
+        else:
+            self._signal("job-red", f"dataset: {out.strip()[:300]}")
+        self.datasets.append(entry)
 
     # -- the trial lane (its state functions; the reads come from the world) ---------------------
     def _trial(self) -> None:

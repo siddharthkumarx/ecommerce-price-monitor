@@ -86,3 +86,14 @@ def test_the_commit_step_is_taken_from_the_workflow() -> None:
     for key in ("Build dashboard", "Render README and visuals", "commit", "published"):
         assert steps[key]["if"].startswith("always() && steps.run.outputs.code != ''"), key
     assert steps["alert"]["if"] == "always()"
+
+
+def test_the_step_after_the_pipeline_is_taken_from_the_workflow_too() -> None:
+    """INC-018: the machine runs the workflow's own text of the step that puts back the
+    files of a run without a record, between the pipeline and every step that publishes."""
+    script = machine.step_script("whole")
+    assert script is not None
+    assert "data/runs.jsonl" in script
+    names = [s.get("id") or s.get("name") for s in _daily()["jobs"]["run"]["steps"]]
+    assert names.index("run") + 1 == names.index("whole")
+    assert machine.step_script("no such step") is None

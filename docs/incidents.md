@@ -491,3 +491,32 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **Regression tests:** `tests/test_inc017.py`; the battle fixture
   `markets-usd-page.example` (`tests/fixtures/battle/stores.yml`).
 - **Detection:** the battle's `currency_suspect` flag; the run record's `currency.not_proven`.
+
+## INC-018 - A run that crashed on a full disk published half of itself (2026-12-23)
+
+- **Found by:** the storm of branch `storm-1223` (`tests/storm/`, 60 played days against
+  160 made-up stores; `docs/reviews/storm-1223.md`), not by a real day. No recorded run
+  crashed, and the recount of Stage D finds every change of the published data in the
+  change logs.
+- **What the public would have seen.** The pipeline wrote the new snapshot, then the disk
+  was full: it could not write the change log, could not put the snapshot back (`Undo`)
+  and could not write its crash record, so it ended with exit code 1 and no line in
+  `data/runs.jsonl`. The later steps of the job run whatever the pipeline did: they drew
+  the dashboard and the README from the new snapshot and committed it, under the message
+  of the run before, with no change log and no record. The next run found the new prices
+  already in the data and published no change for them. In the storm 188 of the 233 wrong
+  store-days of the baseline fall on the four days after such a crash (121 on 31 Dec).
+- **Cause:** the commit step trusted the files on disk. `Undo` is the pipeline's own
+  promise, and a full disk breaks it exactly when it is needed; nothing outside the
+  pipeline checked that the run had a record.
+- **Fix:** a step of the `run` job, right after the pipeline and before every step that
+  publishes (`whole`, "Put back the files of a run without a record"). It reads
+  `data/runs.jsonl`: a run with no record gets every file under `data/` put back to the
+  last commit; a run whose record says it crashed and could not put a file back keeps its
+  run log, status and badges, and every other file goes back. A run with a whole record
+  (ok, partial, held, or crashed and put back) is left alone. The alert and the red job
+  are as before.
+- **Regression tests:** `tests/test_daily_whole.py` (the step's own text, run in a small
+  repository), `tests/storm/test_storm_workflows.py` (the storm runs the workflow's text).
+- **Detection:** the step's warning in the job log; the job is red (exit code 1) and the
+  run alert is raised as before.
