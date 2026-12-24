@@ -67,6 +67,30 @@ def test_a_wrong_number_on_the_page_is_found(tmp_path: Path) -> None:
     assert "README: the latest run's eight change counts" in differ
 
 
+def test_a_store_held_by_a_check_is_no_wrong_number(tmp_path: Path) -> None:
+    """24 Dec 2026: one store was held, its last good rows stayed live, and the recount
+    called two right numbers wrong (the rows read today, the products matched)."""
+    root = _copy(tmp_path)
+    runs = root / "data" / "runs.jsonl"
+    lines = runs.read_text(encoding="utf-8").splitlines()
+    at = max(i for i, x in enumerate(lines) if json.loads(x).get("published"))
+    last = json.loads(lines[at])
+    held = sorted(last["published"])[0]
+    last["published"] = [s for s in last["published"] if s != held]
+    lines[at] = json.dumps(last)
+    runs.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    snapshot = (root / "data" / "latest" / "snapshot.csv").read_text(encoding="utf-8")
+    kept = sum(1 for row in snapshot.splitlines() if row.startswith(f"{held},"))
+    assert kept > 0
+    status_path = root / "data" / "status.json"
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    status["rows_today"] -= kept
+    status_path.write_text(json.dumps(status), encoding="utf-8")
+    said = {row[0]: row[3] for row in _recount().recount(root).rows}
+    assert not said["rows live (status.json, feed, latest run record)"].startswith("DIFFERS")
+    assert not said["README: products matched a second source, of"].startswith("DIFFERS")
+
+
 def test_a_change_missing_from_the_log_is_found(tmp_path: Path) -> None:
     root = _copy(tmp_path)
     log = sorted((root / "data" / "changes").glob("*/*.csv"))[-1]

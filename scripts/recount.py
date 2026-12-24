@@ -325,7 +325,10 @@ def recount(root: Path) -> Recount:
             (feed.get("last_run") or {}).get("rows_live"),
             last.get("rows_live"),
         ),
-        (len(snapshot),) * 3,
+        # rows_today is what the latest run read itself: a store it did not update keeps its
+        # last good rows in the snapshot, and they are no rows of today.
+        (sum(1 for row in snapshot if row["store_id"] in set(last["published"])),)
+        + (len(snapshot),) * 2,
         "snapshot.csv",
     )
     if m:
@@ -434,15 +437,15 @@ def recount(root: Path) -> Recount:
     # -- the latest run, store by store ---------------------------------------------------
     detail = json.loads((data / str(last["detail"])).read_text(encoding="utf-8"))
     stores = [s for s in detail.get("stores") or [] if s.get("store_id") in set(last["published"])]
-    matched = sum(
-        1 for s in stores if any(w.get("js") == "match" for w in s.get("witnesses") or [])
-    )
+    # The second source is asked for every store the run read, also for one a check held after.
+    asked = [s for s in detail.get("stores") or [] if s.get("witnesses")]
+    matched = sum(1 for s in asked if any(w.get("js") == "match" for w in s["witnesses"]))
     m = re.search(r"(\d+) of (\d+) products matched a second source", readme)
     if m:
         out.claim(
             "README: products matched a second source, of",
             (int(m.group(1)), int(m.group(2))),
-            (matched, sum(1 for s in stores if s.get("witnesses"))),
+            (matched, len(asked)),
             "README.md",
         )
     m = re.search(r"(\d+) stores? showed US dollars on (?:their|its) page, (\d+) more", readme)

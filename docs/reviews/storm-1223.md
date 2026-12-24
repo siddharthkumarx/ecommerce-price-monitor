@@ -307,7 +307,7 @@ State of 23 Dec 2026 (run 20261223T061713Z): **65 claims, 0 differ** (66 with th
 Every one of the 62 published runs has the change counts in its record that its change log
 holds, day by day, and every day of the feed has the rows, stores and counts of its runs.
 
-Three things the recount had to learn, none of them a wrong number:
+Four things the recount had to learn, none of them a wrong number:
 
 1. **A day's stores are the different stores its runs published together**, not the last
    run's count (27 Nov, 28 Nov and 5 Dec had several runs). The feed's table has no line
@@ -320,6 +320,10 @@ Three things the recount had to learn, none of them a wrong number:
    store never shows as sold out), 301 rows of trade-only products and add-ons in 4 listed
    stores (D-083, D-091), and the rows of 2 stores that were taken off and put back on
    28 Nov. So the change logs alone do not rebuild the snapshot; the snapshot is right.
+4. **A store held by a check keeps its last good rows** (found on 24 Dec, the first run
+   after this branch: one store's rows rose from 1,740 to 2,602). `rows_today` in
+   `status.json` is what the run read itself, 105,940, next to 107,680 rows live; and the
+   second source had been asked for all 160 stores, the held one too.
 
 **One number could not be proven and left the page.** "1,211 free gifts and $0 items left
 out" (README) is the run record's own count: the run keeps no list of the items it leaves
