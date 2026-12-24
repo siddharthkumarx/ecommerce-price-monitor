@@ -20,7 +20,7 @@ Tracked attributes: ``price_cents``, ``compare_at_cents``, ``available``.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -235,14 +235,35 @@ def _version(row: dict[str, Any], prefix: str, valid_from: datetime) -> Version:
     )
 
 
+def other_product(old: Version, new: Version) -> bool:
+    """Whether a variant id names another product than it did (INC-020): another product
+    id under another handle and another title. One of the three alone changes when a
+    product is renamed, listed under a second handle or given a new id, and it stays the
+    same product then."""
+    return (
+        old.product_id != new.product_id
+        and old.handle != new.handle
+        and old.product_title != new.product_title
+    )
+
+
+def _ident(v: Version) -> Ident:
+    return Ident(v.store_id, v.product_id, v.variant_id, v.handle, v.product_title, v.variant_title)
+
+
 def merge(
     con: duckdb.DuckDBPyConnection,
     rows: Iterable[VariantRow],
     complete_stores: set[str],
     run_at: datetime,
     retired: set[str] | frozenset[str] = frozenset(),
+    keep: Collection[tuple[str, int]] = (),
 ) -> MergeResult:
-    """SCD2 merge of the run's observations into ``prev``. See module docstring."""
+    """SCD2 merge of the run's observations into ``prev``. See module docstring.
+
+    ``keep``: (store id, variant id) of options a complete store still lists but gave no
+    row for today (no price that can be read, INC-021): their open version stays as it
+    is, with no event."""
     obs = _obs_table(rows)
     con.register("obs_arrow", obs)
     con.execute("CREATE OR REPLACE TABLE obs AS SELECT * FROM obs_arrow")
@@ -285,17 +306,23 @@ def merge(
             _version(row, "p_", from_epoch_us(row["p_valid_from_us"])) if row["has_prev"] else None
         )
         new = _version(row, "o_", run_at) if row["has_obs"] else None
+        if old is not None and new is None and (old.store_id, old.variant_id) in keep:
+            open_versions.append(old)
+            continue
+        if old is not None and new is not None and other_product(old, new):
+            # The variant id names another product today (INC-020): the old product's
+            # option left and the new one's arrived. No price, sale or stock change is
+            # read between two products.
+            events += diff(_ident(old), old.state, None, run_at)
+            events += diff(_ident(new), None, new.state, run_at)
+            closed.append(replace(old, valid_to=run_at))
+            open_versions.append(new)
+            continue
         ident_src = new or old
         assert ident_src is not None
-        ident = Ident(
-            ident_src.store_id,
-            ident_src.product_id,
-            ident_src.variant_id,
-            ident_src.handle,
-            ident_src.product_title,
-            ident_src.variant_title,
+        events += diff(
+            _ident(ident_src), old.state if old else None, new.state if new else None, run_at
         )
-        events += diff(ident, old.state if old else None, new.state if new else None, run_at)
         if old is not None and new is not None and old.state == new.state:
             # Unchanged: keep the version, refresh identifying text in place.
             open_versions.append(replace(new, valid_from=old.valid_from))

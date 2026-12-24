@@ -129,6 +129,12 @@ RUN_FIELDS: list[Field] = [
         '"Was" prices below the price, or not an amount, dropped (the row stays)',
     ),
     ("free_variants", "integer", "$0 options (free gifts) left out on purpose"),
+    (
+        "rows_kept",
+        "integer",
+        "Live rows kept as they were: their option is listed with no price that can be "
+        "read ($0 or no amount); for 7 days at most, then the row leaves as removed",
+    ),
     ("retired_rows_closed", "integer", "Rows of retired stores taken out of the snapshot"),
     (
         "stores_added",
@@ -221,7 +227,8 @@ RUN_FIELDS: list[Field] = [
         "summary",
         "object",
         "Counts over the per-store reports: `js_checked`, `js_match`, `js_compare_at_diffs` "
-        '("was" prices that differed in the product `.js`; recorded, not blocking), '
+        '("was" prices that differed in the product `.js`: a mismatch, the store is not '
+        "published that day), "
         "`js_reused`, `jsonld_checked`, `jsonld_match`, `usd_stores`, `usd_reused`, `blocked`, "
         "`variants_held_back`, `variants_held`",
     ),
@@ -339,6 +346,12 @@ DETAIL_FIELDS: list[Field] = [
         "Dropped after 60 days",
     ),
     ("elapsed_s", "number", "Seconds spent on the store"),
+    (
+        "rows_kept",
+        "object",
+        "Only when the run kept rows of the store as they were (see `rows_kept` of the "
+        "run): option id and the day it was first kept",
+    ),
     ("currencies", "list of text", "Currencies its product page showed in this run"),
     (
         "witnesses",
@@ -359,6 +372,12 @@ DETAIL_FIELDS: list[Field] = [
     ("currency_signal", "text", "A change signal that asked for a new proof"),
     ("class_wide_429s", "integer", "429 answers given while several stores were refused"),
     ("js_memory", "text", "Date of the `.js` match that stood in for a refused check"),
+    (
+        "catalog_age_s",
+        "integer",
+        "Seconds a cache had held the catalog's oldest answer, from its `Age` header; empty "
+        "when no answer carried one. From 20 hours on the store is not published that run",
+    ),
 ]
 
 WITNESS_FIELDS: list[Field] = [
@@ -371,7 +390,7 @@ WITNESS_FIELDS: list[Field] = [
     (
         "js_compare_at_diffs",
         "integer",
-        'Options whose "was" price differed (recorded, not a mismatch)',
+        'Options whose "was" price differed (a mismatch, like a price that differed)',
     ),
     ("jsonld", "text", "The page's JSON-LD: `match`, `mismatch`, `no_offers`, `missing`"),
     ("jsonld_compared", "integer", "Offers compared"),
@@ -401,7 +420,8 @@ STATE_FILES: list[Field] = [
         "currency.json",
         "object",
         "`updated_at`, `note`; `stores.<id>`: the latest product-page currency reading "
-        "(`proven_at`, `currencies`, `host`, `handle`, `run_id`); `js_checks.<id>`: the latest "
+        "(`proven_at`, `currencies`, `host`, `handle`, `run_id`, and `page`: whether that "
+        "page's prices were the catalog's, `match` or `mismatch`); `js_checks.<id>`: the latest "
         "product `.js` check (`checked_at`, `result`, `handle`, `run_id`)",
     ),
     (

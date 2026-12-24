@@ -144,7 +144,7 @@ The state files:
 
 - Second-source check: {{ q.js_match }} of {{ q.js_checked }} checked products matched the product `.js` feed exactly{% if q.js_reused %}; {{ q.js_reused }} more {{ "store was" if q.js_reused == 1 else "stores were" }} refused the `.js` this run and published on an exact match from the last 7 days (D-070){% endif %}.
 - Currency proof: {{ q.usd_stores }} stores showed USD on a product page in this run; {{ q.usd_reused }} more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: {{ q.rows_rejected }}; $0 variants (free gifts, $0 items) left out: {{ "{:,}".format(q.free_variants) }}; stale compare-at prices below the price ignored: {{ "{:,}".format(q.compare_at_ignored) }}.
+- Rows rejected by validation: {{ q.rows_rejected }}. $0 variants (free gifts, $0 items) are left out and a stale compare-at price below the price is ignored; each run's own counts of both are in `runs.jsonl` (`free_variants`, `compare_at_ignored`).
 - A store that fails a check, or that a run-wide check points to, is held and keeps its last good data; the other stores publish. A whole run is held only for a proven run-wide fault (a run-wide check pointing to more than half of the stores read): then the last good data stays live, labelled "Held for a check" with its date and the next run (D-087).
 
 ## Limitations

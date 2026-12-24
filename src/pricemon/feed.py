@@ -287,6 +287,8 @@ _STALE_REASONS: tuple[tuple[str, str], ...] = (
     ("http 429", "rate-limited"),
     ("http 503", "rate-limited"),
     ("blocked", "blocked"),
+    # The catalog answer said of itself it was a day old (INC-028).
+    ("its catalog answer is", "catalog answer a day old"),
     ("not read", "not read"),
 )
 

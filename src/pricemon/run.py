@@ -41,7 +41,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable
 from contextlib import nullcontext
 from dataclasses import dataclass, field, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -120,13 +120,16 @@ from pricemon.outputs import (
     build_status,
     change_log_path,
     detail_path,
+    drop_run_record,
     event_counts,
     iso,
     last_ok_times,
+    newer_run,
     parse_iso,
     published_since_listed,
     read_runs,
     recorded_run,
+    run_detail,
     write_status,
 )
 from pricemon.pace import (
@@ -199,13 +202,18 @@ class RunConfig:
     currency: CurrencyState | None = None
     # The live snapshot's prices per store, for the price-level change signal (D-060).
     prev_prices: dict[str, dict[int, int]] = field(default_factory=dict)
+    # Its "was" prices per store, for the options that have one (INC-034).
+    prev_was: dict[str, dict[int, int]] = field(default_factory=dict)
 
 
 def currency_plans(cfg: RunConfig, stores: list[Store], day: Any) -> dict[str, CurrencyPlan]:
     """Each store's currency plan for the day (D-060); empty without the memory."""
     if cfg.currency is None:
         return {}
-    return {s.id: cfg.currency.plan(s.id, day, cfg.prev_prices.get(s.id)) for s in stores}
+    return {
+        s.id: cfg.currency.plan(s.id, day, cfg.prev_prices.get(s.id), cfg.prev_was.get(s.id))
+        for s in stores
+    }
 
 
 def load_memories(cfg: RunConfig) -> None:
@@ -214,6 +222,7 @@ def load_memories(cfg: RunConfig) -> None:
     cfg.min_delays = load_min_delays(cfg.stores.parent / STORE_PACE_FILE)
     cfg.currency = load_currency(cfg.data)
     cfg.prev_prices = load_prev_prices(cfg.data / "latest" / "snapshot.csv")
+    cfg.prev_was = load_prev_prices(cfg.data / "latest" / "snapshot.csv", "compare_at_cents")
 
 
 def polite_for(cfg: RunConfig, store_id: str) -> PoliteConfig:
@@ -674,6 +683,7 @@ def process(
     duplicate_variants = 0
     free_variants = 0
     reject_examples: dict[str, list[str]] = {}
+    no_row: dict[str, set[int]] = {}
     for f in fetches:
         if not f.complete:
             continue
@@ -694,6 +704,7 @@ def process(
         duplicate_variants += stats.duplicates
         compare_at_ignored += stats.compare_at_ignored
         free_variants += stats.free
+        no_row[f.store_id] = stats.left_out
         if stats.examples:
             reject_examples[f.store_id] = stats.examples
 
@@ -748,6 +759,15 @@ def process(
             f.reason = "held by a check: " + "; ".join(held_stores[f.store_id])
     published = {sid: r for sid, r in per_store.items() if sid not in held_stores}
 
+    # Options a published store still lists but gave no row for today (a $0 price, a
+    # price that is no amount): their last good rows stay, for KEEP_DAYS at most (INC-021).
+    kept = (
+        {}
+        if held
+        else kept_rows(no_row, prev, set(published), kept_before(data, history, run_at), run_at)
+    )
+    if kept:
+        notes.append(kept_note(kept))
     events_by_type: dict[str, int] = {}
     rows_live = sum(len(v) for v in prev.values())
     rows_published = 0
@@ -773,11 +793,16 @@ def process(
             set(published),
             run_at,
             retired | gone | bench,
+            {(sid, vid) for sid, ids in kept.items() for vid in ids},
         )
         retired_closed = result.retired_closed - moved_rows - benched_rows
         # No row older than its store's last successful read is published as current
         # (D-082): the merge keeps none, and this check makes sure of it.
-        seen = {sid: {r.variant_id for r in rs} for sid, rs in published.items()}
+        # A kept row was seen too: the store lists it, only its price could not be read.
+        seen = {
+            sid: {r.variant_id for r in rs} | set(kept.get(sid, ()))
+            for sid, rs in published.items()
+        }
         stale_rows = unconfirmed(result.open_versions, seen, retired | gone)
         if stale_rows:
             notes.append(
@@ -831,6 +856,9 @@ def process(
     # The US-dollar proof memory (D-060): every product page read in this run, held or
     # not (a non-USD page keeps its store's page due until it shows USD again).
     proofs = load_currency(data)
+    doubted = proofs.doubted(run_at.date())
+    if doubted:
+        notes.append(doubt_note(doubted))
     update_currency(proofs, fetches, run_at)
     if cfg.stores.exists():
         listed = {s.id for s in load_stores(cfg.stores, on=run_at.date(), skip_moved=True)}
@@ -911,6 +939,8 @@ def process(
         "reject_examples": reject_examples,
         "compare_at_ignored": compare_at_ignored,
         "free_variants": free_variants,
+        # Rows kept at their last good state: listed today with no usable price (INC-021).
+        "rows_kept": sum(len(ids) for ids in kept.values()),
         "retired_rows_closed": retired_closed,
         "stores_added": stores_added,
         "baseline_rows": baseline_rows,
@@ -960,7 +990,15 @@ def process(
             "unexplained": guard.unexplained,
             "suspicious": guard.suspicious,
         },
-        "stores": [f.report() for f in fetches],
+        "stores": [
+            f.report()
+            | (
+                {"rows_kept": {str(v): day for v, day in sorted(kept[f.store_id].items())}}
+                if f.store_id in kept
+                else {}
+            )
+            for f in fetches
+        ],
         # Plain notes about this run, e.g. an accepted catalog shrink (D-056).
         "notes": notes,
         **({"group_first_day": group} if group else {}),
@@ -971,11 +1009,14 @@ def process(
     }
     save_pace(data, pace, run_at)
     save_currency(data, proofs, run_at)
-    # A store back at its new address leaves the state with the first published run;
-    # a held run keeps it there, so the next run still starts it again from nothing.
-    if held and back:
+    # A store back at its new address leaves the state with the first run that
+    # publishes it. A held run, and a run that did not publish that store (not read,
+    # failed, held by a check), keep it there, so the run that does publish it still
+    # starts it again from nothing: a starting point, not new products (INC-025).
+    waiting = [sid for sid in back if held or sid not in published]
+    if waiting:
         before = load_moved(data)
-        moved = {**moved, **{sid: before[sid] for sid in back if sid in before}}
+        moved = {**moved, **{sid: before[sid] for sid in waiting if sid in before}}
     save_moved(data, moved, run_at)
     record["pace"] = {"slower_next_run": pace.delays()}
     # When the next run is due (D-087): the same-day retry, or the next daily slot. The
@@ -1005,17 +1046,96 @@ def process(
         print(f"public feed not written: {record['feed']['error']}", flush=True)
     record["feed_written"] = bool(record["feed"].get("written"))
     append_run(data, record)
-    write_status(data, build_status(read_runs(data), now))
-    if feed_text is not None:
-        try:
-            write_feed_text(data, feed_text)
-        except Exception as exc:
-            record["feed"] = {"written": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
-            print(f"public feed not written: {record['feed']['error']}", flush=True)
-            record["feed_written"] = False
-            amend_last_run(data, {"feed": record["feed"], "feed_written": False})
+    try:
+        write_status(data, build_status(read_runs(data), now))
+        if feed_text is not None:
+            try:
+                write_feed_text(data, feed_text)
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"[:300]
+                record["feed"] = {"written": False, "error": error}
+                print(f"public feed not written: {error}", flush=True)
+                record["feed_written"] = False
+                amend_last_run(data, {"feed": record["feed"], "feed_written": False})
+    except BaseException:
+        # The record is written and the status, or the word that the feed is not, could
+        # not be: the run log would call a run finished whose status and feed still show
+        # the run before. Its record goes, so it is a crashed run like any other: its
+        # files are put back and the day is run again (INC-030).
+        drop_run_record(data, str(record["run_id"]))
+        raise
     code = EXIT_HELD if held else (EXIT_PARTIAL if failed else EXIT_OK)
     return code, record
+
+
+# A listed option without a usable price keeps its last good row this many days; then it
+# leaves the data like any option that is gone (INC-021).
+KEEP_DAYS = 7
+
+
+def kept_before(
+    data: Path, history: list[dict[str, Any]], run_at: datetime
+) -> dict[str, dict[int, str]]:
+    """Store id -> variant id -> the first day its row was kept, from the published runs
+    of the last ``KEEP_DAYS`` days (their detail files)."""
+    out: dict[str, dict[int, str]] = {}
+    since = iso(run_at - timedelta(days=KEEP_DAYS + 1))
+    for r in history:
+        if not r.get("rows_kept") or r.get("status") not in ("ok", "partial"):
+            continue
+        if str(r.get("started_at") or "") < since:
+            continue
+        for s in run_detail(data, r).get("stores") or []:
+            for vid, day in (s.get("rows_kept") or {}).items():
+                mine = out.setdefault(str(s.get("store_id")), {})
+                mine[int(vid)] = min(mine.get(int(vid), str(day)), str(day))
+    return out
+
+
+def kept_rows(
+    left_out: dict[str, set[int]],
+    prev: dict[str, dict[int, PrevVersion]],
+    published: set[str],
+    before: dict[str, dict[int, str]],
+    run_at: datetime,
+) -> dict[str, dict[int, str]]:
+    """The rows that stay as they are today: store id -> variant id -> the first day it
+    was kept. Only a row the data holds, of a store published today, whose option is
+    listed today without a usable row; not for longer than ``KEEP_DAYS``."""
+    today = run_at.date()
+    out: dict[str, dict[int, str]] = {}
+    for sid in sorted(published):
+        held_rows = prev.get(sid) or {}
+        for vid in sorted(left_out.get(sid) or ()):
+            if vid not in held_rows:
+                continue
+            first = (before.get(sid) or {}).get(vid, today.isoformat())
+            try:
+                age = (today - date.fromisoformat(first)).days
+            except ValueError:
+                age = 0
+                first = today.isoformat()
+            if 0 <= age < KEEP_DAYS:
+                out.setdefault(sid, {})[vid] = first
+    return out
+
+
+def doubt_note(doubted: list[str]) -> str:
+    """The run log's note when every store's product page was due (INC-024)."""
+    n = len(doubted)
+    return (
+        f"currency: the last product page of {n} store{'s' if n != 1 else ''} did not prove "
+        f"US dollars ({', '.join(doubted[:5])}{', ...' if n > 5 else ''}); every store's page "
+        "was due in this run"
+    )
+
+
+def kept_note(kept: dict[str, dict[int, str]]) -> str:
+    rows = sum(len(ids) for ids in kept.values())
+    return (
+        f"kept: {rows} options of {len(kept)} stores are listed without a price that can be "
+        f"read ($0 or no amount); their last good rows stay for up to {KEEP_DAYS} days (INC-021)"
+    )
 
 
 def _lineup_today(cfg: RunConfig, run_at: datetime) -> dict[str, Any]:
@@ -1339,6 +1459,15 @@ def run(cfg: RunConfig, now: datetime | None = None) -> int:
         # the run log keeps one record per run and its counts stay true (G-10).
         print(f"run {run_id} is already recorded as {done['status']}: not processed again")
         return {"ok": EXIT_OK, "partial": EXIT_PARTIAL}.get(str(done["status"]), EXIT_HELD)
+    later = newer_run(cfg.data, run_at)
+    if later is not None:
+        # A run of the past (its job started again after a later run finished): nothing
+        # is read and nothing is written, the later run's data stays as it is (INC-029).
+        print(
+            f"run {run_id} started before run {later['run_id']}, which is recorded as "
+            f"{later['status']}: a run of the past is not processed"
+        )
+        return {"ok": EXIT_OK, "partial": EXIT_PARTIAL}.get(str(later["status"]), EXIT_HELD)
     if cfg.fetch_in:
         # The run started with its first shard: duration and record time from there.
         started -= max(0.0, (datetime.now(UTC) - run_at).total_seconds())

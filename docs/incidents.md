@@ -491,3 +491,347 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **Regression tests:** `tests/test_inc017.py`; the battle fixture
   `markets-usd-page.example` (`tests/fixtures/battle/stores.yml`).
 - **Detection:** the battle's `currency_suspect` flag; the run record's `currency.not_proven`.
+
+## INC-018 - A run that crashed on a full disk published half of itself (2026-12-23)
+
+- **Found by:** the storm of branch `storm-1223` (`tests/storm/`, 60 played days against
+  160 made-up stores; `docs/reviews/storm-1223.md`), not by a real day. No recorded run
+  crashed, and the recount of Stage D finds every change of the published data in the
+  change logs.
+- **What the public would have seen.** The pipeline wrote the new snapshot, then the disk
+  was full: it could not write the change log, could not put the snapshot back (`Undo`)
+  and could not write its crash record, so it ended with exit code 1 and no line in
+  `data/runs.jsonl`. The later steps of the job run whatever the pipeline did: they drew
+  the dashboard and the README from the new snapshot and committed it, under the message
+  of the run before, with no change log and no record. The next run found the new prices
+  already in the data and published no change for them. In the storm 188 of the 233 wrong
+  store-days of the baseline fall on the four days after such a crash (121 on 31 Dec).
+- **Cause:** the commit step trusted the files on disk. `Undo` is the pipeline's own
+  promise, and a full disk breaks it exactly when it is needed; nothing outside the
+  pipeline checked that the run had a record.
+- **Fix:** a step of the `run` job, right after the pipeline and before every step that
+  publishes (`whole`, "Put back the files of a run without a record"). It reads
+  `data/runs.jsonl`: a run with no record gets every file under `data/` put back to the
+  last commit; a run whose record says it crashed and could not put a file back keeps its
+  run log, status and badges, and every other file goes back. A run with a whole record
+  (ok, partial, held, or crashed and put back) is left alone. The alert and the red job
+  are as before.
+- **Regression tests:** `tests/test_daily_whole.py` (the step's own text, run in a small
+  repository), `tests/storm/test_storm_workflows.py` (the storm runs the workflow's text).
+- **Detection:** the step's warning in the job log; the job is red (exit code 1) and the
+  run alert is raised as before.
+
+## INC-019 - A catalog priced for another visitor was published as dollars (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day. In the 64 recorded runs the
+  new hold would have fired on none of 4,628 store-days (14 price-move signals, 6 pages
+  that showed none of the catalog's prices, never both on one store-day).
+- **What the public would have seen.** For a day a shop answered this visitor's
+  `/products.json` and product `.js` with prices in another price list (converted for the
+  visitor's country), while its product page still showed its US-dollar prices at rate 1.
+  The page said USD, so the store was "proven today" and every row was published at the
+  converted amount, with a price change on every row: 507 wrong prices and 529 false
+  events of one store on one day of the baseline.
+- **Cause:** the US-dollar proof (D-006, D-060, INC-017) asks the page for its currency.
+  INC-017 added "a converted page whose prices differ proves nothing", by the page's own
+  rate; a page at rate 1 next to a converted catalog passed. The second source (`.js`)
+  agreed with the catalog, because both were converted.
+- **Fix:** the proof memory keeps whether the page's prices were the catalog's when it was
+  last read (`data/currency.json`, `page`). When the catalog's prices moved together (the
+  change signal of D-060, which already makes the run read the page) and a page that
+  agreed before shows none of the catalog's prices now, the page proves nothing: the store
+  is held ("currency not proven: the catalog's prices moved and the product page shows
+  none of them"), keeps its last good rows, and its page stays due until the two agree
+  again. A sale the page shows too, and a shop whose page never shows the catalog's
+  prices (a discount app, INC-017), publish as before. A proof stored before this fix has
+  no page result and holds nobody; every store's page is read again within 7 days, so a
+  week after the merge every proof has one.
+- **Regression tests:** `tests/test_inc019_moved_away.py`.
+- **Detection:** the store's hold reason in the run record and the alert; `currency.not_proven`.
+
+## INC-020 - A variant id used again for another product was published as a price change (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day.
+- **What the public would have seen.** A shop gave the variant id of one product to
+  another product. The history is kept by store and variant id, so the new product's price
+  was published as a price rise or drop of the old one, with sale and stock changes
+  between the two: 9 store-days of the baseline, up to 333 false events on one day.
+- **Fix:** when an id's product id, handle and product title all differ from the row the
+  data holds (`history.other_product`), the old product's option is published as
+  `removed` and the new one's as `new`, and its history starts that day. One of the three
+  alone still means the same product: renamed, listed under a second handle, given a new
+  product id.
+- **Regression tests:** `tests/test_history.py` (the two tests at its end).
+
+## INC-021 - An option listed without a price was published as removed, then as new (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, not by a real day.
+- **What the public would have seen.** A shop listed an option at "0.00", with no price or
+  with text in place of one, for a day or two. A $0 item is out of scope and any other
+  such row is rejected, so the option gave no row; under the 2 % limit the store still
+  published, and the option's last good row left the data with a `removed` event, then
+  came back as `new`. The README says a doubtful row is held and the last good data stays.
+- **Fix:** the normalizer names the listed options it gave no row for
+  (`NormalizeStats.left_out`). A row the data already holds for such an option stays as
+  it is, with no event, for at most 7 days (`run.KEEP_DAYS`); the run record counts it
+  (`rows_kept`, and per store the day each row was first kept) and says it in its notes.
+  After 7 days, or when the option is no longer listed, it leaves with its `removed`
+  event as before. An option that never had a price gets no row, as before.
+- **Regression tests:** `tests/test_inc021_kept_rows.py`.
+- **Detection:** `rows_kept` and the note "kept: N options of S stores ..." in the run record.
+
+## INC-022 - A store taken off the list could never come back (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the real list no store has been taken off by
+  the two-miss rule since it began on 12 Dec, so no real store was affected yet.
+- **What would have happened.** The two-miss rule (D-084 Part B) sends a store back to the
+  trial, and a graduate joins only with a Terms reading of at most 30 days. The entry of a
+  store taken off the list carried no date of its Terms reading, so the rule could never
+  say yes. In the storm 156 stores left the list in 60 days, 12 joined, and 16 were listed
+  on the last day; 4,731 store-days of good stores were not published. The public count
+  "graduates waiting" stayed 0 and nothing told the owner.
+- **Fix:** the entry keeps the date the store's Terms were last read
+  (`config/terms-read.yml`, or the date it joined with), and the trial's state takes it
+  over, so the 30-day rule decides as written. The lineup counts the graduates that wait
+  for nothing but a Terms reading (`data/lineup.json`, `trial.terms_due`, a count), and
+  the weekly owner check says the store list in one line (item 12). The 30-day rule, the
+  two-miss rule and the 20 trial places are unchanged.
+- **Still open, the owner's call:** no run reads Terms. The listed stores' readings are
+  from 27 Nov to 3 Dec, so from 2 Jan a store taken off the list comes back only after its
+  Terms were read again (the weekly survey, D-084).
+- **Regression tests:** `tests/test_inc022_bench_return.py`.
+
+## INC-023 - The monthly dataset stopped once a store was taken off the list (2026-12-23)
+
+- **Found by:** the storm of `storm-1223` (the releases of December and January were not
+  built). The real release of November was built before the two-miss rule existed.
+- **Cause:** the release stops when a store with change events is neither listed nor
+  retired, and a store taken off the list by the two-miss rule is neither.
+- **Fix:** such a store is in the release's `stores` table with the status `benched`, and
+  its history stays, as a moved store's does.
+- **Regression tests:** `tests/test_dataset.py` (the last test).
+
+## INC-024 - Two stores in another currency stopped the whole run, day after day (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, once its shards read the price and currency
+  memory as a real run does. No recorded run ever had a non-USD page (0 of 64 runs).
+- **What would have happened.** Two stores with a non-USD product page in one run point to
+  the runner's location (D-006), and then only a page read by that run vouches for a store
+  (D-087). Since D-060 a store's page is read once a week, so on any day about six stores
+  in seven have no page of that run; more than half of the stores pointed to is a fault,
+  and the whole run is held. The retry read the same pages and was held too, and so was
+  the next day, until the two stores left the list: 20 of 60 days of the storm ended held,
+  with no new data. Each held day started on time, so `on_time` stayed full.
+- **Fix:** a store whose product page did not prove US dollars (another currency, a
+  converted page, a catalog away from its page) makes every store's page due on the next
+  runs, for as long as that page was read in the last 3 days (`currency.DOUBT_DAYS`). A
+  second such store then meets stores that this run proved: the two are held, the others
+  publish. When two stores turn on the same day, the 06:17 run is still held and the
+  retry publishes. The run's notes say when every page was due.
+- **Not changed:** the check itself, its limits and what it holds. A run in which most
+  pages show another currency is held whole, as before. A store's pace is the same; the
+  run sends one request more per store on such a day (about 3 minutes per shard).
+- **Regression tests:** `tests/test_inc024_prove_all.py`.
+
+## INC-025 - A store cleared after a move came back as "new products" (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. The real list has cleared one store so far, and
+  it was read on the next run.
+- **What the public would have seen.** A store marked as moved and cleared by hand starts
+  again from nothing: its rows are a starting point, not new products. It left the moved
+  state with the next published run, also when that run did not publish the store itself
+  (not read, failed, held by a check). The run after it then counted the whole catalog as
+  new: 98 of the "141 new" of one storm day, with `baseline_rows` 0.
+- **Fix:** the store stays in the state until a run publishes it.
+- **Regression tests:** `tests/test_feed_truth.py` (the last test).
+
+## INC-026 - All prices of a small store times 100 were published (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the recorded runs the new rule holds nobody:
+  one store had under 10 options (20 store-days) and never such a move.
+- **What the public would have seen.** A store with 6 options answered with every price
+  times 100, and six price rises went out. The price-factor check needed 10 matched
+  prices, and so did the change signal that sends the reader to the product page.
+- **Fix:** a store with under 10 matched prices is held when more than half of them moved
+  to under 0.2 or over 5 times the last good price (`guard.SMALL_SUSPICIOUS_SHARE`), and
+  it trips the change signal when every one of its prices moved (one page read).
+- **Regression tests:** `tests/test_inc026_small_store.py`.
+
+## INC-027 - A store that came back after two weeks was quarantined before its first read (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`. On the real list no store has come back from
+  the trial after 14 days yet. Over all 64 recorded runs the new rule gives the same state
+  for every store (7,611 store states).
+- **What would have happened.** Quarantine (D-073) counted the days since a store was last
+  published, also the days it was off the list: taken off by the two-miss rule, marked as
+  moved, retired. A store that was away for 14 days or more was quarantined on the day it
+  came back, before any read: it was read on its weekday only, missed two runs "for a
+  reason of its own", and the two-miss rule took it off again. In the storm all 93 stores
+  that came back after 14 days left again exactly 2 days later, and the list fell from
+  160 to 7 stores in 60 days.
+- **Fix:** only days on the list count. A good run that names every store it covered and
+  does not name this one starts the store's time again with the next run that covers it
+  (`health.store_health`). A held run and a record that names no stores start nothing.
+- **Not changed:** the 14 days, the weekly read of a quarantined store, the two-miss rule.
+- **Regression tests:** `tests/test_inc027_back_on_the_list.py`.
+
+## INC-028 - A catalog that said it was a day old was published as today's read (2026-12-23)
+
+- **Found by:** the storm of `storm-1223`, when its judge began to count a store's
+  published day against the day itself and not against what the store had answered. No
+  recorded run kept an answer's headers, so how often real stores send such an answer is
+  not known; from this change on the age is recorded (`catalog_age_s` in the run detail).
+- **What the public would have seen.** A cache in front of a shop answered `/products.json`
+  with the catalog of the day before, and said so: `Age: 86400`. The monitor published it
+  with today's date: yesterday's prices and stock as "read today", and the day's real
+  price changes one day late. In the storm, 26 store-days were published this way in 60
+  days (2,970 values that were not the day's).
+- **Fix:** a catalog answer whose `Age` header says a cache has held it for 20 hours or
+  more is not a read of today (`fetch.STALE_ANSWER_S`): the store is "not updated", with
+  the reason "its catalog answer is 24 hours old (its Age header)", it keeps its last
+  good rows under their own date, and no further request goes to it in that run. The
+  feed's reason is `catalog answer a day old`. Two such days in a row are two misses of
+  the store's own, like any other (D-084).
+- **Not covered:** a day-old catalog that carries no such header. The check of one
+  product's own `.js` each day (D-019) sees it only when that product changed.
+- **Regression tests:** `tests/test_inc028_day_old_answer.py`; 1 Jan in
+  `tests/test_storm_replay.py` (with the header: not read; without it, on a day every
+  price changed: the `.js` disagrees).
+
+## INC-029 - The job of an old dead run, started again, put yesterday's catalog back (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 20). No recorded run did this.
+- **What the public would have seen.** A second run of 25 Dec died after its pipeline
+  step. The run of 26 Dec published. Then "Re-run failed jobs" was pressed on the dead
+  run: its shard files held the catalog of the 25th, and the run job checks out the
+  branch as it is now. The snapshot went back to the 25th, 56 changes were published the
+  wrong way round into the log of the 25th, the status, the feed and the README named a
+  run of the day before as the latest, and the next day published the real changes of the
+  26th a second time. The one signal was the after-run check with a cause that was not
+  the cause ("no daily run started today").
+- **Fix:** a run that started before a run already in the log (ok, partial or held) is a
+  run of the past and is not processed: nothing is read, nothing is written
+  (`outputs.newer_run`, the second check in `run.run`). A dead run with no later run
+  after it is still processed when its job is started again, as before.
+- **Regression tests:** `tests/test_inc029_run_of_the_past.py` (the first two tests).
+
+## INC-030 - A disk that filled right after the run record left the status and the feed a day behind (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 19), by filling the disk at every
+  write of the pipeline step in turn. INC-018 covered a disk that fills before the record.
+- **What the public would have seen.** The record was written, the status or the feed
+  could not be. The run log said "ok", the new snapshot, change log, README and dashboard
+  were committed, and `status.json` or the feed still showed the run before, all day: the
+  slot counted as covered, so no second run came. The alert said "the last good data
+  stays live", which was not so.
+- **Fix:** the record is taken off the run log again when the status, or the word that
+  the feed was not written, cannot be written after it (`outputs.drop_run_record`, cut
+  in place, which needs no free space). The run is then a crashed run like any other: its
+  files go back and the day is run again. The workflow's own check (`whole`, INC-018)
+  also puts every file back when the status does not show the run log's last record.
+- **Regression tests:** `tests/test_inc029_run_of_the_past.py` (the last three tests);
+  `tests/test_daily_whole.py` (two tests).
+
+## INC-031 - A small store went out empty, as another shop, or with three of seven prices times 100 (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his days 1, 2 and 3). No recorded run did this.
+- **What the public would have seen.** Every check of a store's catalog began at 20 rows,
+  and the price check under 10 rows needed more than half of the prices. A store with 15
+  options whose catalog answered `{"products": []}` was published with no rows: 15
+  `removed`, then 15 `new` the day after. Another shop's 13 options were published under a
+  small store's name. Three of seven prices times 100 went out as three price rises.
+- **Fix:** at any size, an empty catalog is held and never accepted (R-15); a catalog with
+  not one option of the last good one is held, and accepted when the next run reads the
+  same new catalog (D-067; from 20 rows on such a store is a moved store, D-082); two or
+  more prices that moved by more than 5 times or under a fifth hold the store when they
+  are over a fifth of its prices (`guard.SMALL_SUSPICIOUS_ROWS`). A small store that only
+  shrank, or kept one option, publishes as before.
+- **Cost on the recorded runs:** none. No store under 20 rows (45 store-days) lost every
+  row or every id; no store under 10 rows (24 store-days) had two such prices on one day.
+- **Not covered:** another shop that answers at a small store's address two days running
+  is published on the second day, like every rebuilt catalog under D-067.
+- **Regression tests:** `tests/test_inc031_small_store_catalog.py`;
+  `tests/test_inc026_small_store.py`; one test of `tests/test_feed_truth.py` changed (a
+  small store with all its options made anew publishes on its second read, not its first).
+
+## INC-032 - A day-old catalog that said so in another shape was published (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 7).
+- **What the public would have seen.** INC-028 read the `Age` header only as one plain
+  number. Two caches on the way give two values ("86400, 17"), some write "86400.0" or
+  "+86400", and a cache that adds no `Age` still passes on the `Date` its answer was made.
+  In each of these shapes yesterday's catalog was published as today's read.
+- **Fix:** the largest value of the `Age` header counts, in any of these shapes
+  (`fetch.answer_age_s`); an answer whose own `Date` is 20 hours or more before the read is
+  not read either (`fetch.answer_made_s`). A date in the future, or one that cannot be
+  read, decides nothing.
+- **Cost on the recorded runs:** not known. Neither header was recorded before INC-028;
+  `catalog_age_s` in the per-store reports shows the `Age` from the first run after a merge.
+- **Regression tests:** `tests/test_inc028_day_old_answer.py` (the tests that name INC-032).
+
+## INC-033 - One page of a catalog came from another shop (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 6).
+- **What the public would have seen.** The second of three catalog pages was redirected to
+  another shop. The move rule needs every catalog answer to come from the other address
+  (D-082), so the other shop's 250 options were published under the store's name, between
+  the store's own.
+- **Fix:** the pages of one catalog come from one address, or the catalog is not read that
+  day (`fetch.MIXED_ADDRESSES`). `www.` and the bare name are one address, as before.
+- **Cost on the recorded runs:** none (4,571 catalog reads, none from more than one address).
+- **Regression tests:** `tests/test_inc033_catalog_two_addresses.py`.
+
+## INC-034 - A converted catalog was published when the product page showed no price (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his days 4 and 5).
+- **What the public would have seen.** A shop's catalog and product `.js` answered in
+  another money (times 1.35) while its product page still said US dollars. INC-019 holds
+  such a store only when its page showed the catalog's prices before. A page with no price
+  a program can compare never did, so every row went out times 1.35. 13 of the 160 listed
+  stores have such a page.
+- **Fix:** a sale moves the price and leaves the "was" price; a price list in another
+  money moves both by one factor. When a store's prices moved together, at least 3 "was"
+  prices (and four in five of those that can be compared) moved by the factor of their
+  price, and no product page of today shows the catalog's prices, the store's dollars are
+  not proven and it keeps its last good rows (`fetch.rescaled`). A page that shows the new
+  prices settles it: that is the store's price list.
+- **Cost on the recorded runs:** none. 13 store-days had a store-wide price move; 1,679 of
+  their moved options had a "was" price before and after, and not one of those moved.
+- **Not covered:** a store whose page shows no price and whose catalog has under 3 "was"
+  prices (4 of those 13 stores today). A second source of price on such pages needs a look
+  at real pages, which this branch may not request.
+- **Regression tests:** `tests/test_inc034_price_list_in_other_money.py`.
+
+## INC-035 - A wrong "was" price in the catalog alone was published (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 9).
+- **What the public would have seen.** The catalog showed a "was" price on 60 options that
+  the product `.js` did not have. The difference was counted and nothing else: 60 sale
+  starts that did not happen.
+- **Fix:** the switch-on rule of D-079, decided by the owner on 9 Dec 2026, is switched on:
+  a "was" price that differs between the product `.js` and the catalog is a mismatch like a
+  price that differs, and the store is not published that day. The rule asked for 7
+  published runs that carry the count; there are 15 (9 to 23 Dec 2026), with 2,262 checks
+  and no difference, so no store is named as affected.
+- **Regression tests:** `tests/test_grade_data.py`
+  (`test_the_js_check_compares_the_was_price_and_a_difference_is_a_mismatch`).
+
+## INC-036 - A hand step pushed while a run worked was mixed into the run's files (2026-12-23)
+
+- **Found by:** the reviewer of `storm-1223` (his day 18). No recorded run did this; the
+  daily run works from 06:17 to about 06:55 UTC, the middle of the owner's working day.
+- **What the public would have seen.** `pricemon.moved --mark` and `--rebuild` took a
+  store's rows out of the snapshot and were pushed between the run job's checkout and its
+  "Commit data" step. The step's `git pull --rebase -X theirs` merged the two line by
+  line: a snapshot of 3,870 rows next to a status, a feed and a README that said 3,930
+  rows and "64 of 64 stores updated". Nothing said so until the next run.
+- **Fix:** the data files the run wrote come through the rebase exactly as the run wrote
+  them, or the run is not pushed: the step fails, the alert goes out and the retry runs
+  the day again on the new state, the hand step included. A commit on other files (a
+  note, the README, a data file the run did not write) holds nothing back, and a plain
+  conflict is still the run's to win (INC-006).
+- **Cost:** on such a day the run is published by the retry, about two hours late.
+- **Not covered:** a hand step on a file the run did not write (`--mark` alone) takes
+  effect from the next run, as it would if pushed a minute after the run.
+- **Regression tests:** `tests/test_inc036_hand_step_during_run.py` (the workflow's own
+  step, in a small repository with a remote).

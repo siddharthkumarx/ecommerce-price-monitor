@@ -102,6 +102,22 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
     )
 
 
+def test_the_pages_show_no_count_the_raw_files_cannot_give(two_runs: tuple[Path, Path]) -> None:
+    """storm-1223, stage D: the run keeps no list of the $0 items it leaves out or of the
+    "was" prices it ignores, so nobody can count them again. The rule stays on the pages,
+    the counts stay in the run record, and neither page states them as a number."""
+    data, stores = two_runs
+    ctx = context(data, stores, ROOT / "config" / "public.yml")
+    readme = render(ROOT / "templates" / "README.md.j2", ctx)
+    card = render(ROOT / "templates" / "DATASET_CARD.md.j2", ctx)
+    assert re.search(r"Latest run: \d+ rows set aside, (not )?held\.", readme)
+    assert not re.search(r"[\d,]+ free gifts", readme)
+    assert "Free items are now left out on purpose" in readme
+    assert not re.search(r"left out: [\d,]+", card)
+    assert not re.search(r"ignored: [\d,]+", card)
+    assert "`free_variants`, `compare_at_ignored`" in card
+
+
 def test_dataset_card_renders(two_runs: tuple[Path, Path]) -> None:
     data, stores = two_runs
     ctx = context(data, stores, ROOT / "config" / "public.yml")

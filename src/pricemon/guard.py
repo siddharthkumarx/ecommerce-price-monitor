@@ -65,6 +65,13 @@ SUSPICIOUS_HIGH = 5.0
 RUN_SUSPICIOUS_SHARE = 0.05
 STORE_SUSPICIOUS_SHARE = 0.20
 STORE_SUSPICIOUS_MIN = 10
+# A store with fewer matched prices than that is held when more than this share of them
+# moved by such a factor (INC-026): all the prices of a small store times or divided by
+# 100 were published before, because no check counted under 10 prices. Two or more such
+# rows also hold it under the share of the larger stores: three of seven prices times 100
+# were published (INC-031). One wild row of several is still the store's statement.
+SMALL_SUSPICIOUS_SHARE = 0.5
+SMALL_SUSPICIOUS_ROWS = 2
 MASS_CHANGE_SHARE = 0.90
 RUN_MATCHED_MIN = 200
 REJECT_SHARE = 0.02
@@ -89,6 +96,16 @@ class PrevVersion:
     @property
     def discounted(self) -> bool:
         return self.compare_at_cents is not None and self.compare_at_cents > self.price_cents
+
+
+def _sale_explains(old: PrevVersion, row: VariantRow) -> bool:
+    """Whether a sale explains a price change: it sets a compare-at price, and its end
+    removes it. A row on sale before and after whose "was" price moved as well is not
+    explained by its sale: its list price changed, as when every amount of a catalog is
+    converted to another currency (storm-1223, D-092)."""
+    if not (row.discounted or old.discounted):
+        return False
+    return not (row.discounted and old.discounted and row.compare_at_cents != old.compare_at_cents)
 
 
 @dataclass(frozen=True)
@@ -247,8 +264,13 @@ def check_batch(
                 )
             )
 
-        if stats.rows_before >= STORE_ROWS_MIN and stats.rows_now < stats.rows_before * (
-            1 - STORE_ROWS_DROP
+        # A store under 20 rows is not held for a smaller catalog (a few products are a
+        # large share of it), but no store's rows all go at one read: an empty catalog is
+        # held at any size, and is never accepted (INC-031, R-15).
+        emptied = bool(stats.rows_before) and not stats.rows_now
+        if emptied or (
+            stats.rows_before >= STORE_ROWS_MIN
+            and stats.rows_now < stats.rows_before * (1 - STORE_ROWS_DROP)
         ):
             result.holds.append(
                 Hold(
@@ -283,8 +305,7 @@ def check_batch(
             stats.matched += 1
             if row.price_cents != old.price_cents:
                 stats.price_changed += 1
-                # A sale sets a compare-at price (and its end removes it): explained.
-                if not (row.discounted or old.discounted):
+                if not _sale_explains(old, row):
                     stats.unexplained += 1
                 if _suspicious(old.price_cents, row.price_cents):
                     stats.suspicious += 1
@@ -292,9 +313,11 @@ def check_batch(
         result.price_changed += stats.price_changed
         result.unexplained += stats.unexplained
         result.suspicious += stats.suspicious
-        if (
+        share = stats.suspicious / stats.matched if stats.matched else 0.0
+        if share > STORE_SUSPICIOUS_SHARE and (
             stats.matched >= STORE_SUSPICIOUS_MIN
-            and stats.suspicious / stats.matched > STORE_SUSPICIOUS_SHARE
+            or stats.suspicious >= SMALL_SUSPICIOUS_ROWS
+            or share > SMALL_SUSPICIOUS_SHARE
         ):
             result.holds.append(
                 Hold(
@@ -421,12 +444,16 @@ def contained_notes(result: GuardResult) -> list[str]:
 
 def _identity_hold(store_id: str, before: set[int], now: set[int]) -> Hold | None:
     """An identity hold when under half of the smaller catalog's variant ids are in the
-    other (D-067): a store that only shrank or grew keeps its ids."""
-    if len(before) < STORE_ROWS_MIN or not now:
+    other (D-067): a store that only shrank or grew keeps its ids. A store under 20 rows
+    is held only when not one id of its last good catalog is left (INC-031): half of a
+    small catalog changes on an ordinary day; all of it at once is another shop at the
+    address or a rebuilt catalog, and like every identity hold it is accepted when the
+    next run reads the same new catalog."""
+    if not before or not now:
         return None
     smaller = min(len(before), len(now))
     kept = len(before & now)
-    if kept >= IDENTITY_MIN_SHARE * smaller:
+    if kept >= IDENTITY_MIN_SHARE * smaller or (kept and len(before) < STORE_ROWS_MIN):
         return None
     return Hold(
         f"identity:{store_id}",

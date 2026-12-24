@@ -11,7 +11,9 @@ by hand:
   held run is nobody's fault and does not count).
 * ``resting``: rests after repeated rate limits (D-056).
 * ``quarantined``: not published for ``QUARANTINE_DAYS`` days (or, never published,
-  listed that long). It wins over resting.
+  listed that long). It wins over resting. Only days on the list count: a store that was
+  off it (benched, moved, retired) and is back starts again, like a store listed for the
+  first time (INC-027).
 
 A quarantined store is read once a week, on its own weekday (the same stable day as
 its currency re-proof), not daily; its last good prices stay and every surface says
@@ -73,12 +75,20 @@ def store_health(
     now = parse_iso(str(last["started_at"])).date() if last else None
     out: dict[str, StoreHealth] = {}
     published_by = [published_ids(dict(r)) or set() for r in good]
-    # One pass each: the first run that listed a store, its last publish, and the good
-    # runs in a row, newest first, that did not publish it.
+    wanted = set(listed)
+    # One pass each: the first run of a store's present time on the list, its last
+    # publish, and the good runs in a row, newest first, that did not publish it.
+    # A good run that names every store it covered and does not name this one is a run
+    # the store was off the list for (benched, moved, retired): its time on the list
+    # starts again with the next run that covers it (INC-027).
     first: dict[str, str] = {}
     for r in runs:
-        for sid in _seen_ids(r):
+        seen = _seen_ids(r)
+        for sid in seen & wanted:
             first.setdefault(sid, str(r["started_at"]))
+        if r.get("status") in GOOD_STATUSES and isinstance(r.get("published"), list):
+            for sid in [s for s in first if s not in seen]:
+                del first[sid]
     last_ok: dict[str, str] = {}
     for r, ids in zip(good, published_by, strict=True):
         for sid in ids:
@@ -89,17 +99,18 @@ def store_health(
             last_index[sid] = i
     resting_now = _resting_ids(last) if last else set()
     current_good = bool(good) and last is good[-1]
-    for sid in sorted(set(listed)):
-        if sid in last_index:
+    for sid in sorted(wanted):
+        back = sid in last_ok and (sid not in first or first[sid] > last_ok[sid])
+        if sid in last_index and not back:
             missed = len(good) - 1 - last_index[sid]
         elif sid in first:
-            # Never published: only the good runs since the log first listed it count.
-            # A store added today has missed one run at most, not the whole history
-            # (grade review G-13).
+            # Never published, or not since it is back on the list: only the good runs
+            # since the log listed it count. A store added today has missed one run at
+            # most, not the whole history (grade review G-13).
             missed = sum(1 for r in good if str(r["started_at"]) >= first[sid])
         else:
             missed = 0  # listed now, in no run yet
-        since = last_ok.get(sid) or first.get(sid)
+        since = first.get(sid) if back else last_ok.get(sid) or first.get(sid)
         days = (now - parse_iso(since).date()).days if now and since else 0
         published_now = current_good and missed == 0
         if not published_now and since and days >= QUARANTINE_DAYS:

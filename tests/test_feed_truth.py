@@ -411,12 +411,22 @@ def test_a_row_older_than_its_stores_last_successful_read_is_never_current() -> 
 
 def test_old_rows_of_a_store_read_today_never_survive_the_run(tmp_path: Path) -> None:
     """The committed snapshot holds rows of 4 Nov; today's successful read of the store has
-    other option ids (the products were split by colour): no row of 4 Nov stays live."""
+    other option ids (the products were split by colour): no row of 4 Nov stays live.
+    Since INC-031 a catalog with not one option of the last good one is held for a day,
+    as another shop at the address would look the same; the same catalog read again the
+    next day is the store's (D-067)."""
     cfg = _repo(tmp_path, {"apparel-store": "apparel-store.example"})
     snap = cfg.data / "latest" / "snapshot.csv"
     snap.parent.mkdir(parents=True)
     snap.write_text((FIXTURES / "snapshot_since_nov4.csv").read_text())
     split_by_colour = [product(70 + i, [(7000 + i, "78.00", None, i % 2 == 0)]) for i in range(5)]
+    first = datetime(2026, 12, 10, 6, 17, 17, tzinfo=UTC)
+    _code, held = process(
+        cfg, [_fetch("apparel-store", split_by_colour, first)], first, time.monotonic()
+    )
+    assert held["guard"]["held_stores"] == ["apparel-store"]
+    assert held["guard"]["keys"] == ["identity:apparel-store"]
+    assert len(_snapshot_rows(cfg)) == 4  # the last good rows, named as not updated
     at = datetime(2026, 12, 11, 6, 17, 17, tzinfo=UTC)
     _code, rec = process(cfg, [_fetch("apparel-store", split_by_colour, at)], at, time.monotonic())
     rows = _snapshot_rows(cfg)
@@ -613,3 +623,76 @@ def test_the_command_needs_a_reason_to_mark(tmp_path: Path) -> None:
         )
     done, changed = rebuild(cfg.data, cfg.stores, [], DAY0)  # nothing committed yet
     assert (done.rows_before, done.rows_after, changed) == (0, 0, [])
+
+
+def test_a_cleared_store_that_is_read_a_run_later_is_still_a_starting_point(
+    tmp_path: Path,
+) -> None:
+    """INC-025 (storm-1223): a store cleared by hand left the moved state with the next
+    published run, also when that run did not publish the store itself (its read failed).
+    The run after it then published the whole catalog as new products: 98 of the day's
+    "141 new" in the storm."""
+    hosts = {"apparel-store": "apparel-store.example", "audio-store": "audio-store.example"}
+    cfg = _repo(tmp_path, hosts)
+    _go(cfg, 0, {"apparel-store": catalog(30), "audio-store": catalog(30)})
+    renamed = [product(900 + i, [(9000 + i, "5.00", None, True)]) for i in range(30)]
+    _go(cfg, 1, {"apparel-store": renamed, "audio-store": catalog(30)})
+    args = ["--stores", str(cfg.stores), "--data", str(cfg.data), "--on", "2026-12-11"]
+    assert moved_main(["--clear", "apparel-store", *args]) == 0
+    # The run after the clearing publishes, but the store itself gives no answer.
+    at = DAY0 + timedelta(days=2)
+    failed = StoreFetch(store_id="apparel-store", host="apparel-store.example", observed_at=at)
+    failed.status, failed.reason = "failed", "retries exhausted: http 503"
+    _, rec = process(cfg, [failed, _fetch("audio-store", catalog(30), at)], at, time.monotonic())
+    assert rec["status"] == "partial"
+    assert rec["stores_added"] == []
+    assert load_moved(cfg.data)["apparel-store"].cleared == "2026-12-11"  # still waiting
+    assert moved_ids(cfg.stores) == set()  # and still read
+    # The next run reads it: a starting point of 30 rows, no new products.
+    _, rec = _go(cfg, 3, {"apparel-store": renamed, "audio-store": catalog(30)})
+    assert (rec["stores_added"], rec["baseline_rows"]) == (["apparel-store"], 30)
+    assert rec["events"]["new"] == 30
+    assert not (cfg.data / MOVED_FILE).exists()
+    feed = json.loads((cfg.data / "public" / "feed.json").read_text())
+    day = feed["daily"][-1]
+    assert (day["new"], day["baseline_rows"]) == (30, 30)
+
+
+def test_a_store_marked_on_a_held_day_and_cleared_is_a_starting_point_a_run_later(
+    tmp_path: Path,
+) -> None:
+    """INC-025, the path that put a wrong number out: the store was found moved by a run
+    that was held, a person cleared it, the next run published without it and took it out
+    of the state. For the run after that the last good run before had published the
+    store, so its catalog went out as new products with ``baseline_rows`` 0."""
+    hosts = {
+        "apparel-store": "apparel-store.example",
+        "audio-store": "audio-store.example",
+        "beauty-store": "beauty-store.example",
+    }
+    cfg = _repo(tmp_path, hosts)
+    calm = {"audio-store": catalog(30), "beauty-store": catalog(30)}
+    _go(cfg, 0, {"apparel-store": catalog(30), **calm})
+    renamed = [product(900 + i, [(9000 + i, "5.00", None, True)]) for i in range(30)]
+    at = DAY0 + timedelta(days=1)
+    fetches = [_fetch("apparel-store", renamed, at)]
+    for sid, products in calm.items():  # two stores in another currency: the run is held
+        f = _fetch(sid, products, at)
+        f.witnesses = fetched(sid, [], at, currency="CAD").witnesses
+        fetches.append(f)
+    code, rec = process(cfg, fetches, at, time.monotonic())
+    assert (code, rec["status"]) == (EXIT_HELD, "held")
+    assert set(load_moved(cfg.data)) == {"apparel-store"}
+    args = ["--stores", str(cfg.stores), "--data", str(cfg.data), "--on", "2026-12-11"]
+    assert moved_main(["--clear", "apparel-store", *args]) == 0
+    at = DAY0 + timedelta(days=2)
+    failed = StoreFetch(store_id="apparel-store", host="apparel-store.example", observed_at=at)
+    failed.status, failed.reason = "failed", "retries exhausted: http 503"
+    _, rec = process(
+        cfg, [failed, *(_fetch(sid, p, at) for sid, p in calm.items())], at, time.monotonic()
+    )
+    assert (rec["status"], rec["stores_added"]) == ("partial", [])
+    _, rec = _go(cfg, 3, {"apparel-store": renamed, **calm})
+    assert (rec["stores_added"], rec["baseline_rows"]) == (["apparel-store"], 30)
+    feed = json.loads((cfg.data / "public" / "feed.json").read_text())
+    assert (feed["daily"][-1]["new"], feed["daily"][-1]["baseline_rows"]) == (30, 30)

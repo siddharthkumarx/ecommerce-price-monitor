@@ -46,13 +46,18 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from pricemon.fetch import CurrencyPlan, StoreFetch, converted_mismatch
+from pricemon.fetch import MOVED_AWAY, RESCALED, CurrencyPlan, StoreFetch, converted_mismatch
 
 STATE_FILE = "currency.json"
 PROOF_DAYS = 7
 WEEKDAYS = 7
 JS_MEMORY_DAYS = 7
 JS_KEY = "js_checks"
+# While the latest product page of a listed store, read at most this many days ago, did
+# not prove US dollars, every store's page is read (INC-024). Two such stores in one run
+# point to the runner's location (D-006, D-087), and then only a page read by that run
+# vouches for a store: without it the whole run is held.
+DOUBT_DAYS = 3
 
 
 @dataclass
@@ -64,6 +69,9 @@ class Proof:
     host: str = ""
     handle: str | None = None
     run_id: str | None = None
+    # Whether that page's prices were the catalog's: match | mismatch | None when the
+    # page gave no prices to compare, or was read before INC-019.
+    page: str | None = None
 
     @property
     def usd(self) -> bool:
@@ -122,6 +130,15 @@ class CurrencyState:
         age = (day - proof.day).days
         return proof if 0 <= age <= PROOF_DAYS else None
 
+    def doubted(self, day: date) -> list[str]:
+        """The stores whose latest product page did not prove US dollars, when it was read
+        within ``DOUBT_DAYS`` days before ``day`` (INC-024)."""
+        return sorted(
+            sid
+            for sid, proof in self.stores.items()
+            if not proof.usd and 0 <= (day - proof.day).days <= DOUBT_DAYS
+        )
+
     def due(self, store_id: str, day: date) -> str | None:
         """Why the store's product page must be read on ``day``; None if not due."""
         proof = self.stores.get(store_id)
@@ -133,10 +150,17 @@ class CurrencyState:
             return f"proof of {proof.day.isoformat()} expired"
         if proof.day < last_slot_day(store_id, day):
             return "weekly re-proof"
+        others = [sid for sid in self.doubted(day) if sid != store_id]
+        if others:
+            return f"the last page of {others[0]} did not prove US dollars: every page is read"
         return None
 
     def plan(
-        self, store_id: str, day: date, prev_prices: Mapping[int, int] | None = None
+        self,
+        store_id: str,
+        day: date,
+        prev_prices: Mapping[int, int] | None = None,
+        prev_was: Mapping[int, int] | None = None,
     ) -> CurrencyPlan:
         proof = self.valid(store_id, day)
         stored = self.stores.get(store_id)
@@ -145,7 +169,9 @@ class CurrencyState:
             proof=proof.day.isoformat() if proof else None,
             proof_host=(stored.host or None) if stored else None,
             prev_prices=prev_prices,
+            prev_was=prev_was,
             js_checked=self.js_valid(store_id, day),
+            page_matched=stored is not None and stored.page == "match",
         )
 
     def to_json(self) -> dict[str, Any]:
@@ -190,12 +216,25 @@ def update_currency(state: CurrencyState, fetches: Iterable[StoreFetch], run_at:
             # Converted prices that differ from the catalog prove no currency of the
             # catalog: the page stays due, as after a page in another currency (INC-017).
             seen = [f"{c} (converted)" for c in seen]
+        compared = {w.jsonld for w in f.witnesses} & {"match", "mismatch"}
+        page = "mismatch" if "mismatch" in compared else ("match" if compared else None)
+        if MOVED_AWAY in (f.reason or ""):
+            # The page showed none of the catalog's moved prices (INC-019): no proof, the
+            # page stays due, and it still counts as a page that agreed before, so the
+            # store is held for as long as the two price lists differ.
+            seen = [f"{c} (not the catalog's prices)" for c in seen]
+            page = "match"
+        elif RESCALED in (f.reason or ""):
+            # The whole price list was multiplied and no page showed it (INC-034): the
+            # page's dollars are no proof of this catalog, and the page stays due.
+            seen = [f"{c} (not the catalog's prices)" for c in seen]
         state.stores[f.store_id] = Proof(
             proven_at=stamp,
             currencies=seen,
             host=f.served_host or f.host,
             handle=next((w.handle for w in f.witnesses if w.currencies or w.theme_currency), None),
             run_id=run_id,
+            page=page,
         )
 
 
@@ -251,18 +290,17 @@ def seed_from_runs(runs: Iterable[Mapping[str, Any]]) -> CurrencyState:
     return state
 
 
-def load_prev_prices(snapshot: Path) -> dict[str, dict[int, int]]:
+def load_prev_prices(snapshot: Path, column: str = "price_cents") -> dict[str, dict[int, int]]:
     """The live snapshot's prices: store id -> variant id -> cents (for the change
-    signal). Empty when there is no snapshot."""
+    signal). Empty when there is no snapshot. With ``column="compare_at_cents"``, its
+    "was" prices, for the options that have one (INC-034)."""
     out: dict[str, dict[int, int]] = {}
     if not snapshot.exists():
         return out
     with snapshot.open(encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             try:
-                out.setdefault(row["store_id"], {})[int(row["variant_id"])] = int(
-                    row["price_cents"]
-                )
+                out.setdefault(row["store_id"], {})[int(row["variant_id"])] = int(row[column])
             except (KeyError, TypeError, ValueError):
                 continue
     return out

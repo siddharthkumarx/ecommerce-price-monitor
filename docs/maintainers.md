@@ -28,8 +28,10 @@ number by hand into docs, README, dashboard or SVGs.
   `data/` to it too. Always `git pull --rebase` before you push. The workflows'
   own commits retry their push with `git pull --rebase` (8 tries over about 3 minutes).
 - A job of a daily run that failed can be started again ("Re-run failed jobs"): a run
-  already recorded is not processed twice (D-078). Do not start a fetch shard again
-  after its run was recorded: it would read its stores for nothing.
+  already recorded is not processed twice (D-078), and a run that started before a run
+  already in the log is not processed at all, so an old dead run started again changes
+  nothing (INC-029). Do not start a fetch shard again after its run was recorded: it
+  would read its stores for nothing.
 - Small, meaningful commits (`area: what and why`). Update
   `docs/build-progress.md` after every item.
 - Every file in git stays under 50 MB. The history is the change log in git
@@ -88,6 +90,10 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   committed data is rewritten once without its name. A run whose snapshot holds a
   store that is neither listed nor retired stops with an error. `--withdraw` takes a
   store out of the committed data by hand; past run totals are never rewritten.
+- Do not push a hand step on `data/` while the daily run works (06:17 to about 07:00
+  UTC). A run whose data files another commit changed meanwhile is not pushed: its
+  commit step fails, the alert goes out and the retry runs the day again, about two
+  hours late (INC-036).
 - Retired stores: `config/retired.yml` (id, name, category, date, reason).
   `sources.py` keeps them out of `config/stores.yml` and copies the list into it;
   the next run closes their open rows without change events; every surface says
@@ -228,9 +234,9 @@ Every Sunday the daily run comments on the `weekly-check` issue. Read it in 5 mi
 8. Terms re-reads due (`uv run python -m pricemon.termsread --due --today <date>
    --request checks/request.yml`, then start the checks workflow by hand).
 9. Stores published with no priced row (every product free): retire or keep.
-10. "Was" price differences found by the second-source check (recorded, not
-    blocking; after 7 published runs of the count it becomes blocking, by the
-    switch-on rule of D-079).
+10. "Was" price differences found by the second-source check (a difference blocks
+    the store that day, like a price difference: the switch-on rule of D-079, switched
+    on with INC-035).
 11. The age of the README's dashboard screenshot (`scripts/make_media.sh` renders it
     and the social preview again; upload the preview in Settings after it changed).
 

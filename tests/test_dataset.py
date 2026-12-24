@@ -529,3 +529,61 @@ def test_kaggle_creates_the_dataset_only_when_it_is_not_found() -> None:
     run = next(s for s in steps if s.get("name") == "Upload to Kaggle")["run"]
     assert "grep -qiE '404|not found'" in run
     assert run.index("datasets version") < run.index("datasets create") < run.index("exit 1")
+
+
+def test_a_store_taken_off_the_list_keeps_its_history_in_the_release(tmp_path: Path) -> None:
+    """INC-023 (storm-1223): a store benched by the two-miss rule (data/lineup.json) is
+    neither listed nor retired, and its change events stopped every later release."""
+    data = tmp_path / "data"
+    _day(data, "2026-11-04", "2026-11-04T08:46:55Z,alpha,1,11,tee,Tee,Small,new,,2800,,,")
+    _day(data, "2026-11-10", "2026-11-10T06:17:00Z,gamma,4,41,mug,Mug,Default Title,new,,900,,,")
+    (data / "LICENSE").write_text("Attribution-NonCommercial 4.0 International\n")
+    (data / "runs.jsonl").write_text(
+        json.dumps({"status": "ok", "started_at": "2026-11-29T06:17:00Z"}) + "\n"
+    )
+    stores = tmp_path / "config" / "stores.yml"
+    stores.parent.mkdir()
+    # gamma is still in stores.yml: the list a run reads leaves it out through the lineup.
+    stores.write_text(
+        STORES_YML.replace(
+            "retired:",
+            "  - id: gamma\n    name: Gamma\n    category: coffee_tea\n"
+            "    host: gamma.example\n    terms: no_ban\nretired:",
+        ),
+        encoding="utf-8",
+    )
+    benched = {
+        "id": "gamma",
+        "name": "Gamma",
+        "category": "coffee_tea",
+        "host": "gamma.example",
+        "terms": "no_ban",
+        "benched_on": "2026-11-20",
+        "why": "rate-limited",
+    }
+    (data / "lineup.json").write_text(json.dumps({"benched": [benched]}), encoding="utf-8")
+    snapshot = tmp_path / "snapshot-src.csv"
+    snapshot.write_text(SNAPSHOT_HEADER + "\n" + SNAPSHOT[0] + "\n", encoding="utf-8")
+    release = build(
+        "2026-11",
+        tmp_path / "out",
+        data,
+        stores,
+        PUBLIC,
+        month_snapshot=lambda m, work: snapshot,
+        today=TODAY,
+    )
+    by_id = {r["store_id"]: r for r in _rows(release.huggingface / "stores.csv")}
+    assert by_id["gamma"] == {
+        "store_id": "gamma",
+        "store_name": "Gamma",
+        "category": "coffee_tea",
+        "category_title": "Coffee & tea",
+        "status": "benched",
+        "retired_on": "",
+        "website": "https://gamma.example",
+    }
+    assert by_id["alpha"]["status"] == "active"
+    events = _rows(release.huggingface / "changes-2026-11.csv")
+    assert [e["store_id"] for e in events] == ["alpha", "gamma"]
+    assert release.manifest["rows"] == {"changes": 2, "snapshot": 1, "stores": 4}

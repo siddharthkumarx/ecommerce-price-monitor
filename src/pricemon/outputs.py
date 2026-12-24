@@ -122,8 +122,8 @@ def store_summary(run: dict[str, Any]) -> dict[str, int]:
         "js_match": sum(1 for w in witnesses if w.get("js") == "match"),
         "jsonld_checked": sum(1 for w in witnesses if w.get("jsonld") in ("match", "mismatch")),
         "jsonld_match": sum(1 for w in witnesses if w.get("jsonld") == "match"),
-        # "Was" prices that differed between the product .js and /products.json:
-        # recorded, not blocking (grade review G-08).
+        # "Was" prices that differed between the product .js and /products.json: a
+        # mismatch of the store (grade review G-08; D-079, switched on with INC-035).
         "js_compare_at_diffs": sum(int(w.get("js_compare_at_diffs") or 0) for w in witnesses),
         "usd_stores": sum(1 for s in stores if s.get("currencies") == ["USD"]),
         # Stores published on a USD proof from an earlier run of the last 7 days (D-060).
@@ -307,6 +307,40 @@ def recorded_run(data: Path, run_id: str) -> dict[str, Any] | None:
         if record.get("run_id") == run_id and record.get("status") in FINISHED_STATUSES:
             found = record
     return found
+
+
+def newer_run(data: Path, run_at: datetime) -> dict[str, Any] | None:
+    """The latest finished run (ok, partial or held) that started after ``run_at``; None
+    when there is none. A run that started before one already in the log is a run of the
+    past: its job was started again a day later, say. Processing it would put the older
+    catalog back over the newer one and publish the difference as changes (INC-029)."""
+    found: dict[str, Any] | None = None
+    latest = run_at
+    for record in read_runs(data):
+        started = record.get("started_at")
+        if record.get("status") not in FINISHED_STATUSES or not started:
+            continue
+        at = parse_iso(str(started))
+        if at > latest:
+            found, latest = record, at
+    return found
+
+
+def drop_run_record(data: Path, run_id: str) -> bool:
+    """Take the last line off the run log when it is the record of ``run_id``; True when
+    it went. For a run that wrote its record and then could not write the status: with
+    the record gone the run counts as crashed, its files go back and the day is run again
+    (INC-030). The file is cut in place, which needs no free space."""
+    path = data / "runs.jsonl"
+    try:
+        body = path.read_bytes().rstrip(b"\n")
+        start = body.rfind(b"\n") + 1
+        if json.loads(body[start:]).get("run_id") != run_id:
+            return False
+        os.truncate(path, start)
+    except (OSError, ValueError, AttributeError):
+        return False
+    return True
 
 
 def rewrite_run_log(

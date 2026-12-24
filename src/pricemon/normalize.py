@@ -55,6 +55,10 @@ class NormalizeStats:
     # copy is kept, so it is counted apart from rejects and the guard's reject share
     # does not see it (D-037).
     duplicates: int = 0
+    # The variant ids listed today that gave no row: a $0 price or a rejected row. A row
+    # the data already holds for one of them is not "removed": the store still lists it
+    # (INC-021).
+    left_out: set[int] = field(default_factory=set)
     examples: list[str] = field(default_factory=list)
 
     def reject(self, message: str) -> None:
@@ -64,6 +68,17 @@ class NormalizeStats:
 
 
 _AVAILABILITY: dict[bool, str] = {True: "in_stock", False: "out_of_stock"}
+
+
+def _variant_id(value: Any) -> int | None:
+    """A variant id as the rows hold it; None for anything that is no whole number."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str) and value.isascii() and value.isdigit():
+        return int(value)
+    return None
 
 
 def _title(value: Any) -> str:
@@ -93,9 +108,12 @@ def normalize_products(
             if plain_id:
                 listed.add(raw_id)
             price = price_to_cents(variant.get("price"))
+            listed_id = _variant_id(raw_id)
             if price == 0:
                 # Free gifts, samples and add-ons: out of scope (price > 0), not an error.
                 stats.free += 1
+                if listed_id is not None:
+                    stats.left_out.add(listed_id)
                 continue
             raw_compare = variant.get("compare_at_price")
             compare_at = price_to_cents(raw_compare)
@@ -130,6 +148,8 @@ def normalize_products(
                 first = exc.errors()[0]
                 where = ".".join(str(p) for p in first["loc"]) or "row"
                 stats.reject(f"variant {variant.get('id')}: {where}: {first['msg']}")
+                if listed_id is not None:
+                    stats.left_out.add(listed_id)
                 continue
             if row.variant_id in seen:
                 stats.duplicates += 1

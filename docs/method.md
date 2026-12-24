@@ -3,6 +3,8 @@
 The full rules behind the short list in the [README](../README.md#why-you-can-trust-this-data).
 The numbers of the latest run are in the README, on the [live dashboard](https://monitor.steadydata.co/)
 and in [`data/status.json`](../data/status.json).
+What happens when a store changes or our own machine breaks, and what 60 played days of
+both showed, is on one page: [reliability.md](reliability.md).
 
 ## The checks
 

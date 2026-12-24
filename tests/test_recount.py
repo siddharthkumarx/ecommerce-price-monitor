@@ -1,0 +1,106 @@
+"""The published numbers, counted again from the raw run files by ``scripts/recount.py``,
+which shares no code with ``src/pricemon``. A number on the page that the raw files do not
+give fails here."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import shutil
+from datetime import UTC, datetime
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _recount() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("recount", ROOT / "scripts" / "recount.py")
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_the_recount_shares_no_code_with_the_monitor() -> None:
+    text = (ROOT / "scripts" / "recount.py").read_text(encoding="utf-8")
+    assert "import pricemon" not in text
+    assert "from pricemon" not in text
+
+
+def test_every_published_number_is_what_the_raw_run_files_give() -> None:
+    result = _recount().recount(ROOT)
+    differ = [row for row in result.rows if row[3].startswith("DIFFERS")]
+    assert differ == []
+    assert result.differences == 0
+    assert len(result.rows) >= 60
+
+
+def _copy(tmp_path: Path) -> Path:
+    for name in ("runs.jsonl", "status.json", "lineup.json"):
+        (tmp_path / "data").mkdir(exist_ok=True)
+        shutil.copy(ROOT / "data" / name, tmp_path / "data" / name)
+    for name in ("runs", "changes", "latest", "public"):
+        shutil.copytree(ROOT / "data" / name, tmp_path / "data" / name)
+    (tmp_path / "config").mkdir()
+    shutil.copy(ROOT / "config" / "retired.yml", tmp_path / "config" / "retired.yml")
+    shutil.copy(ROOT / "README.md", tmp_path / "README.md")
+    return tmp_path
+
+
+def test_a_wrong_number_on_the_page_is_found(tmp_path: Path) -> None:
+    root = _copy(tmp_path)
+    status_path = root / "data" / "status.json"
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    status["schedule"]["missed"] = status["schedule"]["missed"] + 1
+    status["rows_today"] += 5
+    status_path.write_text(json.dumps(status), encoding="utf-8")
+    readme = root / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    readme.write_text(text.replace(" price drops", "1 price drops", 1), encoding="utf-8")
+    result = _recount().recount(root)
+    differ = {row[0] for row in result.rows if row[3].startswith("DIFFERS")}
+    assert "due runs missed" in differ
+    assert "rows live (status.json, feed, latest run record)" in differ
+    assert "README: the latest run's eight change counts" in differ
+
+
+def test_a_change_missing_from_the_log_is_found(tmp_path: Path) -> None:
+    root = _copy(tmp_path)
+    log = sorted((root / "data" / "changes").glob("*/*.csv"))[-1]
+    lines = log.read_text(encoding="utf-8").splitlines(keepends=True)
+    log.write_text("".join(lines[:-3]), encoding="utf-8")
+    result = _recount().recount(root)
+    differ = {row[0] for row in result.rows if row[3].startswith("DIFFERS")}
+    assert "runs whose change counts differ from the change log" in differ
+
+
+def _run(at: str, status: str, ok: int = 10, by: str | None = None) -> dict[str, Any]:
+    return {
+        "run_id": at,
+        "started_at": at,
+        "status": status,
+        "stores_ok": ok,
+        "stores_total": 10,
+        "dispatch": {"by": by} if by else None,
+    }
+
+
+def test_the_schedule_rule_on_a_small_run_log() -> None:
+    runs = [
+        _run("2027-03-01T06:17:30Z", "ok", by="trigger"),  # on time, complete
+        _run("2027-03-02T09:30:00Z", "partial", ok=5),  # late, in part
+        _run("2027-03-03T06:20:00Z", "held"),  # held, started on time
+        # 4 March: nothing
+        _run("2027-03-05T06:18:00Z", "crashed"),  # a crash delivers nothing
+        _run("2027-03-05T23:50:00Z", "ok"),  # late, the same UTC day
+        _run("2027-03-06T00:30:00Z", "ok"),  # before 06:17: belongs to no due run
+    ]
+    got = _recount().schedule(runs, datetime(2027, 3, 7, 1, 0, tzinfo=UTC))
+    assert got["slots"] == 6
+    assert (got["delivered"], got["delivered_complete"], got["partial"]) == (3, 2, 1)
+    assert (got["held"], got["missed"], got["late"], got["on_time"]) == (1, 2, 2, 2)
+    assert got["on_time_since"] == "2027-03-01T06:17:00Z"
+    assert (got["since_slots"], got["since_on_time"], got["since_missed"]) == (6, 2, 2)
