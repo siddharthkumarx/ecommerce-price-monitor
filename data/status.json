@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-23T06:53:55Z",
+  "generated_at": "2026-12-24T07:00:46Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 50,
-  "runs_total": 64,
-  "runs_good": 62,
+  "days_running": 51,
+  "runs_total": 65,
+  "runs_good": 63,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 55,
+    "delivered": 56,
     "complete_share": 0.9,
-    "delivered_complete": 47,
+    "delivered_complete": 48,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 38,
-      "on_time": 38,
+      "slots": 39,
+      "on_time": 39,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 56,
-    "on_time": 38,
+    "slots": 57,
+    "on_time": 39,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,30 +54,36 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261223T061713Z",
-    "started_at": "2026-12-23T06:17:13Z",
-    "status": "ok",
-    "duration_s": 2202.5,
-    "stores_ok": 160,
+    "run_id": "20261224T061714Z",
+    "started_at": "2026-12-24T06:17:14Z",
+    "status": "partial",
+    "duration_s": 2612.2,
+    "stores_ok": 159,
     "stores_total": 160,
-    "stores_published": 160,
-    "stores_stale": 0,
-    "stores_ok_share": 1.0,
-    "rows_live": 109845,
-    "rows_observed": 109845,
-    "rows_published": 109845,
-    "rows_carried": 0,
+    "stores_published": 159,
+    "stores_stale": 1,
+    "stores_ok_share": 0.994,
+    "rows_live": 107680,
+    "rows_observed": 108542,
+    "rows_published": 105940,
+    "rows_carried": 1740,
     "hold_reasons": [
-      "dagne-dover: rows fell from 466 to 216",
-      "nugget: rows fell from 281 to 181"
+      "bad-birdie: rows rose from 1740 to 2602"
     ],
     "held_label": null,
-    "next_run_at": "2026-12-24T06:17:00Z",
-    "stores_not_updated": [],
+    "next_run_at": "2026-12-25T06:17:00Z",
+    "stores_not_updated": [
+      {
+        "last_ok_at": "2026-12-23T06:17:13Z",
+        "reason": "held by a check: bad-birdie: rows rose from 1740 to 2602",
+        "status": "held",
+        "store_id": "bad-birdie"
+      }
+    ],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 109845,
-  "stores_read_today": 160,
+  "rows_today": 105940,
+  "stores_read_today": 159,
   "stores_listed": 160
 }

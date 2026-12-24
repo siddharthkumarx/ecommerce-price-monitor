@@ -28,10 +28,10 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 23 December 2026, 06:17 UTC, status `ok`, 160 of 160 stores updated.
-- **Rows in the latest snapshot:** 109,845 product options, all read by the run of 23 December 2026.
+- **Latest run:** 24 December 2026, 06:17 UTC, status `partial`, 159 of 160 stores updated.
+- **Rows in the latest snapshot:** 107,680 product options: 105,940 read by the run of 24 December 2026 from 159 of 160 stores, 1,740 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
 - **Stores by category:** apparel 17, audio 16, beauty 16, coffee_tea 21, fitness 13, home_kitchen 10, outdoor 22, pet 13, tech_accessories 15, toys_kids 17. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (64 runs for 56 due slots).
+- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (65 runs for 57 due slots).
 
 ## Files
 
@@ -278,8 +278,8 @@ The state files:
 ## Quality checks (latest run)
 
 - Second-source check: 160 of 160 checked products matched the product `.js` feed exactly.
-- Currency proof: 16 stores showed USD on a product page in this run; 144 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,211; stale compare-at prices below the price ignored: 7,612.
+- Currency proof: 26 stores showed USD on a product page in this run; 133 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,209; stale compare-at prices below the price ignored: 7,594.
 - A store that fails a check, or that a run-wide check points to, is held and keeps its last good data; the other stores publish. A whole run is held only for a proven run-wide fault (a run-wide check pointing to more than half of the stores read): then the last good data stays live, labelled "Held for a check" with its date and the next run (D-087).
 
 ## Limitations
