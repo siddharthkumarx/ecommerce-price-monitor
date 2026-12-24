@@ -128,6 +128,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `duplicate_variants` | integer | Options listed twice in one catalog; the first is kept |
 | `compare_at_ignored` | integer | "Was" prices below the price, or not an amount, dropped (the row stays) |
 | `free_variants` | integer | $0 options (free gifts) left out on purpose |
+| `rows_kept` | integer | Live rows kept as they were: their option is listed with no price that can be read ($0 or no amount); for 7 days at most, then the row leaves as removed |
 | `retired_rows_closed` | integer | Rows of retired stores taken out of the snapshot |
 | `stores_added` | list of text | Stores this run published that no run had published since they were listed (new stores, and stores listed again) |
 | `baseline_rows` | integer | `new` events of those stores: a starting point, not changes |
@@ -150,7 +151,7 @@ What an event is: a price move, a sale starting or ending, a stock flip, an opti
 | `next_run` | object | When the next run is due (D-087): `at` (UTC) and `why` (`retry`: the one same-day retry, about 90 minutes after this run; `daily`: the next daily slot) |
 | `feed` | object | The public feed of this run (every finished run writes it, a held run too, D-087): `written`, `bytes`, `daily_rows_dropped`, or `why` / `error` when it was not written |
 | `feed_written` | true/false | Whether the run wrote the public feed |
-| `summary` | object | Counts over the per-store reports: `js_checked`, `js_match`, `js_compare_at_diffs` ("was" prices that differed in the product `.js`; recorded, not blocking), `js_reused`, `jsonld_checked`, `jsonld_match`, `usd_stores`, `usd_reused`, `blocked`, `variants_held_back`, `variants_held` |
+| `summary` | object | Counts over the per-store reports: `js_checked`, `js_match`, `js_compare_at_diffs` ("was" prices that differed in the product `.js`: a mismatch, the store is not published that day), `js_reused`, `jsonld_checked`, `jsonld_match`, `usd_stores`, `usd_reused`, `blocked`, `variants_held_back`, `variants_held` |
 | `run_log` | object | `bytes` (this file with this line), `detail_bytes`, `alert_bytes` (30 MB) |
 | `detail` | text | Path of the run's detail file under `data/` |
 | `stores` | list of objects | The per-store reports (in the detail file) |
@@ -228,6 +229,7 @@ A store's report in a run's detail file (`stores[]`):
 | `retry_details` | list of text | Each retry: cause, request kind, `Retry-After` |
 | `request_log` | list | Each request: seconds since its shard of the run started, kind, answer. Dropped after 60 days |
 | `elapsed_s` | number | Seconds spent on the store |
+| `rows_kept` | object | Only when the run kept rows of the store as they were (see `rows_kept` of the run): option id and the day it was first kept |
 | `currencies` | list of text | Currencies its product page showed in this run |
 | `witnesses` | list of objects | The second-source check of the product picked for the day (fields below). Dropped after 60 days |
 | `content_flags` | object | Excluded categories the content screen found, with titles |
@@ -239,6 +241,7 @@ A store's report in a run's detail file (`stores[]`):
 | `currency_signal` | text | A change signal that asked for a new proof |
 | `class_wide_429s` | integer | 429 answers given while several stores were refused |
 | `js_memory` | text | Date of the `.js` match that stood in for a refused check |
+| `catalog_age_s` | integer | Seconds a cache had held the catalog's oldest answer, from its `Age` header; empty when no answer carried one. From 20 hours on the store is not published that run |
 
 Its second-source check (`witnesses[]`):
 
@@ -250,7 +253,7 @@ Its second-source check (`witnesses[]`):
 | `js_compared` | integer | Options compared |
 | `js_price_diffs` | integer | Options whose price differed (a mismatch) |
 | `js_stock_diffs` | integer | Options whose stock differed (a mismatch) |
-| `js_compare_at_diffs` | integer | Options whose "was" price differed (recorded, not a mismatch) |
+| `js_compare_at_diffs` | integer | Options whose "was" price differed (a mismatch, like a price that differed) |
 | `jsonld` | text | The page's JSON-LD: `match`, `mismatch`, `no_offers`, `missing` |
 | `jsonld_compared` | integer | Offers compared |
 | `jsonld_price_diffs` | integer | Offers whose price differed (recorded only) |
@@ -266,7 +269,7 @@ The state files:
 | File | Type | Content |
 |---|---|---|
 | `badges/*.json` | six files | shields.io endpoint files (`schemaVersion`, `label`, `message`, `color`): `days-running`, `last-run`, `missed-runs`, `on-time-runs`, `rows-today`, `stores-updated` |
-| `currency.json` | object | `updated_at`, `note`; `stores.<id>`: the latest product-page currency reading (`proven_at`, `currencies`, `host`, `handle`, `run_id`); `js_checks.<id>`: the latest product `.js` check (`checked_at`, `result`, `handle`, `run_id`) |
+| `currency.json` | object | `updated_at`, `note`; `stores.<id>`: the latest product-page currency reading (`proven_at`, `currencies`, `host`, `handle`, `run_id`, and `page`: whether that page's prices were the catalog's, `match` or `mismatch`); `js_checks.<id>`: the latest product `.js` check (`checked_at`, `result`, `handle`, `run_id`) |
 | `pace.json` | object | `updated_at`, `note`; `stores.<id>`: a store read slower or resting (`delay_s`, `clean_runs`, `last_rate_limited`, `rate_limited_runs`, `resting_since`, `resting_until`, and `rest_reason` when a new store group rests, D-080) |
 
 ## Collection
@@ -279,7 +282,7 @@ The state files:
 
 - Second-source check: 160 of 160 checked products matched the product `.js` feed exactly.
 - Currency proof: 26 stores showed USD on a product page in this run; 133 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
-- Rows rejected by validation: 0; $0 variants (free gifts, $0 items) left out: 1,209; stale compare-at prices below the price ignored: 7,594.
+- Rows rejected by validation: 0. $0 variants (free gifts, $0 items) are left out and a stale compare-at price below the price is ignored; each run's own counts of both are in `runs.jsonl` (`free_variants`, `compare_at_ignored`).
 - A store that fails a check, or that a run-wide check points to, is held and keeps its last good data; the other stores publish. A whole run is held only for a proven run-wide fault (a run-wide check pointing to more than half of the stores read): then the last good data stays live, labelled "Held for a check" with its date and the next run (D-087).
 
 ## Limitations

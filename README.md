@@ -33,13 +33,15 @@ The full table has 107,680 rows (105,940 read by the run of 24 December 2026, 1,
 
 In the run of 24 December 2026: 243 price drops, 35 price rises, 86 sales started, 1 sale ended, 305 items sold out, 507 items back in stock, 106 new product options, 272 product options removed. The biggest moves:
 
-| Store | Product | What changed | Before | Now |
-|---|---|---|---:|---:|
-| Lady White Co. | [OUR T-SHIRT 2-PACK - PIGMENT CEMENT (S)](https://ladywhiteco.com/products/2-pack-pigment-cement) | Price up (+71.4%) | $70.00 | $120.00 |
-| Lady White Co. | [OUR T-SHIRT 2-PACK - PIGMENT CEMENT (M)](https://ladywhiteco.com/products/2-pack-pigment-cement) | Price up (+71.4%) | $70.00 | $120.00 |
-| Lady White Co. | [OUR T-SHIRT 2-PACK - PIGMENT CEMENT (L)](https://ladywhiteco.com/products/2-pack-pigment-cement) | Price up (+71.4%) | $70.00 | $120.00 |
+| Store category | What changed | Before | Now |
+|---|---|---:|---:|
+| Apparel | Price up (+71.4%) | $70.00 | $120.00 |
+| Beauty | Price down, Sale started (-66.7%) | $15.00 | $5.00 |
+| Tech accessories | Price down (-35.0%) | $19.99 | $12.99 |
+| Outdoor | Price up (+31.0%) | $186.99 | $244.99 |
+| Home & kitchen | Price down, Sale started (-25.0%) | $21.00 | $15.75 |
 
-Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
+One row per store category, the biggest move in it. Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
@@ -66,7 +68,7 @@ A store joins only after clean reads, and one that stops reading cleanly leaves:
 
 - **Checked against a second source.** One product from every store is compared with a second source on the same store. Latest run: 160 of 160 checked products matched exactly.
 - **Real US prices.** Every store must show US dollars on its own product page at least once a week, or its new prices are held. Latest run: 26 stores showed US dollars on their page, 133 more used a proof from the last 7 days.
-- **Doubtful data is held back, not guessed.** A row, a store or a whole run that looks wrong is held, and the last good data stays live. Latest run: 0 rows set aside, 1,209 free gifts and $0 items left out on purpose, not held.
+- **Doubtful data is held back, not guessed.** A row, a store or a whole run that looks wrong is held, and the last good data stays live. Latest run: 0 rows set aside, not held.
 - **Nothing silently missing.** A store that was not updated keeps its last good prices, marked with the day they were read. Latest run: 159 of 160 stores updated; 1 kept its previous prices.
 - **A store that moved is taken out, not shown stale.** Now: none.
 - **Collected politely.** Public pages only, robots.txt respected, one page every few seconds. Latest run: 584 page requests in 43.5 minutes, and no store blocked us.
@@ -104,7 +106,6 @@ All of them in plain words: [docs/method.md](docs/method.md#what-broke-and-how-i
 SteadyData builds and runs monitors like this one for any set of online stores or websites.
 
 - **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
-- **Fixed price:** Plans from $99 a month: https://steadydata.co/pricing/
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample](https://steadydata.co/contact/)** · [hello@steadydata.co](mailto:hello@steadydata.co)
