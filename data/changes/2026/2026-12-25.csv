@@ -1,0 +1,1096 @@
+observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,event,old_price_cents,new_price_cents,old_compare_at_cents,new_compare_at_cents,price_change_pct
+2026-12-25T06:17:11Z,64-audio,7459701194985,42153111060713,high-end-cables,High End Cables,Pearl Premium / Standard 3.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,42153111093481,high-end-cables,High End Cables,Black Premium / Standard 3.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,42282529947881,high-end-cables,High End Cables,Pearl Premium / Balanced 2.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,42282530013417,high-end-cables,High End Cables,Black Premium / Balanced 2.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,47717920964841,high-end-cables,High End Cables,Pearl Premium / Balanced 4.4 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,47717920997609,high-end-cables,High End Cables,Black Premium / Balanced 4.4 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947380449513,high-end-cables,High End Cables,Copper Eight-Braid / Standard 3.5 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947380515049,high-end-cables,High End Cables,Copper Eight-Braid / Balanced 4.4 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947386675433,high-end-cables,High End Cables,Black Eight-Braid / Standard 3.5 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947386740969,high-end-cables,High End Cables,Black Eight-Braid / Balanced 4.4 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947386839273,high-end-cables,High End Cables,Pearl Eight-Braid / Balanced 2.5 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947386872041,high-end-cables,High End Cables,Pearl Eight-Braid / Balanced 4.4 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,49947386904809,high-end-cables,High End Cables,Pearl Eight-Braid / Standard 3.5 mm / 2-Pin,removed,34900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68593240408297,high-end-cables,High End Cables,Graphite Premium / Standard 3.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68593240441065,high-end-cables,High End Cables,Graphite Premium / Balanced 2.5 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68593240473833,high-end-cables,High End Cables,Graphite Premium / Balanced 4.4 mm / 2-Pin,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68593240506601,high-end-cables,High End Cables,Graphite Premium / Standard 3.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285329129,high-end-cables,High End Cables,Black Premium / Standard 3.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285361897,high-end-cables,High End Cables,Black Premium / Balanced 2.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285394665,high-end-cables,High End Cables,Black Premium / Balanced 4.4 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285460201,high-end-cables,High End Cables,Pearl Premium / Standard 3.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285492969,high-end-cables,High End Cables,Pearl Premium / Balanced 2.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68697285525737,high-end-cables,High End Cables,Pearl Premium / Balanced 4.4 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68754045239529,high-end-cables,High End Cables,Graphite Premium / Balanced 2.5 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,64-audio,7459701194985,68754045272297,high-end-cables,High End Cables,Graphite Premium / Balanced 4.4 mm / IPX,removed,24900,,,,
+2026-12-25T06:17:11Z,alaffia,6657077936226,39595751473250,everyday-coconut-conditioner-purely-coconut-16-fl-oz,"EveryDay Coconut Conditioner, Purely Coconut - 16 oz",Default Title,out_of_stock,520,520,1299,1299,
+2026-12-25T06:17:11Z,astral,8534298460374,45604571873494,kinisi-shorts-ws,Kinisi Hemp Shorts W's,Sirius Black / Medium,back_in_stock,7900,7900,,,
+2026-12-25T06:17:11Z,baboon-to-the-moon,6678305996871,42764892176455,city-backpack-24l,City Backpack (24L),Black,back_in_stock,13900,13900,13900,13900,
+2026-12-25T06:17:11Z,baboon-to-the-moon,9301725446215,50638925168711,final-few-city-backpack-24l,Final Few: City Backpack (24L),Aqua Drift,back_in_stock,9900,9900,13900,13900,
+2026-12-25T06:17:11Z,baboon-to-the-moon,9301725446215,50638925561927,final-few-city-backpack-24l,Final Few: City Backpack (24L),Crocodile,back_in_stock,9900,9900,13900,13900,
+2026-12-25T06:17:11Z,barebones-living,7005288824922,52253160735088,hoodoo-light,Hoodoo Light,Dusty Blue,out_of_stock,2799,2799,3499,3499,
+2026-12-25T06:17:11Z,beauty-bakerie,6371588225,19863507905,lip-whip-remover,Lip Whip Remover,Default Title,price_up,1050,1400,1400,1400,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371588225,19863507905,lip-whip-remover,Lip Whip Remover,Default Title,discount_end,1050,1400,1400,1400,
+2026-12-25T06:17:11Z,beauty-bakerie,6371588865,19863516929,sugar-lip-scrub,Sugar Lip Scrub - Vanilla,Default Title,price_up,900,1200,1200,1200,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371588865,19863516929,sugar-lip-scrub,Sugar Lip Scrub - Vanilla,Default Title,discount_end,900,1200,1200,1200,
+2026-12-25T06:17:11Z,beauty-bakerie,6371601409,19863572609,midnight-truffles-lip-whip,Midnight Truffles Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371601409,19863572609,midnight-truffles-lip-whip,Midnight Truffles Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,7605286145,24262876673,rose-pose-metallic-lip-whip,Rosé Posé Metallic Lip Whip,Kitchen Noise,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7605286145,24262876673,rose-pose-metallic-lip-whip,Rosé Posé Metallic Lip Whip,Kitchen Noise,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8179245249,27222550209,hazelnut-swirl-metallic-lip-whip,Hazelnut Swirl Metallic Lip Whip,Kitchen Noise,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8179245249,27222550209,hazelnut-swirl-metallic-lip-whip,Hazelnut Swirl Metallic Lip Whip,Kitchen Noise,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,76573900813,574508531725,coffee-cocoa-palette,Coffee & Cocoa Bronzer Palette,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,76573900813,574508531725,coffee-cocoa-palette,Coffee & Cocoa Bronzer Palette,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,1304401870957,12222676074605,milk-honey-highlighting-brush,Milk & Honey Highlighting Brush,Default Title,price_up,1350,1800,1800,2400,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1317332975725,12393045622893,deluxe-powder-brush,SophistiCAKED Deluxe Powder Brush,Default Title,price_up,1050,1400,1400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1317332975725,12393045622893,deluxe-powder-brush,SophistiCAKED Deluxe Powder Brush,Default Title,discount_end,1050,1400,1400,,
+2026-12-25T06:17:11Z,beauty-bakerie,1474116026477,13638246400109,iced-raspberries,Iced Raspberries,Default Title,price_up,750,1000,1000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1474116026477,13638246400109,iced-raspberries,Iced Raspberries,Default Title,discount_end,750,1000,1000,,
+2026-12-25T06:17:11Z,beauty-bakerie,1474116878445,13638266257517,drive-me-glazy,Drive Me Glazy,Default Title,price_up,1500,2000,2000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1474116878445,13638266257517,drive-me-glazy,Drive Me Glazy,Default Title,discount_end,1500,2000,2000,,
+2026-12-25T06:17:11Z,beauty-bakerie,1474117107821,13638266519661,cotton-candy-champagne-blush-palette,Cotton Candy Champagne Blush Palette,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1474117107821,13638266519661,cotton-candy-champagne-blush-palette,Cotton Candy Champagne Blush Palette,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,1480263008365,13764011425901,sugar-lip-scrub-strawberry,Sugar Lip Scrub - Strawberry,Default Title,price_up,900,1200,1200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1480263008365,13764011425901,sugar-lip-scrub-strawberry,Sugar Lip Scrub - Strawberry,Default Title,discount_end,900,1200,1200,,
+2026-12-25T06:17:11Z,beauty-bakerie,1503118327917,13973950070893,breakfast-in-bed-eyeshadow-palette,Breakfast In Bed Eyeshadow Palette,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1503118327917,13973950070893,breakfast-in-bed-eyeshadow-palette,Breakfast In Bed Eyeshadow Palette,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,1546846240877,14475595087981,323-foundation,323 W InstaBake Aqua Glass Foundation,Default Title,price_up,1050,1400,1400,3400,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1546846339181,14475595153517,327-foundation,327 CN InstaBake Aqua Glass Foundation,Default Title,price_up,1050,1400,1400,3400,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1546847879277,14475611734125,always-spray-your-grace-baking-spray,Spray Your Grace Baking Spray (Makeup Setting Mist),Default Title,price_up,1350,1800,1800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1546847879277,14475611734125,always-spray-your-grace-baking-spray,Spray Your Grace Baking Spray (Makeup Setting Mist),Default Title,discount_end,1350,1800,1800,,
+2026-12-25T06:17:11Z,beauty-bakerie,1680812703853,15716617519213,sugar-lip-scrub-peppermint,Sugar Lip Scrub - Peppermint,Default Title,price_up,900,1200,1200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1680812703853,15716617519213,sugar-lip-scrub-peppermint,Sugar Lip Scrub - Peppermint,Default Title,discount_end,900,1200,1200,,
+2026-12-25T06:17:11Z,beauty-bakerie,1682703974509,15729813160045,012-jamsterdam,012 - Jamsterdam InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1682704007277,15729813192813,008-karak-chai,008 - Karak Chai InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1682704105581,15729813291117,003-pretzelvania,003 - Pretzelvania InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1682704171117,15729813356653,009-sodium-cute,009 - Sodium Cute InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1682704236653,15729813389421,011-sundae,011 - Sundae InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1682704269421,15729813422189,004-baking-my-heart,004 - Baking My Heart InstaBake 3-in-1 Hydrating Concealer,Default Title,price_up,750,1000,1000,1800,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,4474420035693,31779444064365,mini-oat-translucent-flour-setting-powder,Mini Oat (Translucent) Flour Setting Powder,Default Title,price_up,1500,2000,2000,2000,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,4474420035693,31779444064365,mini-oat-translucent-flour-setting-powder,Mini Oat (Translucent) Flour Setting Powder,Default Title,discount_end,1500,2000,2000,2000,
+2026-12-25T06:17:11Z,beauty-bakerie,4581268881517,32283462074477,eyescream-paint-job,EyesCream Paint Job,Default Title,price_up,1500,2000,2000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,4581268881517,32283462074477,eyescream-paint-job,EyesCream Paint Job,Default Title,discount_end,1500,2000,2000,,
+2026-12-25T06:17:11Z,beauty-bakerie,4636126969965,32457132540013,brownie-bar-mini-palette,Brownie Bar,Default Title,price_up,1350,1800,1800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,4636126969965,32457132540013,brownie-bar-mini-palette,Brownie Bar,Default Title,discount_end,1350,1800,1800,,
+2026-12-25T06:17:11Z,beauty-bakerie,4800263356525,33026134835309,the-butter-hydrasilk-primer,The Butter HydraSilk Primer + Antioxidants,Default Title,price_up,1800,2400,2400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,4800263356525,33026134835309,the-butter-hydrasilk-primer,The Butter HydraSilk Primer + Antioxidants,Default Title,discount_end,1800,2400,2400,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728499626174,39812973396158,sprinkles-spices,Sprinkles & Spices Body Glitter,Default Title,price_up,1200,1600,1600,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728499626174,39812973396158,sprinkles-spices,Sprinkles & Spices Body Glitter,Default Title,discount_end,1200,1600,1600,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728694694078,39813491982526,cookie-jar-4-compacts-jar,Cookie Jar Vegan Eyelash Collection,Default Title,price_up,3000,4000,4000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728694694078,39813491982526,cookie-jar-4-compacts-jar,Cookie Jar Vegan Eyelash Collection,Default Title,discount_end,3000,4000,4000,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728703148222,39813504762046,waffle-things-matte-lipstick-waffle-brownie,Waffle Brownie,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728703148222,39813504762046,waffle-things-matte-lipstick-waffle-brownie,Waffle Brownie,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728707637438,39813508989118,waffle-things-matte-lipstick-chixnwaffle,Chix N Waffles,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728707637438,39813508989118,waffle-things-matte-lipstick-chixnwaffle,Chix N Waffles,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728709701822,39813511217342,waffle-things-matte-lipstick-waffogato,Waffogato,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728709701822,39813511217342,waffle-things-matte-lipstick-waffogato,Waffogato,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728710553790,39813511938238,waffle-things-matte-lipstick-homemade-waffle,Homemade Waffle,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728710553790,39813511938238,waffle-things-matte-lipstick-homemade-waffle,Homemade Waffle,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728711897278,39813513347262,waffle-things-matte-lipstick-waffles-or-pancakes,Waffles or Pancakes,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728711897278,39813513347262,waffle-things-matte-lipstick-waffles-or-pancakes,Waffles or Pancakes,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728712257726,39813516361918,waffle-things-matte-lipstick-waffle-pops,Waffle Pops,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728712257726,39813516361918,waffle-things-matte-lipstick-waffle-pops,Waffle Pops,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728712978622,39813517246654,waffle-things-matte-lipstick-waffle-taco,Waffle Taco,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728712978622,39813517246654,waffle-things-matte-lipstick-waffle-taco,Waffle Taco,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728716615870,39813522423998,artisan-brush-set,The Artisan Master Brush Collection,Default Title,price_up,1950,2600,2600,3000,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728718024894,39813525962942,parchment-paper,Parchment Paper,Default Title,price_up,1050,1400,1400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728718024894,39813525962942,parchment-paper,Parchment Paper,Default Title,discount_end,1050,1400,1400,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728721039550,39813535465662,lemon-bar,Lemon Bar,Default Title,price_up,1350,1800,1800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728721039550,39813535465662,lemon-bar,Lemon Bar,Default Title,discount_end,1350,1800,1800,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728722120894,39813536350398,the-chosen-bun-eyeshadow-palette,The Chosen Bun Palette,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728722120894,39813536350398,the-chosen-bun-eyeshadow-palette,The Chosen Bun Palette,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,6728723988670,39813537988798,sour-ya-doin-eyeshadow-palette,Sour Ya Doin? Eyeshadow Palette,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6728723988670,39813537988798,sour-ya-doin-eyeshadow-palette,Sour Ya Doin? Eyeshadow Palette,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,6996797685950,40755475218622,dont-be-chai-tea-toner-fresh-calming-essence,Don't Be Chai Tea Toner,Default Title,price_up,1650,2200,2200,2400,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7140960796862,41146454933694,grocery-bag,Grocery Bag Skin Care Tote,Default Title,price_up,1050,1400,1400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7140960796862,41146454933694,grocery-bag,Grocery Bag Skin Care Tote,Default Title,discount_end,1050,1400,1400,,
+2026-12-25T06:17:11Z,beauty-bakerie,8339437569,43079468286142,brown-flour-setting-powder,Cacao (Brown) Loose Flour Setting Powder,Default Title,price_up,1950,2600,2600,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8339437569,43079468286142,brown-flour-setting-powder,Cacao (Brown) Loose Flour Setting Powder,Default Title,discount_end,1950,2600,2600,,
+2026-12-25T06:17:11Z,beauty-bakerie,8339494977,43079472545982,yellow-flour-setting-powder,Cassava (Yellow) Loose Flour Setting Powder,Default Title,price_up,1950,2600,2600,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8339494977,43079472545982,yellow-flour-setting-powder,Cassava (Yellow) Loose Flour Setting Powder,Default Title,discount_end,1950,2600,2600,,
+2026-12-25T06:17:11Z,beauty-bakerie,8339483393,43079476609214,translucent-flour-setting-powder,Oat (Translucent) Loose Flour Setting Powder,Default Title,price_up,1950,2600,2600,2600,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8339483393,43079476609214,translucent-flour-setting-powder,Oat (Translucent) Loose Flour Setting Powder,Default Title,discount_end,1950,2600,2600,2600,
+2026-12-25T06:17:11Z,beauty-bakerie,1637175853165,43079476871358,almond-flour,Almond (Chestnut) Loose Flour Setting Powder,Default Title,price_up,1950,2600,2600,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1637175853165,43079476871358,almond-flour,Almond (Chestnut) Loose Flour Setting Powder,Default Title,discount_end,1950,2600,2600,,
+2026-12-25T06:17:11Z,beauty-bakerie,1637179490413,43079477592254,rice-flour,Rice (White) Loose Flour Setting Powder,Default Title,price_up,1950,2600,2600,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1637179490413,43079477592254,rice-flour,Rice (White) Loose Flour Setting Powder,Default Title,discount_end,1950,2600,2600,,
+2026-12-25T06:17:11Z,beauty-bakerie,1506447622253,43079480115390,black-blending-egg-beauty-sponges,Black Egg-cellence Beauty Sponges,Black,price_up,1500,2000,2000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1506447622253,43079480115390,black-blending-egg-beauty-sponges,Black Egg-cellence Beauty Sponges,Black,discount_end,1500,2000,2000,,
+2026-12-25T06:17:11Z,beauty-bakerie,379213447181,43079480311998,blending-egg-beauty-sponge,Bakeware Blending Egg Beauty Sponges,Pink & Turquoise,price_up,1350,1800,1800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,379213447181,43079480311998,blending-egg-beauty-sponge,Bakeware Blending Egg Beauty Sponges,Pink & Turquoise,discount_end,1350,1800,1800,,
+2026-12-25T06:17:11Z,beauty-bakerie,1474117075053,43079553679550,lollipop-liners,Lollipop Liner,Black,price_up,1500,2000,2000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,1474117075053,43079553679550,lollipop-liners,Lollipop Liner,Black,discount_end,1500,2000,2000,,
+2026-12-25T06:17:11Z,beauty-bakerie,10968384653,43096464654526,chocolate-for-breakfast,Chocolate for Breakfast Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,10968384653,43096464654526,chocolate-for-breakfast,Chocolate for Breakfast Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8628915853,43096468029630,berry-pop,Berry Pop Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8628915853,43096468029630,berry-pop,Berry Pop Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,10968379021,43096468684990,cake-d-ivoire,Cake d’Ivoire Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,10968379021,43096468684990,cake-d-ivoire,Cake d’Ivoire Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8178095169,43096470651070,bubblegum-crisis-lip-whip,Bubblegum Crisis Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8178095169,43096470651070,bubblegum-crisis-lip-whip,Bubblegum Crisis Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,10390042061,43096471011518,cherry-flambe-lip-whip,Cherry Flambé Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,10390042061,43096471011518,cherry-flambe-lip-whip,Cherry Flambé Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371584961,43096474386622,fortune-cookie-lip-whip,Fortune Cookie Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371584961,43096474386622,fortune-cookie-lip-whip,Fortune Cookie Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8178163201,43096475730110,honey-lip-whip,Honey Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8178163201,43096475730110,honey-lip-whip,Honey Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8178182785,43096476745918,i-like-to-chai-chai-lip-whip,I Like To Chai Chai Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8178182785,43096476745918,i-like-to-chai-chai-lip-whip,I Like To Chai Chai Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,364653084685,43096477663422,bowl-of-cherries-matte-lip-whip,Bowl of Cherries Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,364653084685,43096477663422,bowl-of-cherries-matte-lip-whip,Bowl of Cherries Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371604097,43096479858878,mon-cheri-lip-whip,Mon Chéri Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371604097,43096479858878,mon-cheri-lip-whip,Mon Chéri Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371599937,43096480383166,raspberry-tiramisu-lip-whip,Raspberry Tiramisú Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371599937,43096480383166,raspberry-tiramisu-lip-whip,Raspberry Tiramisú Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371600257,43096481300670,smores-doeuves-lip-whip,S'mores D'oeuvres Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371600257,43096481300670,smores-doeuves-lip-whip,S'mores D'oeuvres Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8178131521,43096482283710,salted-caramel-mocha-lip-whip,Salted Caramel Mocha Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8178131521,43096482283710,salted-caramel-mocha-lip-whip,Salted Caramel Mocha Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371600577,43096484446398,shes-just-jelly-lip-whip,She's Just Jelly Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371600577,43096484446398,shes-just-jelly-lip-whip,She's Just Jelly Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8178205697,43096485920958,syruptitious-lip-whip,Syruptitious Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8178205697,43096485920958,syruptitious-lip-whip,Syruptitious Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371584065,43096486117566,take-me-for-pomegranate-lip-whip,Take Me for Pomegranate Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371584065,43096486117566,take-me-for-pomegranate-lip-whip,Take Me for Pomegranate Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,6371603393,43096487067838,versailles-lip-whip,Versailles Matte Lip Whip,Default Title,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,6371603393,43096487067838,versailles-lip-whip,Versailles Matte Lip Whip,Default Title,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833869451454,43323425292478,hazelnut-dark-brown-bakeation,Hazelnut (Dark Brown) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833869451454,43323425292478,hazelnut-dark-brown-bakeation,Hazelnut (Dark Brown) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833877905598,43323434991806,cacao-brown-bakeation,Cacao (Brown) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833877905598,43323434991806,cacao-brown-bakeation,Cacao (Brown) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833899368638,43323474739390,almond-chestnut-bakeation,Almond (Chestnut) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833899368638,43323474739390,almond-chestnut-bakeation,Almond (Chestnut) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833903431870,43323484668094,plantain-caramel-bakeation,Plantain (Caramel) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833903431870,43323484668094,plantain-caramel-bakeation,Plantain (Caramel) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833925943486,43323521302718,cassava-yellow-bakeation,Cassava (Yellow) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833925943486,43323521302718,cassava-yellow-bakeation,Cassava (Yellow) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833928827070,43323525890238,himalayan-pink-bakeation,Himalayan (Pink) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833928827070,43323525890238,himalayan-pink-bakeation,Himalayan (Pink) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833933906110,43323542470846,tapioca-neutral-pink-bakeation,Tapioca (Neutral Pink) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833933906110,43323542470846,tapioca-neutral-pink-bakeation,Tapioca (Neutral Pink) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833936756926,43323549614270,oat-translucent-bakeation,Oat (Translucent) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833936756926,43323549614270,oat-translucent-bakeation,Oat (Translucent) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,7833940230334,43323560919230,rice-white-bakeation,Rice (White) Bakeation | Pressed Flour Setting Powder,Default Title,price_up,2100,2800,2800,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,7833940230334,43323560919230,rice-white-bakeation,Rice (White) Bakeation | Pressed Flour Setting Powder,Default Title,discount_end,2100,2800,2800,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517077694,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Sugar,price_up,1125,1500,1500,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517077694,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Sugar,discount_end,1125,1500,1500,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517110462,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Nutmeg,price_up,1125,1500,1500,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517110462,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Nutmeg,discount_end,1125,1500,1500,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517143230,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Cinnamon,price_up,1125,1500,1500,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517143230,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Cinnamon,discount_end,1125,1500,1500,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517175998,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Pepper,price_up,1125,1500,1500,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589426229438,45447517175998,sugar-and-spice-liquid-eyeshadow,Sugar and Spice Liquid Eyeshadow,Pepper,discount_end,1125,1500,1500,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589497041086,45447716143294,the-spice-rack-collection,The Spice Rack Collection,Default Title,price_up,3750,5000,5000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589497041086,45447716143294,the-spice-rack-collection,The Spice Rack Collection,Default Title,discount_end,3750,5000,5000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717847230,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Nutmeg,price_up,2250,3000,3000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717847230,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Nutmeg,discount_end,2250,3000,3000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717879998,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Sugar,price_up,2250,3000,3000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717879998,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Sugar,discount_end,2250,3000,3000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717912766,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Cinnamon,price_up,2250,3000,3000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717912766,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Cinnamon,discount_end,2250,3000,3000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717945534,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Pepper,price_up,2250,3000,3000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8589498515646,45447717945534,double-dip-eyeshadow-duo,Double Dip Eyeshadow Duo,Pepper,discount_end,2250,3000,3000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8592991125694,45461598044350,red-velvet-lip-whip-collection,Red Velvet Lip Whip Collection,Default Title,price_up,3750,5000,5000,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8592991125694,45461598044350,red-velvet-lip-whip-collection,Red Velvet Lip Whip Collection,Default Title,discount_end,3750,5000,5000,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271049918,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Cranberry Pump,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271049918,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Cranberry Pump,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271082686,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Tough Cookie,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271082686,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Tough Cookie,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271115454,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Red Velvet,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271115454,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Red Velvet,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271148222,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,That's My Jam,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271148222,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,That's My Jam,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271180990,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Cotton Candy,price_up,1650,2200,2200,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741200062,47606271180990,lip-slip-high-shine-gloss,Lip Slip High Shine Gloss,Cotton Candy,discount_end,1650,2200,2200,,
+2026-12-25T06:17:11Z,beauty-bakerie,8824741560510,47606273278142,gloss-life-collection,Gloss Life Collection,Default Title,price_up,6375,8500,8500,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8824741560510,47606273278142,gloss-life-collection,Gloss Life Collection,Default Title,discount_end,6375,8500,8500,,
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051730622,gimme-lip-duo,Gimme Lip Duos,Tough Cookie Duo,price_up,2550,3400,3400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051730622,gimme-lip-duo,Gimme Lip Duos,Tough Cookie Duo,discount_end,2550,3400,3400,,
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051763390,gimme-lip-duo,Gimme Lip Duos,Red Velvet Duo,price_up,2550,3400,3400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051763390,gimme-lip-duo,Gimme Lip Duos,Red Velvet Duo,discount_end,2550,3400,3400,,
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051796158,gimme-lip-duo,Gimme Lip Duos,That's My Jam Duo,price_up,2550,3400,3400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051796158,gimme-lip-duo,Gimme Lip Duos,That's My Jam Duo,discount_end,2550,3400,3400,,
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051828926,gimme-lip-duo,Gimme Lip Duos,Cotton Candy Duo,price_up,2550,3400,3400,,33.3
+2026-12-25T06:17:11Z,beauty-bakerie,8828932325566,47620051828926,gimme-lip-duo,Gimme Lip Duos,Cotton Candy Duo,discount_end,2550,3400,3400,,
+2026-12-25T06:17:11Z,cleer-audio,9732668096741,51379843465445,arc-5-gaming,ARC 5 Gaming,White,back_in_stock,19999,19999,22999,22999,
+2026-12-25T06:17:11Z,dagne-dover,6564694261831,39354213662791,mila-toiletry-organizer-small-onyx,"Mila Toiletry Organizer in Onyx, Small",Default Title,price_up,4500,6000,6000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6564694261831,39354213662791,mila-toiletry-organizer-small-onyx,"Mila Toiletry Organizer in Onyx, Small",Default Title,discount_end,4500,6000,6000,,
+2026-12-25T06:17:11Z,dagne-dover,6564694360135,39354213761095,mila-toiletry-organizer-small-moonbeam,"Mila Toiletry Organizer in Moonbeam, Small",Default Title,price_up,4500,6000,6000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6564694360135,39354213761095,mila-toiletry-organizer-small-moonbeam,"Mila Toiletry Organizer in Moonbeam, Small",Default Title,discount_end,4500,6000,6000,,
+2026-12-25T06:17:11Z,dagne-dover,6590693769287,39460915019847,landon-carryall-extra-large-onyx-reset,"Landon Carryall in Onyx, Extra Large",Default Title,price_up,20250,27000,27000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590693769287,39460915019847,landon-carryall-extra-large-onyx-reset,"Landon Carryall in Onyx, Extra Large",Default Title,discount_end,20250,27000,27000,,
+2026-12-25T06:17:11Z,dagne-dover,6590694817863,39460918001735,landon-carryall-large-storm-reset,"Landon Carryall in Storm, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590694817863,39460918001735,landon-carryall-large-storm-reset,"Landon Carryall in Storm, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,6590694981703,39460918231111,landon-carryall-medium-storm-reset,"Landon Carryall in Storm, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590694981703,39460918231111,landon-carryall-medium-storm-reset,"Landon Carryall in Storm, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,6590695047239,39460918296647,landon-carryall-medium-heather-grey-reset,"Landon Carryall in Heather Grey, Medium",Default Title,price_up,12600,21000,21000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,6590695047239,39460918296647,landon-carryall-medium-heather-grey-reset,"Landon Carryall in Heather Grey, Medium",Default Title,discount_end,12600,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,6590695145543,39460918460487,landon-carryall-small-storm-reset,"Landon Carryall in Storm, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590695145543,39460918460487,landon-carryall-small-storm-reset,"Landon Carryall in Storm, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,6590695505991,39460918853703,dakota-backpack-large-storm-reset,"Dakota Backpack in Storm, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590695505991,39460918853703,dakota-backpack-large-storm-reset,"Dakota Backpack in Storm, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,6590695669831,39460919050311,dakota-backpack-medium-storm-reset,"Dakota Backpack in Storm, Medium",Default Title,price_up,16875,22500,22500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590695669831,39460919050311,dakota-backpack-medium-storm-reset,"Dakota Backpack in Storm, Medium",Default Title,discount_end,16875,22500,22500,,
+2026-12-25T06:17:11Z,dagne-dover,6590695833671,39460919279687,dakota-backpack-small-storm-reset,"Dakota Backpack in Storm, Small",Default Title,price_up,13125,17500,17500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590695833671,39460919279687,dakota-backpack-small-storm-reset,"Dakota Backpack in Storm, Small",Default Title,discount_end,13125,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,6590696194119,39460919705671,micah-crossbody-onyx-reset,Micah Crossbody in Onyx,Default Title,price_up,9000,12000,12000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590696194119,39460919705671,micah-crossbody-onyx-reset,Micah Crossbody in Onyx,Default Title,discount_end,9000,12000,12000,,
+2026-12-25T06:17:11Z,dagne-dover,6590696292423,39460919803975,micah-crossbody-heather-grey-reset,Micah Crossbody in Heather Grey,Default Title,price_up,7200,12000,12000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,6590696292423,39460919803975,micah-crossbody-heather-grey-reset,Micah Crossbody in Heather Grey,Default Title,discount_end,7200,12000,12000,,
+2026-12-25T06:17:11Z,dagne-dover,6590696554567,39460920164423,hunter-toiletry-bag-large-storm-reset,"Hunter Toiletry Bag in Storm, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590696554567,39460920164423,hunter-toiletry-bag-large-storm-reset,"Hunter Toiletry Bag in Storm, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,6590696783943,39460920328263,hunter-toiletry-bag-small-storm-reset,"Hunter Toiletry Bag in Storm, Small",Default Title,price_up,4125,5500,5500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590696783943,39460920328263,hunter-toiletry-bag-small-storm-reset,"Hunter Toiletry Bag in Storm, Small",Default Title,discount_end,4125,5500,5500,,
+2026-12-25T06:17:11Z,dagne-dover,6590696947783,39460920524871,arlo-tech-organizer-large-onyx-reset,"Arlo Tech Organizer in Onyx, Large",Default Title,price_up,6000,8000,8000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590696947783,39460920524871,arlo-tech-organizer-large-onyx-reset,"Arlo Tech Organizer in Onyx, Large",Default Title,discount_end,6000,8000,8000,,
+2026-12-25T06:17:11Z,dagne-dover,6590697570375,39460921245767,wade-diaper-tote-large-heather-grey-reset,Wade Diaper Tote in Heather Grey,Default Title,price_up,15000,25000,25000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,6590697570375,39460921245767,wade-diaper-tote-large-heather-grey-reset,Wade Diaper Tote in Heather Grey,Default Title,discount_end,15000,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,6590697668679,39460921344071,indi-diaper-backpack-large-storm-reset,"Indi Diaper Backpack in Storm, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6590697668679,39460921344071,indi-diaper-backpack-large-storm-reset,"Indi Diaper Backpack in Storm, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,6590698127431,39460921933895,joey-changing-kit-heather-grey-reset,Joey Changing Kit in Heather Grey,Default Title,price_up,4800,8000,8000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,6590698127431,39460921933895,joey-changing-kit-heather-grey-reset,Joey Changing Kit in Heather Grey,Default Title,discount_end,4800,8000,8000,,
+2026-12-25T06:17:11Z,dagne-dover,6658967011399,39673009995847,allyn-tote-large-onyx-reset,"Allyn Tote in Onyx, Large",Default Title,price_up,31875,42500,42500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6658967011399,39673009995847,allyn-tote-large-onyx-reset,"Allyn Tote in Onyx, Large",Default Title,discount_end,31875,42500,42500,,
+2026-12-25T06:17:11Z,dagne-dover,6658967044167,39673010028615,allyn-tote-large-bone-reset,"Allyn Tote in Bone, Large",Default Title,price_up,31875,42500,42500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6658967044167,39673010028615,allyn-tote-large-bone-reset,"Allyn Tote in Bone, Large",Default Title,discount_end,31875,42500,42500,,
+2026-12-25T06:17:11Z,dagne-dover,6658967142471,39673010126919,allyn-tote-medium-onyx-reset,"Allyn Tote in Onyx, Medium",Default Title,price_up,30000,40000,40000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6658967142471,39673010126919,allyn-tote-medium-onyx-reset,"Allyn Tote in Onyx, Medium",Default Title,discount_end,30000,40000,40000,,
+2026-12-25T06:17:11Z,dagne-dover,6684259123271,39743659245639,landon-carryall-extra-large-camel,"Landon Carryall in Camel, Extra Large",Default Title,price_up,20250,27000,27000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6684259123271,39743659245639,landon-carryall-extra-large-camel,"Landon Carryall in Camel, Extra Large",Default Title,discount_end,20250,27000,27000,,
+2026-12-25T06:17:11Z,dagne-dover,6684259221575,39743659343943,landon-carryall-small-camel,"Landon Carryall in Camel, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6684259221575,39743659343943,landon-carryall-small-camel,"Landon Carryall in Camel, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,6684259582023,39743660392519,hunter-toiletry-bag-small-camel,"Hunter Toiletry Bag in Camel, Small",Default Title,price_up,4125,5500,5500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,6684259582023,39743660392519,hunter-toiletry-bag-small-camel,"Hunter Toiletry Bag in Camel, Small",Default Title,discount_end,4125,5500,5500,,
+2026-12-25T06:17:11Z,dagne-dover,7133512564807,41169951391815,jax-large-fanny-pack-onyx,Jax Large Fanny Pack in Onyx,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7133512564807,41169951391815,jax-large-fanny-pack-onyx,Jax Large Fanny Pack in Onyx,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,7133512597575,41169951424583,jax-large-fanny-pack-dune,Jax Large Fanny Pack in Dune,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7133512597575,41169951424583,jax-large-fanny-pack-dune,Jax Large Fanny Pack in Dune,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,7133512630343,41169951457351,jax-large-fanny-pack-dark-moss,Jax Large Fanny Pack in Dark Moss,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7133512630343,41169951457351,jax-large-fanny-pack-dark-moss,Jax Large Fanny Pack in Dark Moss,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,7133513154631,41169952309319,nora-crossbody-sling-dark-moss,Nora Shoulder Bag in Dark Moss,Default Title,price_up,9000,12000,12000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7133513154631,41169952309319,nora-crossbody-sling-dark-moss,Nora Shoulder Bag in Dark Moss,Default Title,discount_end,9000,12000,12000,,
+2026-12-25T06:17:11Z,dagne-dover,7133515022407,41169954537543,hunter-keychain-onyx,Hunter Keychain in Onyx,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7133515022407,41169954537543,hunter-keychain-onyx,Hunter Keychain in Onyx,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,7220902461511,41698917711943,bennie-day-sling-onyx,Bennie Sling in Onyx,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902461511,41698917711943,bennie-day-sling-onyx,Bennie Sling in Onyx,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,7220902559815,41698917810247,bennie-day-sling-dark-moss,Bennie Sling in Dark Moss,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902559815,41698917810247,bennie-day-sling-dark-moss,Bennie Sling in Dark Moss,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,7220902625351,41698917875783,bennie-day-sling-dune,Bennie Sling in Dune,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902625351,41698917875783,bennie-day-sling-dune,Bennie Sling in Dune,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,7220902658119,41698917908551,rhys-drawstring-pack-onyx,Rhys Backpack in Onyx,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902658119,41698917908551,rhys-drawstring-pack-onyx,Rhys Backpack in Onyx,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7220902723655,41698917974087,rhys-drawstring-pack-dune,Rhys Backpack in Dune,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902723655,41698917974087,rhys-drawstring-pack-dune,Rhys Backpack in Dune,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7220902789191,41698918039623,rhys-drawstring-pack-dark-moss,Rhys Backpack in Dark Moss,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7220902789191,41698918039623,rhys-drawstring-pack-dark-moss,Rhys Backpack in Dark Moss,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7481814777927,42613233909831,landon-carryall-large-cherry,"Landon Carryall in Cherry, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481814777927,42613233909831,landon-carryall-large-cherry,"Landon Carryall in Cherry, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,7481814876231,42613234008135,landon-carryall-medium-cherry,"Landon Carryall in Cherry, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481814876231,42613234008135,landon-carryall-medium-cherry,"Landon Carryall in Cherry, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7481814974535,42613234106439,landon-carryall-small-cherry,"Landon Carryall in Cherry, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481814974535,42613234106439,landon-carryall-small-cherry,"Landon Carryall in Cherry, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,7481815105607,42613234237511,dakota-backpack-medium-cherry,"Dakota Backpack in Cherry, Medium",Default Title,price_up,16875,22500,22500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481815105607,42613234237511,dakota-backpack-medium-cherry,"Dakota Backpack in Cherry, Medium",Default Title,discount_end,16875,22500,22500,,
+2026-12-25T06:17:11Z,dagne-dover,7481815433287,42613234565191,jax-large-fanny-pack-ancho,Jax Large Fanny Pack in Ancho,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481815433287,42613234565191,jax-large-fanny-pack-ancho,Jax Large Fanny Pack in Ancho,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,7481815564359,42613234696263,rhys-drawstring-pack-cherry,Rhys Backpack in Cherry,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481815564359,42613234696263,rhys-drawstring-pack-cherry,Rhys Backpack in Cherry,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7481815760967,42613234892871,rae-roll-top-dry-bag-cherry,Rae Roll-Top Dry Bag in Cherry,Default Title,price_up,3000,4000,4000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7481815760967,42613234892871,rae-roll-top-dry-bag-cherry,Rae Roll-Top Dry Bag in Cherry,Default Title,discount_end,3000,4000,4000,,
+2026-12-25T06:17:11Z,dagne-dover,7504914939975,42702402650183,noa-tote-onyx,Noa Tote in Onyx,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504914939975,42702402650183,noa-tote-onyx,Noa Tote in Onyx,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915038279,42702402748487,noa-tote-dune,Noa Tote in Dune,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504915038279,42702402748487,noa-tote-dune,Noa Tote in Dune,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915103815,42702402814023,enzo-messenger-bag-onyx,Enzo Messenger Bag in Onyx,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504915103815,42702402814023,enzo-messenger-bag-onyx,Enzo Messenger Bag in Onyx,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915202119,42702403010631,enzo-messenger-bag-cherry,Enzo Messenger Bag in Cherry,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504915202119,42702403010631,enzo-messenger-bag-cherry,Enzo Messenger Bag in Cherry,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915234887,42702403043399,rue-shoulder-bag-onyx,Rue Shoulder Bag in Onyx,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504915234887,42702403043399,rue-shoulder-bag-onyx,Rue Shoulder Bag in Onyx,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7504915267655,42702403076167,rue-shoulder-bag-dune,Rue Shoulder Bag in Dune,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7504915267655,42702403076167,rue-shoulder-bag-dune,Rue Shoulder Bag in Dune,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7504915398727,42702403207239,reid-computer-sling-16-inch-onyx,"Reid Computer Sling in Onyx, 16-inch",Default Title,price_up,6600,11000,11000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915398727,42702403207239,reid-computer-sling-16-inch-onyx,"Reid Computer Sling in Onyx, 16-inch",Default Title,discount_end,6600,11000,11000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915464263,42702403272775,reid-computer-sling-16-inch-storm,"Reid Computer Sling in Storm, 16-inch",Default Title,price_up,6600,11000,11000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915464263,42702403272775,reid-computer-sling-16-inch-storm,"Reid Computer Sling in Storm, 16-inch",Default Title,discount_end,6600,11000,11000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915497031,42702403305543,reid-computer-sling-16-inch-cherry,"Reid Computer Sling in Cherry, 16-inch",Default Title,price_up,6600,11000,11000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915497031,42702403305543,reid-computer-sling-16-inch-cherry,"Reid Computer Sling in Cherry, 16-inch",Default Title,discount_end,6600,11000,11000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915529799,42702403338311,reid-computer-sling-14-inch-onyx,"Reid Computer Sling in Onyx, 14-inch",Default Title,price_up,6000,10000,10000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915529799,42702403338311,reid-computer-sling-14-inch-onyx,"Reid Computer Sling in Onyx, 14-inch",Default Title,discount_end,6000,10000,10000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915595335,42702403403847,reid-computer-sling-14-inch-storm,"Reid Computer Sling in Storm, 14-inch",Default Title,price_up,6000,10000,10000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915595335,42702403403847,reid-computer-sling-14-inch-storm,"Reid Computer Sling in Storm, 14-inch",Default Title,discount_end,6000,10000,10000,,
+2026-12-25T06:17:11Z,dagne-dover,7504915628103,42702403436615,reid-computer-sling-14-inch-cherry,"Reid Computer Sling in Cherry, 14-inch",Default Title,price_up,6000,10000,10000,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7504915628103,42702403436615,reid-computer-sling-14-inch-cherry,"Reid Computer Sling in Cherry, 14-inch",Default Title,discount_end,6000,10000,10000,,
+2026-12-25T06:17:11Z,dagne-dover,7567975350343,42845993893959,dakota-stadium-backpack-clear,"Dakota Stadium Backpack in Clear, Small",Default Title,price_up,6375,8500,8500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7567975350343,42845993893959,dakota-stadium-backpack-clear,"Dakota Stadium Backpack in Clear, Small",Default Title,discount_end,6375,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,7567975383111,42845993926727,nora-stadium-shoulder-bag-clear,Nora Stadium Shoulder Bag in Clear,Default Title,price_up,4875,6500,6500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7567975383111,42845993926727,nora-stadium-shoulder-bag-clear,Nora Stadium Shoulder Bag in Clear,Default Title,discount_end,4875,6500,6500,,
+2026-12-25T06:17:11Z,dagne-dover,7567975415879,42845993959495,bennie-stadium-sling-clear,Bennie Stadium Sling in Clear,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7567975415879,42845993959495,bennie-stadium-sling-clear,Bennie Stadium Sling in Clear,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,7623402258503,43042020950087,andre-backpack-onyx,Andre Backpack in Onyx,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7623402258503,43042020950087,andre-backpack-onyx,Andre Backpack in Onyx,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7623402291271,43042021015623,andre-backpack-dark-moss,Andre Backpack in Dark Moss,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7623402291271,43042021015623,andre-backpack-dark-moss,Andre Backpack in Dark Moss,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7623402487879,43042021179463,andre-backpack-dune,Andre Backpack in Dune,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,7623402487879,43042021179463,andre-backpack-dune,Andre Backpack in Dune,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,7647604703303,43157914222663,super-soft-gigantic-tote-onyx,Super Soft Gigantic Tote in Onyx,Default Title,price_up,10500,17500,17500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604703303,43157914222663,super-soft-gigantic-tote-onyx,Super Soft Gigantic Tote in Onyx,Default Title,discount_end,10500,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604736071,43157914255431,super-soft-gigantic-tote-dune,Super Soft Gigantic Tote in Dune,Default Title,price_up,10500,17500,17500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604736071,43157914255431,super-soft-gigantic-tote-dune,Super Soft Gigantic Tote in Dune,Default Title,discount_end,10500,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604768839,43157914288199,super-soft-gigantic-tote-trench,Super Soft Gigantic Tote in Trench,Default Title,price_up,10500,17500,17500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604768839,43157914288199,super-soft-gigantic-tote-trench,Super Soft Gigantic Tote in Trench,Default Title,discount_end,10500,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604801607,43157914320967,super-soft-gigantic-tote-lapis,Super Soft Gigantic Tote in Lapis,Default Title,price_up,10500,17500,17500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604801607,43157914320967,super-soft-gigantic-tote-lapis,Super Soft Gigantic Tote in Lapis,Default Title,discount_end,10500,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604834375,43157914353735,super-soft-gigantic-tote-fuschia,Super Soft Gigantic Tote in Fuchsia,Default Title,price_up,10500,17500,17500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604834375,43157914353735,super-soft-gigantic-tote-fuschia,Super Soft Gigantic Tote in Fuchsia,Default Title,discount_end,10500,17500,17500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604867143,43157914386503,super-soft-large-tote-onyx,Super Soft Large Tote in Onyx,Default Title,price_up,9300,15500,15500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604867143,43157914386503,super-soft-large-tote-onyx,Super Soft Large Tote in Onyx,Default Title,discount_end,9300,15500,15500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604899911,43157914419271,super-soft-large-tote-dune,Super Soft Large Tote in Dune,Default Title,price_up,9300,15500,15500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604899911,43157914419271,super-soft-large-tote-dune,Super Soft Large Tote in Dune,Default Title,discount_end,9300,15500,15500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604932679,43157914452039,super-soft-large-tote-trench,Super Soft Large Tote in Trench,Default Title,price_up,9300,15500,15500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604932679,43157914452039,super-soft-large-tote-trench,Super Soft Large Tote in Trench,Default Title,discount_end,9300,15500,15500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604965447,43157914550343,super-soft-large-tote-lapis,Super Soft Large Tote in Lapis,Default Title,price_up,9300,15500,15500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604965447,43157914550343,super-soft-large-tote-lapis,Super Soft Large Tote in Lapis,Default Title,discount_end,9300,15500,15500,,
+2026-12-25T06:17:11Z,dagne-dover,7647604998215,43157914583111,super-soft-large-tote-fuschia,Super Soft Large Tote in Fuchsia,Default Title,price_up,9300,15500,15500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647604998215,43157914583111,super-soft-large-tote-fuschia,Super Soft Large Tote in Fuchsia,Default Title,discount_end,9300,15500,15500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605030983,43157914615879,super-soft-convertible-backpack-onyx,Super Soft Convertible Backpack in Onyx,Default Title,price_up,8700,14500,14500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605030983,43157914615879,super-soft-convertible-backpack-onyx,Super Soft Convertible Backpack in Onyx,Default Title,discount_end,8700,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605063751,43157914648647,super-soft-convertible-backpack-dune,Super Soft Convertible Backpack in Dune,Default Title,price_up,8700,14500,14500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605063751,43157914648647,super-soft-convertible-backpack-dune,Super Soft Convertible Backpack in Dune,Default Title,discount_end,8700,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605096519,43157914681415,super-soft-convertible-backpack-trench,Super Soft Convertible Backpack in Trench,Default Title,price_up,8700,14500,14500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605096519,43157914681415,super-soft-convertible-backpack-trench,Super Soft Convertible Backpack in Trench,Default Title,discount_end,8700,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605129287,43157914714183,super-soft-convertible-backpack-lapis,Super Soft Convertible Backpack in Lapis,Default Title,price_up,8700,14500,14500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605129287,43157914714183,super-soft-convertible-backpack-lapis,Super Soft Convertible Backpack in Lapis,Default Title,discount_end,8700,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605162055,43157914746951,super-soft-convertible-backpack-fuschia,Super Soft Convertible Backpack in Fuchsia,Default Title,price_up,8700,14500,14500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605162055,43157914746951,super-soft-convertible-backpack-fuschia,Super Soft Convertible Backpack in Fuchsia,Default Title,discount_end,8700,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605194823,43157914779719,super-soft-sling-onyx,Super Soft Sling in Onyx,Default Title,price_up,5100,8500,8500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605194823,43157914779719,super-soft-sling-onyx,Super Soft Sling in Onyx,Default Title,discount_end,5100,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605227591,43157914812487,super-soft-sling-dune,Super Soft Sling in Dune,Default Title,price_up,5100,8500,8500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605227591,43157914812487,super-soft-sling-dune,Super Soft Sling in Dune,Default Title,discount_end,5100,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605260359,43157914845255,super-soft-sling-trench,Super Soft Sling in Trench,Default Title,price_up,5100,8500,8500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605260359,43157914845255,super-soft-sling-trench,Super Soft Sling in Trench,Default Title,discount_end,5100,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605293127,43157914878023,super-soft-sling-lapis,Super Soft Sling in Lapis,Default Title,price_up,5100,8500,8500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605293127,43157914878023,super-soft-sling-lapis,Super Soft Sling in Lapis,Default Title,discount_end,5100,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,7647605325895,43157914910791,super-soft-sling-fuschia,Super Soft Sling in Fuchsia,Default Title,price_up,5100,8500,8500,,66.7
+2026-12-25T06:17:11Z,dagne-dover,7647605325895,43157914910791,super-soft-sling-fuschia,Super Soft Sling in Fuchsia,Default Title,discount_end,5100,8500,8500,,
+2026-12-25T06:17:11Z,dagne-dover,9102826274887,49823125897287,allyn-tote-in-brownstone-medium,"Allyn Tote in Brownstone, Medium",Default Title,price_up,30000,40000,40000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102826274887,49823125897287,allyn-tote-in-brownstone-medium,"Allyn Tote in Brownstone, Medium",Default Title,discount_end,30000,40000,40000,,
+2026-12-25T06:17:11Z,dagne-dover,9102828568647,49823135662151,allyn-tote-in-brownstone-large,"Allyn Tote in Brownstone, Large",Default Title,price_up,31875,42500,42500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102828568647,49823135662151,allyn-tote-in-brownstone-large,"Allyn Tote in Brownstone, Large",Default Title,discount_end,31875,42500,42500,,
+2026-12-25T06:17:11Z,dagne-dover,9102830469191,49823146967111,landon-carryall-in-brownstone-extra-large,"Landon Carryall in Brownstone, Extra Large",Default Title,price_up,20250,27000,27000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102830469191,49823146967111,landon-carryall-in-brownstone-extra-large,"Landon Carryall in Brownstone, Extra Large",Default Title,discount_end,20250,27000,27000,,
+2026-12-25T06:17:11Z,dagne-dover,9102835023943,49823163088967,landon-carryall-in-concrete-extra-large,"Landon Carryall in Concrete, Extra Large",Default Title,price_up,20250,27000,27000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102835023943,49823163088967,landon-carryall-in-concrete-extra-large,"Landon Carryall in Concrete, Extra Large",Default Title,discount_end,20250,27000,27000,,
+2026-12-25T06:17:11Z,dagne-dover,9102836858951,49823173902407,landon-carryall-in-stoop-extra-large,"Landon Carryall in Stoop, Extra Large",Default Title,price_up,20250,27000,27000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102836858951,49823173902407,landon-carryall-in-stoop-extra-large,"Landon Carryall in Stoop, Extra Large",Default Title,discount_end,20250,27000,27000,,
+2026-12-25T06:17:11Z,dagne-dover,9102839382087,49823185010759,landon-carryall-in-brownstone-large,"Landon Carryall in Brownstone, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102839382087,49823185010759,landon-carryall-in-brownstone-large,"Landon Carryall in Brownstone, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9102842953799,49823197331527,landon-carryall-in-concrete-large,"Landon Carryall in Concrete, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102842953799,49823197331527,landon-carryall-in-concrete-large,"Landon Carryall in Concrete, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9102982905927,49823405473863,landon-carryall-in-stoop-large,"Landon Carryall in Stoop, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102982905927,49823405473863,landon-carryall-in-stoop-large,"Landon Carryall in Stoop, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9102983659591,49823409209415,landon-carryall-in-fire-escape-large,"Landon Carryall in Fire Escape, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102983659591,49823409209415,landon-carryall-in-fire-escape-large,"Landon Carryall in Fire Escape, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9102984413255,49823409963079,landon-carryall-in-central-park-large,"Landon Carryall in Central Park, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102984413255,49823409963079,landon-carryall-in-central-park-large,"Landon Carryall in Central Park, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9102994866247,49823459475527,landon-carryall-in-brownstone-medium,"Landon Carryall in Brownstone, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9102994866247,49823459475527,landon-carryall-in-brownstone-medium,"Landon Carryall in Brownstone, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103003320391,49823481856071,landon-carryall-in-concrete-medium,"Landon Carryall in Concrete, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103003320391,49823481856071,landon-carryall-in-concrete-medium,"Landon Carryall in Concrete, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103106146375,49823606931527,landon-carryall-in-stoop-medium,"Landon Carryall in Stoop, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103106146375,49823606931527,landon-carryall-in-stoop-medium,"Landon Carryall in Stoop, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103116369991,49823657918535,landon-carryall-in-fire-escape-medium,"Landon Carryall in Fire Escape, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103116369991,49823657918535,landon-carryall-in-fire-escape-medium,"Landon Carryall in Fire Escape, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103117058119,49823658868807,landon-carryall-in-central-park-medium,"Landon Carryall in Central Park, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103117058119,49823658868807,landon-carryall-in-central-park-medium,"Landon Carryall in Central Park, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103117615175,49823661162567,landon-carryall-in-bubble-gum-medium,"Landon Carryall in Bubble Gum, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103117615175,49823661162567,landon-carryall-in-bubble-gum-medium,"Landon Carryall in Bubble Gum, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103133507655,49823737905223,landon-carryall-in-central-park-jersey-mesh-medium,"Landon Carryall in Central Park Jersey Mesh, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103133507655,49823737905223,landon-carryall-in-central-park-jersey-mesh-medium,"Landon Carryall in Central Park Jersey Mesh, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103134064711,49823739183175,landon-carryall-in-fire-escape-mesh-stripe-medium,"Landon Carryall in Fire Escape Varsity Stripe, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103134064711,49823739183175,landon-carryall-in-fire-escape-mesh-stripe-medium,"Landon Carryall in Fire Escape Varsity Stripe, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103134064711,49823739183175,landon-carryall-in-fire-escape-mesh-stripe-medium,"Landon Carryall in Fire Escape Varsity Stripe, Medium",Default Title,back_in_stock,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103135440967,49823740821575,landon-carryall-in-brownstone-small,"Landon Carryall in Brownstone, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103135440967,49823740821575,landon-carryall-in-brownstone-small,"Landon Carryall in Brownstone, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,9103137079367,49823752847431,landon-carryall-in-concrete-small,"Landon Carryall in Concrete, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103137079367,49823752847431,landon-carryall-in-concrete-small,"Landon Carryall in Concrete, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,9103139733575,49823770509383,landon-carryall-in-bubble-gum-small,"Landon Carryall in Bubble Gum, Small",Default Title,price_up,12750,17000,17000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103139733575,49823770509383,landon-carryall-in-bubble-gum-small,"Landon Carryall in Bubble Gum, Small",Default Title,discount_end,12750,17000,17000,,
+2026-12-25T06:17:11Z,dagne-dover,9103140323399,49823771131975,dakota-backpack-in-brownstone-large,"Dakota Backpack in Brownstone, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103140323399,49823771131975,dakota-backpack-in-brownstone-large,"Dakota Backpack in Brownstone, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103141306439,49823774179399,dakota-backpack-in-concrete-large,"Dakota Backpack in Concrete, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103141306439,49823774179399,dakota-backpack-in-concrete-large,"Dakota Backpack in Concrete, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103142649927,49823775883335,dakota-backpack-in-brownstone-medium,"Dakota Backpack in Brownstone, Medium",Default Title,price_up,16875,22500,22500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103142649927,49823775883335,dakota-backpack-in-brownstone-medium,"Dakota Backpack in Brownstone, Medium",Default Title,discount_end,16875,22500,22500,,
+2026-12-25T06:17:11Z,dagne-dover,9103149072455,49823790694471,dakota-backpack-in-brownstone-small,"Dakota Backpack in Brownstone, Small",Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103149072455,49823790694471,dakota-backpack-in-brownstone-small,"Dakota Backpack in Brownstone, Small",Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,9103158804551,49823837290567,micah-crossbody-in-brownstone,Micah Crossbody in Brownstone,Default Title,price_up,9000,12000,12000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103158804551,49823837290567,micah-crossbody-in-brownstone,Micah Crossbody in Brownstone,Default Title,discount_end,9000,12000,12000,,
+2026-12-25T06:17:11Z,dagne-dover,9103160082503,49823841288263,micah-crossbody-in-fire-escape,Micah Crossbody in Fire Escape,Default Title,price_up,9000,12000,12000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103160082503,49823841288263,micah-crossbody-in-fire-escape,Micah Crossbody in Fire Escape,Default Title,discount_end,9000,12000,12000,,
+2026-12-25T06:17:11Z,dagne-dover,9103171059783,49823880577095,mara-phone-sling-in-brownstone,Mara Phone Sling in Brownstone,Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103171059783,49823880577095,mara-phone-sling-in-brownstone,Mara Phone Sling in Brownstone,Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103173419079,49823888212039,mara-phone-sling-in-fire-escape,Mara Phone Sling in Fire Escape,Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103173419079,49823888212039,mara-phone-sling-in-fire-escape,Mara Phone Sling in Fire Escape,Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103174434887,49823891161159,mara-phone-sling-in-bubble-gum,Mara Phone Sling in Bubble Gum,Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103174434887,49823891161159,mara-phone-sling-in-bubble-gum,Mara Phone Sling in Bubble Gum,Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103175647303,49823897911367,hunter-toiletry-bag-in-brownstone-large,"Hunter Toiletry Bag in Brownstone, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103175647303,49823897911367,hunter-toiletry-bag-in-brownstone-large,"Hunter Toiletry Bag in Brownstone, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103176302663,49823902990407,hunter-toiletry-bag-in-concrete-large,"Hunter Toiletry Bag in Concrete, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103176302663,49823902990407,hunter-toiletry-bag-in-concrete-large,"Hunter Toiletry Bag in Concrete, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103182692423,49823933202503,hunter-toiletry-bag-in-stoop-large,"Hunter Toiletry Bag in Stoop, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103182692423,49823933202503,hunter-toiletry-bag-in-stoop-large,"Hunter Toiletry Bag in Stoop, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103192358983,49823960563783,hunter-toiletry-bag-in-fire-escape-large,"Hunter Toiletry Bag in Fire Escape, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103192358983,49823960563783,hunter-toiletry-bag-in-fire-escape-large,"Hunter Toiletry Bag in Fire Escape, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103199993927,49824016171079,hunter-toiletry-bag-in-central-park-large,"Hunter Toiletry Bag in Central Park, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103199993927,49824016171079,hunter-toiletry-bag-in-central-park-large,"Hunter Toiletry Bag in Central Park, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103200256071,49824016662599,hunter-toiletry-bag-in-bubble-gum-large,"Hunter Toiletry Bag in Bubble Gum, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103200256071,49824016662599,hunter-toiletry-bag-in-bubble-gum-large,"Hunter Toiletry Bag in Bubble Gum, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103200747591,49824020332615,hunter-toiletry-bag-in-fire-escape-mesh-stripe-large,"Hunter Toiletry Bag in Fire Escape Varsity Stripe, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103200747591,49824020332615,hunter-toiletry-bag-in-fire-escape-mesh-stripe-large,"Hunter Toiletry Bag in Fire Escape Varsity Stripe, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103200747591,49824020332615,hunter-toiletry-bag-in-fire-escape-mesh-stripe-large,"Hunter Toiletry Bag in Fire Escape Varsity Stripe, Large",Default Title,back_in_stock,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9103218212935,49824087932999,hunter-toiletry-bag-in-brownstone-small,"Hunter Toiletry Bag in Brownstone, Small",Default Title,price_up,4125,5500,5500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103218212935,49824087932999,hunter-toiletry-bag-in-brownstone-small,"Hunter Toiletry Bag in Brownstone, Small",Default Title,discount_end,4125,5500,5500,,
+2026-12-25T06:17:11Z,dagne-dover,9103218966599,49824091799623,hunter-toiletry-bag-in-fire-escape-small,"Hunter Toiletry Bag in Fire Escape, Small",Default Title,price_up,4125,5500,5500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103218966599,49824091799623,hunter-toiletry-bag-in-fire-escape-small,"Hunter Toiletry Bag in Fire Escape, Small",Default Title,discount_end,4125,5500,5500,,
+2026-12-25T06:17:11Z,dagne-dover,9103219359815,49824098353223,hunter-toiletry-bag-in-bubble-gum-small,"Hunter Toiletry Bag in Bubble Gum, Small",Default Title,price_up,4125,5500,5500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103219359815,49824098353223,hunter-toiletry-bag-in-bubble-gum-small,"Hunter Toiletry Bag in Bubble Gum, Small",Default Title,discount_end,4125,5500,5500,,
+2026-12-25T06:17:11Z,dagne-dover,9103280504903,49824743653447,jax-large-fanny-pack-in-brownstone,Jax Large Fanny Pack in Brownstone,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103280504903,49824743653447,jax-large-fanny-pack-in-brownstone,Jax Large Fanny Pack in Brownstone,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,9103333294151,49825161084999,jax-large-fanny-pack-in-concrete,Jax Large Fanny Pack in Concrete,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103333294151,49825161084999,jax-large-fanny-pack-in-concrete,Jax Large Fanny Pack in Concrete,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,9103387394119,49825538375751,nora-shoulder-bag-in-brownstone,Nora Shoulder Bag in Brownstone,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103387394119,49825538375751,nora-shoulder-bag-in-brownstone,Nora Shoulder Bag in Brownstone,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,9103408824391,49825707688007,nora-shoulder-bag-in-stoop,Nora Shoulder Bag in Stoop,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103408824391,49825707688007,nora-shoulder-bag-in-stoop,Nora Shoulder Bag in Stoop,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,9103412920391,49825738522695,nora-shoulder-bag-in-central-park,Nora Shoulder Bag in Central Park,Default Title,price_up,9750,13000,13000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103412920391,49825738522695,nora-shoulder-bag-in-central-park,Nora Shoulder Bag in Central Park,Default Title,discount_end,9750,13000,13000,,
+2026-12-25T06:17:11Z,dagne-dover,9103413772359,49825742880839,rhys-backpack-in-brownstone,Rhys Backpack in Brownstone,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103413772359,49825742880839,rhys-backpack-in-brownstone,Rhys Backpack in Brownstone,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,9103415115847,49825745535047,rhys-backpack-in-bubble-gum,Rhys Backpack in Bubble Gum,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103415115847,49825745535047,rhys-backpack-in-bubble-gum,Rhys Backpack in Bubble Gum,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,9103416787015,49825750319175,bennie-sling-in-brownstone,Bennie Sling in Brownstone,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103416787015,49825750319175,bennie-sling-in-brownstone,Bennie Sling in Brownstone,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,9103418949703,49825759821895,bennie-sling-in-concrete,Bennie Sling in Concrete,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103418949703,49825759821895,bennie-sling-in-concrete,Bennie Sling in Concrete,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,9103419670599,49825760575559,bennie-sling-in-central-park-jersey-mesh,Bennie Sling in Central Park Jersey Mesh,Default Title,price_up,7125,9500,9500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103419670599,49825760575559,bennie-sling-in-central-park-jersey-mesh,Bennie Sling in Central Park Jersey Mesh,Default Title,discount_end,7125,9500,9500,,
+2026-12-25T06:17:11Z,dagne-dover,9103421374535,49825764016199,noa-tote-in-brownstone,Noa Tote in Brownstone,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103421374535,49825764016199,noa-tote-in-brownstone,Noa Tote in Brownstone,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103422652487,49825766342727,noa-tote-in-fire-escape,Noa Tote in Fire Escape,Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103422652487,49825766342727,noa-tote-in-fire-escape,Noa Tote in Fire Escape,Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9103423602759,49825768144967,enzo-messenger-bag-in-brownstone,Enzo Messenger Bag in Brownstone,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103423602759,49825768144967,enzo-messenger-bag-in-brownstone,Enzo Messenger Bag in Brownstone,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,9103424454727,49825769914439,enzo-messenger-bag-in-concrete,Enzo Messenger Bag in Concrete,Default Title,price_up,15000,20000,20000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103424454727,49825769914439,enzo-messenger-bag-in-concrete,Enzo Messenger Bag in Concrete,Default Title,discount_end,15000,20000,20000,,
+2026-12-25T06:17:11Z,dagne-dover,9103426912327,49825785741383,rue-shoulder-bag-in-brownstone,Rue Shoulder Bag in Brownstone,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103426912327,49825785741383,rue-shoulder-bag-in-brownstone,Rue Shoulder Bag in Brownstone,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,9103427338311,49825786822727,rue-shoulder-bag-in-concrete,Rue Shoulder Bag in Concrete,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103427338311,49825786822727,rue-shoulder-bag-in-concrete,Rue Shoulder Bag in Concrete,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,9103428157511,49825787969607,rue-shoulder-bag-in-bubble-gum,Rue Shoulder Bag in Bubble Gum,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103428157511,49825787969607,rue-shoulder-bag-in-bubble-gum,Rue Shoulder Bag in Bubble Gum,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,9103428747335,49825788821575,indi-diaper-backpack-in-brownstone-large,"Indi Diaper Backpack in Brownstone, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103428747335,49825788821575,indi-diaper-backpack-in-brownstone-large,"Indi Diaper Backpack in Brownstone, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103429042247,49825789608007,indi-diaper-backpack-in-concrete-large,"Indi Diaper Backpack in Concrete, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103429042247,49825789608007,indi-diaper-backpack-in-concrete-large,"Indi Diaper Backpack in Concrete, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103429140551,49825790230599,indi-diaper-backpack-in-stoop-large,"Indi Diaper Backpack in Stoop, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103429140551,49825790230599,indi-diaper-backpack-in-stoop-large,"Indi Diaper Backpack in Stoop, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103429337159,49825790558279,indi-diaper-backpack-in-fire-escape-large,"Indi Diaper Backpack in Fire Escape, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103429337159,49825790558279,indi-diaper-backpack-in-fire-escape-large,"Indi Diaper Backpack in Fire Escape, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103429566535,49825794261063,indi-diaper-backpack-in-central-park-large,"Indi Diaper Backpack in Central Park, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103429566535,49825794261063,indi-diaper-backpack-in-central-park-large,"Indi Diaper Backpack in Central Park, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103430025287,49825797898311,indi-diaper-backpack-in-bubble-gum-large,"Indi Diaper Backpack in Bubble Gum, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103430025287,49825797898311,indi-diaper-backpack-in-bubble-gum-large,"Indi Diaper Backpack in Bubble Gum, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9103437594695,49825806516295,micro-landon-crossbody-in-brownstone,Micro Landon Crossbody in Brownstone,Default Title,price_up,4875,6500,6500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103437594695,49825806516295,micro-landon-crossbody-in-brownstone,Micro Landon Crossbody in Brownstone,Default Title,discount_end,4875,6500,6500,,
+2026-12-25T06:17:11Z,dagne-dover,9103442083911,49825814642759,micro-landon-crossbody-in-bubble-gum,Micro Landon Crossbody in Bubble Gum,Default Title,price_up,4875,6500,6500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103442083911,49825814642759,micro-landon-crossbody-in-bubble-gum,Micro Landon Crossbody in Bubble Gum,Default Title,discount_end,4875,6500,6500,,
+2026-12-25T06:17:11Z,dagne-dover,9103450374215,49825826472007,micro-landon-crossbody-in-central-park-jersey-mesh,Micro Landon Crossbody in Central Park Jersey Mesh,Default Title,price_up,4875,6500,6500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103450374215,49825826472007,micro-landon-crossbody-in-central-park-jersey-mesh,Micro Landon Crossbody in Central Park Jersey Mesh,Default Title,discount_end,4875,6500,6500,,
+2026-12-25T06:17:11Z,dagne-dover,9103540912199,49826151989319,pigeon-keychain,Pigeon Keychain in Concrete,Default Title,price_up,3750,5000,5000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103540912199,49826151989319,pigeon-keychain,Pigeon Keychain in Concrete,Default Title,discount_end,3750,5000,5000,,
+2026-12-25T06:17:11Z,dagne-dover,9103540912199,49826151989319,pigeon-keychain,Pigeon Keychain in Concrete,Default Title,back_in_stock,3750,5000,5000,,
+2026-12-25T06:17:11Z,dagne-dover,9103541305415,49826153693255,mara-keychain-in-brownstone,Mara Keychain in Brownstone,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103541305415,49826153693255,mara-keychain-in-brownstone,Mara Keychain in Brownstone,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9103542583367,49826162966599,mara-keychain-in-fire-escape,Mara Keychain in Fire Escape,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103542583367,49826162966599,mara-keychain-in-fire-escape,Mara Keychain in Fire Escape,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9103542583367,49826162966599,mara-keychain-in-fire-escape,Mara Keychain in Fire Escape,Default Title,back_in_stock,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9103549857863,49826190131271,mara-keychain-in-central-park-jersey-mesh,Mara Keychain in Central Park Jersey Mesh,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103549857863,49826190131271,mara-keychain-in-central-park-jersey-mesh,Mara Keychain in Central Park Jersey Mesh,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9103550513223,49826193899591,dakota-keychain-in-brownstone,Dakota Keychain in Brownstone,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103550513223,49826193899591,dakota-keychain-in-brownstone,Dakota Keychain in Brownstone,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9103612575815,49826618966087,dakota-keychain-in-fire-escape,Dakota Keychain in Fire Escape,Default Title,price_up,3375,4500,4500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9103612575815,49826618966087,dakota-keychain-in-fire-escape,Dakota Keychain in Fire Escape,Default Title,discount_end,3375,4500,4500,,
+2026-12-25T06:17:11Z,dagne-dover,9165780844615,50061817774151,landon-carryall-in-onyx-satin,"Landon Carryall in Onyx Satin, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9165780844615,50061817774151,landon-carryall-in-onyx-satin,"Landon Carryall in Onyx Satin, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9171700154439,50082777202759,landon-carryall-in-brownstone-satin,"Landon Carryall in Brownstone Satin, Large",Default Title,price_up,18000,24000,24000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171700154439,50082777202759,landon-carryall-in-brownstone-satin,"Landon Carryall in Brownstone Satin, Large",Default Title,discount_end,18000,24000,24000,,
+2026-12-25T06:17:11Z,dagne-dover,9171700809799,50082779922503,landon-carryall-in-onyx-satin-medium,"Landon Carryall in Onyx Satin, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171700809799,50082779922503,landon-carryall-in-onyx-satin-medium,"Landon Carryall in Onyx Satin, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9171701268551,50082781036615,landon-carryall-in-brownstone-satin-medium,"Landon Carryall in Brownstone Satin, Medium",Default Title,price_up,15750,21000,21000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171701268551,50082781036615,landon-carryall-in-brownstone-satin-medium,"Landon Carryall in Brownstone Satin, Medium",Default Title,discount_end,15750,21000,21000,,
+2026-12-25T06:17:11Z,dagne-dover,9171701825607,50082781691975,hunter-toiletry-bag-in-onyx-satin-large,"Hunter Toiletry Bag in Onyx Satin, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171701825607,50082781691975,hunter-toiletry-bag-in-onyx-satin-large,"Hunter Toiletry Bag in Onyx Satin, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9171702874183,50082790441031,hunter-toiletry-bag-in-brownstone-satin-large,"Hunter Toiletry Bag in Brownstone Satin, Large",Default Title,price_up,5625,7500,7500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171702874183,50082790441031,hunter-toiletry-bag-in-brownstone-satin-large,"Hunter Toiletry Bag in Brownstone Satin, Large",Default Title,discount_end,5625,7500,7500,,
+2026-12-25T06:17:11Z,dagne-dover,9171703529543,50082795487303,rue-shoulder-bag-in-onyx-satin,Rue Shoulder Bag in Onyx Satin,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171703529543,50082795487303,rue-shoulder-bag-in-onyx-satin,Rue Shoulder Bag in Onyx Satin,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,9171705266247,50082806792263,rue-shoulder-bag-in-brownstone-satin,Rue Shoulder Bag in Brownstone Satin,Default Title,price_up,10875,14500,14500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171705266247,50082806792263,rue-shoulder-bag-in-brownstone-satin,Rue Shoulder Bag in Brownstone Satin,Default Title,discount_end,10875,14500,14500,,
+2026-12-25T06:17:11Z,dagne-dover,9171706478663,50082814820423,indi-diaper-backpack-in-onyx-satin-large,"Indi Diaper Backpack in Onyx Satin, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171706478663,50082814820423,indi-diaper-backpack-in-onyx-satin-large,"Indi Diaper Backpack in Onyx Satin, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9171708444743,50082820948039,indi-diaper-backpack-in-brownstone-satin-large,"Indi Diaper Backpack in Brownstone Satin, Large",Default Title,price_up,18750,25000,25000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171708444743,50082820948039,indi-diaper-backpack-in-brownstone-satin-large,"Indi Diaper Backpack in Brownstone Satin, Large",Default Title,discount_end,18750,25000,25000,,
+2026-12-25T06:17:11Z,dagne-dover,9171716341831,50082853879879,mila-toiletry-organizer-in-onyx-satin-large,"Mila Toiletry Organizer in Brownstone Satin, Large",Default Title,price_up,6000,8000,8000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171716341831,50082853879879,mila-toiletry-organizer-in-onyx-satin-large,"Mila Toiletry Organizer in Brownstone Satin, Large",Default Title,discount_end,6000,8000,8000,,
+2026-12-25T06:17:11Z,dagne-dover,9171738427463,50082996584519,bow-keychain-onyx-satin,Bow Keychain in Onyx Satin,Default Title,price_up,3000,4000,4000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171738427463,50082996584519,bow-keychain-onyx-satin,Bow Keychain in Onyx Satin,Default Title,discount_end,3000,4000,4000,,
+2026-12-25T06:17:11Z,dagne-dover,9171738492999,50082996650055,bow-keychain-brownstone-satin,Bow Keychain in Brownstone Satin,Default Title,price_up,3000,4000,4000,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171738492999,50082996650055,bow-keychain-brownstone-satin,Bow Keychain in Brownstone Satin,Default Title,discount_end,3000,4000,4000,,
+2026-12-25T06:17:11Z,dagne-dover,9171738525767,50082996682823,jingle-bell-keychain-brownstone,Jingle Bell Keychain in Brownstone,Default Title,price_up,2625,3500,3500,,33.3
+2026-12-25T06:17:11Z,dagne-dover,9171738525767,50082996682823,jingle-bell-keychain-brownstone,Jingle Bell Keychain in Brownstone,Default Title,discount_end,2625,3500,3500,,
+2026-12-25T06:17:11Z,danessa-myricks-beauty,7962666598647,43961186844919,yummy-skin-blurring-balm-powder,Yummy Skin Blurring Balm Powder,7,out_of_stock,3900,3900,,,
+2026-12-25T06:17:11Z,danessa-myricks-beauty,7966259347703,49402436780279,yummy-skin-blurring-balm-powder-flushed,Yummy Skin Blurring Balm Powder Flushed,Red Velvet,out_of_stock,2700,2700,,,
+2026-12-25T06:17:11Z,danessa-myricks-beauty,9803298930935,50144692371703,get-lifted-tool,Get Lifted Tool,Default Title,out_of_stock,1500,1500,,,
+2026-12-25T06:17:11Z,dustin-s-fishtanks,7718667190454,44313645744310,cryptocoryne-petchii,"Cryptocoryne 'Petchii""",Bound,out_of_stock,995,995,,,
+2026-12-25T06:17:11Z,dustin-s-fishtanks,9899217613,44990817271990,water-wisteria,Water Wisteria AKA The HARDIEST Hygrophila (Hygrophila difformis),Above Water,out_of_stock,895,895,1500,1500,
+2026-12-25T06:17:11Z,elevate-jump-ropes,9777646993749,50242105082197,jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,10x 1x 50MIN,price_up,54500,54600,,,0.2
+2026-12-25T06:17:11Z,elevate-jump-ropes,9777647583573,50242105999701,online-jump-rope-coaching,1-on-1 Jump Rope Coaching – Expert Training,10x 50MIN,price_up,43600,43700,,,0.2
+2026-12-25T06:17:11Z,elevate-jump-ropes,9858261123413,50511487107413,elevate-speed-rope-max-serenity,Speed Jump Rope – Royal Blue,Default Title,out_of_stock,2999,2999,,,
+2026-12-25T06:17:11Z,elevate-jump-ropes,11565126779221,54842693714261,elevate-rope-gift-card,Elevate Rope gift card,"€10,00",price_up,1090,1091,,,0.1
+2026-12-25T06:17:11Z,elevate-jump-ropes,11565126779221,54842693747029,elevate-rope-gift-card,Elevate Rope gift card,"€25,00",price_up,2725,2728,,,0.1
+2026-12-25T06:17:11Z,elevate-jump-ropes,11565126779221,54842693779797,elevate-rope-gift-card,Elevate Rope gift card,"€50,00",price_up,5450,5456,,,0.1
+2026-12-25T06:17:11Z,elevate-jump-ropes,11565126779221,54842693812565,elevate-rope-gift-card,Elevate Rope gift card,"€100,00",price_up,10900,10912,,,0.1
+2026-12-25T06:17:11Z,flair-espresso,10521444450606,52030242193710,flair-49-pro-bottomless-basket,Flair 49 PRO Bottomless Basket,Default Title,back_in_stock,1900,1900,,,
+2026-12-25T06:17:11Z,fringe-studio,9042478367028,47819188601140,jt-blue-bird-weekly-non-dated-planner,JT Blue Bird Weekly Non-Dated Planner,Single,out_of_stock,1800,1800,,,
+2026-12-25T06:17:11Z,fringe-studio,9047031775540,47831087972660,esp-white-flower-slim-paperback-spiral-journal,White Flower Slim Paperback Spiral Journal,Single,out_of_stock,1200,1200,,,
+2026-12-25T06:17:11Z,gamma-sports,10410553246011,51334127092027,mrsg-rotational-gripper,MRSG Rotational Gripper,Die Cast,out_of_stock,5599,5599,,,
+2026-12-25T06:17:11Z,hyperx,8226365603997,45263142748317,hyperx-pulsefire-haste-2-core-wireless-gaming-mouse,HyperX Pulsefire Haste 2 Core – Wireless Gaming Mouse,Black,back_in_stock,4999,4999,,,
+2026-12-25T06:17:11Z,hyperx,8789866381469,47443466780829,omen-35l-gaming-desktop-gt16-0285t,"OMEN 35L Gaming Desktop GT16-0285t PC, Windows 11 Home, Intel® Core™ Ultra 9, 64GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5080, Black",Shadow Black,back_in_stock,649999,649999,,,
+2026-12-25T06:17:11Z,hyperx,7764616118429,48636596879517,hyperx-cloud-iii-wired-gaming-headset,HyperX Cloud III – Gaming Headset,Black-Blue,out_of_stock,9999,9999,,,
+2026-12-25T06:17:11Z,hyperx,15423520669853,67733905113245,hyperx-bundle-omen-27-fhd-144hz-gaming-monitor-cloud-iii-wired-headset-pulsefire-saga-wired-mouse,"HyperX Bundle - OMEN 27 Inch FHD 144Hz Gaming Monitor, Cloud III Wired Headset, Pulsefire Saga Wired Mouse",Black-Blue,out_of_stock,35277,35277,39997,39997,
+2026-12-25T06:17:11Z,jeffree-star-cosmetics,8161006321791,44560436068479,roses-joggers,Roses Joggers,Black/Red / 2X-Large,out_of_stock,5400,5400,5400,5400,
+2026-12-25T06:17:11Z,joola,8701418307798,46065898946774,mens-woven-9-shorts,"Men's Woven 9"" Shorts",XL / Black,out_of_stock,2397,2397,3995,3995,
+2026-12-25T06:17:11Z,joola,8867356147926,46537191391446,womens-court-racerback-dress,Women's Court Racerback Dress,M / Navy,out_of_stock,1495,1495,7495,7495,
+2026-12-25T06:17:11Z,joola,9051895955670,47090631016662,joola-duo-pro-red-table-tennis-racket,JOOLA Duo Pro Red Table Tennis Racket,Default Title,back_in_stock,2620,2620,3495,3495,
+2026-12-25T06:17:11Z,joola,9143026548950,47444136296662,joola-tour-elite-pickleball-bag,JOOLA Tour Elite Pickleball Bag,Blue Breeze,back_in_stock,10995,10995,10995,10995,
+2026-12-25T06:17:11Z,joola,9307662385366,48031368577238,joola-pickleball-plushie,JOOLA Pickleball Plushie,Default Title,back_in_stock,1295,1295,1295,1295,
+2026-12-25T06:17:11Z,joola,9311210897622,48050056397014,joola-pro-v-keychains,JOOLA Pro V Keychains,Perseus,back_in_stock,995,995,995,995,
+2026-12-25T06:17:11Z,joola,9334616228054,48148274839766,joola-scorpeus-pro-v-pickleball-paddle-rally-rocket,JOOLA Scorpeus Pro V Rally Rocket Pickleball Paddle,16mm,back_in_stock,19995,19995,32995,32995,
+2026-12-25T06:17:11Z,joola,9311203885270,48384281247958,funksh1n_pb-r4lly-womens-shoe,FUNKSH1n_PB: R4LLy,White/Light Pink / 8.5,back_in_stock,17995,17995,17995,17995,
+2026-12-25T06:17:11Z,joola,9392903684310,48394152050902,mens-tt-leopard-gradient-crew-short-sleeve,Men's TT Leopard Gradient Crew Short Sleeve,L / Leopard Gradient Print/Purple Dusk,back_in_stock,995,995,995,995,
+2026-12-25T06:17:11Z,joola,9392905126102,48394155557078,womens-tt-color-blocked-raglan-short-sleeve,Women's TT Color Blocked Raglan Short Sleeve,XL / Stone Gray,out_of_stock,995,995,995,995,
+2026-12-25T06:17:11Z,joola,9461705736406,50062258536662,hc-5-woven-shorts,"HC 5"" Woven Shorts",3XL / Black/Black,out_of_stock,3495,3495,3495,3495,
+2026-12-25T06:17:11Z,joola,9500233990358,50363570159830,joola-astro-pickleball-set,JOOLA Astro Pickleball Set,Default Title,back_in_stock,2995,2995,6995,6995,
+2026-12-25T06:17:11Z,joola,8866528657622,68150607904982,mens-woven-shorts-5,"Men's Woven Shorts (5"")",S / Black,out_of_stock,2697,2697,4495,4495,
+2026-12-25T06:17:11Z,joola,8770084077782,68150618849494,mens-club-polo-fall,Men's Club Polo,M / Hushed Mint,back_in_stock,1495,1495,5495,5495,
+2026-12-25T06:17:11Z,juvia-s-place,1577668640871,15421524344935,heroine-glow-ii,The Heroine Glow II Highlighter,Default Title,removed,900,,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973197927,lip-gloss,Lip Gloss,It's Glass,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973197927,lip-gloss,Lip Gloss,It's Glass,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973230695,lip-gloss,Lip Gloss,It's Electric,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973230695,lip-gloss,Lip Gloss,It's Electric,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973263463,lip-gloss,Lip Gloss,So Glazed,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973263463,lip-gloss,Lip Gloss,So Glazed,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973296231,lip-gloss,Lip Gloss,Caramel Rose,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973296231,lip-gloss,Lip Gloss,Caramel Rose,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973328999,lip-gloss,Lip Gloss,Barely There,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973328999,lip-gloss,Lip Gloss,Barely There,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973361767,lip-gloss,Lip Gloss,Kiss Me,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973361767,lip-gloss,Lip Gloss,Kiss Me,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973394535,lip-gloss,Lip Gloss,Sis!,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,4649662644327,32651973394535,lip-gloss,Lip Gloss,Sis!,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982438503,lip-liner,Luxe Lip Liner,Kola,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982471271,lip-liner,Luxe Lip Liner,Scorpio,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982504039,lip-liner,Luxe Lip Liner,So Rare,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982536807,lip-liner,Luxe Lip Liner,Lush,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982569575,lip-liner,Luxe Lip Liner,Love Me,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,32651982602343,lip-liner,Luxe Lip Liner,Sweet Nothing,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730349159,nude-lipstick,The Nudes Velvety Matte Lipstick,In Vogue,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730381927,nude-lipstick,The Nudes Velvety Matte Lipstick,Mademoiselle,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730414695,nude-lipstick,The Nudes Velvety Matte Lipstick,Libra,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730447463,nude-lipstick,The Nudes Velvety Matte Lipstick,Me,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730480231,nude-lipstick,The Nudes Velvety Matte Lipstick,Chic,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730512999,nude-lipstick,The Nudes Velvety Matte Lipstick,#2020,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730545767,nude-lipstick,The Nudes Velvety Matte Lipstick,A Mauve Moment,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730578535,nude-lipstick,The Nudes Velvety Matte Lipstick,Kebi,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730611303,nude-lipstick,The Nudes Velvety Matte Lipstick,Cocoa,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730644071,nude-lipstick,The Nudes Velvety Matte Lipstick,Toffee,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730676839,nude-lipstick,The Nudes Velvety Matte Lipstick,Muted,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4650003464295,32653730709607,nude-lipstick,The Nudes Velvety Matte Lipstick,Lady,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927532941415,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Mango,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927532941415,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Mango,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533039719,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Berries,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533039719,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Berries,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533105255,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Caramel,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533105255,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Caramel,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533138023,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Passion Fruit,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533138023,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Passion Fruit,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533170791,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Peppermint,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,4730508181607,32927533170791,the-nourishing-lip-balms,The Nubian Nourishing Lip Balm,Peppermint,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683101799,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,So Red,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683134567,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Afrik,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683167335,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,The Perfect Red,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683200103,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Rouge,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683232871,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Rude Girl,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683265639,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Fierce,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683298407,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Frenemy,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683331175,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Drama Queen,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756478591079,33061683363943,the-nude-velvety-matte-lipstick,The Reds & Berries Velvety Matte Lipstick,Oh Damn,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063903920231,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,Sweet Beets,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063903952999,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,Ruby Rose,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063903985767,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,She's Royal,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063904018535,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,Maroon,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063904051303,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,Cherry Love,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,4756819411047,33063904084071,the-reds-and-berries-gloss,The Reds & Berries Lip Gloss,Culture,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6551253516391,39314576736359,bronzed-lip-gloss,Bronzed Lip Gloss,Bronzed Sugar,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6551253516391,39314576736359,bronzed-lip-gloss,Bronzed Lip Gloss,Bronzed Sugar,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6551253516391,39314576769127,bronzed-lip-gloss,Bronzed Lip Gloss,Bronzed Honey Rose,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6551253516391,39314576769127,bronzed-lip-gloss,Bronzed Lip Gloss,Bronzed Honey Rose,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,39469516390503,lip-liner,Luxe Lip Liner,Brownie,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,39469517275239,lip-liner,Luxe Lip Liner,Ruby,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,4649665331303,39469517504615,lip-liner,Luxe Lip Liner,Wine,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,6647495458919,39656297693287,c-est-la-vie-lipstick,C’est La Vie Matte Liquid Lipstick,Default Title,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,6647495458919,39656297693287,c-est-la-vie-lipstick,C’est La Vie Matte Liquid Lipstick,Default Title,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,6647495458919,39656297693287,c-est-la-vie-lipstick,C’est La Vie Matte Liquid Lipstick,Default Title,out_of_stock,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,6657354072167,39700731527271,nubian-earth-lip-gloss,Nubian Earth Lip Gloss,Oasis,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657354072167,39700731560039,nubian-earth-lip-gloss,Nubian Earth Lip Gloss,Mirage,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657354072167,39700731592807,nubian-earth-lip-gloss,Nubian Earth Lip Gloss,Nubian Nude,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657354072167,39700731625575,nubian-earth-lip-gloss,Nubian Earth Lip Gloss,Meroe,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743585895,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Nubian Sand,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743618663,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Nile,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743651431,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Morocco,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743684199,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Soil,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743716967,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Clay,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6657356136551,39700743749735,nubian-earth-matte-lipstick,Nubian Earth Velvety Matte Lipstick,Sheeba,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768004711,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Flower Girl,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768004711,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Flower Girl,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768037479,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Pink Bae,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768037479,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Pink Bae,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768070247,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Lavenda,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6669454344295,39755768070247,garden-of-juvias-lip-gloss,Garden of Juvia's Lip Gloss,Lavenda,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652382311,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Mochaccino,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652415079,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Salted Caramel,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652447847,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Brown Sugar,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652447847,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Brown Sugar,out_of_stock,500,840,1400,1400,
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652480615,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cream de Cacao,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652513383,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Butterscotch,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652546151,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Kenyan Koffee,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960652578919,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Chocolate Drip,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960655200359,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Macchiato,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960655233127,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Dulce Latte,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960655265895,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Honey Honey,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960655298663,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Cookie Butter,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6725268340839,39960655331431,the-coffee-lip-gloss,The Coffee Shop Lip Gloss,Coffee Break,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938540135,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Coffee Bean,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938540135,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Coffee Bean,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938572903,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Espresso,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938572903,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Espresso,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938605671,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Cocoa Latte,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,6726114869351,39962938605671,coffee-shop-luxe-lip-liner,The Coffee Shop Luxe Lip Liner,Cocoa Latte,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,6734300479591,39981425754215,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Strawberry n' Cream,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6734300479591,39981425786983,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Pineapple Pearl,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6734300479591,39981425819751,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Neopolitan,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6734300479591,39981425852519,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Choco Milo,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6734300479591,39981425885287,the-candy-shop-lip-gloss,The Candy Shop Lip Gloss,Bubblegum,price_up,500,840,1400,1400,68.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683900007,magic-lip-oils,Magic Lip Oil,Sweet Orange,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683900007,magic-lip-oils,Magic Lip Oil,Sweet Orange,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683932775,magic-lip-oils,Magic Lip Oil,Mango,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683932775,magic-lip-oils,Magic Lip Oil,Mango,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683965543,magic-lip-oils,Magic Lip Oil,Honeydew,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683965543,magic-lip-oils,Magic Lip Oil,Honeydew,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683998311,magic-lip-oils,Magic Lip Oil,Blueberry,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154683998311,magic-lip-oils,Magic Lip Oil,Blueberry,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154684031079,magic-lip-oils,Magic Lip Oil,Watermelon,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40154684031079,magic-lip-oils,Magic Lip Oil,Watermelon,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260476928103,volumizing-gloss-sticks,Volumizing Gloss Stick,Blackberry,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260476960871,volumizing-gloss-sticks,Volumizing Gloss Stick,Chocolate,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260476993639,volumizing-gloss-sticks,Volumizing Gloss Stick,Cocoa,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477026407,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Life,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477059175,volumizing-gloss-sticks,Volumizing Gloss Stick,True Nude,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477091943,volumizing-gloss-sticks,Volumizing Gloss Stick,Rich Honey,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477124711,volumizing-gloss-sticks,Volumizing Gloss Stick,Sugar Cookie,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477157479,volumizing-gloss-sticks,Volumizing Gloss Stick,Rose,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477190247,volumizing-gloss-sticks,Volumizing Gloss Stick,Soft Mauve,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477223015,volumizing-gloss-sticks,Volumizing Gloss Stick,So Peach,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477255783,volumizing-gloss-sticks,Volumizing Gloss Stick,Pink Velvet,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6843810283623,40260477288551,volumizing-gloss-sticks,Volumizing Gloss Stick,Stay Clear,price_up,500,900,1500,1500,80.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40497308368999,magic-lip-oils,Magic Lip Oil,White Peach,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40497308368999,magic-lip-oils,Magic Lip Oil,White Peach,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40497308401767,magic-lip-oils,Magic Lip Oil,Black Cherry,price_up,500,1200,1200,,140.0
+2026-12-25T06:17:11Z,juvia-s-place,6772982055015,40497308401767,magic-lip-oils,Magic Lip Oil,Black Cherry,discount_end,500,1200,1200,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857921639,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Guava Berry,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857921639,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Guava Berry,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857954407,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Strawberry Bliss,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857954407,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Strawberry Bliss,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857987175,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Drink,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708857987175,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Drink,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858019943,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Tutti Frutti,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858019943,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Tutti Frutti,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858052711,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Melon,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858052711,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Melon,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858085479,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Velvet,price_up,500,1400,1400,,180.0
+2026-12-25T06:17:11Z,juvia-s-place,6985046327399,40708858085479,the-smoothie-lip-gloss,Pink Smoothie Lip Gloss,Pink Velvet,discount_end,500,1400,1400,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710441926759,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Butter Melts,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710441926759,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Butter Melts,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444810343,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Caramel,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444810343,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Caramel,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444843111,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Gingerbread,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444843111,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Gingerbread,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444875879,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Shortbread,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444875879,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Shortbread,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444908647,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Spice,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444908647,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Spice,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444941415,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Soil,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444941415,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Soil,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444974183,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Red Velvet,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710444974183,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Red Velvet,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445006951,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Take a Seat,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445006951,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Take a Seat,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445039719,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Scarlet,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445039719,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Scarlet,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445072487,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Lulu,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445072487,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Lulu,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445072487,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Lulu,out_of_stock,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445105255,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,So 90s,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445105255,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,So 90s,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445138023,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Ebony,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,6985705652327,40710445138023,velvety-matte-liquid-lipsticks,Velvety Matte Liquid Lipstick,Ebony,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,7076477370471,40931178086503,magic-ph-color-change-lipgloss-mood,Magic PH Color Change Lip Gloss,Default Title,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,7076477370471,40931178086503,magic-ph-color-change-lipgloss-mood,Magic PH Color Change Lip Gloss,Default Title,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,7168851771495,41110248456295,satin-creamy-lipstick,The Red Satin Creamy Lipstick,Red-y or Not,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,7168851771495,41110248456295,satin-creamy-lipstick,The Red Satin Creamy Lipstick,Red-y or Not,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,7168851771495,41110248489063,satin-creamy-lipstick,The Red Satin Creamy Lipstick,New Flame,price_up,500,1500,1500,,200.0
+2026-12-25T06:17:11Z,juvia-s-place,7168851771495,41110248489063,satin-creamy-lipstick,The Red Satin Creamy Lipstick,New Flame,discount_end,500,1500,1500,,
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833008743,long-wear-lip-pencil,Longwear Lip Liner,Snapped,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833041511,long-wear-lip-pencil,Longwear Lip Liner,Rizz,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833074279,long-wear-lip-pencil,Longwear Lip Liner,Kola,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833107047,long-wear-lip-pencil,Longwear Lip Liner,Coffee Bean,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833139815,long-wear-lip-pencil,Longwear Lip Liner,Cocoa Latte,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833172583,long-wear-lip-pencil,Longwear Lip Liner,Espresso,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833205351,long-wear-lip-pencil,Longwear Lip Liner,Scorpio,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833238119,long-wear-lip-pencil,Longwear Lip Liner,Love Me Back,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833303655,long-wear-lip-pencil,Longwear Lip Liner,So Rare,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833336423,long-wear-lip-pencil,Longwear Lip Liner,Signature,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833369191,long-wear-lip-pencil,Longwear Lip Liner,Mocktail,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833401959,long-wear-lip-pencil,Longwear Lip Liner,Demure,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41326833434727,long-wear-lip-pencil,Longwear Lip Liner,Center of Attention,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7257055232103,41370205388903,long-wear-lip-pencil,Longwear Lip Liner,Ruby,price_up,500,780,1300,1300,56.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647144551,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Sprinkle,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647177319,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Send Nudes,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647210087,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Ring the Alarm,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647242855,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Coral Crush,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647275623,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Cocoa Spice,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647308391,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Clear Sensation - Extreme,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7347983089767,41558647341159,lip-plumpers,Beautiful Big Lip (BBL) Plumping Gloss,Clear Sensation - Maximum,price_up,500,1080,1800,1800,116.0
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082377831,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cream Puffs,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082410599,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cafè Noir,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082443367,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Toasted Cocoa,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082476135,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Mocha,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082508903,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Spiced Chai,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082541671,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Maple Latte,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082574439,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cinnamon Swirl,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082607207,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Caramel Malt,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082639975,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Coffee Cake,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082672743,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Bronzed Brew,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082705511,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Caramel Drizzle,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082738279,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Vanilla Velvet,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7348733345895,41562082771047,coffee-shop-liquid-eyeshadow,Coffee Shop Liquid Eyeshadow,Cafè Royale,price_down,1080,900,1800,1500,-16.7
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097528423,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Lip Service,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097528423,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Lip Service,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097561191,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Lowkey Spicy,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097561191,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Lowkey Spicy,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097593959,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Mocha Mischief,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097593959,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Mocha Mischief,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097626727,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Pout-troversy,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097626727,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Pout-troversy,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097659495,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Shade Queen,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097659495,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Shade Queen,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097692263,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Sneaky Link,price_up,500,1300,1300,,160.0
+2026-12-25T06:17:11Z,juvia-s-place,7456677331047,41935097692263,i-line-i-define-lip-liner,"i Line, i Define Lip Liner",Sneaky Link,discount_end,500,1300,1300,,
+2026-12-25T06:17:11Z,kettl,15448907645178,67843428483322,class-los-angeles-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,"Class | Los Angeles, The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha",12/26 Sat 1:30pm,out_of_stock,6500,6500,,,
+2026-12-25T06:17:11Z,kettl,15448907645178,67843428516090,class-los-angeles-the-matcha-latte-a-guided-tasting-of-kettl-s-latte-grade-matcha,"Class | Los Angeles, The Matcha Latte: A Guided Tasting of Kettl’s Latte-Grade Matcha",12/31 Thur 10:00am,out_of_stock,6500,6500,,,
+2026-12-25T06:17:11Z,kettl,8938592862458,68006989267194,class-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles,Class | Deconstructing The Matcha Latte: A Guided Tasting of Regions and Profiles,12/24 Thu 11:00am,removed,7000,,,,
+2026-12-25T06:17:11Z,kettl,9305019547898,68062002708730,class-los-angeles-the-matcha-latte-pouring-technique,"Class | Los Angeles: The Matcha Latte, Pouring & Technique",12/24 Thur 10:00am,removed,7000,,,,
+2026-12-25T06:17:11Z,lady-white-co,7240582824018,40750930460754,lw-c-x-evan-kinori-zip-hoodie-earth,LW - C x EVAN KINORI ZIP HOODIE - EARTH,S,removed,26500,,,,
+2026-12-25T06:17:11Z,lady-white-co,7240582824018,40750930493522,lw-c-x-evan-kinori-zip-hoodie-earth,LW - C x EVAN KINORI ZIP HOODIE - EARTH,M,removed,26500,,,,
+2026-12-25T06:17:11Z,lady-white-co,7240582824018,40750930526290,lw-c-x-evan-kinori-zip-hoodie-earth,LW - C x EVAN KINORI ZIP HOODIE - EARTH,L,removed,26500,,,,
+2026-12-25T06:17:11Z,lady-white-co,7240582824018,40750930559058,lw-c-x-evan-kinori-zip-hoodie-earth,LW - C x EVAN KINORI ZIP HOODIE - EARTH,XL,removed,26500,,,,
+2026-12-25T06:17:11Z,lady-white-co,7368266678354,41102654832722,dry-lite-t-shirt-white,DRY-LITE T-SHIRT - WHITE,L,out_of_stock,13000,13000,,,
+2026-12-25T06:17:11Z,lady-white-co,7460355768402,42057419784274,l-s-municipal-t-shirt-white,L/S MUNICIPAL T-SHIRT - WHITE,S,out_of_stock,12000,12000,,,
+2026-12-25T06:17:11Z,lady-white-co,7656803827794,42723734880338,lw-c-x-man-tle-parka-banksia,LW - C x MAN-TLE NEW PARKA -  BANKSIA,L,out_of_stock,39000,39000,,,
+2026-12-25T06:17:11Z,lady-white-co,7667940032594,42768640966738,wool-cashmere-sweater-brown-melange,WOOL / CASHMERE SWEATER - BROWN MELANGE,M,out_of_stock,60000,60000,,,
+2026-12-25T06:17:11Z,lady-white-co,7668722761810,42770326356050,midweight-sweatpant-pigment-cement,MIDWEIGHT SWEATPANT - PIGMENT CEMENT,S,out_of_stock,23000,23000,,,
+2026-12-25T06:17:11Z,lems-shoes,6578796036154,39340232179770,mens-drifter,Men's Drifter,Abyss / 15,out_of_stock,10500,10500,,,
+2026-12-25T06:17:11Z,lems-shoes,6557421043770,39439785132090,mens-chillum,Men's Chillum,Blackjack / 9.5,out_of_stock,13000,13000,,,
+2026-12-25T06:17:11Z,lems-shoes,6557421043770,39439785295930,mens-chillum,Men's Chillum,Blackjack / 12,out_of_stock,13000,13000,,,
+2026-12-25T06:17:11Z,lems-shoes,6557441392698,39439790407738,womens-chillum,Women's Chillum,Blackjack / 11,out_of_stock,13000,13000,,,
+2026-12-25T06:17:11Z,lems-shoes,6741106065466,39540759822394,mens-outlander-waterproof-boot,Men's Outlander Waterproof Boot,Iceberg / 6.5,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,lems-shoes,6741106065466,39540759855162,mens-outlander-waterproof-boot,Men's Outlander Waterproof Boot,Iceberg / 7,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,lems-shoes,6741110456378,39540766965818,womens-outlander-waterproof-boot,Women's Outlander Waterproof Boot,Iceberg / 8,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,lems-shoes,6741110456378,39540766998586,womens-outlander-waterproof-boot,Women's Outlander Waterproof Boot,Iceberg / 8.5,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,lems-shoes,6928037118010,39751082016826,mens-boulder-summit-waterproof,Men's Boulder Summit Waterproof,Rugged Bark / 14,out_of_stock,21000,21000,,,
+2026-12-25T06:17:11Z,lems-shoes,7020091244602,39849145598010,mens-primal-zen-suede,Men's Primal Zen Suede,Sun Ray (Final Sale) / 7,out_of_stock,5600,5600,14000,14000,
+2026-12-25T06:17:11Z,lems-shoes,7020091244602,39849168830522,mens-primal-zen-suede,Men's Primal Zen Suede,Sun Ray (Final Sale) / 8.5,out_of_stock,5600,5600,14000,14000,
+2026-12-25T06:17:11Z,lems-shoes,7020095438906,39849179709498,womens-primal-zen-suede,Women's Primal Zen Suede,Sun Ray (Final Sale) / 8.5,out_of_stock,5600,5600,14000,14000,
+2026-12-25T06:17:11Z,lems-shoes,7020095438906,39849180201018,womens-primal-zen-suede,Women's Primal Zen Suede,Sun Ray (Final Sale) / 10,out_of_stock,5600,5600,14000,14000,
+2026-12-25T06:17:11Z,lems-shoes,7338181787706,40632859394106,mens-drifter-grip,Men's Drifter Grip,Ink (Final Sale) / 8.5,out_of_stock,4500,4500,15000,15000,
+2026-12-25T06:17:11Z,lems-shoes,677237063738,40638749376570,mens-nine2five,Men's Nine2Five V2,Coffee & Cream V2 / 13,out_of_stock,16000,16000,,,
+2026-12-25T06:17:11Z,lems-shoes,677237063738,40638749409338,mens-nine2five,Men's Nine2Five V2,Coffee & Cream V2 / 14,out_of_stock,16000,16000,,,
+2026-12-25T06:17:11Z,lems-shoes,7387429208122,40808229961786,mens-malibu,Men's Malibu,Baltic (Final Sale) / M10/W11.5,out_of_stock,5250,5250,10500,10500,
+2026-12-25T06:17:11Z,lems-shoes,7458610249786,41043601031226,mens-breck-boot-insulated,Men's Breck Boot Insulated,Grizzly / 6,out_of_stock,22500,22500,,,
+2026-12-25T06:17:11Z,lems-shoes,7458610249786,41043601162298,mens-breck-boot-insulated,Men's Breck Boot Insulated,Grizzly / 8,out_of_stock,22500,22500,,,
+2026-12-25T06:17:11Z,lems-shoes,7458613887034,41043611287610,womens-breck-boot-insulated,Women's Breck Boot Insulated,Grizzly / 7.5,out_of_stock,22500,22500,,,
+2026-12-25T06:17:11Z,lems-shoes,7458613887034,41043611418682,womens-breck-boot-insulated,Women's Breck Boot Insulated,Grizzly / 9.5,out_of_stock,22500,22500,,,
+2026-12-25T06:17:11Z,lems-shoes,7461180670010,41050784464954,mens-zen-clog,Men's Zen Clog,Latte / 6.5,out_of_stock,12500,12500,,,
+2026-12-25T06:17:11Z,lems-shoes,7461182275642,41050792853562,womens-zen-clog,Women's Zen Clog,Latte / 8,out_of_stock,12500,12500,,,
+2026-12-25T06:17:11Z,lems-shoes,7492297621562,41176756387898,mens-trail-thrasher-pro-waterproof,Men's Trail Thrasher Pro Waterproof,Volcanic / 9.5,out_of_stock,17500,17500,,,
+2026-12-25T06:17:11Z,lems-shoes,7492297621562,41176756420666,mens-trail-thrasher-pro-waterproof,Men's Trail Thrasher Pro Waterproof,Volcanic / 10,out_of_stock,17500,17500,,,
+2026-12-25T06:17:11Z,lems-shoes,7492297621562,41176756551738,mens-trail-thrasher-pro-waterproof,Men's Trail Thrasher Pro Waterproof,Volcanic / 12,out_of_stock,17500,17500,,,
+2026-12-25T06:17:11Z,lems-shoes,7492299358266,41176770117690,womens-trail-thrasher-pro-waterproof,Women's Trail Thrasher Pro Waterproof,Volcanic / 11,out_of_stock,17500,17500,,,
+2026-12-25T06:17:11Z,lems-shoes,7492299358266,41176770150458,womens-trail-thrasher-pro-waterproof,Women's Trail Thrasher Pro Waterproof,Volcanic / 11.5,out_of_stock,17500,17500,,,
+2026-12-25T06:17:11Z,lems-shoes,7538851119162,41395971096634,mens-chelsea-boot-tuff-pro-waterproof,Men's Chelsea Boot Tuff Pro Waterproof,Dark Roast / 6.5,out_of_stock,21500,21500,,,
+2026-12-25T06:17:11Z,lems-shoes,7538864291898,41396087521338,womens-chelsea-boot-tuff-pro-waterproof,Women's Chelsea Boot Tuff Pro Waterproof,Dark Roast / 8,out_of_stock,21500,21500,,,
+2026-12-25T06:17:11Z,linsoul,9350665634009,47445252243673,ziigaat-z-01,ZiiGaat Z-01,Default Title,new,,2243,,2990,
+2026-12-25T06:17:11Z,madcap-coffee,10228062650608,50345402401008,rianjagi26,Rianjagi,4oz,removed,1350,,,,
+2026-12-25T06:17:11Z,madcap-coffee,10228062650608,50345402433776,rianjagi26,Rianjagi,8oz,removed,2700,,,,
+2026-12-25T06:17:11Z,madcap-coffee,10228062650608,50345402466544,rianjagi26,Rianjagi,2lb,removed,8100,,,,
+2026-12-25T06:17:11Z,madcap-coffee,10228062650608,50345402499312,rianjagi26,Rianjagi,5lb,removed,18500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10547375931531,51888067051659,customized-nametrain,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10547377930379,51888074457227,customized-nametrain-1,Customized NameTrain,Default Title,removed,2100,,,,
+2026-12-25T06:17:11Z,maple-landmark,10547504087179,51894191816843,customized-nametrain-8,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-25T06:17:11Z,maple-landmark,10547509657739,51894255747211,customized-nametrain-21,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-25T06:17:11Z,maple-landmark,10551889526923,51914618601611,customized-nametrain-22,Customized NameTrain,Default Title,removed,6610,,,,
+2026-12-25T06:17:11Z,maple-landmark,10552622284939,51918582284427,customized-nametrain-28,Customized NameTrain,Default Title,removed,4200,,,,
+2026-12-25T06:17:11Z,maple-landmark,10552746115211,51919400697995,customized-nametrain-29,Customized NameTrain,Default Title,removed,5600,,,,
+2026-12-25T06:17:11Z,maple-landmark,10552827904139,51920080502923,customized-nametrain-30,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-25T06:17:11Z,maple-landmark,10553531564171,51927038460043,customized-nametrain-31,Customized NameTrain,Default Title,removed,4900,,,,
+2026-12-25T06:17:11Z,maple-landmark,10553556795531,51927121690763,customized-nametrain-34,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10553558499467,51927127064715,customized-nametrain-35,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10553565675659,51927227367563,customized-nametrain-36,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10553591005323,51927451664523,customized-nametrain-37,Customized NameTrain,Default Title,removed,3500,,,,
+2026-12-25T06:17:11Z,maple-landmark,10555927527563,51939759489163,customized-nametrain-4,Customized NameTrain,Default Title,new,,3500,,,
+2026-12-25T06:17:11Z,mem-tea-imports,8393749922103,45550144422199,cocoa-mint,Cocoa Mint,Sample,out_of_stock,400,400,,,
+2026-12-25T06:17:11Z,mem-tea-imports,9765490721079,49459360792887,golden-buds-jin-xuan-pyramid-teabags,Golden Buds: Jin Xuan - Pyramid Tea Bags,100 Count Bulk Bag,out_of_stock,6800,6800,,,
+2026-12-25T06:17:11Z,modkat,5791039941,18362081349,liners-f,Type F Liners,Default Title,back_in_stock,2999,2999,,,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285802177,flip-starter-kit-new,Modkat Flip Starter Kit,White / Gray,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285834945,flip-starter-kit-new,Modkat Flip Starter Kit,White / White,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285867713,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / Gray,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285900481,flip-starter-kit-new,Modkat Flip Starter Kit,Gray / White,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285933249,flip-starter-kit-new,Modkat Flip Starter Kit,Black / Gray,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,modkat,10747082178753,49325285966017,flip-starter-kit-new,Modkat Flip Starter Kit,Black / White,back_in_stock,13947,13947,15497,15497,
+2026-12-25T06:17:11Z,myles-apparel,7741417652398,43143797768366,everyday-pant-in-khaki,Everyday Pant in Khaki,MD / 34,out_of_stock,7840,7840,9800,9800,
+2026-12-25T06:17:11Z,nest-new-york,8358406947016,45267452625096,medium-gift-box-1,Medium Gift Box | Holiday,Gift Box,removed,1000,,,,
+2026-12-25T06:17:11Z,nugget,8161551646920,44446147739848,sarahs-silks-pink-playsilk,Classic Playsilk in Pink,Default Title,back_in_stock,2000,2000,,,
+2026-12-25T06:17:11Z,oofos,7850424008819,42647836819571,womens-oocoozie-sport-mule-electro,Women's OOcoozie Sport Mule - Electro (FINAL SALE),9 / White & Electro,out_of_stock,4597,4597,11495,11495,
+2026-12-25T06:17:11Z,oofos,8037935087731,43200239829107,mens-oocloog-stacked-clog-portobello,Men's OOcloog Stacked Clog - Portobello,7 / Nomad & Portobello,back_in_stock,8495,8495,,,
+2026-12-25T06:17:11Z,oofos,8069361991795,43642152583283,womens-oomega-londoner-spacedust,Women's OOmega Londoner - Spacedust (FINAL SALE),5 / White & Spacedust,out_of_stock,9597,9597,15995,15995,
+2026-12-25T06:17:11Z,oofos,8290104508531,45092083957875,womens-ooahh-sport-flex-sandal-lavender-bliss,Women's OOahh Sport Flex Sandal - Lavender Bliss (FINAL SALE),14 / Black & Lavender,out_of_stock,4397,4397,7995,7995,
+2026-12-25T06:17:11Z,oofos,8337491230835,45255563214963,womens-ooahh-sport-slide-sandal-night-camo,Women's OOahh Sport Slide Sandal - Night Camo (FINAL SALE),11 / Night Camo,out_of_stock,4197,4197,6995,6995,
+2026-12-25T06:17:11Z,oofos,8337491230835,45255563378803,womens-ooahh-sport-slide-sandal-night-camo,Women's OOahh Sport Slide Sandal - Night Camo (FINAL SALE),16 / Night Camo,out_of_stock,4197,4197,6995,6995,
+2026-12-25T06:17:11Z,oofos,8340609466483,45265990090867,mens-ooahh-sport-slide-sandal-night-camo,Men's OOahh Sport Slide Sandal - Night Camo (FINAL SALE),9 / Night Camo,out_of_stock,4197,4197,6995,6995,
+2026-12-25T06:17:11Z,oofos,8340609466483,45265990254707,mens-ooahh-sport-slide-sandal-night-camo,Men's OOahh Sport Slide Sandal - Night Camo (FINAL SALE),14 / Night Camo,out_of_stock,4197,4197,6995,6995,
+2026-12-25T06:17:11Z,oofos,8368520495219,45376497680499,womens-roam-ripstop-nomad,Women's Roam Ripstop - Nomad,9 / Nomad,out_of_stock,12995,12995,,,
+2026-12-25T06:17:11Z,oofos,8368523772019,45376505348211,mens-roam-ripstop-alpine-moss,Men's Roam Ripstop - Alpine Moss,9.5 / Alpine Moss,out_of_stock,12995,12995,,,
+2026-12-25T06:17:11Z,oofos,8391935459443,45461964750963,womens-oomega-posh-mule-black,Women's OOmega Posh Mule - Black,6.5 / Black,out_of_stock,13995,13995,,,
+2026-12-25T06:17:11Z,oofos,8394479665267,45470231396467,mens-roam-thermo-alpine-moss,Men's Roam Thermo - Alpine Moss (FINAL SALE),8 / Alpine Moss,back_in_stock,9097,9097,13995,13995,
+2026-12-25T06:17:11Z,oofos,10337227079795,66812238135411,womens-oocloog-luxe-clog-champagne,Women's OOcloog Luxe Clog - Champagne,5 / Black & Champagne,back_in_stock,8495,8495,,,
+2026-12-25T06:17:11Z,oofos,10337696972915,66812777726067,mens-ooahh-plus-slide-sandal-marble-black-nomad,Men's OOahh PLUS Slide Sandal - Marble Black Nomad,14 / Marble Black Nomad,out_of_stock,6995,6995,,,
+2026-12-25T06:17:11Z,oofos,10453837971571,67301497995379,womens-oocoozie-thermo-mule-tartan,Women's OOcoozie Thermo Mule - Tartan,9.5 / Black & Tartan,out_of_stock,11995,11995,,,
+2026-12-25T06:17:11Z,pa-lante-packs,9784614846693,52766645747941,alpha-mock-neck,alpha mock neck,alpha 120 white / S,out_of_stock,10000,10000,,,
+2026-12-25T06:17:11Z,pactimo,8294525796531,44824819531955,womens-black-winter-thermal-cycling-bib-tight,Women's Vertex WX-D Bib Tight,Black / M,out_of_stock,24200,24200,,,
+2026-12-25T06:17:11Z,pactimo,8400152887475,45208065015987,mens-light-blue-flyte-cycling-bib-shorts,Men's Flyte Bib,Mountain Twilight / M,back_in_stock,24700,24700,,,
+2026-12-25T06:17:11Z,pactimo,8400156917939,45208066523315,womens-black-packable-cycling-wind-vest,Women's Divide Wind Vest,Black / L,out_of_stock,11900,11900,,,
+2026-12-25T06:17:11Z,pactimo,8400157016243,45208067080371,womens-white-packable-cycling-wind-vest,Women's Divide Wind Vest,White / M,out_of_stock,11900,11900,,,
+2026-12-25T06:17:11Z,pair-of-thieves,7635345801268,45058809364532,4-way-stretch-every-day-kit-cotton-stretch-boxer-briefs-navy-underwear-3-pack,4-Way Stretch Every Day Kit Cotton Stretch Boxer Briefs (3-Pack),M / NAVY,out_of_stock,1499,1499,,,
+2026-12-25T06:17:11Z,parker-clay,14756225646956,52112214753644,wilshire-weekender,Wilshire Full-Grain Leather Weekender,Default Title,out_of_stock,64800,64800,,,
+2026-12-25T06:17:11Z,pawstruck,4655977234498,32361648881730,daily-dental-chew-brush,Daily Dental Chew Brush,Large / 30 Pack,out_of_stock,4999,4999,4999,4999,
+2026-12-25T06:17:11Z,pawstruck,4655977234498,32377752879170,daily-dental-chew-brush,Daily Dental Chew Brush,Large / 120 Pack,out_of_stock,17999,17999,17999,17999,
+2026-12-25T06:17:11Z,polarpro,1320194867284,44298934091961,step-up-rings,Step-Up Rings,46mm - 49mm,out_of_stock,2999,2999,,,
+2026-12-25T06:17:11Z,prodigal,9388439797999,49569950925039,komothai-ab,Komothai AB,1 Pound,price_down,1200,1000,1300,1300,-16.7
+2026-12-25T06:17:11Z,prodigal,9388439797999,49569950957807,komothai-ab,Komothai AB,5 Pounds,price_down,5000,4500,6000,6000,-10.0
+2026-12-25T06:17:11Z,prodigal,9388439797999,49569965474031,komothai-ab,Komothai AB,25 Pounds,price_down,24000,20000,32500,32500,-16.7
+2026-12-25T06:17:11Z,prodigal,9585353523439,50582921773295,habtamu-danche-1,Habtamu Danche,1 Pound,price_down,1200,1000,1300,1300,-16.7
+2026-12-25T06:17:11Z,prodigal,9585353523439,50582921773295,habtamu-danche-1,Habtamu Danche,1 Pound,out_of_stock,1200,1000,1300,1300,
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050382575,rose-drift,Rose Drift,1 Pound,price_down,1700,1200,,1700,-29.4
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050382575,rose-drift,Rose Drift,1 Pound,discount_start,1700,1200,,1700,
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050415343,rose-drift,Rose Drift,5 Pounds,price_down,8000,5500,,8000,-31.2
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050415343,rose-drift,Rose Drift,5 Pounds,discount_start,8000,5500,,8000,
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050448111,rose-drift,Rose Drift,25 Pounds,price_down,37500,23000,,37500,-38.7
+2026-12-25T06:17:11Z,prodigal,9627377303791,50777050448111,rose-drift,Rose Drift,25 Pounds,discount_start,37500,23000,,37500,
+2026-12-25T06:17:11Z,prodigal,9926716686575,51983033401583,finca-san-antonio-2026,Finca San Antonio,250 grams / November 19,out_of_stock,2700,2700,,,
+2026-12-25T06:17:11Z,puro-sound-labs,8312263180443,45712017850523,scratch-dent-juniorjams-plus-volume-limited-on-ear-headphones-for-kids,Scratch & Dent - JuniorJams-Plus Volume Limited On-Ear Headphones For Kids,Teal,out_of_stock,3500,3500,6500,6500,
+2026-12-25T06:17:11Z,railcar-fine-goods,15482703380723,68050990956787,red-wing-mens-logger-in-black-oil-slick-leather,Red Wing Men's Logger in Black Oil Slick Leather 04501,8.5,out_of_stock,36999,36999,,,
+2026-12-25T06:17:11Z,renogy,8031727157363,43178681532531,solar-panel-extension-cable-with-male-to-female-solar-connectors-single,Solar Panel Extension Cable with Male to Female Solar Connectors (Single),40 FT / 10 AWG,out_of_stock,4799,4799,4799,4799,
+2026-12-25T06:17:11Z,renogy,8031746982003,43178707615859,5-strings-solar-combiner-box,5 Strings Solar Combiner Box,Default Title,removed,14299,,17999,,
+2026-12-25T06:17:11Z,renogy,8041401909363,43212843024499,renogy-n-type-320-watt-monocrystalline-solar-panel,320W N-Type Solar Panel (2-Pack),1920W (6 × 320W),out_of_stock,159999,159999,159999,159999,
+2026-12-25T06:17:11Z,renogy,8112951296115,43990047719539,pro-s1-12v-120ah-240ah-lifepo4-battery,Pro S1 12V 120Ah / 240Ah LiFePO4 Battery,240Ah / 1 Only,back_in_stock,106999,106999,106999,106999,
+2026-12-25T06:17:11Z,riley-home,10392335352081,51460152557841,four-layer-robe,Four Layer Robe,Charcoal / Medium,back_in_stock,13500,13500,,,
+2026-12-25T06:17:11Z,riley-home,10392335352081,51460152688913,four-layer-robe,Four Layer Robe,Blush • Limited Edition / Small,out_of_stock,13500,13500,,,
+2026-12-25T06:17:11Z,riley-home,10392335352081,51460153508113,four-layer-robe,Four Layer Robe,Cloud / Small,out_of_stock,13500,13500,,,
+2026-12-25T06:17:11Z,riley-home,10393998000401,51467115594001,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / Twin XL / Add Flat Sheet,back_in_stock,22500,22500,,,
+2026-12-25T06:17:11Z,riley-home,10393998000401,51467115626769,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / Twin XL / Without Flat Sheet,back_in_stock,14500,14500,,,
+2026-12-25T06:17:11Z,riley-home,10393998000401,51467115921681,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / King / Add Flat Sheet,back_in_stock,29500,29500,,,
+2026-12-25T06:17:11Z,riley-home,10393998000401,51467115954449,brushed-cotton-sheet-set,Brushed Cotton Sheet Set,True Navy Stripe / King / Without Flat Sheet,back_in_stock,18500,18500,,,
+2026-12-25T06:17:11Z,riley-home,10394060816657,51467522736401,percale-sheet-set,Percale Sheet Set,Oatmeal / California King / Add Flat Sheet,out_of_stock,30000,30000,,,
+2026-12-25T06:17:11Z,riley-home,10394060816657,51467522801937,percale-sheet-set,Percale Sheet Set,Oatmeal / King / Add Flat Sheet,out_of_stock,30000,30000,,,
+2026-12-25T06:17:11Z,riley-home,10394060816657,51467523784977,percale-sheet-set,Percale Sheet Set,Cloud / Queen / Add Flat Sheet,back_in_stock,26000,26000,,,
+2026-12-25T06:17:11Z,riley-home,10394060816657,51467523817745,percale-sheet-set,Percale Sheet Set,Cloud / Queen / Without Flat Sheet,back_in_stock,16000,16000,,,
+2026-12-25T06:17:11Z,riley-home,10395066892561,51471997665553,percale-fitted-sheet,Percale Fitted Sheet,Cloud / Queen,back_in_stock,10000,10000,,,
+2026-12-25T06:17:11Z,riley-home,10395381661969,51474308268305,percale-flat-sheet,Percale Flat Sheet,Oatmeal / King/California King,out_of_stock,11500,11500,,,
+2026-12-25T06:17:11Z,riley-home,10393371115793,51705462948113,sateen-flat-sheet,Sateen Flat Sheet,Oatmeal / Full,out_of_stock,10000,10000,,,
+2026-12-25T06:17:11Z,riley-home,10393211928849,51712937197841,sateen-fitted-sheet,Sateen Fitted Sheet,Green Moss / Full,back_in_stock,10000,10000,,,
+2026-12-25T06:17:11Z,riley-home,10499499327761,51773469851921,organic-cotton-duvet,Organic Cotton Duvet Cover,True Navy / Twin/Twin XL,price_down,18900,16900,,,-10.6
+2026-12-25T06:17:11Z,riley-home,10395478327569,53228542755089,sateen-sheet-set,Sateen Sheet Set,Oatmeal / Full / Add Flat Sheet,out_of_stock,26000,26000,,,
+2026-12-25T06:17:11Z,riley-home,10395478327569,53228543148305,sateen-sheet-set,Sateen Sheet Set,Green Moss / Full / Add Flat Sheet,back_in_stock,26000,26000,,,
+2026-12-25T06:17:11Z,riley-home,10395478327569,53228543181073,sateen-sheet-set,Sateen Sheet Set,Green Moss / Full / Without Flat Sheet,back_in_stock,16000,16000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54374267683089,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Oatmeal / King / 2 Pillowcases + Flat Sheet,out_of_stock,53000,53000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54374267748625,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Oatmeal / California King / 2 Pillowcases + Flat Sheet,out_of_stock,53000,53000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54374268010769,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Cloud / Queen / 2 Pillowcases + Flat Sheet,back_in_stock,47500,47500,,,
+2026-12-25T06:17:11Z,riley-home,11185897177361,54374564397329,sateen-5-piece-sheet-duvet-set,Sateen 5-Piece Sheet & Duvet Cover Set,Oatmeal / Full / 2 Pillowcases + Flat Sheet,out_of_stock,49000,49000,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54374733086993,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 2 Pillowcases + Flat Sheet,back_in_stock,38000,38000,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54374733283601,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / King / 2 Pillowcases + Flat Sheet,back_in_stock,50500,50500,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54581603533073,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Oatmeal / King / 4 Pillowcases + Flat Sheet,out_of_stock,60000,60000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54581603565841,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Oatmeal / California King / 4 Pillowcases + Flat Sheet,out_of_stock,60000,60000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54581603696913,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Cloud / Queen / 4 Pillowcases + Flat Sheet,back_in_stock,53500,53500,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54593094156561,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 4 Pillowcases + Flat Sheet,back_in_stock,44500,44500,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54593094254865,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / King / 4 Pillowcases + Flat Sheet,back_in_stock,58000,58000,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54667164647697,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 2 Pillowcases + Without Flat Sheet,back_in_stock,30000,30000,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54667164680465,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / Twin XL / 4 Pillowcases + Without Flat Sheet,back_in_stock,36500,36500,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54667164844305,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / King / 2 Pillowcases + Without Flat Sheet,back_in_stock,39500,39500,,,
+2026-12-25T06:17:11Z,riley-home,11185950720273,54667164877073,brushed-cotton-5-piece-sheet-duvet-set,Brushed Cotton 5-Piece Sheet & Duvet Cover Set,True Navy Stripe / King / 4 Pillowcases + Without Flat Sheet,back_in_stock,47000,47000,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54679608754449,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Cloud / Queen / 2 Pillowcases + Without Flat Sheet,back_in_stock,37500,37500,,,
+2026-12-25T06:17:11Z,riley-home,11185797562641,54679608787217,percale-5-piece-sheet-duvet-set,Percale 5-Piece Sheet & Duvet Cover Set,Cloud / Queen / 4 Pillowcases + Without Flat Sheet,back_in_stock,43500,43500,,,
+2026-12-25T06:17:11Z,saris,7053380452531,41152936771763,fluid-smart-equipped,Fluid 2 Smart Equipped Indoor Bike Trainer,Default Title,back_in_stock,16999,16999,29999,29999,
+2026-12-25T06:17:11Z,saris,7057541038259,41166924185779,mhs-1-1-base-universal-hitch,"MHS 1+1 Base Only, Fits 1-1/4"" & 2"" Hitch Receivers",Default Title,price_down,24999,23749,24999,24999,-5.0
+2026-12-25T06:17:11Z,saris,7057541038259,41166924185779,mhs-1-1-base-universal-hitch,"MHS 1+1 Base Only, Fits 1-1/4"" & 2"" Hitch Receivers",Default Title,discount_start,24999,23749,24999,24999,
+2026-12-25T06:17:11Z,saris,7076818256051,41250613297331,mhs-2-1-base-2-hitch,"MHS 2+1 Base Only, Fits 2"" Hitch Receivers",Default Title,price_down,29999,26999,29999,29999,-10.0
+2026-12-25T06:17:11Z,saris,7076818256051,41250613297331,mhs-2-1-base-2-hitch,"MHS 2+1 Base Only, Fits 2"" Hitch Receivers",Default Title,discount_start,29999,26999,29999,29999,
+2026-12-25T06:17:11Z,saris,7076818485427,41250613919923,mhs-3-1-base-2-hitch,"MHS 3+1 Base Only, Fits 2"" Hitch Receivers",Default Title,price_down,34999,31499,34999,34999,-10.0
+2026-12-25T06:17:11Z,saris,7076818485427,41250613919923,mhs-3-1-base-2-hitch,"MHS 3+1 Base Only, Fits 2"" Hitch Receivers",Default Title,discount_start,34999,31499,34999,34999,
+2026-12-25T06:17:11Z,saris,7076819534003,41250617655475,mhs-duo-1-bike-tray,MHS DUO 1-Bike Tray,Default Title,price_down,44999,40499,44999,44999,-10.0
+2026-12-25T06:17:11Z,saris,7076819534003,41250617655475,mhs-duo-1-bike-tray,MHS DUO 1-Bike Tray,Default Title,discount_start,44999,40499,44999,44999,
+2026-12-25T06:17:11Z,saris,7076821237939,41250620440755,mhs-duo-1-bike-add-on-tray,MHS DUO 1-Bike Add-On Tray,Default Title,price_down,44999,40499,44999,44999,-10.0
+2026-12-25T06:17:11Z,saris,7076821237939,41250620440755,mhs-duo-1-bike-add-on-tray,MHS DUO 1-Bike Add-On Tray,Default Title,discount_start,44999,40499,44999,44999,
+2026-12-25T06:17:11Z,saris,7099889090739,41334878732467,mhs-1-bike-package,"MHS 1 Bike Package, A Future Proof Modular Hitch System",Default Title,price_down,69999,62999,69999,69999,-10.0
+2026-12-25T06:17:11Z,saris,7099889090739,41334878732467,mhs-1-bike-package,"MHS 1 Bike Package, A Future Proof Modular Hitch System",Default Title,discount_start,69999,62999,69999,69999,
+2026-12-25T06:17:11Z,saris,7099895939251,41334893183155,mhs-2-bike-package,"MHS 2 Bike Package, A Future Proof Modular Hitch System",Default Title,price_down,119999,107999,119999,119999,-10.0
+2026-12-25T06:17:11Z,saris,7099895939251,41334893183155,mhs-2-bike-package,"MHS 2 Bike Package, A Future Proof Modular Hitch System",Default Title,discount_start,119999,107999,119999,119999,
+2026-12-25T06:17:11Z,saris,7099896922291,41334903931059,mhs-3-bike-package,"MHS 3 Bike Package, A Future Proof Modular Hitch System",Default Title,price_down,169999,152999,169999,169999,-10.0
+2026-12-25T06:17:11Z,saris,7099896922291,41334903931059,mhs-3-bike-package,"MHS 3 Bike Package, A Future Proof Modular Hitch System",Default Title,discount_start,169999,152999,169999,169999,
+2026-12-25T06:17:11Z,saris,7170932146355,41636855972019,mhs-duo-fendered-bike-wheel-holder,MHS DUO Fendered Bike Wheel Holder,Default Title,price_down,2999,2399,2999,2999,-20.0
+2026-12-25T06:17:11Z,saris,7170932146355,41636855972019,mhs-duo-fendered-bike-wheel-holder,MHS DUO Fendered Bike Wheel Holder,Default Title,discount_start,2999,2399,2999,2999,
+2026-12-25T06:17:11Z,saris,7481166037171,42642933874867,mhs-cargo-basket,MHS Cargo Basket,Default Title,price_down,39999,37999,,39999,-5.0
+2026-12-25T06:17:11Z,saris,7481166037171,42642933874867,mhs-cargo-basket,MHS Cargo Basket,Default Title,discount_start,39999,37999,,39999,
+2026-12-25T06:17:11Z,saris,7659937792179,43130428555443,mhs-add-on-attachment-kit,MHS Cargo Roof Attachment,Default Title,price_down,9999,7499,,9999,-25.0
+2026-12-25T06:17:11Z,saris,7659937792179,43130428555443,mhs-add-on-attachment-kit,MHS Cargo Roof Attachment,Default Title,discount_start,9999,7499,,9999,
+2026-12-25T06:17:11Z,saris,8385794146483,45162049142963,mhs-2-bike-package-addon,"MHS 1+1 setup, A 2-Bike Package, Future Proof Modular Hitch System",Default Title,price_down,119999,107999,119999,119999,-10.0
+2026-12-25T06:17:11Z,saris,8385794146483,45162049142963,mhs-2-bike-package-addon,"MHS 1+1 setup, A 2-Bike Package, Future Proof Modular Hitch System",Default Title,discount_start,119999,107999,119999,119999,
+2026-12-25T06:17:11Z,saris,8388419944627,45170801082547,mhs-4-bike-package-a-future-proof-modular-hitch-system,"MHS 4 Bike Package, A Future Proof Modular Hitch System",Default Title,price_down,199999,189999,199999,199999,-5.0
+2026-12-25T06:17:11Z,saris,8388419944627,45170801082547,mhs-4-bike-package-a-future-proof-modular-hitch-system,"MHS 4 Bike Package, A Future Proof Modular Hitch System",Default Title,discount_start,199999,189999,199999,199999,
+2026-12-25T06:17:11Z,saris,7660337791155,45893177704627,mhs-light-kit,Hitch Rack Light Kit,MHS Rack,price_down,18999,13299,,,-30.0
+2026-12-25T06:17:11Z,sigma-beauty,7642436567193,43062650831001,f24-all-over-powder-brush,F24 All-Over Powder™ Brush,Default Title,out_of_stock,3800,3800,,,
+2026-12-25T06:17:11Z,sigma-beauty,8102375096473,44499411665049,e57-firm-shader-brush-copper,E57 Firm Shader Brush - Copper,Default Title,out_of_stock,800,800,1600,1600,
+2026-12-25T06:17:11Z,sigma-beauty,8102908395673,44501273247897,f77-chisel-and-trim-contour-brush-copper,F77 Chisel and Trim Contour™ Brush - Copper,Default Title,out_of_stock,1750,1750,2500,2500,
+2026-12-25T06:17:11Z,sunski,7531985535145,42369954119849,tera,Tera,Black Gold,back_in_stock,9800,9800,9800,9800,
+2026-12-25T06:17:11Z,sunski,7531985535145,43087789359273,tera,Tera,Tortoise Forest,back_in_stock,9800,9800,9800,9800,
+2026-12-25T06:17:11Z,sunski,7531985535145,44745542107305,tera,Tera,Black Silver Cat 4,back_in_stock,9800,9800,9800,9800,
+2026-12-25T06:17:11Z,sunski,8297475211433,44784615620777,strada,Strada,Ivory Silver,back_in_stock,17000,17000,17000,17000,
+2026-12-25T06:17:11Z,sunski,8884987729,46074915684521,dipsea,Dipsea,Tortoise Amber,out_of_stock,5800,5800,5800,5800,
+2026-12-25T06:17:11Z,sunski,6620214198441,47104629571753,kiva,Kiva,Tortoise Forest,out_of_stock,4800,4800,4800,4800,
+2026-12-25T06:17:11Z,the-citizenry,6262612721851,38248560394427,stonewashed-linen-euro-shams,Stonewashed Linen Euro Shams,White / Set of 2,out_of_stock,15800,15800,19800,19800,
+2026-12-25T06:17:11Z,the-citizenry,6262612721851,38248560722107,stonewashed-linen-euro-shams,Stonewashed Linen Euro Shams,White / Set of 3,out_of_stock,23800,23800,29700,29700,
+2026-12-25T06:17:11Z,the-citizenry,7440290382011,42740195262651,rivi-storage-basket,Rivi Storage Basket,Medium,back_in_stock,13200,13200,18900,18900,
+2026-12-25T06:17:11Z,the-citizenry,7869803921595,44725419311291,ayla-organic-cotton-quitled-bed-blanket,Ayla Organic Cotton Quilted Bed Blanket,Full/Queen / Olive,out_of_stock,23100,23100,28900,28900,
+2026-12-25T06:17:11Z,the-citizenry,7925410234555,45579872207035,jaya-nightstand,Jaya Nightstand,Natural,price_down,81500,61100,101900,101900,-25.0
+2026-12-25T06:17:11Z,the-citizenry,7883187028155,46089333113019,flores-ceramic-serving-platter,Flores Ceramic Serving Platter,"Ecru / 13"" D",back_in_stock,7700,7700,12900,12900,
+2026-12-25T06:17:11Z,the-citizenry,15646182506683,68950596485307,emilia-hand-knotted-lumbar-pillow-1,Emilia Hand-Knotted Lumbar Pillow,"Slate / 12"" x 48""",new,,17900,,29900,
+2026-12-25T06:17:11Z,the-citizenry,15646220943547,68950817407163,ayana-block-print-lumbar-pillow-1,Ayana Block Print Lumbar Pillow,"Aegean / 12"" x 20""",new,,5300,,8900,
+2026-12-25T06:17:11Z,the-citizenry,15646221369531,68950819635387,elodie-block-print-pillow-1,Elodie Block Print Pillow,"Aegean / 20"" x 20""",new,,8300,,11900,
+2026-12-25T06:17:11Z,the-citizenry,15646221697211,68950821208251,emilia-hand-knotted-pillow-1,Emilia Hand-Knotted Pillow,"Slate / 20"" x 20""",new,,13900,,19900,
+2026-12-25T06:17:11Z,the-citizenry,15646223794363,68950829465787,euclid-handwoven-area-rug-1,Euclid Handwoven Area Rug,Natural / 6' x 9',new,,92300,,131900,
+2026-12-25T06:17:11Z,the-citizenry,15646223794363,68950829498555,euclid-handwoven-area-rug-1,Euclid Handwoven Area Rug,Natural / 8' x 10',new,,128000,,182900,
+2026-12-25T06:17:11Z,the-citizenry,15646223794363,68950829531323,euclid-handwoven-area-rug-1,Euclid Handwoven Area Rug,Natural / 9' x 12',new,,171400,,244900,
+2026-12-25T06:17:11Z,the-citizenry,15646223794363,68950829564091,euclid-handwoven-area-rug-1,Euclid Handwoven Area Rug,Natural / 10' x 14',new,,207100,,295900,
+2026-12-25T06:17:11Z,the-citizenry,15646224384187,68950833496251,lata-hand-knotted-area-rug-1,Lata Hand-Knotted Area Rug,Clay / 6' x 9',new,,86000,,122900,
+2026-12-25T06:17:11Z,the-citizenry,15646224384187,68950833529019,lata-hand-knotted-area-rug-1,Lata Hand-Knotted Area Rug,Clay / 8' x 10',new,,121000,,172900,
+2026-12-25T06:17:11Z,the-citizenry,15646224384187,68950833561787,lata-hand-knotted-area-rug-1,Lata Hand-Knotted Area Rug,Clay / 9' x 12',new,,149700,,213900,
+2026-12-25T06:17:11Z,the-citizenry,15646224384187,68950833594555,lata-hand-knotted-area-rug-1,Lata Hand-Knotted Area Rug,Clay / 10' x 14',new,,199400,,284900,
+2026-12-25T06:17:11Z,the-citizenry,15646225268923,68950839132347,samir-wool-area-rug-1,Samir Handwoven Area Rug,Tan / 6' x 9',new,,71300,,118900,
+2026-12-25T06:17:11Z,the-citizenry,15646225268923,68950839165115,samir-wool-area-rug-1,Samir Handwoven Area Rug,Tan / 8' x 10',new,,102500,,170900,
+2026-12-25T06:17:11Z,the-citizenry,15646225268923,68950839197883,samir-wool-area-rug-1,Samir Handwoven Area Rug,Tan / 9' x 12',new,,128300,,213900,
+2026-12-25T06:17:11Z,the-citizenry,15646225268923,68950839230651,samir-wool-area-rug-1,Samir Handwoven Area Rug,Tan / 10' x 14',new,,166700,,277900,
+2026-12-25T06:17:11Z,the-citizenry,15646225858747,68950843523259,euclid-handwoven-runner-1,Euclid Handwoven Runner,Natural / 2.5' x 8',new,,35900,,59900,
+2026-12-25T06:17:11Z,the-citizenry,15646264590523,68951074472123,adana-kilim-pillow-1,Adana Kilim Pillow,"Latte / 20"" x 20""",new,,11300,,18900,
+2026-12-25T06:17:11Z,the-honest-kitchen,7558716784890,42498515665146,dehydrated-grain-free-beef-dehydrated-dog-food,Wholemade Grain Free Beef,7 lb,back_in_stock,9999,9999,9999,9999,
+2026-12-25T06:17:11Z,the-honest-kitchen,7558717309178,43852220629242,dehydrated-whole-grain-beef-dehydrated-dog-food,Wholemade Whole Grain Beef & Oat,15 oz,back_in_stock,1499,1499,1499,1499,
+2026-12-25T06:17:11Z,tom-bihn,5304254791,20617868423,tool-wrap,Tool Wrap,Northwest Sky 200 Halcyon,out_of_stock,3300,3300,,,
+2026-12-25T06:17:11Z,tom-bihn,764997500991,8945059790911,the-truck,Truck,Black Ballistic,out_of_stock,7500,7500,,,
+2026-12-25T06:17:11Z,tom-bihn,5300695623,15776094453823,pilot,Pilot,Black Ballistic/Northwest Sky 200 Halcyon,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,tom-bihn,5300132935,45732941103293,yeoman-duffel,Yeoman Duffel,Aubergine Ballistic / Small,out_of_stock,12500,12500,,,
+2026-12-25T06:17:11Z,tom-bihn,5301606919,46367278071997,3d-organizer-cube-clear,Clear 3D Organizer Cube,Lemonade 200 Halcyon,out_of_stock,3900,3900,,,
+2026-12-25T06:17:11Z,tom-bihn,5300127431,46377693675709,parental-unit,Parental Unit,Aubergine Ballistic/Ultraviolet 200 Halcyon,out_of_stock,22000,22000,,,
+2026-12-25T06:17:11Z,tom-bihn,5300701767,46614335422653,synapse-19,Synapse 19,Deep Blue Ballistic/Coyote 200 Halcyon,out_of_stock,25500,25500,,,
+2026-12-25T06:17:11Z,tom-bihn,764997500991,46852104913085,the-truck,Truck,Saffron Ballistic,out_of_stock,7500,7500,,,
+2026-12-25T06:17:11Z,tom-bihn,4294437634111,46852106420413,pick-up-truck,Pick-Up Truck,Agave Ballistic,out_of_stock,7000,7000,,,
+2026-12-25T06:17:11Z,tom-bihn,5300700999,46852108452029,small-cafe-bag,Small Cafe Bag,Saffron Ballistic/Mountain Grey 210 Cerylon,out_of_stock,8500,8500,,,
+2026-12-25T06:17:11Z,tom-bihn,5300695623,47029114831037,pilot,Pilot,Black 420 Spectron/Zest 200 Halcyon,out_of_stock,19500,19500,,,
+2026-12-25T06:17:11Z,tom-bihn,9366309319,47721988128957,side-kick,Side Kick,Black 420 Spectron/Emerald 210 Cerylon,out_of_stock,8500,8500,,,
+2026-12-25T06:17:11Z,tom-bihn,5313982855,67812302749885,double-clear-organizer-cube,Double Clear Organizer Cube,Fjord 200 Halcyon,out_of_stock,5500,5500,,,
+2026-12-25T06:17:11Z,tom-bihn,5313982855,67812321296573,double-clear-organizer-cube,Double Clear Organizer Cube,Honeydew 200 Halcyon,out_of_stock,5500,5500,,,
+2026-12-25T06:17:11Z,tom-bihn,10630007623,68147096649917,cubelet,Cubelet,Juniper 200 Halcyon,out_of_stock,2500,2500,,,
+2026-12-25T06:17:11Z,tom-bihn,6099785973949,68147964051645,small-travel-tray,Small Travel Tray,Cardinal 200 Halcyon,out_of_stock,2600,2600,,,
+2026-12-25T06:17:11Z,tom-bihn,774774620223,68163529212093,large-zip-shop-bag,Large Zip-Top Shop Bag,Juniper 200 Halcyon,out_of_stock,10500,10500,,,
+2026-12-25T06:17:11Z,tom-bihn,764997500991,68164476764349,the-truck,Truck,Boreal 1000 Texturized Nylon,out_of_stock,7500,7500,,,
+2026-12-25T06:17:11Z,tula-skincare,8935033274612,46120124088564,filter-primer-cosmos,Filter Primer,Supersize,out_of_stock,6000,6000,,,
+2026-12-25T06:17:11Z,tula-skincare,9115963261172,46804830454004,the-radiant-duo,The Radiant Duo,Cosmos - Deep,out_of_stock,8850,8850,11800,11800,
+2026-12-25T06:17:11Z,tula-skincare,9154314666228,46998612803828,head-to-toe-golden-glow,Head-to-Toe Golden Glow,Luna - Fair/Light,out_of_stock,7050,7050,9400,9400,
+2026-12-25T06:17:11Z,tula-skincare,9154314666228,46998612836596,head-to-toe-golden-glow,Head-to-Toe Golden Glow,Sunrise - Medium,out_of_stock,7050,7050,9400,9400,
+2026-12-25T06:17:11Z,tula-skincare,9154314666228,46998612869364,head-to-toe-golden-glow,Head-to-Toe Golden Glow,Magic Hour - Medium/Deep,out_of_stock,7050,7050,9400,9400,
+2026-12-25T06:17:11Z,tula-skincare,9154314666228,46998612934900,head-to-toe-golden-glow,Head-to-Toe Golden Glow,First Light - Universal,out_of_stock,7050,7050,9400,9400,
+2026-12-25T06:17:11Z,tula-skincare,9207054041332,47166472913140,lip-eye-duo-cappuccino-maple,Lip + Eye Duo,Default Title,out_of_stock,4480,4480,5600,5600,
+2026-12-25T06:17:11Z,tula-skincare,9223775584500,47221438546164,supersize-best-sellers-routine,Supersize Best Sellers Routine,Cosmos - Deep,out_of_stock,17880,17880,24400,24400,
+2026-12-25T06:17:11Z,vigilante-coffee,9368496865521,47141914378481,cinnamon-toast-a-holiday-blend,Cinnamon Toast: A Holiday Blend,Whole Bean,back_in_stock,3500,3500,,,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428034836,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428165908,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Light Wood / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428231444,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Walnut / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428296980,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Gray / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428362516,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428428052,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Reclaimed Wood / Black / 63"" x 32""",back_in_stock,31999,31999,31999,31999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007428526356,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446319380,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446352148,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446384916,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 83"" x 30""",back_in_stock,44999,44999,44999,44999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446515988,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black + Vintage Brown / Black / 71"" x 30""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446581524,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Light Wood / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446614292,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Light Wood / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446778132,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Walnut / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446810900,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Walnut / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007446974740,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Gray / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447007508,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Gray / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447171348,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447204116,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447236884,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 83"" x 30""",back_in_stock,44999,44999,44999,44999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447367956,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Reclaimed Wood / Black / 71"" x 30""",back_in_stock,36999,36999,36999,36999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447400724,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Reclaimed Wood / Black / 71"" x 36""",back_in_stock,41999,41999,41999,41999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447564564,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black RGB Pad / Black / 71"" x 30""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447597332,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White / Black / 71"" x 30""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447630100,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White / Black / 71"" x 36""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447662868,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White / Black / 83"" x 30""",back_in_stock,44999,44999,44999,44999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51007447859476,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White Dry Erase / Black / 71"" x 30""",back_in_stock,39999,39999,39999,39999,
+2026-12-25T06:17:11Z,vivo,9893315313940,51011322183956,desk-kit-2b-split-top-series,2B Split Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black Carbon Fiber / Black / 63"" x 32""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910074644,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Black / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910402324,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Light Wood / Black / 55"" x 28""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910435092,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Light Wood / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910664468,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Walnut / Black / 55"" x 28""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910697236,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Walnut / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910926612,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Gray / Black / 55"" x 28""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011910959380,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Dark Gray / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011911188756,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 55"" x 28""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011911221524,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Vintage Brown / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011911483668,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Reclaimed Wood / Black / 60"" x 24""",back_in_stock,31999,31999,31999,31999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011911811348,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White / Black / 60"" x 24""",back_in_stock,29999,29999,29999,29999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011912106260,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"White Dry Erase / Black / 60"" x 24""",back_in_stock,32999,32999,32999,32999,
+2026-12-25T06:17:11Z,vivo,9894709985556,51011916235028,2b-solid-top-series,2B Solid Top Series - Dual Motor Electric Desk with Push Button Memory Controller,"Bamboo / Black / 60"" x 24""",back_in_stock,34999,34999,34999,34999,
+2026-12-25T06:17:11Z,vivo,9954473181460,51263452971284,mount-asm1,"Height & Depth Adjustable Soundbar TV Mount - 32” to 100"" Screens",Default Title,price_down,7999,5999,7999,7999,-25.0
+2026-12-25T06:17:11Z,vivo,9954473181460,51263452971284,mount-asm1,"Height & Depth Adjustable Soundbar TV Mount - 32” to 100"" Screens",Default Title,discount_start,7999,5999,7999,7999,

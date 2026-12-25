@@ -1,46 +1,46 @@
 {
   "js_checks": {
     "64-audio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "remold-tier-2",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "b-stock-u6t",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "aer": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "pro-kit",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "travel-sling-2-x-pac",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "aeropress": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "brazil-signature-series-12-oz",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "guatemala-la-colmenita-12-oz",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "alaffia": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "authentic-african-black-soap-all-in-one-citrus-ginger-32fl-oz",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "authentic-african-black-soap-tangerine-citrus-32-oz",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "altec-lansing": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hydraorbit",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "shockwave",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "american-barbell": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "american-barbell-rubber-coated-kettlebells-lbs-sizing",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "sb-ssb-vnyl",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "american-bass": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "1-year-product-repair-under-500-00-acc-prepaid",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "vfl-comp-signature-15-subwoofer",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "angel-dear": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -49,46 +49,46 @@
       "run_id": "20261224T061714Z"
     },
     "aperion-audio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "open-box-c6lcr",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "clearus-c6dc-in-ceiling-speaker",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "astral": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "halestorm-2-0",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "indus-le",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "audeze": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "filter",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "euclid-silicone-eartip-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "autodromo": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "tabac-sunrise-nylon-hat",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "olio-crewneck",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "azio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "gateron-low-profile-switches",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "izo-numpad-calculator-red-switch",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "baboon-to-the-moon": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "clear-fannypack-1",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "final-few-laptop-case-small",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "baby-brezza": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "stand-for-formula-pro-mini",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "baby-brezza-detergent-tablets",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "bad-birdie": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -103,22 +103,22 @@
       "run_id": "20261224T061714Z"
     },
     "barebones-living": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "modeer-organizer-crossbody-bag",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "neelum-duffel-bag",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "beauty-bakerie": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "deluxe-powder-brush",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "tapioca-neutral-pink-bakeation",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "beautyblender": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "beautyblender-new-bio-pure-makeup-sponge",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "liner-designer-original",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "bella-luna-toys": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -127,10 +127,10 @@
       "run_id": "20261224T061714Z"
     },
     "big-agnes": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "campmeister-deluxe-insulated",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "ks-flapjack-jacket",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "bodyguardz": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -139,112 +139,112 @@
       "run_id": "20261224T061714Z"
     },
     "boxiecat": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "glo-clumping-clay-litter",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "extra-strength-lightweight-clumping-clay-litter",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "broadsheet-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "guatemala-carlos-fecundo-monzon",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "v60-filters",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "cabeau": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "bamboo-compression-socks",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "evolution-kids-neck-pillow",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "camille-rose": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "almond-jai-twisting-butter",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "batana-miracle-oil-fro-mousse",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "cat-cloud": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "the-ten-year-tee",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "costa-rica-francisca-chacon-2026",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "clckr": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "alara-halo-iphone-16-pro",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "agave-leather-snap-phone-case-for-iphone-16-pro",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "cleer-audio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "enduro-anc-earpads",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "arc-5-gaming",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "clixo": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "creator-pack",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "expedition-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "crosley": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "portland-record-player-stand-cf1145",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "liam-record-storage-stand-cf1123",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "dagne-dover": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "rue-shoulder-bag-dune",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "dakota-backpack-small-storm-reset",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "danessa-myricks-beauty": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "microfiber-velvet-sponge-caramel",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "colorfix-nudes-1",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "dogwood-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "dogwood-poodle-hat",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "ethiopia-kayon-mountain-honey",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "dustin-s-fishtanks": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "myriophyllum-tuberculatum",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "sexy-red-aquarium-package",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "earpeace": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "moto-pro-ear-plug-filter-sets",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "npr-pro-connector-deluxe-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "earth-runners": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "carabiner",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "sandal-spa-kit",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "earthbath": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hypo-allergenic-shampoo-sample",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "waterproof-wash-apron",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "elevate-jump-ropes": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "elevate-gravity-heavy-rope-optimism",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "speed-jump-rope-marine-blue",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "elixr-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
+      "checked_at": "2026-12-25T06:17:11Z",
       "handle": "el-injerto-geisha-reserve-8oz",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "exotic-nutrition": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -253,40 +253,40 @@
       "run_id": "20261224T061714Z"
     },
     "field-company": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "no-12-skillet-lid-set",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "egg-pan-starter-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "fireside-outdoor": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "replacement-fire-mesh",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "replacement-tent-stakes",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "flair-espresso": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "3-in-1-58mm-portafilter",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "nanofoamer-v2-lithium",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "floating-leaves-tea": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "private-tea-class",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "jin-xuan-2024-winter",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "foamnasium": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "corner-climber-cover-set",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "bridges-cover-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "four-barrel-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "aeropress",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "hario-glass-v-60",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "freda-salvador": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -295,16 +295,16 @@
       "run_id": "20261224T061714Z"
     },
     "fringe-studio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "fringe-studio-beetle-pouch",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "pra-white-floral-n-artisan-monogram-mug",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "gamma-sports": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "brute-325-cart-divider",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "momentum-st-2",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "get-rx-d": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -313,88 +313,88 @@
       "run_id": "20261224T061714Z"
     },
     "gill-marine": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "championship-long-finger-sailing-gloves-black",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "meridian-x-2-waterproof-jacket-storm-blue-black",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "gordini": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "womens-notch-sock",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "prima-mitt",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "grado-labs": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "opus4",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "grado-4-conductor-extension-cable",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "gravity-blanket": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "chunky-knit-fleece-weighted-blanket",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "knitted-weighted-blanket-for-kids",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "grovia": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "rumparooz-one-size-cloth-diaper-cover",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "grovia-prefolds",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "haba-usa": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "koala-discovery-cushion-play-element",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "rainbow-caterpillar-threading-game",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "half-magic": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "eyeshadow-singles-lil-deranged",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "magic-flik-liquid-eyeliner",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "heine-brothers-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "guatemala-san-marcos",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "decaf",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "homecourt": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hand-cream",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "mini-room-deodorant",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "honest-amish": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "heavy-duty-beard-balm-2oz",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "old-dutch-lip-balm",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "hsu-research": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "vtf-3-mk5-hp-subwoofer",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "vtf-tn1-subwoofer-c-stock",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "hyperlite-mountain-gear": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "summit-30",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "platy-2-liter-water-bottle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "hyperwear": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "softbell-handles",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "mudgear-ruck-sock-military-tan",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "hyperx": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hx3d-keycap-guild-wars-2-jackal",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "omen-by-hp-31-5-inch-qhd-165hz-gaming-monitor-omen-32q",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "in-pursuit-of-tea": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -403,76 +403,76 @@
       "run_id": "20261224T061714Z"
     },
     "incipio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "icpca1526-blk",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "svvri1024-bclr",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "innersense-organic-beauty": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "bright-balance-duo-sample",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "color-purity-balayage-board",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "jack-black": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "nourishing-hair-scalp-conditioner",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "true-volume-thickening-shampoo",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "jambys": {
-      "checked_at": "2026-12-24T06:17:14Z",
+      "checked_at": "2026-12-25T06:17:11Z",
       "handle": "digital-gift-card-sca_clone_freegift",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "jeffree-star-cosmetics": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "make-me-melt-watermelon-removing-balm",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "all-about-the-eyes-cowgirl-queen-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "joola": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "x-glue-table-tennis-rubber-glue",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "dynaryz-zgr-table-tennis-rubber",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "juuk-design": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "42mm-qira-steel",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "42mm-korza",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "juvia-s-place": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "chrome-for-the-holidays-duo",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "culture-eyeshadow-palette",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "k-h-pet-products": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "cool-bed-iii",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "thermo-kitty-bed",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "keap": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "gift-card",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "green-market",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "kettl": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "natural-premium-incense-japanese-red-pine",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "klean-kanteen": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "insulated-water-bottle-tkwide-20-oz-twist-cap",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "tkwide-twist-cap-maintenance-kit",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "krewe": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -481,16 +481,16 @@
       "run_id": "20261224T061714Z"
     },
     "lady-white-co": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "lw-c-x-evan-kinori-t-shirt-abyss",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "lw-c-x-man-tle-parka-banksia",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "lems-shoes": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "nikwax-fabric-leather-proof-spray",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "womens-chelsea-boot",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "linksoul": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -499,10 +499,10 @@
       "run_id": "20261224T061714Z"
     },
     "linsoul": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "ziigaat-lush",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "moondrop-spring-tips",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "little-partners": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -511,196 +511,196 @@
       "run_id": "20261224T061714Z"
     },
     "madcap-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "8oz-hot-cup-lid-compostable",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "fraction-half-caff",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "magnepan": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "magnepan-ccr",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "magnepan-30-7",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "maple-landmark": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "6-round-top-maple-tap",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "tracks-classic-ornament",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "mem-tea-imports": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hario-glass-teapot-24-oz",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "lucidity-brew-in-cup-infuser-12-oz",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "mighty-paw": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "ebook-50-dog-training-tips-your-training-problems-solved-now",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "handlex2-colorblast-dual-handle-6-dog-leash-2-0",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "milani-cosmetics": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "clean-start-prep-step-facial-mist",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "make-it-last-setting-spray-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "mockingbird": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "stroller-bassinet",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "stroller-hinge-lock-replacement",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "modkat": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "litter-keeper-foot-pedal-w-pin",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "flip-magnet-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "moshi": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "3-5-mm-mini-stereo-audio-cable",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "deep-purple-uv-sanitizer",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "mother-tongue-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "kayon-mountain-guji-ethiopia-natural-process",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "bittersweet",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "myles-apparel": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "recharge-jogger-in-dark-olive",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "everyday-short-in-eventide",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "nanit": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "gift-card",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "the-signature-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "natural-farm": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "pixie-bully-sticks-6-inch",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "natural-farm-cold-dried-raw-6-5-pack",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "nest-new-york": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "the-sunshine-set",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "wild-mint-eucalyptus-3-wick-candle-1",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "newton-baby": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "smart-bassinet-sheets",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "newton-ursa-convertible-crib",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "nugget": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "chunk-cover-set-koala",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "chunk-cover-set-blueridge",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "numi-organic-tea": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "white-rose",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "breakfast-blend",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "oofos": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "mens-oocloog-stacked-clog-foliage",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "womens-glide-black",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "p-l-a-y-pet-lifestyle-and-you": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "fetching-flock-flora-the-flamingo",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "farm-fresh-corn",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pa-lante-packs": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "desert-pack",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "sidebag",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pactimo": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "divide-cycling-wind-vest-mens",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "womens-flyte-bib-shorts",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "paddletek": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "sport-backpack",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "asf1-nevo-hb90",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pair-of-thieves": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "quick-dry-action-blend-boxer-briefs-green-underwear-3-pack",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "supersoft-classic-fit-crew-neck-tee-1-pack",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "paravel": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "plp-spot-accessories",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "plp-spot-a-new-era-campaign",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "parker-clay": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "merkato-signature-zip-tote",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "narrow-crossbody-strap-clay-red",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pawstruck": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "roasted-beef-collagen-sticks",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "small-filled-dog-bone-variety-pack",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "peak-pilates": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "benchk-multi-use-6-grip-pull-up-bar-converts-to-barbell-holder",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "weighted-balls-2lb-3lb-4lb",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pebblebee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "collar-id",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "link-labels",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pique": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "holi-hoji",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "dreamers-journal",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "polarpro": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "litechaser-16-slim-case-lens-kit",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "iphone-14-anamorphic-moment-lens-filter-adapter-litechaser-pro",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "priority-bicycles": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "priority-small-u-lock",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "174-hudson-multi-tool",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "prodigal": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "dear-coffee-buyer-by-ryan-brown",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "prodigal-flagship-mug",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "pupford": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -709,136 +709,136 @@
       "run_id": "20261224T061714Z"
     },
     "puro-sound-labs": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "scratch-dent-purobasic-wired-volume-limited-headphones-with-in-line-mic",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "scratch-dent-juniorjams-volume-limited-on-ear-headphones-for-kids-with-built-in-microphone",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "quest-outfitters": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "barrel-tog",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "elastic-hvy",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "rad-power-bikes": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "radrover-rear-rack",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "cable-kit-shifter-radster-all",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "railcar-fine-goods": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "emily-d005-12-oz-cone-mills-hickory-medium-high-waist-wide-leg",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "pendleton-womens-boyfriend-board-shirt-blue-mix-ombre-tm470-32603",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "rain-design": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "irest",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "mtower",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "renogy": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "open-box-3000w-12v-pure-sine-wave-inverter",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "flex-shadowflux-100w-200w-flexible-solar-panel",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "riley-home": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "naples-dotted-stitch-shams",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "organic-cotton-sheet-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sabrent": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "ax-qcs5",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "ax-qcs3",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "saris": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "superclamp-upright-arm",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "bones-hitch-3-bike",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "schoolhouse": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "atwood-flush-mount",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "atwood-pendant",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "scosche": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "scoclnrrf-10pk-2-in-1-screen-cleaning-spray-with-microfiber-bottle-case",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "smscup-magsafe-compatible-magnetic-phone-mount-for-cup-holders",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "scotch-porter": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hydrating-hair-shampoo",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "beard-wash-beard-conditioner-bundle",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sheets-giggles": {
-      "checked_at": "2026-12-24T06:17:14Z",
+      "checked_at": "2026-12-25T06:17:11Z",
       "handle": "bamboo-sheet-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sigma-beauty": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "all-is-bright-undereye-duo",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "gel-eyeliner-wicked",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "snuggle-me-organic": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "play-lounge-bundle-natural",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "infant-lounger-wave-oat-stripe",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sparrow-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "espresso-marbella",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "espresso-havana",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sphero": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "sphero-rvr-battery",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "ir-led",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "spibelt": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "reflective-performance-pro",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "eco-spibelt-caribbean-blue-with-black-zipper",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "stamina-products": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "quick-total-body-toning-workout-with-shauna",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "basic-workout-package-italian-version",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sundown-audio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "sa-series-v-2-15-subwoofer-used",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "horizon-hz-8",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sunski": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "astra",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "fiorella-lens-kit",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "sweet-bloom-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hometown-blend",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "vssl-grinder-java-g25-1",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "taos-footwear": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -847,106 +847,106 @@
       "run_id": "20261224T061714Z"
     },
     "tenkara-usa": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "tenkara-fly-red-ichiban-kebari",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "tenkara-magazine-volume2",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "the-citizenry": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "tikal-wood-serving-board-with-handle",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "isidora-lumbar-pillow",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "the-honest-kitchen": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "bone-broth-pour-overs-chicken-dog-food-topper",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "beef-cheddar-and-farm-veggies-butcher-block-pate-wet-dog-food",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "thinx": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "period-all-day-comfort-stretch-hi-waist",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "teens-all-day-bikini",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "timbuk2": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "1067-freestyle-carry-on-plus",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "1045-stealth-folio-organizer-corporate",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "tivoli-audio": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "sphera-wireless-speaker",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "donation-to-charity",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "toaks": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "cs-01",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "stv-12",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "tom-bihn": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "packing-cube-aeronaut-30",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "zeitgeist",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "tortuga": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "pro-34l-hip-belt-all-cubes-bundle",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "daypack-pro",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "tower-paddle-boards": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "sup-board-bag",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "paddle-board-valve-wrench",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "true-botanicals": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "exfoliating-body-sugar-scrub",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "radiance-contouring-facial-roller",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "tula-skincare": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "skin-wellness-travel-routine",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "egift-card",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "ubbi": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "ubbi-diaper-pail",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "7-piece-toddler-feeding-set",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "vatic-pro": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "short-sleeve-performance-tee",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "dry-fit-performance-hat",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "verve-coffee-roasters": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hunapu",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "dwell-performance-filter",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "vigilante-coffee": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "hario-drip-scale-timer",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "natty-cheffe",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "vivo": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "stand-v257r",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "stand-v100c",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     },
     "wildbird": {
       "checked_at": "2026-12-24T06:17:14Z",
@@ -955,10 +955,10 @@
       "run_id": "20261224T061714Z"
     },
     "workrite-ergonomics": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "conform-heavy-duty-articulating-monitor-arm",
+      "checked_at": "2026-12-25T06:17:11Z",
+      "handle": "fundamentals-lx-48-x-30",
       "result": "match",
-      "run_id": "20261224T061714Z"
+      "run_id": "20261225T061711Z"
     }
   },
   "note": "US-dollar proof per store (D-060): the latest product-page currency reading; js_checks: the latest .js cross-check per store (D-070). Written by every run; do not edit by hand.",
@@ -969,6 +969,7 @@
       ],
       "handle": "boom-mic-pro",
       "host": "www.64audio.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -978,6 +979,7 @@
       ],
       "handle": "pro-kit",
       "host": "aersf.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -985,10 +987,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "decaf-asterisk-12-oz",
+      "handle": "guatemala-la-colmenita-12-oz",
       "host": "aeropress.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "alaffia": {
       "currencies": [
@@ -996,6 +999,7 @@
       ],
       "handle": "good-soap-bath-fizz-lavender",
       "host": "www.alaffia.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1005,6 +1009,7 @@
       ],
       "handle": "hydramotion",
       "host": "www.alteclansing.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1014,6 +1019,7 @@
       ],
       "handle": "sled-strap",
       "host": "americanbarbell.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1023,6 +1029,7 @@
       ],
       "handle": "godfather-12-version-3-recone-kit",
       "host": "americanbassusa.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1032,6 +1039,7 @@
       ],
       "handle": "lovie-blankie-puppy-spotted",
       "host": "angeldear.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1041,6 +1049,7 @@
       ],
       "handle": "ds12",
       "host": "www.aperionaudio.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1050,6 +1059,7 @@
       ],
       "handle": "halestorm-2-0",
       "host": "astraldesigns.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1059,6 +1069,7 @@
       ],
       "handle": "mm-500-earpads",
       "host": "www.audeze.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1068,6 +1079,7 @@
       ],
       "handle": "tabac-sunrise-crewneck",
       "host": "autodromo.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1075,10 +1087,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "retro-arcade-keycaps",
+      "handle": "izo-numpad-calculator-red-switch",
       "host": "www.aziocorp.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "baboon-to-the-moon": {
       "currencies": [
@@ -1086,6 +1099,7 @@
       ],
       "handle": "luggage-tag",
       "host": "baboontothemoon.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1095,6 +1109,7 @@
       ],
       "handle": "formula-pro-advanced-axle",
       "host": "babybrezza.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1104,6 +1119,7 @@
       ],
       "handle": "velocity-hoodie-stealth-mode-dark",
       "host": "badbirdiegolf.com",
+      "page": null,
       "proven_at": "2026-12-18T06:17:10Z",
       "run_id": "20261218T061710Z"
     },
@@ -1113,6 +1129,7 @@
       ],
       "handle": "lily-strap-set-black-gold",
       "host": "www.bandolierstyle.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1122,6 +1139,7 @@
       ],
       "handle": "miners-lantern",
       "host": "barebonesliving.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1129,19 +1147,21 @@
       "currencies": [
         "USD"
       ],
-      "handle": "323-foundation",
+      "handle": "tapioca-neutral-pink-bakeation",
       "host": "www.beautybakerie.com",
-      "proven_at": "2026-12-20T06:17:09Z",
-      "run_id": "20261220T061709Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "beautyblender": {
       "currencies": [
         "USD"
       ],
-      "handle": "blendercleanser-tool-scrub-solid-soap",
+      "handle": "liner-designer-original",
       "host": "beautyblender.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "bella-luna-toys": {
       "currencies": [
@@ -1149,6 +1169,7 @@
       ],
       "handle": "white-classic-wooden-kitchen-and-refrigerator-bundle",
       "host": "www.bellalunatoys.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1158,6 +1179,7 @@
       ],
       "handle": "campmeister-deluxe-insulated",
       "host": "www.bigagnes.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1167,6 +1189,7 @@
       ],
       "handle": "bodyguardz-pure-2-edge-glass-for-apple-iphone-11-pro-max-iphone-xs-max-replacement",
       "host": "www.bodyguardz.com",
+      "page": null,
       "proven_at": "2026-12-18T06:17:10Z",
       "run_id": "20261218T061710Z"
     },
@@ -1176,6 +1199,7 @@
       ],
       "handle": "gently-scented-premium-clumping-clay-litter",
       "host": "boxiecat.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1185,6 +1209,7 @@
       ],
       "handle": "kalita-wave-dripper",
       "host": "broadsheetcoffee.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1194,6 +1219,7 @@
       ],
       "handle": "deluxe-travel-case",
       "host": "cabeau.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1203,6 +1229,7 @@
       ],
       "handle": "curl-love-moisture-milk",
       "host": "www.camillerose.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1212,6 +1239,7 @@
       ],
       "handle": "hangin-out-beanie",
       "host": "catandcloud.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1221,6 +1249,7 @@
       ],
       "handle": "glass-screen-protector-with-eyesafe-iphone-16-pro-max",
       "host": "matterht.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1230,6 +1259,7 @@
       ],
       "handle": "enduro-anc-noise-cancelling-headphones-with-60hr-battery-life-midnight-blue",
       "host": "cleeraudio.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1237,10 +1267,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "tiny-mighty-expedition-bundle",
+      "handle": "expedition-bundle",
       "host": "clixo.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "crosley": {
       "currencies": [
@@ -1248,6 +1279,7 @@
       ],
       "handle": "cf1189",
       "host": "www.crosleyradio.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1255,10 +1287,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "landon-carryall-in-brownstone-small",
+      "handle": "dakota-backpack-small-storm-reset",
       "host": "www.dagnedover.com",
-      "proven_at": "2026-12-22T06:17:15Z",
-      "run_id": "20261222T061715Z"
+      "page": null,
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "danessa-myricks-beauty": {
       "currencies": [
@@ -1266,6 +1299,7 @@
       ],
       "handle": "microfiber-velvet-sponge-caramel",
       "host": "danessamyricksbeauty.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1275,6 +1309,7 @@
       ],
       "handle": "sweet-ren-miseducation-blend",
       "host": "www.dogwoodcoffee.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1284,6 +1319,7 @@
       ],
       "handle": "dustins-fishtanks-logo-with-crinum-natans-hat",
       "host": "dustinsfishtanks.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1293,6 +1329,7 @@
       ],
       "handle": "festival-music-pro",
       "host": "www.earpeace.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1302,6 +1339,7 @@
       ],
       "handle": "pinecone-stickers-x2",
       "host": "www.earthrunners.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1311,6 +1349,7 @@
       ],
       "handle": "foaming-facial-wash-postcard",
       "host": "earthbath.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1320,6 +1359,7 @@
       ],
       "handle": "elevate-gravity-heavy-rope-optimism",
       "host": "www.elevaterope.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1329,6 +1369,7 @@
       ],
       "handle": "el-injerto-geisha-reserve-8oz",
       "host": "elixrcoffee.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1338,6 +1379,7 @@
       ],
       "handle": "glider-complete-deluxe-food-starter-package",
       "host": "exoticnutrition.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1347,6 +1389,7 @@
       ],
       "handle": "no-12-skillet-lid-set",
       "host": "fieldcompany.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1356,6 +1399,7 @@
       ],
       "handle": "replacement-carrying-bag",
       "host": "firesideoutdoor.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1363,10 +1407,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "analog-milk-steaming-thermometer",
+      "handle": "nanofoamer-v2-lithium",
       "host": "flairespresso.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "floating-leaves-tea": {
       "currencies": [
@@ -1374,6 +1419,7 @@
       ],
       "handle": "midnight-loose-shou-puer",
       "host": "floatingleaves.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1383,6 +1429,7 @@
       ],
       "handle": "color-lab-custom-corner-climber",
       "host": "foamnasium.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1392,6 +1439,7 @@
       ],
       "handle": "yah-untitled-3-copy",
       "host": "www.fourbarrelcoffee.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1401,6 +1449,7 @@
       ],
       "handle": "leather-care-kit-suede",
       "host": "fredasalvador.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1410,6 +1459,7 @@
       ],
       "handle": "petshop-sloth-earth-friendly-dog-toy",
       "host": "fringestudio.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1419,6 +1469,7 @@
       ],
       "handle": "gamma-6004-6-pt",
       "host": "gammasports.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1428,6 +1479,7 @@
       ],
       "handle": "20-freestanding-builder\u00ae-rig-intermediate-3",
       "host": "getrxd.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1435,10 +1487,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "regatta-cap-navy",
+      "handle": "meridian-x-2-waterproof-jacket-storm-blue-black",
       "host": "www.gillmarine.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "gordini": {
       "currencies": [
@@ -1446,6 +1499,7 @@
       ],
       "handle": "replacement-lens-for-relode-s",
       "host": "gordini.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1455,6 +1509,7 @@
       ],
       "handle": "wood-headphone-box-large",
       "host": "gradolabs.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1464,6 +1519,7 @@
       ],
       "handle": "gravity-cooling-weighted-blanket",
       "host": "gravityblankets.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1473,6 +1529,7 @@
       ],
       "handle": "zippered-wetbag-vanilla",
       "host": "www.grovia.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1482,6 +1539,7 @@
       ],
       "handle": "haba-rhino-hero-super-battle-new-for-kids",
       "host": "www.habausa.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1491,6 +1549,7 @@
       ],
       "handle": "wing-hack-set",
       "host": "halfmagicbeauty.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1500,6 +1559,7 @@
       ],
       "handle": "sleigh-all-day-1",
       "host": "heinebroscoffee.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1509,6 +1569,7 @@
       ],
       "handle": "exfoliating-kitchen-trio",
       "host": "homecourt.co",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1518,6 +1579,7 @@
       ],
       "handle": "hat-green",
       "host": "honestamish.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1527,6 +1589,7 @@
       ],
       "handle": "mfl-6-speaker",
       "host": "hsuresearch.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1536,6 +1599,7 @@
       ],
       "handle": "unbound-removable-hip-belt",
       "host": "hyperlitemountaingear.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1545,6 +1609,7 @@
       ],
       "handle": "super-bands",
       "host": "hyperwear.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1554,6 +1619,7 @@
       ],
       "handle": "hx3d-keycap-guild-wars-2-jackal",
       "host": "hyperx.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1563,6 +1629,7 @@
       ],
       "handle": "recording-cold-brew-and-beyond-with-alexis-siemons",
       "host": "inpursuitoftea.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1570,10 +1637,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "cru-protective-for-magsafe-for-iphone-15",
+      "handle": "svvri1024-bclr",
       "host": "incipio.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "innersense-organic-beauty": {
       "currencies": [
@@ -1581,6 +1649,7 @@
       ],
       "handle": "hair-renew-scalp-hairbath",
       "host": "innersensebeauty.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1588,10 +1657,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "all-over-wash-1-oz",
+      "handle": "true-volume-thickening-shampoo",
       "host": "www.getjackblack.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "jambys": {
       "currencies": [
@@ -1599,6 +1669,7 @@
       ],
       "handle": "digital-gift-card-sca_clone_freegift",
       "host": "www.jambys.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1606,10 +1677,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "goal-glam-bundle",
+      "handle": "all-about-the-eyes-cowgirl-queen-bundle",
       "host": "jeffreestarcosmetics.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": null,
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "joola": {
       "currencies": [
@@ -1617,6 +1689,7 @@
       ],
       "handle": "joola-x-rpo-vision-ii-backpack",
       "host": "joola.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1626,6 +1699,7 @@
       ],
       "handle": "42mm-ovollo-steel",
       "host": "juukdesign.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1635,6 +1709,7 @@
       ],
       "handle": "blushed-and-bronzed-blurring-pro-palettes",
       "host": "www.juviasplace.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1644,6 +1719,7 @@
       ],
       "handle": "ultimate-stock-tank-de-icer",
       "host": "khpet.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1651,19 +1727,21 @@
       "currencies": [
         "USD"
       ],
-      "handle": "12-month-one-year-scented-candle-gift-subscription",
+      "handle": "green-market",
       "host": "keapcandles.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "kettl": {
       "currencies": [
         "USD"
       ],
-      "handle": "hukuju-matcha",
+      "handle": "natural-premium-incense-japanese-red-pine",
       "host": "kettl.co",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "klean-kanteen": {
       "currencies": [
@@ -1671,6 +1749,7 @@
       ],
       "handle": "insulated-food-container-32oz",
       "host": "www.kleankanteen.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1680,6 +1759,7 @@
       ],
       "handle": "barrett-haze-iberia-polarized-sunglasses",
       "host": "www.krewe.com",
+      "page": null,
       "proven_at": "2026-12-18T06:17:10Z",
       "run_id": "20261218T061710Z"
     },
@@ -1689,6 +1769,7 @@
       ],
       "handle": "hooded-denim-blouson-faded-black",
       "host": "ladywhiteco.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1698,6 +1779,7 @@
       ],
       "handle": "lems-logo-tee-1",
       "host": "www.lemsshoes.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1707,6 +1789,7 @@
       ],
       "handle": "ls6228-mushroom",
       "host": "linksoul.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1714,10 +1797,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "kefine-klean",
+      "handle": "moondrop-spring-tips",
       "host": "www.linsoul.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "little-partners": {
       "currencies": [
@@ -1725,6 +1809,7 @@
       ],
       "handle": "lp7114-8r-part-8r",
       "host": "littlepartners.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1734,6 +1819,7 @@
       ],
       "handle": "breville-touch",
       "host": "www.madcapcoffee.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1743,6 +1829,7 @@
       ],
       "handle": "magnepan-2-7i",
       "host": "magnepan.com",
+      "page": null,
       "proven_at": "2026-12-18T06:17:10Z",
       "run_id": "20261218T061710Z"
     },
@@ -1752,6 +1839,7 @@
       ],
       "handle": "nametrains-2014-engine",
       "host": "maplelandmark.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1761,6 +1849,7 @@
       ],
       "handle": "duchess-grey",
       "host": "memteaimports.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -1770,6 +1859,7 @@
       ],
       "handle": "mighty-probiotic-chews-for-dogs-digestion-support",
       "host": "mightypaw.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1777,10 +1867,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "skin-quench-hydrating-primer",
+      "handle": "make-it-last-setting-spray-bundle",
       "host": "www.milanicosmetics.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "mockingbird": {
       "currencies": [
@@ -1788,6 +1879,7 @@
       ],
       "handle": "stroller-cup-holder",
       "host": "hellomockingbird.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1797,6 +1889,7 @@
       ],
       "handle": "modkat-tray-starter-kit",
       "host": "modkat.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1806,6 +1899,7 @@
       ],
       "handle": "overture-cardholder-leather-case-1",
       "host": "us.moshi.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1815,6 +1909,7 @@
       ],
       "handle": "bittersweet",
       "host": "mothertonguecoffee.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1824,6 +1919,7 @@
       ],
       "handle": "recharge-jogger-in-dark-olive",
       "host": "mylesapparel.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1833,6 +1929,7 @@
       ],
       "handle": "gift-card",
       "host": "www.nanit.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1842,6 +1939,7 @@
       ],
       "handle": "braided-bully-sticks-4-5-inch",
       "host": "www.naturalfarmpet.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1851,6 +1949,7 @@
       ],
       "handle": "sunlit-yuzu-neroli-reed-diffuser-1",
       "host": "www.nestnewyork.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1860,6 +1959,7 @@
       ],
       "handle": "newton-ursa-convertible-crib",
       "host": "www.newtonbaby.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1869,6 +1969,7 @@
       ],
       "handle": "chunk-cover-set-koala",
       "host": "nuggetcomfort.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1878,6 +1979,7 @@
       ],
       "handle": "tea-presentation-chest",
       "host": "numitea.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -1885,10 +1987,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "womens-oocloog-limited-edition-clog-meadow",
+      "handle": "womens-glide-black",
       "host": "www.oofos.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "p-l-a-y-pet-lifestyle-and-you": {
       "currencies": [
@@ -1896,6 +1999,7 @@
       ],
       "handle": "party-animal-fiesta-fetch-pinata",
       "host": "www.playpetbrands.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1905,6 +2009,7 @@
       ],
       "handle": "desert-pack",
       "host": "palantepacks.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1914,6 +2019,7 @@
       ],
       "handle": "quick-release-cycling-changing-kilt-burgundy-navy",
       "host": "www.pactimo.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1923,6 +2029,7 @@
       ],
       "handle": "sport-backpack",
       "host": "www.paddletek.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1930,10 +2037,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "ready-for-everything-supersoft-crew-neck-undershirt-black-shirt-2-pack",
+      "handle": "supersoft-classic-fit-crew-neck-tee-1-pack",
       "host": "pairofthieves.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "paravel": {
       "currencies": [
@@ -1941,6 +2049,7 @@
       ],
       "handle": "plp-spot-a-new-era-campaign-4",
       "host": "paravel.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1950,6 +2059,7 @@
       ],
       "handle": "narrow-crossbody-strap-clay-red",
       "host": "parkerclay.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1959,6 +2069,7 @@
       ],
       "handle": "peanut-butter-filled-dog-bones-large",
       "host": "www.pawstruck.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -1968,6 +2079,7 @@
       ],
       "handle": "benchk-multi-use-6-grip-pull-up-bar-converts-to-barbell-holder",
       "host": "www.peakpilates.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -1977,6 +2089,7 @@
       ],
       "handle": "link-bag-tags",
       "host": "pebblebee.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -1986,6 +2099,7 @@
       ],
       "handle": "radiant-skin-duo-protocol-starter-kit",
       "host": "www.piquelife.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -1995,6 +2109,7 @@
       ],
       "handle": "litechaser-16-slim-case-lens-kit",
       "host": "www.polarpro.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2004,6 +2119,7 @@
       ],
       "handle": "priority-small-u-lock-brass-bell-combo",
       "host": "www.prioritybicycles.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -2013,6 +2129,7 @@
       ],
       "handle": "filter3-paper-filters",
       "host": "getprodigal.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2022,6 +2139,7 @@
       ],
       "handle": "medium-dog-deluxe-pack",
       "host": "pupford.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -2031,6 +2149,7 @@
       ],
       "handle": "gift-card",
       "host": "purosound.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -2040,6 +2159,7 @@
       ],
       "handle": "snap-hook",
       "host": "questoutfitters.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2049,6 +2169,7 @@
       ],
       "handle": "water-bottle-cage",
       "host": "www.radpowerbikes.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2058,6 +2179,7 @@
       ],
       "handle": "tres-noir-pocket-comb-black",
       "host": "railcarfinegoods.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2067,6 +2189,7 @@
       ],
       "handle": "irest",
       "host": "raindesigninc.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2076,6 +2199,7 @@
       ],
       "handle": "open-box-3000w-12v-pure-sine-wave-inverter",
       "host": "www.renogy.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2083,10 +2207,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "percale-move-in-bundle",
+      "handle": "organic-cotton-sheet-set",
       "host": "rileyhome.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "sabrent": {
       "currencies": [
@@ -2094,6 +2219,7 @@
       ],
       "handle": "ax-qcs5",
       "host": "sabrent.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2103,6 +2229,7 @@
       ],
       "handle": "superclamp-upright-arm",
       "host": "saris.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2112,6 +2239,7 @@
       ],
       "handle": "atwood-flush-mount",
       "host": "schoolhouse.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2121,6 +2249,7 @@
       ],
       "handle": "hd-pro-adapter-25mm-1-inch-ball-with-1-4-inch-stainless-steel-threaded-stud",
       "host": "scosche.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -2128,10 +2257,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "superior-beard-collection",
+      "handle": "beard-wash-beard-conditioner-bundle",
       "host": "www.scotchporter.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "sheets-giggles": {
       "currencies": [
@@ -2139,6 +2269,7 @@
       ],
       "handle": "bamboo-sheet-set",
       "host": "sheetsgiggles.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -2148,6 +2279,7 @@
       ],
       "handle": "prime-control-brow-wax-sca_clone_freegift",
       "host": "sigmabeauty.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -2155,10 +2287,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "infant-lounger-wave-slate",
+      "handle": "infant-lounger-wave-oat-stripe",
       "host": "snugglemeorganic.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "sparrow-coffee": {
       "currencies": [
@@ -2166,6 +2299,7 @@
       ],
       "handle": "colombia-narino-watermelon-double-anaerobic-washed",
       "host": "sparrowcoffee.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2175,6 +2309,7 @@
       ],
       "handle": "sphero-rvr-battery",
       "host": "sphero.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -2184,6 +2319,7 @@
       ],
       "handle": "the-spibelt-non-logo",
       "host": "spibelt.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -2193,6 +2329,7 @@
       ],
       "handle": "nuva-bar-wrist-weights",
       "host": "staminaproducts.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2202,6 +2339,7 @@
       ],
       "handle": "sundown-power-sports-sps-1500-47ah-agm-battery",
       "host": "sundownaudio.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2211,6 +2349,7 @@
       ],
       "handle": "astra",
       "host": "sunski.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2220,6 +2359,7 @@
       ],
       "handle": "hometown-blend",
       "host": "sweetbloomcoffee.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2229,6 +2369,7 @@
       ],
       "handle": "loop-14",
       "host": "taosfootwear.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2238,6 +2379,7 @@
       ],
       "handle": "tenkara-fly-little-olive-soft-hackle",
       "host": "tenkarausa.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2247,6 +2389,7 @@
       ],
       "handle": "agara-bath-mat",
       "host": "www.the-citizenry.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2254,10 +2397,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "chicken-jerky-harvest-bars-dog-treat",
+      "handle": "beef-cheddar-and-farm-veggies-butcher-block-pate-wet-dog-food",
       "host": "www.thehonestkitchen.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "thinx": {
       "currencies": [
@@ -2265,6 +2409,7 @@
       ],
       "handle": "period-all-day-hiphuggers-lover-set",
       "host": "www.thinx.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -2274,6 +2419,7 @@
       ],
       "handle": "3840-parkside-laptop-backpack-20",
       "host": "www.timbuk2.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2281,10 +2427,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "ffe9a7fc-06e6-4208-a1c1-3386419d6294-10001-misc-elec-base-replace-1y",
+      "handle": "donation-to-charity",
       "host": "tivoliaudio.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "toaks": {
       "currencies": [
@@ -2292,6 +2439,7 @@
       ],
       "handle": "lid",
       "host": "www.toaksoutdoor.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2301,6 +2449,7 @@
       ],
       "handle": "pika-pouch",
       "host": "www.tombihn.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2308,10 +2457,11 @@
       "currencies": [
         "USD"
       ],
-      "handle": "travel-together-expandable",
+      "handle": "daypack-pro",
       "host": "www.tortugabackpacks.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": "match",
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     },
     "tower-paddle-boards": {
       "currencies": [
@@ -2319,6 +2469,7 @@
       ],
       "handle": "used-mermaid",
       "host": "www.towerpaddleboards.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2328,6 +2479,7 @@
       ],
       "handle": "bundle-radiant-repair-night-ritual",
       "host": "truebotanicals.com",
+      "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"
     },
@@ -2337,6 +2489,7 @@
       ],
       "handle": "skin-wellness-travel-routine",
       "host": "tula.com",
+      "page": null,
       "proven_at": "2026-12-24T06:17:14Z",
       "run_id": "20261224T061714Z"
     },
@@ -2346,6 +2499,7 @@
       ],
       "handle": "top-fill-humidifier",
       "host": "ubbiworld.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -2355,6 +2509,7 @@
       ],
       "handle": "v-sol-tour",
       "host": "vaticpro.com",
+      "page": null,
       "proven_at": "2026-12-23T06:17:13Z",
       "run_id": "20261223T061713Z"
     },
@@ -2364,6 +2519,7 @@
       ],
       "handle": "vancouver-decaf-multiserve-craft-instant-coffee",
       "host": "www.vervecoffee.com",
+      "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
@@ -2373,6 +2529,7 @@
       ],
       "handle": "stainless-steel-kalita-wave",
       "host": "www.vigilantecoffee.com",
+      "page": null,
       "proven_at": "2026-12-20T06:17:09Z",
       "run_id": "20261220T061709Z"
     },
@@ -2382,6 +2539,7 @@
       ],
       "handle": "lf-tbt1",
       "host": "vivo-us.com",
+      "page": null,
       "proven_at": "2026-12-19T06:17:10Z",
       "run_id": "20261219T061710Z"
     },
@@ -2391,6 +2549,7 @@
       ],
       "handle": "clementine-cloudblend-footed-pajamas",
       "host": "wildbird.co",
+      "page": null,
       "proven_at": "2026-12-18T06:17:10Z",
       "run_id": "20261218T061710Z"
     },
@@ -2398,11 +2557,12 @@
       "currencies": [
         "USD"
       ],
-      "handle": "premium-polyurethane-casters",
+      "handle": "fundamentals-lx-48-x-30",
       "host": "shop.workriteergo.com",
-      "proven_at": "2026-12-18T06:17:10Z",
-      "run_id": "20261218T061710Z"
+      "page": null,
+      "proven_at": "2026-12-25T06:17:11Z",
+      "run_id": "20261225T061711Z"
     }
   },
-  "updated_at": "2026-12-24T06:17:14Z"
+  "updated_at": "2026-12-25T06:17:11Z"
 }
