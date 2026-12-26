@@ -648,10 +648,10 @@ def _read_runs(path: str) -> list[dict[str, object]]:
 
 
 # Sequential shards of the daily run (D-033): one shard per this many stores, so the
-# shard count follows the store list as it grows (D-036). At the unchanged pace 60
-# stores take about 20 minutes, well inside a shard's 38-minute budget even with the
-# run-wide 429 cooldowns that recon-005 and recon-006 met.
-STORES_PER_SHARD = 60
+# shard count follows the store list as it grows (D-036). 40 since 26 Dec 2026 (D-093):
+# on a day when many stores answer 429, the waits they ask for take most of the time, and
+# 53 stores used 37.5 of a shard's 38 minutes. The pace is the same at any count.
+STORES_PER_SHARD = 40
 MAX_SHARDS = 8
 
 

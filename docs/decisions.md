@@ -2418,3 +2418,23 @@ through the rebase as the run wrote them (INC-036).
 
 - Tests: `tests/storm/test_storm_*.py`, `tests/test_storm_replay.py` (14 days in the
   normal suite), and one file per incident (`tests/test_inc0*.py`).
+
+## D-093 - One shard per 40 stores (2026-12-26, HQ task F1, FX-1225-01, branch `shards-1226`)
+
+Since 24 Dec more stores answer 429 (18, 73 and 66 answers on 24, 25 and 26 Dec, 0 to 2 a day
+before). Our requests did not grow (548 to 604 a run) and the pace did not change; other
+stores answer so each day, some at the first request, so the cause is most likely on the
+stores' side in the holiday days. It is not proven.
+
+Each such answer asks for 60 seconds, and the run waits. On 26 Dec shard 2 (53 stores) used
+2,249 of its 2,280 seconds. On 27 Dec 23 stores run at a slower pace (18 on 26 Dec), so a shard
+could reach the end of its time and leave stores unread that would have answered.
+
+- `STORES_PER_SHARD` 60 -> 40: 160 stores are read in 4 shards of 40, not 3 of 53.
+- Unchanged: one shard after another (D-033), so never two at once; the pace, the waits, the
+  retries, 38 minutes of requests and 45 minutes a job (D-020). No store is asked more often.
+  A 429 of a store's own still gets no second run the same day (D-087).
+- Cost: one more job a day, about 1.5 minutes of setup.
+- Look again when the 429s are gone for 7 days: 60 may come back.
+
+Tests: `tests/test_shards.py`, `tests/test_grade_budgets.py`.

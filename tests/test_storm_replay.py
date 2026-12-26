@@ -141,7 +141,7 @@ def test_every_trouble_was_played_on_a_store_the_monitor_read(played: Played) ->
 
 def test_the_machine_troubles_did_bite(played: Played) -> None:
     statuses = Counter(str(r["status"]) for r in played.runs)
-    assert statuses["crashed"] >= 1  # the disk was full (INC-018)
+    assert statuses["crashed"] >= 1  # no shard started on 3 January (D-033)
     # The shard that read the store cleared the evening before died, and the retry of
     # that day read it (INC-016, INC-025).
     tuesday = played.timeline[5]["runs"]

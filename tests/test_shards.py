@@ -187,7 +187,7 @@ def test_the_shard_count_follows_the_store_list() -> None:
     assert shard_plan(0) == [1]
     assert shard_plan(STORES_PER_SHARD) == [1]
     assert shard_plan(STORES_PER_SHARD + 1) == [1, 2]
-    assert shard_plan(150) == [1, 2, 3]
+    assert shard_plan(150) == shard_plan(160) == [1, 2, 3, 4]
     committed = (ROOT / "config" / "stores.yml").read_text()
     # Every listed store, started or not (D-076): a store not started yet only makes
     # the shards a little lighter.

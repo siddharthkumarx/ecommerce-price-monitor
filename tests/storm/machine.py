@@ -616,7 +616,7 @@ class Machine:
         for k in shards:
             self.clock.advance(35)
             name = f"fetch-{k}"
-            if never == k:
+            if never in (k, "all"):
                 run.shards[name] = "never started"
                 continue
             self._checkout(sha)

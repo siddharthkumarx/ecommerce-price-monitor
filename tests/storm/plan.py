@@ -357,9 +357,10 @@ _REPLAY_MACHINE: dict[int, dict[str, dict[str, Any]]] = {
     7: {"midnight": {}},  # the run of 31 Dec starts at 23:46 and ends in 2027
     8: {"stop_before_commit": {}},  # the run stops between the feed and the pages
     9: {"run_late": {"at": (7, 48)}, "pages_fail": {}},  # INC-009, INC-011
-    10: {"shard_never_starts": {"shard": 1}, "site_refresh_fails": {}},
+    # No shard starts at all: a run with no shard file is a crash (D-033).
+    10: {"shard_never_starts": {"shard": "all"}, "site_refresh_fails": {}},
     11: {"afterrun_fails": {"shape": "crash"}},
-    13: {"artifact_missing": {"shard": 1}},
+    13: {"artifact_missing": {"shard": "all"}},
 }
 
 

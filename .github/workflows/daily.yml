@@ -69,7 +69,7 @@ jobs:
           # Every shard reads the store list of this commit, even if the branch moves
           # while the run is going (D-033).
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          # One shard per 60 stores (D-033, D-036); four if the plan itself fails.
+          # One shard per 40 stores (D-033, D-036, D-093); four if the plan itself fails.
           if PYTHONPATH=src python3 -m pricemon.schedule shards --stores config/stores.yml > plan.txt; then
             cat plan.txt
             grep '^shards=' plan.txt >> "$GITHUB_OUTPUT"
@@ -171,7 +171,7 @@ jobs:
   # request rate stays that of a single runner and requests are never spread over
   # several IPs at once (D-020, D-033). Each shard is one job under 45 minutes with a
   # 38-minute request budget; a shard that fails leaves its stores "not updated".
-  # The slot job plans the shards: one per 60 listed stores (D-036).
+  # The slot job plans the shards: one per 40 listed stores (D-036, D-093).
   fetch:
     needs: [slot, lineup]
     if: ${{ !cancelled() && needs.slot.outputs.run == 'true' }}

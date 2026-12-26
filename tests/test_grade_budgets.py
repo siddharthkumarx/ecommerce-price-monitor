@@ -263,9 +263,9 @@ def test_the_final_list_is_the_one_the_budgets_are_pinned_at(tmp_path: Path) -> 
 
 
 def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today(tmp_path: Path) -> None:
-    """Time budget (D-020, D-033): one shard per 60 stores, read one after another; no
+    """Time budget (D-020, D-033, D-093): one shard per 40 stores, read one after another; no
     new store request after 38 minutes. The 2-shard runs of 7 to 9 Dec 2026 (58 or 59
-    stores a shard, about 200 requests) took 12 to 22 minutes. The final list reads in 3
+    stores a shard, about 200 requests) took 12 to 22 minutes. The final list reads in 4
     shards; over the next 30 daily orders, its heaviest shard (from 10 Dec, group 1 in,
     and from 11 Dec, the whole list) has fewer stores and needs fewer requests than the
     heaviest of today's 2-shard list on the same model."""
@@ -279,23 +279,23 @@ def test_the_heaviest_shard_at_the_final_list_is_lighter_than_today(tmp_path: Pa
             part = shard_stores(base, day, k, 2)
             stores_now = max(stores_now, len(part))
             load_now = max(load_now, sum(need[s.id] for s in part))
-    assert len(shard_plan(len(load_stores(config, date.max)))) == 3
+    assert len(shard_plan(len(load_stores(config, date.max)))) == 4
     for on in (date(2026, 12, 10), date(2026, 12, 11), date(2026, 12, 13)):
         stores, load = _heaviest_shard(config, on, 30)
         assert stores < stores_now
         assert load < load_now
-    # D-086: at most 160 stores, still 3 shards of at most 54 (the 3-shard runs of 11 to
-    # 13 Dec 2026 read 50 to 52 stores a shard in 11 to 18 minutes).
-    assert shard_plan(STORES) == [1, 2, 3]
-    assert -(-STORES // 3) <= 54 < stores_now
+    # D-086: at most 160 stores, in 4 shards of at most 40 (D-093: on 26 Dec 2026, a day of
+    # many 429s, 53 stores a shard took up to 37.5 of the 38 minutes).
+    assert shard_plan(STORES) == [1, 2, 3, 4]
+    assert -(-STORES // 4) <= 40 < stores_now
 
 
 def test_the_living_list_fits_the_time_budget_of_a_shard() -> None:
-    """The list of today, whoever joined since: 3 shards of at most 54 stores, and no
+    """The list of today, whoever joined since: 4 shards of at most 40 stores, and no
     shard above 300 requests in the next 30 daily orders. The slowest 2-shard run of 7 to
     9 Dec 2026 read about 200 requests in 22 minutes, so 300 end inside the 38 minutes."""
     config = ROOT / "config" / "stores.yml"
     joined = [str(j["joined_on"]) for j in load_lineup(lineup_path(config))["joined"]]
     stores, load = _heaviest_shard(config, date.fromisoformat(max(joined)), 30)
-    assert stores <= 54
+    assert stores <= 40
     assert load <= 300

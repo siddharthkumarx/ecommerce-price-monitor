@@ -70,7 +70,7 @@ and D-036.
 
 - One run a day at 06:17 UTC, started by the owner's own cron (D-035) with the
   scheduled run and the watchdog as fallbacks; never more than one run a day.
-- Sequential shards, one per 60 stores, one after another (D-033): only one runner
+- Sequential shards, one per 40 stores (D-093), one after another (D-033): only one runner
   sends requests at a time. Parallel shards stay ruled out (D-020); so do proxies, a
   faster pace and more witness requests.
 - Every job stays under 45 minutes; no new store request after 38 minutes (D-020).
