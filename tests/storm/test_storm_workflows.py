@@ -45,7 +45,7 @@ MIRRORED = {
     "retry.yml": ["python3 -m pricemon.schedule retry --runs data/runs.jsonl --due"],
     "watchdog.yml": ["python3 -m pricemon.schedule check --runs data/runs.jsonl"],
     "afterrun.yml": [
-        "python3 -m pricemon.afterrun --data data --pages --wait 1500",
+        "python3 -m pricemon.afterrun --data data --pages --face --wait 1500",
         "--json after.json --out after.md",
         "The check itself failed: nothing was judged.",
     ],
