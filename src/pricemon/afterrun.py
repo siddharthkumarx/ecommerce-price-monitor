@@ -12,6 +12,7 @@ a reader does: ``data/status.json``, the public feed, and the pages that show th
 - YELLOW (exit 0, a line on the ``after-run`` issue): 140 to 149 stores, a store that was
   not updated two runs in a row, the site still on the run before after 12:30 UTC, no
   page readable at all, or the jobs or comparison dashboard broken.
+- With ``--face`` also every page a visitor can open (``face.py``, D-094).
 - GREEN: none of these. A page that could not be read is "not read", never "fine" and
   never a fault of the site while the feed is right.
 - NOT DUE: today's run is not due yet, nothing is judged.
@@ -383,6 +384,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--data", type=Path, default=Path("data"))
     p.add_argument("--now", default="", help="ISO time to judge at (default: now)")
     p.add_argument("--pages", action="store_true", help="read the monitor's own pages too")
+    p.add_argument("--face", action="store_true", help="open every page a visitor can (D-094)")
     p.add_argument("--wait", type=int, default=0, help="seconds to wait for the site")
     p.add_argument("--json", type=Path, default=None)
     p.add_argument("--out", type=Path, default=None)
@@ -400,6 +402,10 @@ def main(argv: list[str] | None = None) -> int:
         report = look(status, feed, previous, a.wait, clock)
     else:
         report = check(status, feed, previous, clock())
+    if a.face:
+        from pricemon.face import check_face  # it reads this module
+
+        check_face(report, clock())
     print(report.markdown())
     if a.out:
         a.out.write_text(report.markdown())

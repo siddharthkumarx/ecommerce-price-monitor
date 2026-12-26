@@ -135,7 +135,7 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   "..., retry", and the retry's own gate), and does nothing while a daily run is going.
   A retry covers its slot for the watchdog whatever its end.
 - The check after the run (D-090): `afterrun.yml` starts when `daily` ends and runs
-  `python -m pricemon.afterrun --data data --pages`. One open issue labelled `after-run`
+  `python -m pricemon.afterrun --data data --pages --face`. One open issue labelled `after-run`
   means something is wrong today; the next green check closes it. Its own schedule lines
   are only for a day on which no daily run started. To ask it by hand: Actions,
   after-run check, Run workflow. A held run is never started again by hand.

@@ -43,6 +43,7 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | `outputs.py` | Change log, `runs.jsonl`, `status.json`, shields.io badge files, snapshot aggregates (DuckDB). The run log and the status are written to a temporary file and renamed (D-078). |
 | `dictionary.py` | The data dictionary: every column and field of the files under `data/`, rendered into the README and the dataset card and tested against the committed files (D-078). |
 | `afterrun.py` | The check after the daily run (D-090): compares `status.json`, the public feed and the monitor's own pages, says GREEN, YELLOW, RED or NOT DUE; standard library only, reads no store |
+| `face.py` | Part of that check (`--face`, D-094): opens every page of steadydata.co, the three dashboards and siddharthkumar.com, and says what a visitor would meet: dead, empty, zero or old |
 | `schedule.py` | The cron slots of `daily.yml` and `watchdog.yml` as data (tests keep them equal), the gate that decides every daily trigger (on-time dispatch with `slot`, late schedule events, the watchdog; INC-007, INC-009), and the on-time / late / missed slot accounting. |
 | `feed.py` | The public feed `data/public/feed.json` (`steadydata.feed/v1`), rewritten atomically after every ok or partial run. |
 | `alert.py` | Whether a run needs an alert, and the alert text. |

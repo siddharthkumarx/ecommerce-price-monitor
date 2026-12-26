@@ -1,0 +1,146 @@
+"""Every page a visitor opens (D-094): what is a fault, what is old, what is only not read.
+
+The texts are those of the live pages of 26 Dec 2026. On that day compare.steadydata.co said
+"0 products" for an hour, and the check of the same minute called the page fine."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+import yaml
+
+from pricemon import face
+from pricemon.afterrun import Report, main
+
+NOW = datetime(2026, 12, 26, 12, 0, tzinfo=UTC)
+TEXT = "<p>" + "Competitor prices and stock, checked every day. " * 6 + "</p>"
+FORM = '<form class="card" method="POST" action="https://formspree.io/f/abc123">'
+PATHS = ["", "contact/", "free-sample/", *(f"guides/g{i}/" for i in range(50))]
+
+
+def compare(products: str = "51", prices: str = "2026-12-24 15:07", held: bool = True) -> str:
+    when = f"<span>Prices from {prices} UTC</span>" if held else f"<span>{prices} UTC</span>"
+    return f"{when}<div>Products compared</div><div>{products}</div>{TEXT}"
+
+
+def jobs(roles: str = "61,459", day: str = "2026-12-26") -> str:
+    return f"<p>Latest run {day}: published</p><span>Open roles</span><b>{roles}</b>{TEXT}"
+
+
+def pages() -> dict[str, tuple[int, str]]:
+    urls = [face.ROOT + p for p in PATHS]
+    body = f"<h1>Prices</h1>{TEXT}{FORM}<a href='/x'>no</a><a href=\"/contact/\">Contact</a>"
+    found = dict.fromkeys(urls, (200, body))
+    found[face.SITEMAP] = (200, "".join(f"<url><loc>{u}</loc></url>" for u in urls))
+    found[face.COMPARE] = (200, compare())
+    found[face.JOBS] = (200, jobs())
+    found[face.FOUNDER] = (200, TEXT)
+    return found
+
+
+def judge(changed: dict[str, tuple[int, str]] | None = None, now: datetime = NOW) -> Report:
+    known = {**pages(), **(changed or {})}
+    report = Report(day="2026-12-26")
+    face.check_face(report, now, lambda url: known.get(url, (404, "")), lambda _: None)
+    return report
+
+
+def test_a_day_on_which_everything_is_right() -> None:
+    report = judge()
+    assert (report.verdict, report.reasons) == ("GREEN", [])
+    assert "steadydata.co: 53 of 53 pages open" in report.notes
+
+
+@pytest.mark.parametrize("shown", ["0", "\N{EN DASH}", "0 of 0"])
+def test_the_zero_of_26_december_is_red(shown: str) -> None:
+    report = judge({face.COMPARE: (200, compare(products=shown))})
+    assert report.verdict == "RED"
+    assert report.reasons == [f'RED: {face.COMPARE} shows "Products compared: {shown}"']
+    assert judge({face.JOBS: (200, jobs(roles=shown))}).verdict == "RED"
+
+
+def test_old_data_is_yellow_after_two_days() -> None:
+    late = datetime(2026, 12, 26, 15, 8, tzinfo=UTC)
+    report = judge(now=late)
+    assert report.reasons == [
+        f"YELLOW: {face.COMPARE} shows data of 2026-12-24 15:07, older than two days"
+    ]
+    fresh = {face.COMPARE: (200, compare(prices="2026-12-26 14:27", held=False))}
+    assert judge(fresh, late).verdict == "GREEN"
+    assert judge({face.JOBS: (200, jobs(day="2026-12-23"))}).verdict == "YELLOW"
+    assert judge({face.JOBS: (200, jobs(day="2026-12-24"))}).verdict == "GREEN"
+
+
+@pytest.mark.parametrize(
+    ("path", "answer", "says"),
+    [
+        ("guides/g7/", (404, ""), "does not open (HTTP 404)"),
+        ("guides/g7/", (503, ""), "does not open (HTTP 503)"),
+        ("guides/g7/", (200, "<h1>Prices</h1>"), "is almost empty"),
+        ("guides/g7/", (200, TEXT), "has no headline"),
+        ("guides/g7/", (200, f"<h1>P</h1>{TEXT}<b>NaN</b>"), "shows NaN"),
+        ("contact/", (200, f"<h1>P</h1>{TEXT}"), "has no request form"),
+        ("free-sample/", (200, f"<h1>P</h1>{TEXT}<form action='#'>"), "has no request form"),
+    ],
+)
+def test_a_page_of_the_site_that_a_visitor_cannot_use_is_red(
+    path: str, answer: tuple[int, str], says: str
+) -> None:
+    report = judge({face.ROOT + path: answer})
+    assert report.verdict == "RED"
+    assert report.reasons == [f"RED: {face.ROOT}{path} {says}"]
+
+
+def test_a_link_to_a_page_that_is_gone_is_red() -> None:
+    body = f'<h1>P</h1>{TEXT}<a class="b" href="/old/#top">Old</a><a href="/a.csv">f</a>'
+    report = judge({face.ROOT: (200, body)})
+    assert report.reasons == [
+        f"RED: {face.ROOT} links to {face.ROOT}old/, which is gone (HTTP 404)"
+    ]
+
+
+def test_a_page_that_could_not_be_reached_is_no_fault() -> None:
+    gone = dict.fromkeys(pages(), (0, ""))
+    report = judge(gone)
+    assert (report.verdict, report.reasons) == ("GREEN", [])
+    assert f"not read: {face.SITEMAP}" in report.notes
+    assert f"not read: {face.COMPARE}" in report.notes
+
+
+def test_a_sitemap_that_lost_its_pages() -> None:
+    assert judge({face.SITEMAP: (404, "")}).verdict == "RED"
+    short = f"<loc>{face.ROOT}</loc><loc>{face.ROOT}contact/</loc>"
+    assert judge({face.SITEMAP: (200, short)}).verdict == "YELLOW"
+
+
+def test_a_page_with_new_words_asks_for_a_look() -> None:
+    report = judge({face.COMPARE: (200, compare().replace("Products compared", "Products"))})
+    assert report.verdict == "YELLOW"
+    assert "needs a new word" in report.reasons[0]
+
+
+def test_an_error_answer_is_asked_twice(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[str] = []
+
+    def refuse(request: object, timeout: int) -> object:
+        asked.append("x")
+        raise TimeoutError
+
+    monkeypatch.setattr("urllib.request.urlopen", refuse)
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    assert face.fetch(face.ROOT) == (0, "")
+    assert len(asked) == 2
+
+
+def test_the_workflow_asks_for_it(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    flow = yaml.safe_load((root / ".github/workflows/afterrun.yml").read_text())
+    steps = " ".join(str(s.get("run", "")) for s in flow["jobs"]["check"]["steps"])
+    assert "--pages --face" in steps
+
+    seen: list[Report] = []
+    monkeypatch.setattr(face, "check_face", lambda report, now: seen.append(report))
+    main(["--data", str(root / "data"), "--face", "--out", str(tmp_path / "a.md")])
+    assert len(seen) == 1

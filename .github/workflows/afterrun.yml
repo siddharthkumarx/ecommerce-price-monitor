@@ -50,7 +50,7 @@ jobs:
         id: check
         run: |
           code=0
-          PYTHONPATH=src python3 -m pricemon.afterrun --data data --pages --wait 1500 \
+          PYTHONPATH=src python3 -m pricemon.afterrun --data data --pages --face --wait 1500 \
             --json after.json --out after.md || code=$?
           if [ ! -s after.json ]; then
             echo "::error::the check itself failed (exit $code): nothing was judged"

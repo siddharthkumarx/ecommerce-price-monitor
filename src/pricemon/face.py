@@ -1,0 +1,170 @@
+"""Is every page a visitor opens still right? (D-094)
+
+``afterrun.py`` asks whether the day's run reached the pages that show its numbers. This part
+asks the plain question for all of them, once a look, without knowing the run:
+
+- steadydata.co: every page of the sitemap opens, has a headline and text, shows no empty
+  number, and links to no page of ours that is gone; the two request forms are there.
+- compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
+  what is shown is at most two days old.
+- siddharthkumar.com opens and has text.
+
+RED: a visitor meets something dead, empty or zero. YELLOW: old data, or a page that no longer
+has the words this check looks for. A page that could not be reached is "not read", never a
+fault. It reads our own pages only, never a store. Standard library only.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from urllib.parse import urljoin, urlsplit
+
+from pricemon.afterrun import USER_AGENT, Report, _empty_numbers, _read, _Reader
+
+ROOT = "https://steadydata.co/"
+SITEMAP = ROOT + "sitemap.xml"
+FORMS = (ROOT + "contact/", ROOT + "free-sample/")
+FORM_ACTION = re.compile(r'<form\b[^>]*\baction="https://formspree\.io/f/\w+"')
+FOUNDER = "https://siddharthkumar.com/"
+COMPARE = "https://compare.steadydata.co/"
+JOBS = "https://jobs.steadydata.co/"
+MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
+MIN_TEXT = 200
+MAX_AGE = timedelta(hours=48)
+
+Answer = tuple[int, str]  # HTTP status and text; status 0 = could not be reached
+
+
+def fetch(url: str) -> Answer:
+    """One page. An error answer is asked once more after 20 seconds."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
+    answer: Answer = (0, "")
+    for attempt in range(2):
+        if attempt:
+            time.sleep(20)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as got:  # noqa: S310
+                return int(got.status), got.read(5_000_000).decode("utf-8", "replace")
+        except urllib.error.HTTPError as error:
+            answer = (error.code, "")
+        except (urllib.error.URLError, TimeoutError, OSError):
+            answer = (0, "")
+    return answer
+
+
+def _opens(url: str, answer: Answer, report: Report) -> _Reader | None:
+    """The page as a visitor reads it, or None when there is nothing to read."""
+    status, html = answer
+    if status == 0:
+        report.notes.append(f"not read: {url}")
+        return None
+    if status != 200:
+        report.add("RED", f"{url} does not open (HTTP {status})")
+        return None
+    page = _read(html)
+    if len(" ".join(page.texts)) < MIN_TEXT:
+        report.add("RED", f"{url} is almost empty")
+        return None
+    for bad in _empty_numbers(page):
+        report.add("RED", f"{url} shows {bad}")
+    return page
+
+
+def _links(url: str, html: str) -> set[str]:
+    """The pages of ours that this page links to (files and anchors do not count)."""
+    found = set()
+    for href in re.findall(r'<a\b[^>]*\bhref="([^"#?]+)', html):
+        target = urljoin(url, href)
+        if target.startswith(ROOT) and "." not in urlsplit(target).path:
+            found.add(target)
+    return found
+
+
+def _site(report: Report, get: Callable[[str], Answer], pause: Callable[[float], None]) -> None:
+    status, xml = get(SITEMAP)
+    if status == 0:
+        report.notes.append(f"not read: {SITEMAP}")
+        return
+    pages = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
+    if status != 200 or not pages:
+        report.add("RED", f"{SITEMAP} lists no page (HTTP {status})")
+        return
+    if len(pages) < MIN_PAGES:
+        report.add("YELLOW", f"{SITEMAP} lists {len(pages)} pages, under {MIN_PAGES}")
+    linked: dict[str, str] = {}
+    opened = 0
+    for url in pages:
+        pause(0.5)
+        answer = get(url)
+        if _opens(url, answer, report) is None:
+            continue
+        opened += 1
+        if not re.search(r"<h1\b", answer[1]):
+            report.add("RED", f"{url} has no headline")
+        if url in FORMS and not FORM_ACTION.search(answer[1]):
+            report.add("RED", f"{url} has no request form")
+        for target in _links(url, answer[1]):
+            linked.setdefault(target, url)
+    for target in sorted(set(linked) - set(pages)):
+        pause(0.5)
+        code = get(target)[0]
+        if code >= 400:
+            report.add("RED", f"{linked[target]} links to {target}, which is gone (HTTP {code})")
+    report.notes.append(f"steadydata.co: {opened} of {len(pages)} pages open")
+
+
+def _after(page: _Reader, label: str) -> str | None:
+    """The text right after ``label``: the number under a tile's name."""
+    for i, text in enumerate(page.texts[:-1]):
+        if text == label:
+            return page.texts[i + 1]
+    return None
+
+
+def _number(url: str, page: _Reader, label: str, report: Report) -> None:
+    shown = _after(page, label)
+    if shown is None:
+        report.add("YELLOW", f'{url} no longer says "{label}": this check needs a new word')
+    elif not re.search(r"[1-9]", shown):
+        report.add("RED", f'{url} shows "{label}: {shown}"')
+    else:
+        report.notes.append(f"{url} {label}: {shown}")
+
+
+def _age(url: str, page: _Reader, pattern: str, now: datetime, report: Report) -> None:
+    text = " ".join(page.texts)
+    found = re.search(pattern, text)
+    if found is None:
+        report.add("YELLOW", f"{url} shows no date of its data")
+        return
+    day = found.group(1)
+    # A date without a time counts from the end of that day.
+    shown = datetime.fromisoformat(day if " " in day else f"{day} 23:59").replace(tzinfo=UTC)
+    if now - shown > MAX_AGE:
+        report.add("YELLOW", f"{url} shows data of {day}, older than two days")
+
+
+def check_face(
+    report: Report,
+    now: datetime,
+    get: Callable[[str], Answer] = fetch,
+    pause: Callable[[float], None] = time.sleep,
+) -> None:
+    """Adds what a visitor would meet to the report of the day."""
+    _site(report, get, pause)
+    page = _opens(COMPARE, get(COMPARE), report)
+    if page is not None:
+        _number(COMPARE, page, "Products compared", report)
+        stamp = r"(\d{4}-\d\d-\d\d \d\d:\d\d) UTC"
+        held = "Prices from " in " ".join(page.texts)
+        _age(COMPARE, page, f"Prices from {stamp}" if held else stamp, now, report)
+    page = _opens(JOBS, get(JOBS), report)
+    if page is not None:
+        _number(JOBS, page, "Open roles", report)
+        _age(JOBS, page, r"Latest run (\d{4}-\d\d-\d\d)", now, report)
+    _opens(FOUNDER, get(FOUNDER), report)

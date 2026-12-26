@@ -2438,3 +2438,20 @@ could reach the end of its time and leave stores unread that would have answered
 - Look again when the 429s are gone for 7 days: 60 may come back.
 
 Tests: `tests/test_shards.py`, `tests/test_grade_budgets.py`.
+
+## D-094 - The check after the run opens every page a visitor can (2026-12-26, after INC-010 of cross-store-price-comparison)
+
+On 26 Dec compare.steadydata.co said "0 products" from 14:28 to 15:21 UTC. The after-run check
+(D-090) read that page in the same minute and called it fine: it looked for broken numbers
+(`NaN`, an empty field), and 0 is a number. Of the 56 pages of steadydata.co it read two.
+
+- **`pricemon.face`** (`afterrun --face`) opens every page of the sitemap and the three
+  dashboards. RED: a page that does not open, is almost empty or has no headline, a request form
+  that is missing, a link to a page of ours that is gone, a main number that is 0 or missing.
+  YELLOW: data older than two days, a sitemap under 50 pages, or a page whose words changed.
+- "Not read" stays no fault, and an error answer is asked once more after 20 seconds.
+- It runs in the check that exists, on GitHub, for nothing. No new workflow, no new issue: RED
+  is the failure mail, YELLOW a line on the `after-run` issue.
+- Our own pages only, half a second apart; never a store.
+
+Tests: `tests/test_face.py`.
