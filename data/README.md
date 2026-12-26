@@ -28,10 +28,10 @@ Daily prices, sale ("compare-at") prices and stock for every product option of 1
 
 ## Dataset summary
 
-- **Latest run:** 25 December 2026, 06:17 UTC, status `partial`, 144 of 160 stores updated.
-- **Rows in the latest snapshot:** 107,649 product options: 79,776 read by the run of 25 December 2026 from 144 of 160 stores, 27,873 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
+- **Latest run:** 26 December 2026, 06:17 UTC, status `partial`, 149 of 160 stores updated.
+- **Rows in the latest snapshot:** 107,623 product options: 84,475 read by the run of 26 December 2026 from 149 of 160 stores, 23,148 kept from earlier runs for the stores it did not update (each row's store shows when it was last read).
 - **Stores by category:** apparel 17, audio 16, beauty 16, coffee_tea 21, fitness 13, home_kitchen 10, outdoor 22, pet 13, tech_accessories 15, toys_kids 17. The list and the evidence for every included and excluded store: [docs/sources.md](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/sources.md).
-- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (66 runs for 58 due slots).
+- **Cadence:** one run a day at 06:17 UTC (plus 6 extra runs for Black Friday on 26 and 27 Nov 2026); 8 more runs were started on top, by hand or again after a failed one (67 runs for 59 due slots).
 
 ## Files
 
@@ -280,8 +280,8 @@ The state files:
 
 ## Quality checks (latest run)
 
-- Second-source check: 145 of 145 checked products matched the product `.js` feed exactly.
-- Currency proof: 24 stores showed USD on a product page in this run; 120 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
+- Second-source check: 146 of 146 checked products matched the product `.js` feed exactly; 3 more stores were refused the `.js` this run and published on an exact match from the last 7 days (D-070).
+- Currency proof: 15 stores showed USD on a product page in this run; 134 more used a USD proof from the last 7 days (each store's page is read at least weekly, D-060); a store without a valid proof is held.
 - Rows rejected by validation: 0. $0 variants (free gifts, $0 items) are left out and a stale compare-at price below the price is ignored; each run's own counts of both are in `runs.jsonl` (`free_variants`, `compare_at_ignored`).
 - A store that fails a check, or that a run-wide check points to, is held and keeps its last good data; the other stores publish. A whole run is held only for a proven run-wide fault (a run-wide check pointing to more than half of the stores read): then the last good data stays live, labelled "Held for a check" with its date and the next run (D-087).
 
