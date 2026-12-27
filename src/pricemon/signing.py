@@ -124,6 +124,12 @@ class Signer:
         request.headers.update(self.headers(request.url.netloc.decode("ascii")))
 
 
+def in_signed_half(store_id: str) -> bool:
+    """The half of the stores that is read signed while the two are compared (D-096). A
+    store's half never changes, so any run's request logs can be split again later."""
+    return hashlib.sha256(f"D-096 {store_id}".encode()).digest()[0] % 2 == 1
+
+
 def signer_from_env(env: Mapping[str, str] | None = None) -> Signer | None:
     """The signer of the key in the environment; None without one. A key that cannot be
     used raises :class:`SigningError`: a broken key is never a silent unsigned run."""

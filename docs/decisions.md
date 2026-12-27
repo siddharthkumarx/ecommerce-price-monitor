@@ -2503,7 +2503,7 @@ not help (after a 429, 6 of 119 tries within 2 minutes got through and none of 2
 than 5 minutes; for the gap before a page, D-095). What the refusals follow is the number of
 requests one reader sends to one store: on 27 Dec 18 of 58 fourth requests were refused.
 
-**The likely cause.** Shopify asks bots to sign their requests (Web Bot Auth, its developer
+**One possible cause.** Shopify asks bots to sign their requests (Web Bot Auth, its developer
 changelog of 7 May 2026) and gives those that do not its strictest limits. This project
 never signed. SteadyData's crawler does, and Shopify has had its registration since 11 Dec:
 on 26 Dec it asked 148 Shopify stores for 740 product pages, signed, in 890 requests, and
@@ -2517,12 +2517,22 @@ none was answered 429. Those are other pages on another network: a strong hint, 
   at a time (D-020), no proxy. Only the name on the request is stronger, and a store or
   Shopify can shut it out by that name. robots.txt rules for either name now count, signed
   or not.
-- **Proof first.** `check: signed` (`pricemon.signcheck`, request `signed-001`) reads four
-  stores that refused later catalog pages on 25 to 27 Dec, unsigned and then signed on one
-  runner. This branch goes to `main` only when the signed arm reads stores the unsigned one
-  cannot. If both are refused, the cause is another one and this decision says so.
-- **Before the first signed request:** steadydata.co/bot must say that SteadyDataBot also
-  reads the public product feed for this monitor, and from GitHub's network. Today it says
-  product pages only.
+- **The first check proved nothing about the limit** (`signed-001`, 27 Dec, 12:14 UTC):
+  four stores that had refused the run of 06:17 UTC answered every request, 29 unsigned and
+  29 signed, no 429 in either. So the key works and no store turned the signed name away,
+  but the same stores also let the unsigned reader through at that hour. A Terms check from
+  another runner, 40 minutes earlier, sent 421 unsigned requests with no 429 either. The
+  hour of the day, or the many catalog requests of a whole run, may be the cause instead.
+- **So the daily run compares.** In one run, on the same runners and in the same minutes,
+  one half of the stores is read signed and the other unsigned (`in_signed_half`, fixed per
+  store by a hash of its id: 75 of 160 stores, 16 of the 35 with more than one catalog page,
+  15 of the 34 that met a 429 on 25 to 27 Dec). The request logs then say which half was
+  refused.
+- **What follows from it.** Clearly fewer 429s in the signed half: all stores signed. The
+  same in both: signing goes out again, and the hour of the run is looked at next. No 429s
+  at all: one more day.
+- **Said in public first:** since 27 Dec, before the first signed request, steadydata.co/bot
+  says that SteadyDataBot also reads the public product feed for this monitor, once a day and
+  from GitHub's network.
 
 Tests: `tests/test_signing.py`.

@@ -78,8 +78,9 @@ and D-036.
   on 429, 5xx and network errors with `Retry-After` honoured. Run-wide: one shared
   pace across all shards of a run.
 - **Signed requests (D-096).** With the repository secret `STEADYDATA_WBA_PRIVATE_KEY`
-  the daily run signs each store request as SteadyDataBot (Web Bot Auth), as Shopify asks
-  of bots; without it, or with a key that cannot be used, requests go unsigned. A
+  the daily run signs the requests to one fixed half of the stores as SteadyDataBot (Web Bot
+  Auth), to see whether signed requests meet fewer 429s; the other half, or every store
+  without a key that can be used, is read unsigned. A
   signature changes no pace, no retry and no stop. A robots.txt rule for `SteadyDataBot`
   or for `ecommerce-price-monitor` counts either way; the longer Crawl-delay wins.
 - **A 429 is one store's answer (D-063, INC-015).** In the daily run a 429 makes only

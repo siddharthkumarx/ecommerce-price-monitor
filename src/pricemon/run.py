@@ -155,7 +155,7 @@ from pricemon.polite import (
     make_client,
 )
 from pricemon.schedule import dispatch_slot, next_run
-from pricemon.signing import Signer, SigningError, signer_from_env
+from pricemon.signing import Signer, SigningError, in_signed_half, signer_from_env
 from pricemon.stores import (
     STORE_PACE_FILE,
     STORE_START_FILE,
@@ -205,7 +205,8 @@ class RunConfig:
     prev_prices: dict[str, dict[int, int]] = field(default_factory=dict)
     # Its "was" prices per store, for the options that have one (INC-034).
     prev_was: dict[str, dict[int, int]] = field(default_factory=dict)
-    # Signs every store request as SteadyDataBot; None: unsigned (D-096).
+    # Signs the requests to one half of the stores as SteadyDataBot; None: all unsigned
+    # (D-096).
     signer: Signer | None = None
 
 
@@ -271,14 +272,19 @@ async def fetch_all(
     guard.store_scoped = True
     gate = asyncio.Semaphore(cfg.concurrency)
     plans = currency_plans(cfg, stores, day)
-    if client is None:
-        client_cm = make_client(signer=cfg.signer) if cfg.signer is not None else make_client()
-    async with nullcontext(client) if client is not None else client_cm as http:
+    # The two halves of the comparison (D-096) share the guard, so the pace is one.
+    signed_cm = (
+        make_client(signer=cfg.signer) if cfg.signer is not None and client is None else None
+    )
+    async with (
+        nullcontext(client) if client is not None else make_client() as http,
+        signed_cm if signed_cm is not None else nullcontext() as signed_http,
+    ):
 
         def session_for(store: Store, config: PoliteConfig, defer: bool = True) -> StoreSession:
             # One time source for the run: the edge guard's clock and sleep.
             return StoreSession(
-                client=http,
+                client=signed_http if signed_http and in_signed_half(store.id) else http,
                 base_url=store.base_url,
                 config=config,
                 edge=guard,
@@ -1304,7 +1310,7 @@ def daily_signer() -> Signer | None:
     except SigningError as exc:
         print(f"::warning::requests are not signed: {exc}", flush=True)
         return None
-    print(f"requests signed: {signer.keyid if signer else 'no key'}", flush=True)
+    print(f"half of the stores signed: {signer.keyid if signer else 'no, no key'}", flush=True)
     return signer
 
 

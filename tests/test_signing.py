@@ -25,10 +25,11 @@ from pricemon.signing import (
     KEY_ENV,
     Signer,
     SigningError,
+    in_signed_half,
     private_key,
     signer_from_env,
 )
-from pricemon.stores import Store
+from pricemon.stores import Store, load_stores
 from tests.fakes import ROBOTS_SHOPIFY, FakeTime, session_for
 
 # The published example key of RFC 8037, appendix A: not a secret, and its thumbprint is
@@ -176,7 +177,39 @@ def test_the_daily_run_reads_with_the_signer_it_is_given(monkeypatch: pytest.Mon
         cfg = RunConfig(Path("x"), Path("x"), polite=pace, edge_interval_s=0.0, edge_jitter_s=0.0)
         cfg.signer = wanted
         asyncio.run(fetch_all([store], cfg, date(2026, 12, 28)))
-    assert given == [None, s]
+    assert given == [None, s, None]  # with a key: one signed client beside the plain one
+
+
+def test_each_store_is_read_whole_in_its_own_half(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict[str, set[bool]] = {}
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        seen.setdefault(request.url.host, set()).add("signature" in request.headers)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text=ROBOTS_SHOPIFY)
+        return httpx.Response(429, headers={"Retry-After": "0"}, text="slow down")
+
+    real = make_client
+
+    def client(**kw: Signer) -> httpx.AsyncClient:
+        made = real(signer=kw.get("signer"))
+        made._transport, made._mounts = httpx.MockTransport(answer), {}
+        return made
+
+    monkeypatch.setattr(run_mod, "make_client", client)
+    stores = [Store(f"s{i}", f"S{i}", "audio", f"s{i}.example", "no_ban") for i in range(8)]
+    pace = PoliteConfig(delay_s=0.0, jitter_s=0.0, max_attempts=1)
+    cfg = RunConfig(Path("x"), Path("x"), polite=pace, edge_interval_s=0.0, edge_jitter_s=0.0)
+    cfg.signer, cfg.budget_s = signer(), 60.0  # too short for a late pass
+    asyncio.run(fetch_all(stores, cfg, date(2026, 12, 28)))
+    assert seen == {s.host: {in_signed_half(s.id)} for s in stores}
+    assert {in_signed_half(s.id) for s in stores} == {True, False}
+
+
+def test_the_two_halves_are_alike() -> None:
+    ids = [s.id for s in load_stores(Path("config/stores.yml"))]
+    signed = sum(map(in_signed_half, ids))
+    assert abs(2 * signed - len(ids)) <= len(ids) * 0.2
 
 
 def test_a_broken_key_never_costs_a_day(
@@ -190,7 +223,7 @@ def test_a_broken_key_never_costs_a_day(
     monkeypatch.setenv(KEY_ENV, SEED)
     made = daily_signer()
     assert made is not None
-    assert capsys.readouterr().out == f"requests signed: {THUMBPRINT}\n"
+    assert capsys.readouterr().out == f"half of the stores signed: {THUMBPRINT}\n"
     monkeypatch.delenv(KEY_ENV)
     assert daily_signer() is None
 
