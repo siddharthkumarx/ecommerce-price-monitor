@@ -22,6 +22,7 @@ config/stores.yml ──► fetch ──► validate ──► batch guard ─�
 | module | role |
 |---|---|
 | `polite.py` | `StoreSession` (robots, per-store pacing, retry rules, block detection) and `EdgeGuard` (run-wide pacing, 429s per store and request class in the daily run, circuit breaker on challenge pages). Every request to a shop goes through it. |
+| `signing.py` | Web Bot Auth: signs each store request as SteadyDataBot when the key is set (D-096); `signcheck.py` is the live check that compares signed with unsigned reads. |
 | `witness.py` | Parsers for the three witnesses: `/products.json`, `/products/<handle>.js`, JSON-LD offers; `price_to_cents`. |
 | `screen.py` | Excluded-category content screen. |
 | `recon.py`, `terms.py`, `sources.py`, `checks.py` | Recon (with the Terms of Service field), the site register and `config/stores.yml`, the live-checks runner. |

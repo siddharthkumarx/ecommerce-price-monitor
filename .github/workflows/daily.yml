@@ -221,6 +221,9 @@ jobs:
           RUN_AT: ${{ needs.slot.outputs.run_at }}
           SHARD: ${{ matrix.shard }}
           TOTAL: ${{ strategy.job-total }}
+          # Signs the requests as SteadyDataBot (D-096); without the secret they go
+          # unsigned, as before. This step only: no other step or job sees the key.
+          STEADYDATA_WBA_PRIVATE_KEY: ${{ secrets.STEADYDATA_WBA_PRIVATE_KEY }}
         run: |
           mapfile -t prev < <(find work/prev -name 'fetch-*.json' | sort)
           uv run --no-dev python -m pricemon.run --stores config/stores.yml \

@@ -1,19 +1,16 @@
 # Live check request. Started by hand only (D-051): Run workflow on
 # .github/workflows/checks.yml for the branch; results are committed to
 # checks/results/<id>/.
-# recon-012 (D-060, growth from 117 toward 150-160 stores): the second half of the
-# list, 196 US candidates never contacted before (pet 58, coffee & tea 47, home &
-# kitchen 46, beauty 33, tech accessories 12), after recon-011 (apparel, outdoor, audio).
-# Same politeness as recon-005 to recon-010: per shop 5 s + 0-3 s, run-wide 4 s + 0-2 s,
-# and the run-wide 429 cooldown of INC-004; the Terms field with the fail-closed
-# classifier and the full search (D-040, D-043). Only no_ban and none_found stores
-# that pass join the list.
-id: recon-012
-check: recon
-since: recon-012
-terms: true
-concurrency: 4
-delay_s: 5.0
+# signed-001 (D-096, FX-1225-01): four listed stores whose later catalog pages answered
+# 429 on 25 to 27 Dec, read once unsigned and, 10 minutes later, once signed as
+# SteadyDataBot, on one runner. One request at a time at the daily pace, no retry: about
+# 60 requests in all. It needs the repository secret STEADYDATA_WBA_PRIVATE_KEY; without
+# it no store is asked.
+id: signed-001
+check: signed
+only: [linsoul, angel-dear, maple-landmark, bodyguardz]
+wait_s: 600
+delay_s: 4.0
 jitter_s: 3.0
-edge_interval_s: 4.0
-edge_jitter_s: 2.0
+edge_interval_s: 3.0
+edge_jitter_s: 1.5

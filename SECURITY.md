@@ -19,6 +19,10 @@ named here:
   reads and writes `f1/trial/` the same way, after the daily run. The daily run's
   `lineup` job checks out `f1/trial/` read only (no credentials kept) to see which trial
   stores may join; without the key it changes nothing and the run goes on.
+- `STEADYDATA_WBA_PRIVATE_KEY`: the private key that signs store requests as SteadyDataBot
+  (D-096). Two steps read it: the one that reads a shard's stores (`daily.yml`) and the live
+  check (`checks.yml`). It is never printed or written; the public half is in the key
+  directory on steadydata.co. Without it the requests go unsigned.
 - `SITE_DISPATCH_TOKEN`: a fine-grained token with Actions read and write on the
   repository `steadydata-site` only (FX-1213-02). The daily run's `site` job, on `main`
   only and only after a run that published, uses it for one call: start that

@@ -29,9 +29,11 @@ import httpx
 from protego import Protego
 
 from pricemon.moved import answer as moved_answer
+from pricemon.signing import BOT_NAME, Signer
 
 USER_AGENT = "ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)"
 ROBOTS_AGENT = "ecommerce-price-monitor"
+ROBOTS_AGENTS = (ROBOTS_AGENT, BOT_NAME)
 
 Expect = Literal["json", "html", "text"]
 
@@ -183,7 +185,8 @@ class RobotsInfo:
             return True
         if self.status != "ok" or self.parser is None:
             return False
-        return bool(self.parser.can_fetch(url, ROBOTS_AGENT))
+        # A store may shut out this project by its own name or the crawler's (D-096).
+        return all(self.parser.can_fetch(url, name) for name in ROBOTS_AGENTS)
 
 
 Sleep = Callable[[float], Awaitable[None]]
@@ -575,7 +578,8 @@ class StoreSession:
             self.robots = RobotsInfo(status="missing-4xx", http_status=resp.status_code)
             return self.robots
         parser = Protego.parse(resp.text)
-        delay = parser.crawl_delay(ROBOTS_AGENT)
+        delays = [d for name in ROBOTS_AGENTS if (d := parser.crawl_delay(name)) is not None]
+        delay = max(delays) if delays else None
         self.robots = RobotsInfo(
             status="ok",
             http_status=resp.status_code,
@@ -630,11 +634,14 @@ def _answer(resp: httpx.Response, url: str, kind: str) -> str:
     return moved_answer(resp.status_code, url, str(resp.url), kind, html)
 
 
-def make_client(timeout_s: float = 30.0) -> httpx.AsyncClient:
+def make_client(timeout_s: float = 30.0, signer: Signer | None = None) -> httpx.AsyncClient:
+    """The client of every store request; with a ``signer`` each request is signed as
+    SteadyDataBot (D-096)."""
     return httpx.AsyncClient(
         headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.8"},
         timeout=httpx.Timeout(timeout_s),
         follow_redirects=True,
         max_redirects=5,
         limits=httpx.Limits(max_connections=32, max_keepalive_connections=16),
+        event_hooks={"request": [signer.sign]} if signer is not None else {},
     )

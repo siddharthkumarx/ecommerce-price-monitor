@@ -155,6 +155,7 @@ from pricemon.polite import (
     make_client,
 )
 from pricemon.schedule import dispatch_slot, next_run
+from pricemon.signing import Signer, SigningError, signer_from_env
 from pricemon.stores import (
     STORE_PACE_FILE,
     STORE_START_FILE,
@@ -204,6 +205,8 @@ class RunConfig:
     prev_prices: dict[str, dict[int, int]] = field(default_factory=dict)
     # Its "was" prices per store, for the options that have one (INC-034).
     prev_was: dict[str, dict[int, int]] = field(default_factory=dict)
+    # Signs every store request as SteadyDataBot; None: unsigned (D-096).
+    signer: Signer | None = None
 
 
 def currency_plans(cfg: RunConfig, stores: list[Store], day: Any) -> dict[str, CurrencyPlan]:
@@ -268,7 +271,9 @@ async def fetch_all(
     guard.store_scoped = True
     gate = asyncio.Semaphore(cfg.concurrency)
     plans = currency_plans(cfg, stores, day)
-    async with nullcontext(client) if client is not None else make_client() as http:
+    if client is None:
+        client_cm = make_client(signer=cfg.signer) if cfg.signer is not None else make_client()
+    async with nullcontext(client) if client is not None else client_cm as http:
 
         def session_for(store: Store, config: PoliteConfig, defer: bool = True) -> StoreSession:
             # One time source for the run: the edge guard's clock and sleep.
@@ -1291,6 +1296,18 @@ def carried_edge(paths: list[Path], run_at: datetime) -> tuple[float, str | None
     return interval, halt
 
 
+def daily_signer() -> Signer | None:
+    """The key of the workflow's secret (D-096). A key that cannot be used never costs a
+    day: the run says so and reads unsigned, as it did before."""
+    try:
+        signer = signer_from_env()
+    except SigningError as exc:
+        print(f"::warning::requests are not signed: {exc}", flush=True)
+        return None
+    print(f"requests signed: {signer.keyid if signer else 'no key'}", flush=True)
+    return signer
+
+
 def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     """Fetch this shard's stores and write them for the process step; no other output."""
     assert cfg.shard is not None
@@ -1304,6 +1321,7 @@ def write_shard(cfg: RunConfig, run_at: datetime) -> int:
     )
     pace = load_pace(cfg.data)
     load_memories(cfg)
+    cfg.signer = cfg.signer or daily_signer()
     to_read, resting = split_resting(stores, pace, run_at, load_quarantined(cfg, run_at))
     prev_interval, prev_halt = carried_edge(cfg.edge_from, run_at)
     edge = EdgeGuard(

@@ -71,7 +71,8 @@ run of the daily pipeline into `checks/results/<id>/`, never into `data/`).
   within 2 minutes halt the whole run.
 - No proxies, no anti-bot bypass, no browser automation against shops, no
   personal data. Honest user agent:
-  `ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)`.
+  `ecommerce-price-monitor/0.1 (+https://steadydata.co/bot)`, or, on signed requests,
+  `SteadyDataBot/1.0 (+https://steadydata.co/bot)` with a Web Bot Auth signature (D-096).
 - Store prices, compare-at prices, availability and identifiers (ids, handle,
   product and variant title). **Never** images or product descriptions.
 - Stores selling adult, tobacco/vape, alcohol, cannabis/CBD or weapons products

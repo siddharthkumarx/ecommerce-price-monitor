@@ -199,8 +199,15 @@ def run_request(request_path: Path) -> int:
     request = yaml.safe_load(request_path.read_text(encoding="utf-8"))
     check = request["check"]
     out_dir = RESULTS_DIR / str(request["id"])
-    out_dir.mkdir(parents=True, exist_ok=True)
     started = datetime.now(UTC)
+
+    if check == "signed":
+        # Signed against unsigned requests on a few listed stores (D-096).
+        from pricemon.signcheck import write_check
+
+        return write_check(request, _run_meta(request, started), out_dir)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     if check == "recon":
         candidates = select_candidates(

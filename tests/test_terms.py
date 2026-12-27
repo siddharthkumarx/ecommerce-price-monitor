@@ -297,6 +297,14 @@ def test_the_committed_request_selects_new_candidates_and_earlier_passes(tmp_pat
             set(request["only"]) if request.get("only") else {s.name for s in listed}
         )
         return
+    if request["check"] == "signed":
+        # A few listed stores, and time for a limit to pass between the two reads (D-096).
+        from pricemon.stores import load_stores
+
+        assert set(request["only"]) <= {s.id for s in load_stores(Path("config/stores.yml"))}
+        assert len(request["only"]) <= 4
+        assert request["wait_s"] >= 300
+        return
     chosen = select_candidates(request, Path("checks/candidates.yml"))
     names = [c.store for c in chosen]
     assert len(names) == len(set(names))

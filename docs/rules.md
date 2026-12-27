@@ -77,6 +77,11 @@ and D-036.
 - Per shop: robots.txt respected, a delay with jitter between requests, retries only
   on 429, 5xx and network errors with `Retry-After` honoured. Run-wide: one shared
   pace across all shards of a run.
+- **Signed requests (D-096).** With the repository secret `STEADYDATA_WBA_PRIVATE_KEY`
+  the daily run signs each store request as SteadyDataBot (Web Bot Auth), as Shopify asks
+  of bots; without it, or with a key that cannot be used, requests go unsigned. A
+  signature changes no pace, no retry and no stop. A robots.txt rule for `SteadyDataBot`
+  or for `ecommerce-price-monitor` counts either way; the longer Crawl-delay wins.
 - **A 429 is one store's answer (D-063, INC-015).** In the daily run a 429 makes only
   that store wait; a product-page 429 defers only that store's check to the end of
   the shard. Only 3 different stores in a row refusing the same request class
@@ -242,6 +247,8 @@ and D-036.
 - Described in `checks/request.yml`, started by hand only (`workflow_dispatch`,
   D-051); pushing the file starts nothing. One checks run at a time (INC-010).
 - Results are committed evidence in `checks/results/<id>/`.
+- `check: signed` (D-096) reads a few listed stores once unsigned and once signed, no
+  retry, and keeps status codes and counts only.
 
 ## Not built (owner)
 

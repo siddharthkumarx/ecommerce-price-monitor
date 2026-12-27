@@ -2493,3 +2493,36 @@ and it would have lost the 6 stores that recovered after two or more refusals si
 
 Tests: `tests/test_dashboard_clean.py`, `tests/test_review_d056.py`, `tests/test_site_charts.py`,
 `tests/test_site.py`, `tests/test_readme.py`, `tests/test_face.py`.
+
+## D-096 - The monitor says who it is with a signature (2026-12-27, HQ task F1, FX-1225-01, branch `signed-1227`)
+
+Stores lost to 429 went from none on 22 Dec to between 11 and 15 a day on 25 to 27 Dec, and
+the third day in a row published under 150 stores. The request logs of these days say what
+does not explain it: our pace and number of requests did not change, and waiting longer does
+not help (after a 429, 6 of 119 tries within 2 minutes got through and none of 20 after more
+than 5 minutes; for the gap before a page, D-095). What the refusals follow is the number of
+requests one reader sends to one store: on 27 Dec 18 of 58 fourth requests were refused.
+
+**The likely cause.** Shopify asks bots to sign their requests (Web Bot Auth, its developer
+changelog of 7 May 2026) and gives those that do not its strictest limits. This project
+never signed. SteadyData's crawler does, and Shopify has had its registration since 11 Dec:
+on 26 Dec it asked 148 Shopify stores for 740 product pages, signed, in 890 requests, and
+none was answered 429. Those are other pages on another network: a strong hint, no proof.
+
+- **Built:** `pricemon.signing` signs each request, every hop of a redirect for its own
+  host, and names the bot `SteadyDataBot/1.0`. The key is a repository secret that only the
+  two steps that read stores get. No key, or a broken one: unsigned, as before, and the
+  run's log says which.
+- **Not a way round a limit.** The same stores, pages, pace, retries, budget and one runner
+  at a time (D-020), no proxy. Only the name on the request is stronger, and a store or
+  Shopify can shut it out by that name. robots.txt rules for either name now count, signed
+  or not.
+- **Proof first.** `check: signed` (`pricemon.signcheck`, request `signed-001`) reads four
+  stores that refused later catalog pages on 25 to 27 Dec, unsigned and then signed on one
+  runner. This branch goes to `main` only when the signed arm reads stores the unsigned one
+  cannot. If both are refused, the cause is another one and this decision says so.
+- **Before the first signed request:** steadydata.co/bot must say that SteadyDataBot also
+  reads the public product feed for this monitor, and from GitHub's network. Today it says
+  product pages only.
+
+Tests: `tests/test_signing.py`.

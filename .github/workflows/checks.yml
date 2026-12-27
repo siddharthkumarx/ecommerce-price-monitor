@@ -75,6 +75,9 @@ jobs:
 
       - name: Run check
         if: steps.dup.outputs.skip == 'false'
+        env:
+          # For `check: signed` (D-096); every other check ignores it.
+          STEADYDATA_WBA_PRIVATE_KEY: ${{ secrets.STEADYDATA_WBA_PRIVATE_KEY }}
         run: uv run --no-dev python -m pricemon.checks checks/request.yml
 
       - name: Commit results
