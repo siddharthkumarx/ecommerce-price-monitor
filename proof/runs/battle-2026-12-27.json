@@ -1,0 +1,492 @@
+{
+ "actions": {
+  "billable_minutes": 181,
+  "job_limit_minutes": 30,
+  "jobs": 12,
+  "longest_read_minutes": 23.9,
+  "minutes": 174.7,
+  "read_jobs": 10,
+  "shards_not_pushed": 0,
+  "shards_pushed": 10,
+  "within_limit": true
+ },
+ "bugs": 0,
+ "categories": {
+  "apparel": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0989,
+    "k": 0,
+    "low95": 0.0,
+    "n": 35,
+    "rate": 0.0
+   },
+   "flags": {
+    "catalog_cut": 1
+   },
+   "ok": {
+    "high95": 0.5366,
+    "k": 13,
+    "low95": 0.2317,
+    "n": 35,
+    "rate": 0.3714
+   },
+   "outcomes": {
+    "held": 1,
+    "ok": 13,
+    "rate_limited": 20,
+    "wrong_currency": 1
+   },
+   "reached": 35,
+   "review": 1,
+   "stores": 35
+  },
+  "audio": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.1759,
+    "k": 0,
+    "low95": 0.0,
+    "n": 18,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.7097,
+    "k": 9,
+    "low95": 0.2903,
+    "n": 18,
+    "rate": 0.5
+   },
+   "outcomes": {
+    "ok": 9,
+    "rate_limited": 8,
+    "wrong_currency": 1
+   },
+   "reached": 18,
+   "review": 0,
+   "stores": 18
+  },
+  "beauty": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.1611,
+    "k": 0,
+    "low95": 0.0,
+    "n": 20,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.7007,
+    "k": 10,
+    "low95": 0.2993,
+    "n": 20,
+    "rate": 0.5
+   },
+   "outcomes": {
+    "held": 2,
+    "ok": 10,
+    "rate_limited": 8
+   },
+   "reached": 20,
+   "review": 0,
+   "stores": 20
+  },
+  "coffee_tea": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0964,
+    "k": 0,
+    "low95": 0.0,
+    "n": 36,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.578,
+    "k": 15,
+    "low95": 0.2714,
+    "n": 36,
+    "rate": 0.4167
+   },
+   "outcomes": {
+    "held": 4,
+    "ok": 15,
+    "rate_limited": 9,
+    "wrong_currency": 8
+   },
+   "reached": 36,
+   "review": 0,
+   "stores": 36
+  },
+  "fitness": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.2281,
+    "k": 0,
+    "low95": 0.0,
+    "n": 13,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.8229,
+    "k": 8,
+    "low95": 0.3552,
+    "n": 13,
+    "rate": 0.6154
+   },
+   "outcomes": {
+    "ok": 8,
+    "rate_limited": 5
+   },
+   "reached": 13,
+   "review": 0,
+   "stores": 13
+  },
+  "home_kitchen": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.1759,
+    "k": 0,
+    "low95": 0.0,
+    "n": 18,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.5625,
+    "k": 6,
+    "low95": 0.1628,
+    "n": 18,
+    "rate": 0.3333
+   },
+   "outcomes": {
+    "held": 2,
+    "ok": 6,
+    "rate_limited": 10
+   },
+   "reached": 18,
+   "review": 0,
+   "stores": 18
+  },
+  "other": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0631,
+    "k": 0,
+    "low95": 0.0,
+    "n": 57,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.3898,
+    "k": 15,
+    "low95": 0.1665,
+    "n": 57,
+    "rate": 0.2632
+   },
+   "outcomes": {
+    "held": 8,
+    "ok": 15,
+    "rate_limited": 25,
+    "wrong_currency": 9
+   },
+   "reached": 57,
+   "review": 0,
+   "stores": 57
+  },
+  "outdoor": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.1546,
+    "k": 0,
+    "low95": 0.0,
+    "n": 21,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.7925,
+    "k": 13,
+    "low95": 0.4088,
+    "n": 21,
+    "rate": 0.619
+   },
+   "outcomes": {
+    "held": 1,
+    "ok": 13,
+    "rate_limited": 7
+   },
+   "reached": 21,
+   "review": 0,
+   "stores": 21
+  },
+  "pet": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.2039,
+    "k": 0,
+    "low95": 0.0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.8482,
+    "k": 10,
+    "low95": 0.4171,
+    "n": 15,
+    "rate": 0.6667
+   },
+   "outcomes": {
+    "ok": 10,
+    "rate_limited": 5
+   },
+   "reached": 15,
+   "review": 0,
+   "stores": 15
+  },
+  "tech_accessories": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.1546,
+    "k": 0,
+    "low95": 0.0,
+    "n": 21,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.6763,
+    "k": 10,
+    "low95": 0.2834,
+    "n": 21,
+    "rate": 0.4762
+   },
+   "outcomes": {
+    "held": 1,
+    "ok": 10,
+    "rate_limited": 8,
+    "wrong_currency": 2
+   },
+   "reached": 21,
+   "review": 0,
+   "stores": 21
+  },
+  "toys_kids": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.2039,
+    "k": 0,
+    "low95": 0.0,
+    "n": 15,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.5829,
+    "k": 5,
+    "low95": 0.1518,
+    "n": 15,
+    "rate": 0.3333
+   },
+   "outcomes": {
+    "ok": 5,
+    "rate_limited": 10
+   },
+   "reached": 15,
+   "review": 0,
+   "stores": 15
+  }
+ },
+ "commit": "95cec969188852571c64e4c54c047c152803dcd7",
+ "crash": {
+  "high95": 0.0141,
+  "k": 0,
+  "low95": 0.0,
+  "n": 269,
+  "rate": 0.0
+ },
+ "date": "2026-12-27",
+ "flags": {
+  "catalog_cut": 1
+ },
+ "kind": "battle",
+ "ok": {
+  "high95": 0.4835,
+  "k": 114,
+  "low95": 0.3662,
+  "n": 269,
+  "rate": 0.4238
+ },
+ "outcomes": {
+  "held": 19,
+  "ok": 114,
+  "rate_limited": 115,
+  "wrong_currency": 21
+ },
+ "requests": 1354,
+ "requests_per_store": {
+  "max": 40.0,
+  "median": 4.0,
+  "p95": 8.0
+ },
+ "review": 1,
+ "rows_read": 220406,
+ "run": "battle-2026-12-27",
+ "run_holds": {
+  "currency:run": 6,
+  "store_holds:run": 2
+ },
+ "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/52027229681",
+ "shards": {
+  "planned": 10,
+  "reported": 10
+ },
+ "stores_listed": 269,
+ "stores_reached": 269,
+ "stores_read": 269,
+ "tiers": {
+  "T1": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0437,
+    "k": 0,
+    "low95": 0.0,
+    "n": 84,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.6496,
+    "k": 46,
+    "low95": 0.4414,
+    "n": 84,
+    "rate": 0.5476
+   },
+   "outcomes": {
+    "held": 6,
+    "ok": 46,
+    "rate_limited": 31,
+    "wrong_currency": 1
+   },
+   "reached": 84,
+   "review": 0,
+   "stores": 84
+  },
+  "T2": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.4345,
+    "k": 0,
+    "low95": 0.0,
+    "n": 5,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.7693,
+    "k": 2,
+    "low95": 0.1176,
+    "n": 5,
+    "rate": 0.4
+   },
+   "outcomes": {
+    "held": 1,
+    "ok": 2,
+    "rate_limited": 2
+   },
+   "reached": 5,
+   "review": 0,
+   "stores": 5
+  },
+  "T3": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0337,
+    "k": 0,
+    "low95": 0.0,
+    "n": 110,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.5742,
+    "k": 53,
+    "low95": 0.3906,
+    "n": 110,
+    "rate": 0.4818
+   },
+   "outcomes": {
+    "held": 6,
+    "ok": 53,
+    "rate_limited": 51
+   },
+   "reached": 110,
+   "review": 0,
+   "stores": 110
+  },
+  "T4": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.0602,
+    "k": 0,
+    "low95": 0.0,
+    "n": 60,
+    "rate": 0.0
+   },
+   "flags": {},
+   "ok": {
+    "high95": 0.2417,
+    "k": 8,
+    "low95": 0.0691,
+    "n": 60,
+    "rate": 0.1333
+   },
+   "outcomes": {
+    "held": 6,
+    "ok": 8,
+    "rate_limited": 26,
+    "wrong_currency": 20
+   },
+   "reached": 60,
+   "review": 0,
+   "stores": 60
+  },
+  "T5": {
+   "bugs": 0,
+   "crash": {
+    "high95": 0.2775,
+    "k": 0,
+    "low95": 0.0,
+    "n": 10,
+    "rate": 0.0
+   },
+   "flags": {
+    "catalog_cut": 1
+   },
+   "ok": {
+    "high95": 0.7634,
+    "k": 5,
+    "low95": 0.2366,
+    "n": 10,
+    "rate": 0.5
+   },
+   "outcomes": {
+    "ok": 5,
+    "rate_limited": 5
+   },
+   "reached": 10,
+   "review": 1,
+   "stores": 10
+  }
+ },
+ "time_per_store_s": {
+  "max": 682.9,
+  "median": 71.2,
+  "p95": 406.1
+ }
+}
