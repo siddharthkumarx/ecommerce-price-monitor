@@ -141,3 +141,59 @@ def test_restore_keys_the_data_by_the_store_id_again(tmp_path: Path) -> None:
         if path.is_file():
             assert "store-309" not in path.read_text(), path
     assert "alphacorp," in (data / "latest" / "snapshot.csv").read_text()
+
+
+def _joined(tmp_path: Path) -> tuple[Path, Path]:
+    """The same data, but alphacorp joined through data/lineup.json (D-084)."""
+    stores, data = _published(tmp_path)
+    alpha, beta = STORES.splitlines(keepends=True)[1:3], STORES.splitlines(keepends=True)[3:]
+    assert "alphacorp" in alpha[0]
+    stores.write_text("stores:\n" + "".join(beta))
+    entry = {
+        "id": "alphacorp",
+        "name": "Alphacorp",
+        "category": "outdoor",
+        "host": "www.alphacorp.example",
+        "terms": "no_ban",
+        "joined_on": "2026-11-20",
+        "terms_checked": "2026-11-10",
+    }
+    line = {"action": "joined", "id": "alphacorp", "name": "Alphacorp", "category": "outdoor"}
+    (data / "lineup.json").write_text(
+        json.dumps({"version": 1, "joined": [entry], "journal": [line | {"on": "2026-11-20"}]})
+    )
+    (tmp_path / "retired.yml").write_text("retired:\n")
+    return stores, data
+
+
+def _retire(tmp_path: Path, stores: Path, data: Path, *more: str) -> int:
+    where = ["--stores", str(stores), "--retired", str(tmp_path / "retired.yml")]
+    when = ["--data", str(data), "--on", "2026-11-26"]
+    return main(["--id", "alphacorp", "--reason", "Terms changed", *where, *when, *more])
+
+
+def test_a_store_that_joined_later_leaves_without_its_name(tmp_path: Path) -> None:
+    stores, data = _joined(tmp_path)
+    assert _retire(tmp_path, stores, data, "--hide-name") == 0
+    assert leftovers(data, name_words("alphacorp", "Alphacorp", "www.alphacorp.example")) == []
+    lineup = json.loads((data / "lineup.json").read_text())
+    assert lineup["joined"] == []
+    assert [(x["action"], x["id"], x["name"]) for x in lineup["journal"]] == [
+        ("joined", "store-309", "Store #309"),
+        ("retired", "store-309", "Store #309"),
+    ]
+    assert load_retired(tmp_path / "retired.yml")[0].id == "store-309"
+
+
+def test_a_store_that_joined_later_can_keep_its_name(tmp_path: Path) -> None:
+    stores, data = _joined(tmp_path)
+    assert _retire(tmp_path, stores, data) == 0
+    lineup = json.loads((data / "lineup.json").read_text())
+    assert lineup["joined"] == []
+    assert lineup["journal"][-1] == {
+        "action": "retired",
+        "category": "outdoor",
+        "id": "alphacorp",
+        "name": "Alphacorp",
+        "on": "2026-11-26",
+    }

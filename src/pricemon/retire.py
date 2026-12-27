@@ -29,6 +29,8 @@ from typing import Any
 
 import yaml
 
+from pricemon.lineup import LINEUP_FILE, dump, load_lineup
+
 HIDDEN = "(shown without its name)"
 
 
@@ -310,6 +312,29 @@ def next_number(retired: Path) -> int:
     return max(used) + 1
 
 
+def leave_lineup(lineup: dict[str, Any], store_id: str, new_id: str, shown: str, on: date) -> bool:
+    """Take a store that joined through ``data/lineup.json`` (D-084) off its list, with
+    a line in the journal; every older line shows it under ``new_id`` and ``shown``.
+    False when it did not join that way."""
+    joined = [j for j in lineup.get("joined") or [] if str(j["id"]) == store_id]
+    if not joined:
+        return False
+    lineup["joined"] = [j for j in lineup["joined"] if str(j["id"]) != store_id]
+    for line in lineup.get("journal") or []:
+        if str(line.get("id")) == store_id:
+            line |= {"id": new_id, "name": shown}
+    lineup.setdefault("journal", []).append(
+        {
+            "action": "retired",
+            "category": str(joined[0]["category"]),
+            "id": new_id,
+            "name": shown,
+            "on": on.isoformat(),
+        }
+    )
+    return True
+
+
 def withdraw_store(data: Path, store_id: str) -> list[Path]:
     """Take one store out of the committed public data, once, by hand (D-049): its
     rows leave the snapshot and the change logs, its entries leave the run log. Run
@@ -448,8 +473,12 @@ def main(argv: list[str] | None = None) -> int:
         p.error("--reason is required to retire a store")
     raw = yaml.safe_load(a.stores.read_text(encoding="utf-8")) or {}
     store = next((s for s in raw.get("stores") or [] if str(s["id"]) == a.id), None)
+    lineup_file = a.data / LINEUP_FILE
+    lineup = load_lineup(lineup_file)
     if store is None:
-        p.error(f"{a.id} is not in {a.stores}")
+        store = next((j for j in lineup["joined"] if str(j["id"]) == a.id), None)
+    if store is None:
+        p.error(f"{a.id} is not in {a.stores} and did not join in {lineup_file}")
     name, category, host = str(store["name"]), str(store["category"]), str(store["host"])
     if a.hide_name:
         number = next_number(a.retired)
@@ -457,11 +486,17 @@ def main(argv: list[str] | None = None) -> int:
         words = name_words(a.id, name, host)
         for path in hide_store(a.data, a.id, new_id, words):
             print(f"rewritten: {path}")
+        if leave_lineup(lineup, a.id, new_id, shown, a.on):
+            lineup_file.write_text(dump(lineup), encoding="utf-8")
+            print(f"rewritten: {lineup_file}")
         left = leftovers(a.data, words)
         for path in left:
             print(f"still names the store: {path}")
     else:
         new_id, shown, left = a.id, name, []
+        if leave_lineup(lineup, a.id, new_id, shown, a.on):
+            lineup_file.write_text(dump(lineup), encoding="utf-8")
+            print(f"rewritten: {lineup_file}")
     with a.retired.open("a", encoding="utf-8") as fh:
         fh.write(retired_entry(new_id, shown, category, a.on, a.reason))
     print(f"retired {a.id} as {new_id} on {a.on}; regenerate config/stores.yml next")
