@@ -5,6 +5,7 @@ resting stores, and the alert for many resting stores."""
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -45,7 +46,8 @@ def test_the_dashboard_tags_a_store_not_updated_in_the_last_run(tmp_path: Path) 
     process(cfg, [ok("gir", day(1)), limited("takeya", day(1))], day(1), time.monotonic())
     page = build(cfg.data, stores, tmp_path / "site", now=day(1) + timedelta(hours=1)).read_text()
     # Its shown prices are those of its last published read (D-061).
-    assert 'aria-hidden="true"></span>failed · prices of 1 Dec</span>' in page
+    assert 'aria-hidden="true"></span>not updated · prices of 1 Dec</span>' in page
+    assert "failed" not in re.sub(r"<style>.*?</style>", "", page)  # a buyer's word (D-095)
     assert page.count('aria-hidden="true"></span>updated</span>') == 1
     status = json.loads((cfg.data / "status.json").read_text())
     assert [s["store_id"] for s in status["last_run"]["stores_not_updated"]] == ["takeya"]
@@ -61,7 +63,7 @@ def test_after_a_crash_the_dashboard_shows_the_last_published_states(tmp_path: P
             + "\n"
         )
     page = build(cfg.data, stores, tmp_path / "site", now=day(1) + timedelta(hours=1)).read_text()
-    assert 'aria-hidden="true"></span>failed</span>' in page  # takeya is not "updated"
+    assert 'aria-hidden="true"></span>not updated</span>' in page  # takeya is not "updated"
 
 
 def _blocked_late(times: int = 4) -> object:

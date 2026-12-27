@@ -2455,3 +2455,41 @@ On 26 Dec compare.steadydata.co said "0 products" from 14:28 to 15:21 UTC. The a
 - Our own pages only, half a second apart; never a store.
 
 Tests: `tests/test_face.py`.
+
+## D-095 - The dashboard speaks to a buyer, and offers what the website offers (2026-12-27, daily audit, branch `fix-1227-words`)
+
+The first deep look at monitor.steadydata.co as a store owner would read it. The numbers were
+right; four things on the page were not.
+
+- **"failed", "rate-limited".** Fifteen stores that answered 429 or 404 were tagged "failed" in the
+  table, and the status line said "14 rate-limited, 1 failed": the run log's words, read as a broken
+  service. The page now says "not updated · prices of 25 Dec", "held by a check", "14 asked us to
+  slow down, 1 could not be read". It adds that the other stores show their last good prices with
+  their date, and only when that is true of each of them. Nothing is hidden: the counts, the dates
+  and the amber marks stay, and the run log, the feed and the alerts keep their own words.
+- **A number printed over a bar.** The last day's number is wider than its bar and stood on its
+  own bar's height, so on 27 Dec "2,375" was crossed by the taller bar of 26 Dec. A number now
+  stands clear of every bar under it. The last day's is left out where it would stand on another
+  day's bar or number: the sentence above the chart says it.
+- **"Partial" beside "7 of 7 complete".** The runs table now says what partial means and from which
+  share of the stores a day counts as complete.
+- **An old offer.** The page and the README still promised "up to 1,000 rows and a first change
+  report" under "Want this for your own stores?". They now carry steadydata.co's offer: up to 20 of
+  the buyer's products next to one competitor's, plus the change report. The after-run check
+  (D-094) compares the three figures of the offer with the website's pages: a difference is YELLOW.
+- **Two faults in the independent recount** (`scripts/recount.py`), red on `main` since the run of
+  27 Dec: it took a proof of US dollars whose weekly re-read was refused for no proof (the page's
+  124 stores were right), and it compared no change count on a day without one kind of change.
+
+**Store names stay** on the dashboard (D-046, owner): every store is read under Terms that do not
+ban it, the public data files name it too, and a buyer can open a store and check our number.
+
+**Looked at and not changed: the stores that answer 429** (FX-1225-01). The wait before a refused
+page (9 to 72 seconds) was no shorter than before a page that worked, so a longer gap of that size
+does not help. The idea to stop a store after its second 429 was played on the real reading code
+with 28 Dec's pace memory: no other store is lost to the time budget with today's refusals (shards
+of 1,052 to 2,147 of 2,280 seconds) or with 26 refusing stores, so it would bring no store back,
+and it would have lost the 6 stores that recovered after two or more refusals since 24 Dec.
+
+Tests: `tests/test_dashboard_clean.py`, `tests/test_review_d056.py`, `tests/test_site_charts.py`,
+`tests/test_site.py`, `tests/test_readme.py`, `tests/test_face.py`.

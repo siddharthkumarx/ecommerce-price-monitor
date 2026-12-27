@@ -7,6 +7,7 @@ asks the plain question for all of them, once a look, without knowing the run:
   number, and links to no page of ours that is gone; the two request forms are there.
 - compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
   what is shown is at most two days old.
+- monitor.steadydata.co offers what the website offers: the same free sample and lowest price.
 - siddharthkumar.com opens and has text.
 
 RED: a visitor meets something dead, empty or zero. YELLOW: old data, or a page that no longer
@@ -33,6 +34,13 @@ FORM_ACTION = re.compile(r'<form\b[^>]*\baction="https://formspree\.io/f/\w+"')
 FOUNDER = "https://siddharthkumar.com/"
 COMPARE = "https://compare.steadydata.co/"
 JOBS = "https://jobs.steadydata.co/"
+MONITOR = "https://monitor.steadydata.co/"
+# The offer under the monitor's page, and the website's page that decides it (D-095).
+OFFER = (
+    ("products in the free sample", r"up to (\d+) of your products", ROOT + "free-sample/"),
+    ("hours to the free sample", r"within (\d+) hours you see", ROOT + "free-sample/"),
+    ("lowest price a month", r"from \$(\d+) a month", ROOT + "pricing/"),
+)
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
 MAX_AGE = timedelta(hours=48)
@@ -85,15 +93,19 @@ def _links(url: str, html: str) -> set[str]:
     return found
 
 
-def _site(report: Report, get: Callable[[str], Answer], pause: Callable[[float], None]) -> None:
+def _site(
+    report: Report, get: Callable[[str], Answer], pause: Callable[[float], None]
+) -> dict[str, str]:
+    """Checks every page of the sitemap; returns the words of those it could read."""
+    words: dict[str, str] = {}
     status, xml = get(SITEMAP)
     if status == 0:
         report.notes.append(f"not read: {SITEMAP}")
-        return
+        return words
     pages = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
     if status != 200 or not pages:
         report.add("RED", f"{SITEMAP} lists no page (HTTP {status})")
-        return
+        return words
     if len(pages) < MIN_PAGES:
         report.add("YELLOW", f"{SITEMAP} lists {len(pages)} pages, under {MIN_PAGES}")
     linked: dict[str, str] = {}
@@ -101,9 +113,11 @@ def _site(report: Report, get: Callable[[str], Answer], pause: Callable[[float],
     for url in pages:
         pause(0.5)
         answer = get(url)
-        if _opens(url, answer, report) is None:
+        page = _opens(url, answer, report)
+        if page is None:
             continue
         opened += 1
+        words[url] = " ".join(" ".join(page.texts).split())
         if not re.search(r"<h1\b", answer[1]):
             report.add("RED", f"{url} has no headline")
         if url in FORMS and not FORM_ACTION.search(answer[1]):
@@ -116,6 +130,26 @@ def _site(report: Report, get: Callable[[str], Answer], pause: Callable[[float],
         if code >= 400:
             report.add("RED", f"{linked[target]} links to {target}, which is gone (HTTP {code})")
     report.notes.append(f"steadydata.co: {opened} of {len(pages)} pages open")
+    return words
+
+
+def _offer(page: _Reader, words: dict[str, str], report: Report) -> None:
+    """The dashboard promises what the website promises. A website page that was not read
+    proves nothing; one that no longer says it this way needs a new word here."""
+    said = " ".join(" ".join(page.texts).split())
+    for what, pattern, home in OFFER:
+        if home not in words:
+            report.notes.append(f"not compared: {what}, {home} was not read")
+            continue
+        site = [int(x) for x in re.findall(pattern, words[home], re.IGNORECASE)]
+        here = {int(x) for x in re.findall(pattern, said, re.IGNORECASE)}
+        if not site:
+            report.add("YELLOW", f"{home} no longer says: {what}. This check needs a new word")
+        elif not here:
+            report.add("YELLOW", f"{MONITOR} does not say the website's offer: {what}")
+        elif here != {min(site)}:
+            shown = ", ".join(str(x) for x in sorted(here))
+            report.add("YELLOW", f"{MONITOR} says {shown} ({what}), {home} says {min(site)}")
 
 
 def _after(page: _Reader, label: str) -> str | None:
@@ -156,7 +190,10 @@ def check_face(
     pause: Callable[[float], None] = time.sleep,
 ) -> None:
     """Adds what a visitor would meet to the report of the day."""
-    _site(report, get, pause)
+    words = _site(report, get, pause)
+    page = _opens(MONITOR, get(MONITOR), report)
+    if page is not None:
+        _offer(page, words, report)
     page = _opens(COMPARE, get(COMPARE), report)
     if page is not None:
         _number(COMPARE, page, "Products compared", report)

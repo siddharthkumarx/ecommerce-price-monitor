@@ -55,11 +55,13 @@ RUN_1212: dict[str, Any] = {
             "store_id": "advanced-elements",
             "status": "failed",
             "reason": "retries exhausted: http 429",
+            "last_ok_at": "2026-12-11T06:17:17Z",
         },
         {
             "store_id": "saint-frank-coffee",
             "status": "held",
             "reason": "held by a check: saint-frank-coffee: rows rose from 95 to 120",
+            "last_ok_at": "2026-12-11T06:17:17Z",
         },
     ],
     "stores_resting": 0,
@@ -68,11 +70,41 @@ RUN_1212: dict[str, Any] = {
 
 # -- g: the status pill says why --------------------------------------------------------
 def test_the_status_says_why_in_plain_words() -> None:
-    assert pill_text(RUN_1212, RUN_1212) == (
-        "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores (1 rate-limited, 1 held by a check)"
+    live = {"advanced-elements", "saint-frank-coffee", "a"}
+    said = (
+        "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores (1 asked us to slow down, "
+        "1 held by a check)"
     )
+    kept = ". The other 2 show their last good prices, each with its date."
+    assert pill_text(RUN_1212, RUN_1212, live) == said + kept
+    # As status.json holds it: resting stores counted, and listed under "resting".
+    rests = {
+        **RUN_1212,
+        "stores_published": 149,
+        "stores_resting": 1,
+        "resting": [{"store_id": "a", "last_ok_at": "2026-12-08T06:17:17Z"}],
+    }
+    assert pill_text(rests, RUN_1212, live).endswith(kept.replace("2", "3"))
+    # Said only when it is true: a store never read, one that moved and one that is back
+    # on the list have no live row.
+    assert pill_text(RUN_1212, RUN_1212, live - {"advanced-elements"}) == said
+    read = {"store_id": "a", "status": "failed", "last_ok_at": "2026-12-11T06:17:17Z"}
+
+    def one(**entry: Any) -> str:
+        run = {**RUN_1212, "stores_published": 151, "stores_not_updated": [{**read, **entry}]}
+        return pill_text(run, RUN_1212, live).split("152 stores ")[1]
+
+    last = ". The other one shows its last good prices, with their date."
+    assert one(reason="/products.json page 1: http 404, not a catalog") == (
+        "(1 could not be read)" + last
+    )
+    assert one(last_ok_at=None, reason="network error: ReadTimeout") == "(1 could not be read)"
+    # A store that was read, but whose second source disagreed, was not "not read".
+    assert one(status="mismatch", reason="blue-mug: .js mismatch") == "(1 held by a check)" + last
+    assert one(reason="unexpected error: TypeError at fetch.py:512") == "(1 not updated)" + last
     complete = {**RUN_1212, "stores_ok": 152, "stores_published": 152, "stores_not_updated": []}
     assert run_headline(complete) == "152 of 152 stores"
+    assert pill_text(complete, complete, live).endswith("06:17 UTC: 152 of 152 stores")
     held = {**RUN_1212, "status": "held", "hold_reasons": ["2 stores show non-USD prices"]}
     # A held run says the label of D-087, from the records: the last good data's date
     # and the next run (the next daily slot, for a record without ``next_run``).

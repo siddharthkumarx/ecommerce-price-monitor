@@ -41,7 +41,7 @@ padding:16px 0;border-bottom:1px solid var(--line);font-size:.875rem}
 .hero{padding:36px 0 28px}
 .lede{margin:12px 0 0;max-width:64ch;font-size:1.05rem}
 .status{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:7px 14px;
-border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:.875rem;font-weight:600}
+border-radius:20px;background:var(--accent-soft);color:var(--ink);font-size:.875rem;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .dot.good{background:var(--good)}.dot.look{background:var(--look)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 32px;
@@ -94,9 +94,9 @@ font-weight:600;color:var(--ink);background:var(--card);min-width:44px;text-alig
 @keyframes grow{from{transform:scaleY(0)}}
 .axis{height:1px;background:var(--ink);opacity:.55}
 .val{position:absolute;left:50%;transform:translateX(-50%);font-size:.75rem;font-weight:700;color:var(--ink);
-white-space:nowrap;line-height:1}
-.half.up .val{bottom:calc(var(--h) + 4px)}
-.half.down .val{top:calc(var(--h) + 4px)}
+white-space:nowrap;line-height:1;background:var(--card);z-index:1}
+.half.up .val{bottom:calc(var(--t,var(--h)) + 4px)}
+.half.down .val{top:calc(var(--t,var(--h)) + 4px)}
 .val.end{left:auto;right:0;transform:none}.val.start{left:0;transform:none}
 .series{position:absolute;left:0;display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;
 font-weight:600;color:var(--ink);background:var(--card);padding-right:6px;line-height:1.2;z-index:1}

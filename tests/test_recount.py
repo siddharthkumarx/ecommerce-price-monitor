@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 from datetime import UTC, datetime
 from pathlib import Path
@@ -128,3 +129,53 @@ def test_the_schedule_rule_on_a_small_run_log() -> None:
     assert (got["held"], got["missed"], got["late"], got["on_time"]) == (1, 2, 2, 2)
     assert got["on_time_since"] == "2027-03-01T06:17:00Z"
     assert (got["since_slots"], got["since_on_time"], got["since_missed"]) == (6, 2, 2)
+
+
+def test_the_change_counts_are_recounted_on_a_day_without_one_kind(tmp_path: Path) -> None:
+    """27 Dec 2026: no new option in the run, so the README named seven kinds, and the
+    recount quietly compared none of them."""
+    root = _copy(tmp_path)
+    name = "README: the latest run's eight change counts"
+    rows = {row[0]: row for row in _recount().recount(root).rows}
+    assert name in rows
+    assert not rows[name][3].startswith("DIFFERS")
+    readme = root / "README.md"
+    text = readme.read_text(encoding="utf-8")
+    # A kind of change that happened but is not named is a wrong page.
+    told = re.search(r"(?m)^In the run of [^:]+: [^.]+\.", text)
+    if told is None:  # a day on which nothing changed
+        return
+    kinds = told.group(0)[:-1].split(": ", 1)[1].split(", ")
+    fewer = "In the run of today: " + (", ".join(kinds[1:]) or "1 price drop") + "."
+    readme.write_text(text.replace(told.group(0), fewer, 1), encoding="utf-8")
+    rows = {row[0]: row for row in _recount().recount(root).rows}
+    assert rows[name][3].startswith("DIFFERS")
+
+
+def test_a_proof_whose_re_read_was_refused_counts_by_its_own_date(tmp_path: Path) -> None:
+    """27 Dec 2026: six stores refused the weekly read of their product page; their proofs
+    were 1 to 7 days old, so the page's number was right and the recount was wrong."""
+    root = _copy(tmp_path)
+    name = "README: stores that showed US dollars today, and on an earlier day"
+    runs = [json.loads(x) for x in (root / "data" / "runs.jsonl").read_text().splitlines()]
+    last = [r for r in runs if r.get("published")][-1]
+    path = root / "data" / last["detail"]
+    detail = json.loads(path.read_text(encoding="utf-8"))
+    earlier = [
+        s
+        for s in detail["stores"]
+        if s["status"] == "ok" and re.match(r"proven \d", str(s.get("currency_check")))
+    ]
+    day = str(earlier[0]["currency_check"])[:17]
+
+    def verdict(text: str) -> str:
+        earlier[0]["currency_check"] = text
+        path.write_text(json.dumps(detail), encoding="utf-8")
+        rows = {row[0]: row for row in _recount().recount(root).rows}
+        return str(rows[name][3])
+
+    refused = "; re-proof due (weekly re-proof) not done: product page rate-limited"
+    assert not verdict(day + refused).startswith("DIFFERS")
+    assert verdict("proven 2026-11-05" + refused).startswith("DIFFERS")  # far too old
+    # An earlier run of the same day proved it (a same-day retry): as good as yesterday's.
+    assert not verdict(f"proven {last['started_at'][:10]}").startswith("DIFFERS")

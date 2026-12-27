@@ -41,7 +41,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -416,23 +416,32 @@ def recount(root: Path) -> Recount:
     out.claim(
         "days whose stores published differ from the day's runs", [], stores_off, "feed.json daily"
     )
-    m = re.search(
-        r"In the run of [^:]+: ([\d,]+) price drops?, ([\d,]+) price rises?, "
-        r"([\d,]+) sales? started, ([\d,]+) sales? ended, ([\d,]+) items? sold out, "
-        r"([\d,]+) items? back in stock, ([\d,]+) new product options?, "
-        r"([\d,]+) product options? removed",
-        readme,
-    )
+    # The README leaves out a kind of change that did not happen (27 Dec 2026: no new
+    # option), so each kind is looked for alone, and one that is not named says 0.
+    m = re.search(r"(?m)^In the run of [^:]+: ([\d,]+ [^.]*?)\.", readme)
     if m:
+        said = []
+        for words in (
+            "price drops?",
+            "price rises?",
+            "sales? started",
+            "sales? ended",
+            "items? sold out",
+            "items? back in stock",
+            "new product options?",
+            "product options? removed",
+        ):
+            one = re.search(rf"(?:^|, )([\d,]+) {words}(?:,|$)", m.group(1))
+            said.append(number(one.group(1)) if one else 0)
         got = logged.get(last["started_at"], Counter())
         want = [got[e] for e in EVENTS]
         want[6] -= int(last.get("baseline_rows") or 0)  # a joined store's rows are a start
-        out.claim(
-            "README: the latest run's eight change counts",
-            [number(x) for x in m.groups()],
-            want,
-            "README.md",
-        )
+        out.claim("README: the latest run's eight change counts", said, want, "README.md")
+    elif "No prices, sales or stock changed in the run of" in readme:
+        got = logged.get(last["started_at"], Counter())
+        want = [got[e] for e in EVENTS]
+        want[6] -= int(last.get("baseline_rows") or 0)
+        out.claim("README: the latest run's eight change counts", [0] * 8, want, "README.md")
 
     # -- the latest run, store by store ---------------------------------------------------
     detail = json.loads((data / str(last["detail"])).read_text(encoding="utf-8"))
@@ -451,10 +460,17 @@ def recount(root: Path) -> Recount:
     m = re.search(r"(\d+) stores? showed US dollars on (?:their|its) page, (\d+) more", readme)
     if m:
         today = sum(1 for s in stores if s.get("currency_check") == "proven today")
-        earlier = sum(
-            1
+        # A proof of the last 7 days counts, also on a day its weekly re-read was refused
+        # ("proven 2026-12-20; re-proof due (weekly re-proof) not done: ..."), and one of an
+        # earlier run of the same day (a same-day retry).
+        run_day = when(last["started_at"]).date()
+        proofs = [
+            re.match(r"proven (\d{4}-\d\d-\d\d)(?:;|$)", str(s.get("currency_check")))
             for s in stores
-            if re.fullmatch(r"proven \d{4}-\d\d-\d\d", str(s.get("currency_check")))
+            if s.get("status") == "ok"
+        ]
+        earlier = sum(
+            1 for m2 in proofs if m2 and 0 <= (run_day - date.fromisoformat(m2.group(1))).days <= 7
         )
         out.claim(
             "README: stores that showed US dollars today, and on an earlier day",

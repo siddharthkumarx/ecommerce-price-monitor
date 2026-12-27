@@ -101,11 +101,11 @@ All of them in plain words: [docs/method.md](docs/method.md#what-broke-and-how-i
 - **Brand and category managers:** follow price levels, sale depth and stock across a whole category, store by store.
 - **Analysts:** a clean daily history of prices and stock for trend reports, such as how deep Black Friday discounts go by category.
 
-## Want this for your own stores?
+## Want this for your competitors?
 
 SteadyData builds and runs monitors like this one for any set of online stores or websites.
 
-- **Free sample first:** Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
+- **Free sample first:** Send one competitor link, or up to 3. Within 48 hours you see up to 20 of your products next to one competitor's, plus a change report of up to 1,000 rows.
 - **Data on schedule:** daily or weekly, delivered as CSV, Excel, Google Sheets or a database.
 
 **[Get a free sample](https://steadydata.co/contact/)** · [hello@steadydata.co](mailto:hello@steadydata.co)

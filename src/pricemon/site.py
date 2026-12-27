@@ -18,6 +18,7 @@ import json
 import re
 import shutil
 from collections import defaultdict
+from collections.abc import Collection
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -169,12 +170,19 @@ def td(value: object, num: bool = False, cls: str = "") -> str:
     return f'<td class="{classes}">{esc(value)}</td>' if classes else f"<td>{esc(value)}</td>"
 
 
-def _not_updated(state: dict[str, Any]) -> str:
-    """A store the latest run did not update, and when its shown prices were read
-    (D-061): "failed · prices of 3 Dec"."""
+def _prices_of(state: dict[str, Any], rows: int) -> str:
+    """ " · prices of 3 Dec": when a store's shown prices were read (D-061); nothing for a
+    store with no live row (never read, or back on the list and not read since)."""
     when = state.get("last_ok_at")
-    shown = f" · prices of {parse_iso(when).strftime('%-d %b')}" if when else ""
-    return f"{state['status']}{shown}"
+    return f" · prices of {parse_iso(when).strftime('%-d %b')}" if when and rows else ""
+
+
+def _not_updated(state: dict[str, Any], rows: int) -> str:
+    """A store the latest run did not update: "not updated · prices of 3 Dec", "held by a
+    check · prices of 3 Dec". Never the run log's own word "failed": a buyer reads it as a
+    broken service (D-095)."""
+    held = why_word(state) == "held by a check"
+    return f"{'held by a check' if held else 'not updated'}{_prices_of(state, rows)}"
 
 
 def tag(text: str, tone: str) -> str:
@@ -271,6 +279,7 @@ def range_css() -> str:
             f"{on} .val:not(.l{rid}){{display:none}}",
             f"{on} .val.s{rid}{{left:0;transform:none}}",
             f"{on} .val.e{rid}{{left:auto;right:0;transform:none}}",
+            f"{on} .val.l{rid}{{--t:var(--t{rid})}}",
             f'{on} .bar.c{rid}::after{{content:""}}',
             f"{on} .rn:not(.o{rid}){{display:none}}",
             f"#r-{rid}:checked~.range-bar label[for=r-{rid}]{{background:var(--accent);"
@@ -279,6 +288,42 @@ def range_css() -> str:
             "var(--accent);outline-offset:2px}",
         ]
     return "".join(out)
+
+
+# The bar labels' room (D-095), in CSS pixels: the narrowest plot the page draws (a phone
+# of 320 px), a bar's full height, a label's line, and how far above its own bar a number
+# still reads as that bar's.
+PLOT_PX = 258.0
+BAR_PX = 96.0
+LABEL_LINE_PX = 14.0
+LABEL_LIFT_PX = 6.0
+
+
+def _label_px(value: int) -> float:
+    """The drawn width of a bar's number (.75rem, bold): a little more than measured."""
+    text = f"{value:,}"
+    return 7.4 * sum(c.isdigit() for c in text) + 4.0 * text.count(",")
+
+
+def _label_span(pos: int, n: int, value: int) -> tuple[float, float]:
+    """Where the number of column ``pos`` of ``n`` stands, left to right: over the middle
+    of its bar, or flush with it in the two first and the two last columns."""
+    col, width = PLOT_PX / n, _label_px(value)
+    if pos < 2:
+        return pos * col, pos * col + width
+    if pos > n - 3:
+        return (pos + 1) * col - width, (pos + 1) * col
+    return (pos + 0.5) * col - width / 2, (pos + 0.5) * col + width / 2
+
+
+def _label_top(span: tuple[float, float], heights: list[float]) -> float:
+    """The height (% of the plot) a number must stand on: the tallest bar under it. A
+    number is wider than its bar, so it can reach over the days beside it."""
+    col = PLOT_PX / len(heights)
+    under = [
+        h for j, h in enumerate(heights) if (j + 1) * col > span[0] + 1 and j * col < span[1] - 1
+    ]
+    return max(under, default=0.0)
 
 
 def _half(
@@ -294,15 +339,22 @@ def _half(
     ``days`` is the full axis (``axis_days``): an empty column for a day with nothing
     published. Each range (``RANGES``) has its own scale (``tops``) and its own labelled
     bars: its busiest day, its last day when 3 or more days after, and every bar above
-    its scale, drawn full height with a break mark. A labelled bar carries its text for
-    screen readers and crawlers ("2 Dec: 6,115 price rises"). A day delivered in part
+    its scale, drawn full height with a break mark. A number stands clear of every bar
+    under it (``_label_top``). The last day's number is left out where it would stand on
+    another day's bar or number: the sentence above the chart says it (D-095). A labelled
+    bar carries its text for screen readers and crawlers ("2 Dec: 6,115 price rises"). A day delivered in part
     is striped (``in_part``).
     """
     values = [None if "gap" in r else int(r[key]) for r in days]
     n = len(values)
     ages = [n - 1 - i for i in range(n)]
     labelled: dict[str, set[int]] = {}
+    label_tops: dict[int, dict[str, float]] = {}
     edges: dict[int, list[str]] = {}
+
+    def height(v: int | None, top: float) -> float:
+        return 0.0 if not v or not top else 100.0 if v > top else 100 * v / top
+
     for rid, _, span in RANGES:
         shown = [i for i in range(n) if _in_range(ages[i], span)]
         real = [i for i in shown if values[i] is not None]
@@ -312,6 +364,21 @@ def _half(
         if real and values[real[-1]] and (real[-1] - peak) >= 3:
             marks.add(real[-1])
         marks |= {i for i in real if (values[i] or 0) > top}
+        bars = [height(values[i], top) for i in shown]
+        spans = {i: _label_span(shown.index(i), len(shown), values[i] or 0) for i in marks}
+        stands = {i: _label_top(spans[i], bars) for i in marks}
+        newest = real[-1] if real else -1
+        if newest in marks - {peak}:
+            lift = stands[newest] - height(values[newest], top)
+            touches = any(
+                spans[i][1] > spans[newest][0]
+                and abs(stands[i] - stands[newest]) * BAR_PX / 100 < LABEL_LINE_PX
+                for i in marks - {newest}
+            )
+            if touches or lift * BAR_PX / 100 > LABEL_LIFT_PX:
+                marks.discard(newest)
+        for i in marks:
+            label_tops.setdefault(i, {})[rid] = stands[i]
         labelled[rid] = marks
         for i in marks:
             pos = shown.index(i)
@@ -332,10 +399,7 @@ def _half(
                 'aria-hidden="true"></span>'
             )
             continue
-        heights = ";".join(
-            f"--h{rid}:{(100.0 if v > tops[rid] else 100 * v / tops[rid] if tops[rid] else 0):.1f}%"
-            for rid, _, _ in RANGES
-        )
+        heights = ";".join(f"--h{rid}:{height(v, tops[rid]):.1f}%" for rid, _, _ in RANGES)
         cuts = "".join(f" c{rid}" for rid, _, _ in RANGES if v > tops[rid])
         text = f"{day_label(r['date'])}: {v:,} {label.lower()}"
         title = text
@@ -350,8 +414,9 @@ def _half(
             classes = " ".join([*(f"l{rid}" for rid in on), *edges.get(i, [])])
             # The day and the series are said in words to screen readers and crawlers;
             # the number alone is drawn (grade review: the page text read "↑6,115215").
+            stand = ";".join(f"--t{rid}:{label_tops[i][rid]:.1f}%" for rid in on)
             val = (
-                f'<span class="val {classes}"><span class="sr-only">'
+                f'<span class="val {classes}" style="{stand}"><span class="sr-only">'
                 f"{esc(day_label(r['date']))}: </span>{v:,}"
                 f'<span class="sr-only"> {esc(label.lower())}</span></span>'
             )
@@ -606,6 +671,7 @@ WHY_ORDER = (
     "blocked",
     "served from another address",
     "dollars not proven",
+    "could not be read",
     "failed",
     "not reached by the run",
     "held by a check",
@@ -616,11 +682,20 @@ WHY_ORDER = (
 )
 
 
+# The words a visitor reads for a reason (D-095): "rate-limited" and "failed" are the run
+# log's words. A 429 is the store's server asking for fewer requests, and it is obeyed.
+READER_WORDS = {"rate-limited": "asked us to slow down", "failed": "not updated"}
+# An answer that was no catalog, or no answer: such a store was really not read.
+UNREAD = re.compile(r"\bhttp \d{3}\b|network error|http error|not a catalog|unreachable")
+
+
 def why_word(entry: dict[str, Any]) -> str:
     """A store the run did not publish, in plain words for buyers (D-084)."""
     status, reason = str(entry.get("status") or ""), str(entry.get("reason") or "").lower()
-    if status == "held":
-        return "held by a check"
+    if status in ("held", "mismatch", "excluded"):
+        return "held by a check"  # read, but a check did not pass
+    if "no second-source check" in reason and "429" not in reason:
+        return "held by a check"  # read, but its second source was not there
     if status in ("resting", "quarantined", "moved", "benched"):
         return status
     if "run halted" in reason or "runner was refused" in reason or "time budget" in reason:
@@ -633,7 +708,7 @@ def why_word(entry: dict[str, Any]) -> str:
         return "dollars not proven"
     if "host outside config" in reason:
         return "served from another address"
-    return "failed"
+    return "could not be read" if UNREAD.search(reason) else "failed"
 
 
 def why_counts(run: dict[str, Any]) -> list[tuple[str, int]]:
@@ -659,23 +734,47 @@ def why_counts(run: dict[str, Any]) -> list[tuple[str, int]]:
 
 
 def run_headline(run: dict[str, Any]) -> str:
-    """ "150 of 152 stores (1 rate-limited, 1 held by a check)": the stores a run
+    """ "150 of 152 stores (1 asked us to slow down, 1 held by a check)": the stores a run
     published of the stores it read, and why the others were not published."""
     total = int(run.get("stores_total") or 0)
     published = int(run.get("stores_published") or published_counts(run)["stores_published"])
     text = f"{published} of {total} stores"
     why = why_counts(run)
     if why and published < total:
-        text += " (" + ", ".join(f"{n} {w}" for w, n in why) + ")"
+        text += " (" + ", ".join(f"{n} {READER_WORDS.get(w, w)}" for w, n in why) + ")"
     return text
 
 
-def pill_text(last: dict[str, Any], last_good: dict[str, Any] | None) -> str:
-    """The status line in plain words (D-084): "Latest run 12 Dec 2026, 06:17 UTC: 150
-    of 152 stores (1 rate-limited, 1 held by a check)"."""
+def _others_kept(run: dict[str, Any], live: Collection[str]) -> str:
+    """ ". The other 2 show their last good prices, each with its date.": said only when
+    it is true of every store the run did not publish: it has live rows (``live``: the
+    stores in the snapshot) and the day they were read is known."""
+    left = int(run.get("stores_total") or 0) - int(
+        run.get("stores_published") or published_counts(run)["stores_published"]
+    )
+    # The run log lists the resting stores; ``status.json`` counts them and lists them
+    # under "resting".
+    resting = run.get("stores_resting")
+    if not isinstance(resting, list):
+        resting = run.get("resting") or []
+    entries = [*(run.get("stores_not_updated") or []), *resting]
+    kept = {str(e.get("store_id")) for e in entries if e.get("last_ok_at")} & set(live)
+    if left < 1 or len(kept) != left:
+        return ""
+    if left == 1:
+        return ". The other one shows its last good prices, with their date."
+    return f". The other {left:,} show their last good prices, each with its date."
+
+
+def pill_text(
+    last: dict[str, Any], last_good: dict[str, Any] | None, live: Collection[str] = ()
+) -> str:
+    """The status line in plain words (D-084, D-095): "Latest run 12 Dec 2026, 06:17 UTC:
+    150 of 152 stores (1 asked us to slow down, 1 held by a check). The other 2 show their
+    last good prices, each with its date.". ``live``: the stores with live rows."""
     head = f"Latest run {when_label(last['started_at'])}: "
     if last.get("status") in GOOD_STATUSES:
-        return head + run_headline(last)
+        return head + run_headline(last) + _others_kept(last, live)
     if last.get("status") == "held":
         # A held run (D-087): the label, from the run records only.
         return str(last.get("held_label") or held_label(last, last_good))
@@ -802,9 +901,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     resting_txt = f" · {resting_n} resting" if resting_n else ""
     if last:
         tone = "good" if last["status"] == "ok" else "look"
-        pill = (
-            f'<span class="dot {tone}" aria-hidden="true"></span>{esc(pill_text(last, last_good))}'
-        )
+        pill = f'<span class="dot {tone}" aria-hidden="true"></span>{esc(pill_text(last, last_good, set(summary)))}'
     else:
         pill = '<span class="dot" aria-hidden="true"></span>No runs yet'
 
@@ -977,13 +1074,16 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     "<td>"
                     + (
                         tag(
-                            f"resting until {parse_iso(rest['until']).strftime('%-d %b')}"
-                            if rest.get("until")
-                            else "resting",
+                            (
+                                f"resting until {parse_iso(rest['until']).strftime('%-d %b')}"
+                                if rest.get("until")
+                                else "resting"
+                            )
+                            + _prices_of(rest, v),
                             "look",
                         )
                         if rest
-                        else tag(_not_updated(state), "look")
+                        else tag(_not_updated(state, v), "look")
                         if state
                         else tag("not read yet", "")
                         if covered is not None and s.id not in covered
@@ -1127,7 +1227,9 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         )
     runs_table = (
         _table(
-            "Most recent runs. On time: started within 2 hours of its scheduled slot. "
+            "Most recent runs. Partial: some stores were not updated; from "
+            f"{COMPLETE_SHARE:.0%} of the stores a day counts as complete. "
+            "On time: started within 2 hours of its scheduled slot. "
             + str(schedule.get("note") or ""),
             [
                 ("Started UTC", False),
@@ -1237,9 +1339,10 @@ starting point and is not counted.</p>
 </section>
 <section aria-labelledby="cta-h">
 <div class="card cta">
-<div><h2 id="cta-h">Want this for your own stores?</h2>
-<p>Send 1-3 competitor links and get up to 1,000 rows and a first change report within 48 hours.
-Plans from $99 a month: <a href="{STEADYDATA_PRICING}">{STEADYDATA_PRICING}</a></p></div>
+<div><h2 id="cta-h">Want this for your competitors?</h2>
+<p>Send one competitor link, or up to 3. Within 48 hours you see up to 20 of your products next to one
+competitor's, plus a change report of up to 1,000 rows. It is free, with no card.
+<a href="{STEADYDATA_PRICING}">Plans from $99 a month</a></p></div>
 <a class="button" href="{STEADYDATA_CONTACT}">Get a free sample</a>
 </div>
 </section>

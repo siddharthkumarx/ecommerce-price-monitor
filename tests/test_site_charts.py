@@ -6,7 +6,17 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from pricemon.site import HELD, NO_RUN, axis_days, chart, rise_rule, scale, steps
+from pricemon.site import (
+    CSS,
+    HELD,
+    NO_RUN,
+    axis_days,
+    chart,
+    range_css,
+    rise_rule,
+    scale,
+    steps,
+)
 
 PRICE = ("price_up", "Price rises", "look"), ("price_down", "Price drops", "good")
 KEYS = ("price_up", "price_down", "discount_start", "discount_end", "back_in_stock", "out_of_stock")
@@ -162,3 +172,70 @@ def test_the_rule_line_for_the_day_with_the_most_price_rises() -> None:
     assert rise_rule([day("2026-12-02", 0)]) == ""
     assert rise_rule([]) == ""
     assert 'class="rule' not in _price_chart([day("2026-12-02", 100, discount_end=49)])
+
+
+# -- a number is never printed over a bar, nor two numbers over each other (D-095) --------
+def _labels(html: str, direction: str, rid: str) -> list[tuple[int, str, dict[str, float]]]:
+    """(column, label classes, the column's and the label's heights) of one range."""
+    half = re.search(rf'<div class="half {direction}".*?</div>', html)
+    assert half
+    out = []
+    for i, style, body in re.findall(
+        r'<span class="col[^"]*" style="--i:(\d+);([^"]*)"[^>]*>(.*?)(?=<span class="col|</div>)',
+        half.group(0),
+    ):
+        val = re.search(r'<span class="val ([^"]*)"(?: style="([^"]*)")?>', body)
+        if val and f"l{rid}" in val.group(1).split():
+            sizes = {
+                k: float(v)
+                for k, v in re.findall(r"--(\w+):([\d.]+)%", style + ";" + (val.group(2) or ""))
+            }
+            out.append((int(i), val.group(1), sizes))
+    return out
+
+
+def test_the_last_days_number_never_stands_on_another_days_bar() -> None:
+    """27 Dec 2026: "2,375" was printed across the taller bar of 26 Dec (3,194). Lifted
+    onto that bar it would read as its number, so the sentence above the chart says it."""
+    rows = [day(f"2026-12-{d:02d}", 1, 5) for d in range(1, 28)]
+    rows[1]["price_up"], rows[17]["price_down"] = 6115, 3350
+    rows[25]["price_down"], rows[26]["price_down"], rows[26]["price_up"] = 3194, 2375, 36
+    html = _price_chart(rows)
+    for rid in ("1m", "all"):
+        assert [i for i, _, _ in _labels(html, "down", rid)] == [17]
+        # "36" is wider than its bar too, and stands clear of the days beside it.
+        peak, newest = _labels(html, "up", rid)
+        assert (peak[0], newest[0]) == (1, 26)
+        assert f"e{rid}" in newest[1].split()
+        assert peak[2][f"t{rid}"] == peak[2][f"h{rid}"] == 100.0
+    assert "<b>2,375 price drops</b>" in html
+    # Seven wide columns: the busiest day is the day before, and only it has a number.
+    assert [i for i, _, _ in _labels(html, "down", "7d")] == [25]
+
+
+def test_a_number_is_lifted_over_a_slightly_taller_bar_beside_it() -> None:
+    rows = [day(f"2026-12-{d:02d}", 1, 5) for d in range(1, 28)]
+    rows[10]["price_down"], rows[25]["price_down"], rows[26]["price_down"] = 500, 240, 220
+    newest = _labels(_price_chart(rows), "down", "1m")[-1]
+    assert newest[0] == 26
+    assert newest[2]["h1m"] == 44.0
+    assert newest[2]["t1m"] == 48.0  # the bar of the day before
+    # The page's CSS uses it, in every range.
+    for rid in ("7d", "1m", "all"):
+        assert f".val.l{rid}{{--t:var(--t{rid})}}" in range_css()
+    assert ".half.down .val{top:calc(var(--t,var(--h)) + 4px)}" in CSS
+    assert ".half.up .val{bottom:calc(var(--t,var(--h)) + 4px)}" in CSS
+
+
+def test_two_numbers_never_stand_on_each_other() -> None:
+    """The busiest day four days before the last one: in 60 narrow columns their numbers
+    would overlap, so the last day's number is left to the sentence above the chart."""
+    rows = [
+        day(f"2026-{m:02d}-{d:02d}", 3, 5) for m, n in ((10, 31), (11, 30)) for d in range(1, n)
+    ]
+    rows[-5]["price_down"], rows[-1]["price_down"] = 3350, 2375
+    html = _price_chart(rows)
+    n = len(axis_days(rows))
+    assert [i for i, _, _ in _labels(html, "down", "all")] == [n - 5]
+    assert [i for i, _, _ in _labels(html, "down", "7d")] == [n - 5, n - 1]
+    assert "<b>2,375 price drops</b>" in html

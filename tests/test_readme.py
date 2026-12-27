@@ -36,7 +36,7 @@ SECTIONS = [
     "## How it works",
     "## What broke and how I fixed it",
     "## Who uses data like this",
-    "## Want this for your own stores?",
+    "## Want this for your competitors?",
     "## FAQ",
     "## Data dictionary",
     "<summary><strong>For engineers</strong></summary>",
@@ -87,12 +87,12 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
     assert "hello@siddharthkumar.com" not in text
     assert "due runs so far were delivered" in text
     assert "From the next run on, each run is started on time" in text
-    assert "## Want this for your own stores?" in text
+    assert "## Want this for your competitors?" in text
     assert "**[Get a free sample](https://steadydata.co/contact/)**" in text
     # The offer is steadydata.co's own offer (no other sample size, no freelancer line).
     offer = (
-        "Send 1-3 competitor links and get up to 1,000 rows and a first change report "
-        "within 48 hours"
+        "Send one competitor link, or up to 3. Within 48 hours you see up to 20 of your products "
+        "next to one competitor's, plus a change report of up to 1,000 rows"
     )
     assert f"- **Free sample first:** {offer}." in text
     # Prices are on steadydata.co, not in the README.
