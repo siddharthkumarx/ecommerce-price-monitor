@@ -113,8 +113,8 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-12T06:17:12Z,bodyguardz,8420840767667,46044305522867,red-light-converter-copy-1,Red Light Converter,iPhone Duo,out_of_stock,4495,4495,,,
 2026-12-12T06:17:12Z,boxiecat,8350811324635,45188345725147,glo-crystal-cat-litter,Glo™ Natural Attractions™ Non-Clumping Crystal Cat Litter,6 Pound Bag,new,,2599,,,
 2026-12-12T06:17:12Z,cat-cloud,10501285773602,52524101501218,the-ten-year-tee,Ten Year Tee,m / Ivory,out_of_stock,2800,2800,3100,3100,
-2026-12-12T06:17:12Z,cleer-audio,9083714797797,46533043552485,enduro-anc-noise-cancelling-headphones-with-60hr-battery-life-midnight-blue,ENDURO ANC,Midnight Blue,back_in_stock,9999,9999,14999,14999,
-2026-12-12T06:17:12Z,cleer-audio,9732668096741,51379843465445,arc-5-gaming,ARC 5 Gaming,White,back_in_stock,19999,19999,22999,22999,
+2026-12-12T06:17:12Z,store-309,9083714797797,46533043552485,,ENDURO ANC,Midnight Blue,back_in_stock,9999,9999,14999,14999,
+2026-12-12T06:17:12Z,store-309,9732668096741,51379843465445,,ARC 5 Gaming,White,back_in_stock,19999,19999,22999,22999,
 2026-12-12T06:17:12Z,crosley,12562323308862,54067774521662,cr3043a,Milton Radio,White Sand,back_in_stock,4900,4900,,,
 2026-12-12T06:17:12Z,crosley,12562329370942,54067787956542,1950s-payphone-cr56,1950s Payphone,Black,back_in_stock,9900,9900,,,
 2026-12-12T06:17:12Z,crosley,12562329534782,54067788120382,1950s-payphone-cr56-re,1950s Payphone,Default Title,back_in_stock,9900,9900,,,
@@ -1101,11 +1101,11 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-12T06:17:12Z,stamina-products,10235541029138,52520720826642,aeropilates-reformer-new-you,AeroPilates New You Reformer,Taupe,price_up,32799,35999,39999,39999,9.8
 2026-12-12T06:17:12Z,stamina-products,10235541029138,52520720859410,aeropilates-reformer-new-you,AeroPilates New You Reformer,Light Blue,price_up,32799,35999,39999,39999,9.8
 2026-12-12T06:17:12Z,stamina-products,10235541029138,52520720892178,aeropilates-reformer-new-you,AeroPilates New You Reformer,Gray,price_up,32799,35999,39999,39999,9.8
-2026-12-12T06:17:12Z,sundown-audio,8393576743222,45386391060790,sundown-audio-e-series-v-4-10-500w-car-audio-subwoofer-sub,"E-Series V.4 10"" Subwoofer",D4,back_in_stock,23999,23999,,,
-2026-12-12T06:17:12Z,sundown-audio,8393576743222,45386391093558,sundown-audio-e-series-v-4-10-500w-car-audio-subwoofer-sub,"E-Series V.4 10"" Subwoofer",D2,back_in_stock,23999,23999,,,
-2026-12-12T06:17:12Z,sundown-audio,8393600696630,45386492313910,sundown-audio-sml-series-12-500w-shallow-mount-car-audio-subwoofer-sub,"SML-Series 12"" Thin Subwoofer",D2,back_in_stock,26999,26999,,,
-2026-12-12T06:17:12Z,sundown-audio,10152711848246,51753828843830,m-series-m12-1750w-subwoofer,M-Series M15 2000W Subwoofer,Dual 2 Ohm,back_in_stock,69999,69999,,,
-2026-12-12T06:17:12Z,sundown-audio,8731844477238,53149989503286,sundown-audio-u-v-1-series-12,"Sundown Audio U-Series v.1 12"" Subwoofer",Dual 2 Ohm,out_of_stock,34999,34999,,,
+2026-12-12T06:17:12Z,store-310,8393576743222,45386391060790,,"E-Series V.4 10"" Subwoofer",D4,back_in_stock,23999,23999,,,
+2026-12-12T06:17:12Z,store-310,8393576743222,45386391093558,,"E-Series V.4 10"" Subwoofer",D2,back_in_stock,23999,23999,,,
+2026-12-12T06:17:12Z,store-310,8393600696630,45386492313910,,"SML-Series 12"" Thin Subwoofer",D2,back_in_stock,26999,26999,,,
+2026-12-12T06:17:12Z,store-310,10152711848246,51753828843830,,M-Series M15 2000W Subwoofer,Dual 2 Ohm,back_in_stock,69999,69999,,,
+2026-12-12T06:17:12Z,store-310,8731844477238,53149989503286,,"U-Series v.1 12"" Subwoofer",Dual 2 Ohm,out_of_stock,34999,34999,,,
 2026-12-12T06:17:12Z,the-honest-kitchen,7558717178106,42498517139706,dehydrated-limited-ingredient-chicken-dehydrated-dog-food,Wholemade Limited Ingredient Chicken,10 lb,back_in_stock,10999,10999,10999,10999,
 2026-12-12T06:17:12Z,tivoli-audio,5041626087555,33852805873795,model-one-classic-retro-am-fm-table-radio,Model One,White / Silver,price_down,14999,9999,,14999,-33.3
 2026-12-12T06:17:12Z,tivoli-audio,5041626087555,33852805873795,model-one-classic-retro-am-fm-table-radio,Model One,White / Silver,discount_start,14999,9999,,14999,

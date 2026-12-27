@@ -2493,3 +2493,27 @@ and it would have lost the 6 stores that recovered after two or more refusals si
 
 Tests: `tests/test_dashboard_clean.py`, `tests/test_review_d056.py`, `tests/test_site_charts.py`,
 `tests/test_site.py`, `tests/test_readme.py`, `tests/test_face.py`.
+
+## D-097 - Terms are read again every 30 days; six stores leave (2026-12-27, branch `terms-off-1227`)
+
+A store that joined on 23 Dec had changed its Terms on 21 Dec: they now ban robots. Our reading was
+of 10 Dec, inside the 30 days that D-084 allows, and the next one was due in March. The dashboard
+says that every store allows being read, so all 160 were read again the same day (`terms-003`, 421
+requests, 35 minutes, no 429).
+
+- **Result:** 152 as before; 8 read as a ban. Each of the 8 was looked at. Two are none (`pupford`,
+  `paddletek`: the same two sentences as on 28 Nov, D-055; `config/terms-review.yml`). **Six are
+  real** and left the list with `--hide-name` (D-044) as Store #309 to #314: four forbid robots or
+  automated access in so many words, two forbid copying or storing anything of the site. Their
+  history stays in `data/` under the number. 154 stores remain; the next shard plan is still four.
+- **Why 30 days.** Five of the 160 read differently within a month of our last reading, because the
+  page changed or a Terms page was found where there was none (the sixth we had read wrongly: its
+  robot clause is of 2024). At 90 days a store could be read for weeks against its own
+  words. `termsread.REREAD_DAYS` is 30; the check stays manual (D-051), the weekly check names the
+  stores due. Next: 26 Jan 2027.
+- **The command.** `pricemon.retire` could not take off a store that joined through
+  `data/lineup.json`, and `--hide-name` missed newer lists of ids in the run log (first-day groups,
+  health, line-up). Now it takes a joined store off with a line in the journal, and replaces an id
+  wherever it stands alone in a run record.
+
+Tests: `tests/test_retire.py`, `tests/test_owner_signals.py`.

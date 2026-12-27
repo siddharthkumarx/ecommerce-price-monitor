@@ -120,12 +120,6 @@
       "result": "match",
       "run_id": "20261227T061710Z"
     },
-    "bella-luna-toys": {
-      "checked_at": "2026-12-24T06:17:14Z",
-      "handle": "little-larch-potion-play-love-spell",
-      "result": "match",
-      "run_id": "20261224T061714Z"
-    },
     "big-agnes": {
       "checked_at": "2026-12-26T06:17:14Z",
       "handle": "rabbit-ears-25",
@@ -171,12 +165,6 @@
     "clckr": {
       "checked_at": "2026-12-27T06:17:10Z",
       "handle": "mili-case-for-iphone-18-pro-max-17-pro-max",
-      "result": "match",
-      "run_id": "20261227T061710Z"
-    },
-    "cleer-audio": {
-      "checked_at": "2026-12-27T06:17:10Z",
-      "handle": "bridge-open-ear-clip-on-earbuds",
       "result": "match",
       "run_id": "20261227T061710Z"
     },
@@ -414,12 +402,6 @@
       "result": "match",
       "run_id": "20261227T061710Z"
     },
-    "jack-black": {
-      "checked_at": "2026-12-27T06:17:10Z",
-      "handle": "its-not-about-the-razor",
-      "result": "match",
-      "run_id": "20261227T061710Z"
-    },
     "jambys": {
       "checked_at": "2026-12-27T06:17:10Z",
       "handle": "digital-gift-card-sca_clone_freegift",
@@ -546,12 +528,6 @@
       "result": "match",
       "run_id": "20261227T061710Z"
     },
-    "mockingbird": {
-      "checked_at": "2026-12-26T06:17:14Z",
-      "handle": "early-eaters-dishware-set",
-      "result": "match",
-      "run_id": "20261226T061714Z"
-    },
     "modkat": {
       "checked_at": "2026-12-27T06:17:10Z",
       "handle": "modkat-litter-tray",
@@ -645,12 +621,6 @@
     "pair-of-thieves": {
       "checked_at": "2026-12-27T06:17:10Z",
       "handle": "superfit-mesh-boxer-briefs-black-blue-underwear-2-pack",
-      "result": "match",
-      "run_id": "20261227T061710Z"
-    },
-    "paravel": {
-      "checked_at": "2026-12-27T06:17:10Z",
-      "handle": "plp-spot-sustainability-approach-2",
       "result": "match",
       "run_id": "20261227T061710Z"
     },
@@ -819,12 +789,6 @@
     "stamina-products": {
       "checked_at": "2026-12-27T06:17:10Z",
       "handle": "nuvabar-total-body-band",
-      "result": "match",
-      "run_id": "20261227T061710Z"
-    },
-    "sundown-audio": {
-      "checked_at": "2026-12-27T06:17:10Z",
-      "handle": "sundown-audio-salt-2-2000w-competition-car-audio-class-d-amplifier-amp",
       "result": "match",
       "run_id": "20261227T061710Z"
     },
@@ -1163,16 +1127,6 @@
       "proven_at": "2026-12-25T06:17:11Z",
       "run_id": "20261225T061711Z"
     },
-    "bella-luna-toys": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "white-classic-wooden-kitchen-and-refrigerator-bundle",
-      "host": "www.bellalunatoys.com",
-      "page": null,
-      "proven_at": "2026-12-23T06:17:13Z",
-      "run_id": "20261223T061713Z"
-    },
     "big-agnes": {
       "currencies": [
         "USD"
@@ -1252,16 +1206,6 @@
       "page": null,
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
-    },
-    "cleer-audio": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "bridge-open-ear-clip-on-earbuds",
-      "host": "cleeraudio.com",
-      "page": "match",
-      "proven_at": "2026-12-27T06:17:10Z",
-      "run_id": "20261227T061710Z"
     },
     "clixo": {
       "currencies": [
@@ -1653,16 +1597,6 @@
       "proven_at": "2026-12-22T06:17:15Z",
       "run_id": "20261222T061715Z"
     },
-    "jack-black": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "true-volume-thickening-shampoo",
-      "host": "www.getjackblack.com",
-      "page": "match",
-      "proven_at": "2026-12-25T06:17:11Z",
-      "run_id": "20261225T061711Z"
-    },
     "jambys": {
       "currencies": [
         "USD"
@@ -1873,16 +1807,6 @@
       "proven_at": "2026-12-25T06:17:11Z",
       "run_id": "20261225T061711Z"
     },
-    "mockingbird": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "stroller-cup-holder",
-      "host": "hellomockingbird.com",
-      "page": null,
-      "proven_at": "2026-12-20T06:17:09Z",
-      "run_id": "20261220T061709Z"
-    },
     "modkat": {
       "currencies": [
         "USD"
@@ -2042,16 +1966,6 @@
       "page": "match",
       "proven_at": "2026-12-25T06:17:11Z",
       "run_id": "20261225T061711Z"
-    },
-    "paravel": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "plp-spot-a-new-era-campaign-4",
-      "host": "paravel.com",
-      "page": null,
-      "proven_at": "2026-12-21T06:17:09Z",
-      "run_id": "20261221T061709Z"
     },
     "parker-clay": {
       "currencies": [
@@ -2329,16 +2243,6 @@
       ],
       "handle": "nuva-bar-wrist-weights",
       "host": "staminaproducts.com",
-      "page": null,
-      "proven_at": "2026-12-21T06:17:09Z",
-      "run_id": "20261221T061709Z"
-    },
-    "sundown-audio": {
-      "currencies": [
-        "USD"
-      ],
-      "handle": "sundown-power-sports-sps-1500-47ah-agm-battery",
-      "host": "sundownaudio.com",
       "page": null,
       "proven_at": "2026-12-21T06:17:09Z",
       "run_id": "20261221T061709Z"

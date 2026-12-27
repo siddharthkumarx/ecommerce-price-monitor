@@ -31,7 +31,7 @@ from pricemon.sources import store_slug
 from pricemon.stores import load_stores
 
 READ_FILE = "terms-read.yml"
-REREAD_DAYS = 90
+REREAD_DAYS = 30
 TERMS_VALUES = ("ban", "no_ban", "none_found")
 
 

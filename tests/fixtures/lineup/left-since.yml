@@ -1,0 +1,41 @@
+# The stores of config/stores.yml that left it after 13 Dec 2026 (D-097), as they stood in it,
+# so that a test of an older decision reads the list of its own day (tests/frozen_list.py).
+start_on:
+  '2026-12-10':
+  - jack-black
+stores:
+- id: cleer-audio
+  name: Cleer Audio
+  category: audio
+  host: cleeraudio.com
+  recon_variants: 46
+  recon_products: 26
+  terms: none_found
+- id: sundown-audio
+  name: Sundown Audio
+  category: audio
+  host: sundownaudio.com
+  recon_variants: 876
+  recon_products: 414
+  terms: no_ban
+- id: jack-black
+  name: Jack Black
+  category: beauty
+  host: www.getjackblack.com
+  recon_variants: 154
+  recon_products: 121
+  terms: no_ban
+- id: paravel
+  name: Paravel
+  category: outdoor
+  host: paravel.com
+  recon_variants: 58
+  recon_products: 58
+  terms: no_ban
+- id: mockingbird
+  name: Mockingbird
+  category: toys_kids
+  host: hellomockingbird.com
+  recon_variants: 232
+  recon_products: 60
+  terms: no_ban

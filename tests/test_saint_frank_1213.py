@@ -17,8 +17,6 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from pricemon import lineup
 from pricemon.guard import Hold, rise_backed
 from pricemon.models import VariantRow
@@ -129,8 +127,7 @@ RUNS = [
 
 
 def _raw() -> list[dict[str, Any]]:
-    raw = yaml.safe_load((ROOT / "config" / "stores.yml").read_text(encoding="utf-8"))
-    return list(raw["stores"])
+    return list(frozen_list.stores()["stores"])
 
 
 def _lineup() -> dict[str, Any]:

@@ -500,7 +500,7 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-15T06:17:15Z,boxiecat,9074296193243,48059394588891,boxiepro-bot-clumping-clay-cat-litter,BoxiePro® Bot™ Clumping Clay Cat Litter,16 lb Bag,price_down,3499,2799,,,-20.0
 2026-12-15T06:17:15Z,camille-rose,4410317045853,31452766535773,brown-butter-melt-signature-collection,Brown Butter Melt - Signature Collection,Default Title,back_in_stock,1000,1000,,,
 2026-12-15T06:17:15Z,camille-rose,8876600787093,46327821467797,spiked-honey-mousse-4-in-1-styler-mini,Spiked Honey Mousse 4-in-1 Styler Mini,Default Title,back_in_stock,799,799,,,
-2026-12-15T06:17:15Z,cleer-audio,9532379857125,48614122488037,arc-5,ARC 5,Black,out_of_stock,16999,16999,21999,21999,
+2026-12-15T06:17:15Z,store-309,9532379857125,48614122488037,,ARC 5,Black,out_of_stock,16999,16999,21999,21999,
 2026-12-15T06:17:15Z,clixo,9228332957986,48492724486434,super-rainbow,Super Rainbow Pack,Default Title,price_down,8999,7999,,8999,-11.1
 2026-12-15T06:17:15Z,clixo,9228332957986,48492724486434,super-rainbow,Super Rainbow Pack,Default Title,discount_start,8999,7999,,8999,
 2026-12-15T06:17:15Z,dagne-dover,6544897802311,39274919559239,daily-tote-large-onyx,"Daily Tote in Onyx, Large",Default Title,price_up,24150,34500,34500,,42.9
@@ -3793,37 +3793,37 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-15T06:17:15Z,sparrow-coffee,15590167740694,68395773886742,guatemala-anacafe-a14,Guatemala Anacafe A14,G9/9+ Turkish (Coffee and Amp; Sugar),new,,2800,,,
 2026-12-15T06:17:15Z,spibelt,9190822346972,47374850556124,the-spibelt-tandem-pro,The SPIbelt Tandem Pro,White with Hot Pink Zipper,out_of_stock,3999,3999,,,
 2026-12-15T06:17:15Z,stamina-products,10341002412306,52222767005970,reebok-deck,Reebok Deck,White,out_of_stock,24999,24999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393575006518,45386387915062,sundown-powersports-sam-1500d-1500w-mono-block-marine-micro-class-d-amplifier-samv-2,SAM-1500D Mono Powersports Amplifier,Default Title,price_down,39999,22999,,39999,-42.5
-2026-12-15T06:17:15Z,sundown-audio,8393575006518,45386387915062,sundown-powersports-sam-1500d-1500w-mono-block-marine-micro-class-d-amplifier-samv-2,SAM-1500D Mono Powersports Amplifier,Default Title,discount_start,39999,22999,,39999,
-2026-12-15T06:17:15Z,sundown-audio,8393575104822,45386388013366,sundown-powersports-sam-1000d-1000w-mono-block-marine-micro-class-d-amplifier-samv-2,SAM-1000D Mono Powersports Amplifier,Default Title,price_down,34999,17999,,34999,-48.6
-2026-12-15T06:17:15Z,sundown-audio,8393575104822,45386388013366,sundown-powersports-sam-1000d-1000w-mono-block-marine-micro-class-d-amplifier-samv-2,SAM-1000D Mono Powersports Amplifier,Default Title,discount_start,34999,17999,,34999,
-2026-12-15T06:17:15Z,sundown-audio,8393575170358,45386388078902,sundown-powersports-sam-600d-600w-mono-block-marine-micro-class-d-amplifier-samv-2,Sundown Powersports SAM-600D 600w Mono-Block Marine Micro Class D Amplifier SAMv.2,Default Title,price_down,29999,13999,,29999,-53.3
-2026-12-15T06:17:15Z,sundown-audio,8393575170358,45386388078902,sundown-powersports-sam-600d-600w-mono-block-marine-micro-class-d-amplifier-samv-2,Sundown Powersports SAM-600D 600w Mono-Block Marine Micro Class D Amplifier SAMv.2,Default Title,discount_start,29999,13999,,29999,
-2026-12-15T06:17:15Z,sundown-audio,8393575235894,45386388144438,sundown-powersports-sam-100-4-400w-4-channel-marine-micro-amplifier-samv-2,SAM-100.4 4-Channel Bluetooth Powersports Amplifier,Default Title,price_down,34999,17999,,34999,-48.6
-2026-12-15T06:17:15Z,sundown-audio,8393575235894,45386388144438,sundown-powersports-sam-100-4-400w-4-channel-marine-micro-amplifier-samv-2,SAM-100.4 4-Channel Bluetooth Powersports Amplifier,Default Title,discount_start,34999,17999,,34999,
-2026-12-15T06:17:15Z,sundown-audio,8393575334198,45386389389622,sundown-powersports-sam-150-2-300w-2-channel-marine-micro-amplifier-samv-2,SAM-150.2 2-Channel Powersports Amplifier,Default Title,price_down,29999,13999,,29999,-53.3
-2026-12-15T06:17:15Z,sundown-audio,8393575334198,45386389389622,sundown-powersports-sam-150-2-300w-2-channel-marine-micro-amplifier-samv-2,SAM-150.2 2-Channel Powersports Amplifier,Default Title,discount_start,29999,13999,,29999,
-2026-12-15T06:17:15Z,sundown-audio,8393600696630,45386492281142,sundown-audio-sml-series-12-500w-shallow-mount-car-audio-subwoofer-sub,"SML-Series 12"" Thin Subwoofer",D4,back_in_stock,26999,26999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393882665270,45388023595318,sundown-audio-z-series-zv6-12-2500w-car-audio-subwoofer-sub-z-v-6,"Z-Series ZV6 12"" 3250W Subwoofer Z v.6",D2,back_in_stock,102999,102999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393882665270,45388023628086,sundown-audio-z-series-zv6-12-2500w-car-audio-subwoofer-sub-z-v-6,"Z-Series ZV6 12"" 3250W Subwoofer Z v.6",D1,back_in_stock,102999,102999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393882763574,45388023791926,sundown-audio-z-series-zv6-15-2500w-car-audio-subwoofer-sub-z-v-6,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D2,back_in_stock,109999,109999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393882763574,45388023824694,sundown-audio-z-series-zv6-15-2500w-car-audio-subwoofer-sub-z-v-6,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D1,back_in_stock,109999,109999,,,
-2026-12-15T06:17:15Z,sundown-audio,8393895379254,45388093915446,sundown-audio-lcmr-8,LCMR-8 100 Watt Pro Audio Midrange Speaker,8 Ohm,price_down,6999,2499,,6999,-64.3
-2026-12-15T06:17:15Z,sundown-audio,8393895379254,45388093915446,sundown-audio-lcmr-8,LCMR-8 100 Watt Pro Audio Midrange Speaker,8 Ohm,discount_start,6999,2499,,6999,
-2026-12-15T06:17:15Z,sundown-audio,8393896296758,45388101124406,sundown-audio-gt-r1,GT-R1 Super Tweeter,4 Ohm,price_down,3999,1999,,3999,-50.0
-2026-12-15T06:17:15Z,sundown-audio,8393896296758,45388101124406,sundown-audio-gt-r1,GT-R1 Super Tweeter,4 Ohm,discount_start,3999,1999,,3999,
-2026-12-15T06:17:15Z,sundown-audio,8393896296758,45388101157174,sundown-audio-gt-r1,GT-R1 Super Tweeter,8 Ohm,price_down,3999,1999,,3999,-50.0
-2026-12-15T06:17:15Z,sundown-audio,8393896296758,45388101157174,sundown-audio-gt-r1,GT-R1 Super Tweeter,8 Ohm,discount_start,3999,1999,,3999,
-2026-12-15T06:17:15Z,sundown-audio,8481832468790,45722742751542,sundown-power-sports-pssb-8000-8-speaker-300-watt-amplified-bluetooth-powersports-soundbar,PSSB-8000 Amplified Bluetooth Powersports Soundbar Speaker,Default Title,price_down,79999,29999,,79999,-62.5
-2026-12-15T06:17:15Z,sundown-audio,8481832468790,45722742751542,sundown-power-sports-pssb-8000-8-speaker-300-watt-amplified-bluetooth-powersports-soundbar,PSSB-8000 Amplified Bluetooth Powersports Soundbar Speaker,Default Title,discount_start,79999,29999,,79999,
-2026-12-15T06:17:15Z,sundown-audio,9182513201462,48393350021430,salt-6-6000w-amplifier-used,Used Sundown Audio SALT6 Amplifier,Default Title,price_down,139446,119999,,189999,-13.9
-2026-12-15T06:17:15Z,sundown-audio,9182513201462,48393350021430,salt-6-6000w-amplifier-used,Used Sundown Audio SALT6 Amplifier,Default Title,discount_start,139446,119999,,189999,
-2026-12-15T06:17:15Z,sundown-audio,9182514643254,48393352937782,salt-8-8000w-amplifier-used,Used Sundown Audio SALT8 Amplifier,Default Title,price_down,173433,129999,,219999,-25.0
-2026-12-15T06:17:15Z,sundown-audio,9182514643254,48393352937782,salt-8-8000w-amplifier-used,Used Sundown Audio SALT8 Amplifier,Default Title,discount_start,173433,129999,,219999,
-2026-12-15T06:17:15Z,sundown-audio,10220481642806,52207583723830,z-series-z8-4000w-subwoofer-z-8,"Z-Series Z8"" 4000W Subwoofer Z-8",D2,back_in_stock,69999,69999,,,
-2026-12-15T06:17:15Z,sundown-audio,10652826763574,53869390004534,salt-8-competition-class-d-amplifier-refurbished,Refurbished Sundown Audio SALT8 Amplifier,Default Title,price_down,173433,149999,219999,219999,-13.5
-2026-12-15T06:17:15Z,sundown-audio,10655176753462,53879963582774,sml-series-8-thin-subwoofer-used,"Used SML-Series 8"" Thin Subwoofer",D4,back_in_stock,11433,11433,18999,18999,
-2026-12-15T06:17:15Z,sundown-audio,10812562080054,54404401594678,sfb10004-used-amplifier,Used Sundown Audio SFB10004 Amplifier,Default Title,new,,24999,,59999,
+2026-12-15T06:17:15Z,store-310,8393575006518,45386387915062,,SAM-1500D Mono Powersports Amplifier,Default Title,price_down,39999,22999,,39999,-42.5
+2026-12-15T06:17:15Z,store-310,8393575006518,45386387915062,,SAM-1500D Mono Powersports Amplifier,Default Title,discount_start,39999,22999,,39999,
+2026-12-15T06:17:15Z,store-310,8393575104822,45386388013366,,SAM-1000D Mono Powersports Amplifier,Default Title,price_down,34999,17999,,34999,-48.6
+2026-12-15T06:17:15Z,store-310,8393575104822,45386388013366,,SAM-1000D Mono Powersports Amplifier,Default Title,discount_start,34999,17999,,34999,
+2026-12-15T06:17:15Z,store-310,8393575170358,45386388078902,,Powersports SAM-600D 600w Mono-Block Marine Micro Class D Amplifier SAMv.2,Default Title,price_down,29999,13999,,29999,-53.3
+2026-12-15T06:17:15Z,store-310,8393575170358,45386388078902,,Powersports SAM-600D 600w Mono-Block Marine Micro Class D Amplifier SAMv.2,Default Title,discount_start,29999,13999,,29999,
+2026-12-15T06:17:15Z,store-310,8393575235894,45386388144438,,SAM-100.4 4-Channel Bluetooth Powersports Amplifier,Default Title,price_down,34999,17999,,34999,-48.6
+2026-12-15T06:17:15Z,store-310,8393575235894,45386388144438,,SAM-100.4 4-Channel Bluetooth Powersports Amplifier,Default Title,discount_start,34999,17999,,34999,
+2026-12-15T06:17:15Z,store-310,8393575334198,45386389389622,,SAM-150.2 2-Channel Powersports Amplifier,Default Title,price_down,29999,13999,,29999,-53.3
+2026-12-15T06:17:15Z,store-310,8393575334198,45386389389622,,SAM-150.2 2-Channel Powersports Amplifier,Default Title,discount_start,29999,13999,,29999,
+2026-12-15T06:17:15Z,store-310,8393600696630,45386492281142,,"SML-Series 12"" Thin Subwoofer",D4,back_in_stock,26999,26999,,,
+2026-12-15T06:17:15Z,store-310,8393882665270,45388023595318,,"Z-Series ZV6 12"" 3250W Subwoofer Z v.6",D2,back_in_stock,102999,102999,,,
+2026-12-15T06:17:15Z,store-310,8393882665270,45388023628086,,"Z-Series ZV6 12"" 3250W Subwoofer Z v.6",D1,back_in_stock,102999,102999,,,
+2026-12-15T06:17:15Z,store-310,8393882763574,45388023791926,,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D2,back_in_stock,109999,109999,,,
+2026-12-15T06:17:15Z,store-310,8393882763574,45388023824694,,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D1,back_in_stock,109999,109999,,,
+2026-12-15T06:17:15Z,store-310,8393895379254,45388093915446,,LCMR-8 100 Watt Pro Audio Midrange Speaker,8 Ohm,price_down,6999,2499,,6999,-64.3
+2026-12-15T06:17:15Z,store-310,8393895379254,45388093915446,,LCMR-8 100 Watt Pro Audio Midrange Speaker,8 Ohm,discount_start,6999,2499,,6999,
+2026-12-15T06:17:15Z,store-310,8393896296758,45388101124406,,GT-R1 Super Tweeter,4 Ohm,price_down,3999,1999,,3999,-50.0
+2026-12-15T06:17:15Z,store-310,8393896296758,45388101124406,,GT-R1 Super Tweeter,4 Ohm,discount_start,3999,1999,,3999,
+2026-12-15T06:17:15Z,store-310,8393896296758,45388101157174,,GT-R1 Super Tweeter,8 Ohm,price_down,3999,1999,,3999,-50.0
+2026-12-15T06:17:15Z,store-310,8393896296758,45388101157174,,GT-R1 Super Tweeter,8 Ohm,discount_start,3999,1999,,3999,
+2026-12-15T06:17:15Z,store-310,8481832468790,45722742751542,,PSSB-8000 Amplified Bluetooth Powersports Soundbar Speaker,Default Title,price_down,79999,29999,,79999,-62.5
+2026-12-15T06:17:15Z,store-310,8481832468790,45722742751542,,PSSB-8000 Amplified Bluetooth Powersports Soundbar Speaker,Default Title,discount_start,79999,29999,,79999,
+2026-12-15T06:17:15Z,store-310,9182513201462,48393350021430,,Used SALT6 Amplifier,Default Title,price_down,139446,119999,,189999,-13.9
+2026-12-15T06:17:15Z,store-310,9182513201462,48393350021430,,Used SALT6 Amplifier,Default Title,discount_start,139446,119999,,189999,
+2026-12-15T06:17:15Z,store-310,9182514643254,48393352937782,,Used SALT8 Amplifier,Default Title,price_down,173433,129999,,219999,-25.0
+2026-12-15T06:17:15Z,store-310,9182514643254,48393352937782,,Used SALT8 Amplifier,Default Title,discount_start,173433,129999,,219999,
+2026-12-15T06:17:15Z,store-310,10220481642806,52207583723830,,"Z-Series Z8"" 4000W Subwoofer Z-8",D2,back_in_stock,69999,69999,,,
+2026-12-15T06:17:15Z,store-310,10652826763574,53869390004534,,Refurbished SALT8 Amplifier,Default Title,price_down,173433,149999,219999,219999,-13.5
+2026-12-15T06:17:15Z,store-310,10655176753462,53879963582774,,"Used SML-Series 8"" Thin Subwoofer",D4,back_in_stock,11433,11433,18999,18999,
+2026-12-15T06:17:15Z,store-310,10812562080054,54404401594678,,Used SFB10004 Amplifier,Default Title,new,,24999,,59999,
 2026-12-15T06:17:15Z,sunski,1297129406530,31680869367874,yuba-lens-kit,Yuba Lens Kit,Clear Forest,out_of_stock,2000,2000,2000,2000,
 2026-12-15T06:17:15Z,timbuk2,1431159504938,12733999120426,9551-roller-extending-handle,Roller Extending Handle,M / Gunmetal,out_of_stock,2900,2900,,,
 2026-12-15T06:17:15Z,tom-bihn,5336127623,16560980743,cord-zipper-pulls,Cord Zipper Pulls,5¾-inch w/Plastic Ends (8 pack) / Iberian,out_of_stock,800,800,,,

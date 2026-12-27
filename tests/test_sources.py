@@ -383,6 +383,6 @@ def test_the_committed_terms_verdicts_load() -> None:
 
     verdicts = load_terms_verdicts(Path("config/terms-review.yml"))
     assert {v.store: (v.of, v.verdict) for v in verdicts.values()} == {
-        "Pupford": ("terms-001", "no_ban"),
-        "Paddletek": ("terms-001", "no_ban"),
+        "Pupford": ("terms-003", "no_ban"),
+        "Paddletek": ("terms-003", "no_ban"),
     }

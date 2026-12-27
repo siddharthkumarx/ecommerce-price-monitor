@@ -1,7 +1,7 @@
 """D-074 (review R-09, R-10, S-8) and D-075 (R-08, S-7): owner signals and Terms upkeep.
 The trigger missing 2 slots in a row alerts; the token warns 14 days before it
 expires; a weekly check sums the week; a mirror file missing after 3 days alerts;
-Terms readings are dated, re-read after 90 days, and a changed reading is named."""
+Terms readings are dated, re-read after 30 days, and a changed reading is named."""
 
 from __future__ import annotations
 
@@ -128,11 +128,11 @@ def test_every_listed_store_has_a_terms_reading_date() -> None:
     )
 
 
-def test_due_after_90_days_oldest_first() -> None:
-    read_on = {"a": date(2026, 9, 1), "b": date(2026, 9, 7), "c": date(2026, 11, 28)}
+def test_due_after_30_days_oldest_first() -> None:
+    read_on = {"a": date(2026, 9, 1), "b": date(2026, 11, 6), "c": date(2026, 11, 28)}
     assert due(read_on, ["a", "b", "c", "d"], date(2026, 12, 6)) == ["d", "a", "b"]
-    assert due(read_on, ["c"], date(2027, 2, 26)) == ["c"]
-    assert due(read_on, ["c"], date(2027, 2, 25)) == []
+    assert due(read_on, ["c"], date(2026, 12, 28)) == ["c"]
+    assert due(read_on, ["c"], date(2026, 12, 27)) == []
 
 
 def test_the_request_and_a_changed_reading(tmp_path: Path) -> None:

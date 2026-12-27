@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import time
 from pathlib import Path
 
 from pricemon.outputs import read_runs
-from pricemon.retire import hide_store, leftovers, main, name_words
+from pricemon.retire import _hide_run, hide_store, leftovers, main, name_words
 from pricemon.run import RunConfig, process
 from pricemon.stores import load_retired
 from tests.test_outputs import DAY1, DAY2, catalog, fetched
@@ -143,6 +144,19 @@ def test_restore_keys_the_data_by_the_store_id_again(tmp_path: Path) -> None:
     assert "alphacorp," in (data / "latest" / "snapshot.csv").read_text()
 
 
+def test_an_id_in_a_list_that_no_rule_names_is_replaced_too() -> None:
+    record = {
+        "health": {"entered_stale": ["alphacorp"], "stale": [{"store_id": "alphacorp"}]},
+        "lineup": {"joined": [{"id": "alphacorp"}, {"id": "beta"}]},
+        "group_first_day": {"stores": ["alphacorp", "beta"]},
+        "by_store": {"alphacorp": 3},
+    }
+    _hide_run(record, "alphacorp", "store-309", re.compile("alphacorp"))
+    assert "alphacorp" not in json.dumps(record)
+    assert record["group_first_day"] == {"stores": ["store-309", "beta"]}
+    assert record["by_store"] == {"store-309": 3}
+
+
 def _joined(tmp_path: Path) -> tuple[Path, Path]:
     """The same data, but alphacorp joined through data/lineup.json (D-084)."""
     stores, data = _published(tmp_path)
@@ -159,9 +173,9 @@ def _joined(tmp_path: Path) -> tuple[Path, Path]:
         "terms_checked": "2026-11-10",
     }
     line = {"action": "joined", "id": "alphacorp", "name": "Alphacorp", "category": "outdoor"}
-    (data / "lineup.json").write_text(
-        json.dumps({"version": 1, "joined": [entry], "journal": [line | {"on": "2026-11-20"}]})
-    )
+    raw = {"version": 1, "joined": [entry], "journal": [line | {"on": "2026-11-20"}]}
+    today = {"on": "2026-11-26", "listed": 2, "benched": [], "joined": []}
+    (data / "lineup.json").write_text(json.dumps(raw | {"today": today}))
     (tmp_path / "retired.yml").write_text("retired:\n")
     return stores, data
 
@@ -178,6 +192,7 @@ def test_a_store_that_joined_later_leaves_without_its_name(tmp_path: Path) -> No
     assert leftovers(data, name_words("alphacorp", "Alphacorp", "www.alphacorp.example")) == []
     lineup = json.loads((data / "lineup.json").read_text())
     assert lineup["joined"] == []
+    assert lineup["today"]["listed"] == 1
     assert [(x["action"], x["id"], x["name"]) for x in lineup["journal"]] == [
         ("joined", "store-309", "Store #309"),
         ("retired", "store-309", "Store #309"),

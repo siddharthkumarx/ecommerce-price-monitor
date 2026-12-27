@@ -185,6 +185,17 @@ def _rekey_held(record: dict[str, Any], old: str, new: str | None) -> None:
         )
 
 
+def _rekey_everywhere(value: Any, old: str, new: str) -> Any:
+    """``value`` with the store's id replaced wherever it stands alone, as a list item, a
+    field or a key: the run record grows new lists of ids (first-day groups, D-076;
+    health, D-074; the line-up, D-084), and a list missed here would keep the name."""
+    if isinstance(value, dict):
+        return {(new if k == old else k): _rekey_everywhere(v, old, new) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_rekey_everywhere(v, old, new) for v in value]
+    return new if value == old else value
+
+
 def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[str]) -> None:
     _rename_notes(record, old, new, pattern)
     _rekey_pace(record, old, new)
@@ -207,6 +218,8 @@ def _hide_run(record: dict[str, Any], old: str, new: str, pattern: re.Pattern[st
             hold["key"] = re.sub(rf":{re.escape(old)}$", f":{new}", str(hold.get("key", "")))
             if hold.get("message", "").startswith(f"{old}:"):
                 hold["message"] = new + scrub(hold["message"][len(old) :], pattern, "")
+    for key, value in list(record.items()):
+        record[key] = _rekey_everywhere(value, old, new)
 
 
 def _rewrite_runs(
@@ -332,6 +345,15 @@ def leave_lineup(lineup: dict[str, Any], store_id: str, new_id: str, shown: str,
             "on": on.isoformat(),
         }
     )
+    return True
+
+
+def count_out(lineup: dict[str, Any]) -> bool:
+    """One store less in the day's own count (``schedule.listed_count`` reads it)."""
+    today = lineup.get("today") or {}
+    if not today.get("listed"):
+        return False
+    today["listed"] = int(today["listed"]) - 1
     return True
 
 
@@ -480,23 +502,20 @@ def main(argv: list[str] | None = None) -> int:
     if store is None:
         p.error(f"{a.id} is not in {a.stores} and did not join in {lineup_file}")
     name, category, host = str(store["name"]), str(store["category"]), str(store["host"])
+    number = next_number(a.retired)
+    new_id, shown = (alias_id(number), f"Store #{number}") if a.hide_name else (a.id, name)
+    gone = leave_lineup(lineup, a.id, new_id, shown, a.on)
+    if count_out(lineup) or gone:
+        lineup_file.write_text(dump(lineup), encoding="utf-8")
+        print(f"rewritten: {lineup_file}")
+    left: list[Path] = []
     if a.hide_name:
-        number = next_number(a.retired)
-        new_id, shown = alias_id(number), f"Store #{number}"
         words = name_words(a.id, name, host)
         for path in hide_store(a.data, a.id, new_id, words):
             print(f"rewritten: {path}")
-        if leave_lineup(lineup, a.id, new_id, shown, a.on):
-            lineup_file.write_text(dump(lineup), encoding="utf-8")
-            print(f"rewritten: {lineup_file}")
         left = leftovers(a.data, words)
         for path in left:
             print(f"still names the store: {path}")
-    else:
-        new_id, shown, left = a.id, name, []
-        if leave_lineup(lineup, a.id, new_id, shown, a.on):
-            lineup_file.write_text(dump(lineup), encoding="utf-8")
-            print(f"rewritten: {lineup_file}")
     with a.retired.open("a", encoding="utf-8") as fh:
         fh.write(retired_entry(new_id, shown, category, a.on, a.reason))
     print(f"retired {a.id} as {new_id} on {a.on}; regenerate config/stores.yml next")

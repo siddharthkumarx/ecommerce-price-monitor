@@ -4,16 +4,17 @@
 # fail closed, until the owner reviews it too. Read by `python -m pricemon.sources`.
 verdicts:
   - store: "Pupford"
-    of: terms-001
+    of: terms-003
     verdict: no_ban
-    reviewed_on: 2026-11-28
+    reviewed_on: 2026-12-27
     reason: >-
-      Read by hand: the page bans neither automated access nor commercial copying;
-      "scrapes" is about animal injuries in a liability waiver.
+      Read by hand, as for terms-001 on 28 Nov: the page bans neither automated access
+      nor commercial copying; "scrapes" is about animal injuries in a liability waiver.
   - store: "Paddletek"
-    of: terms-001
+    of: terms-003
     verdict: no_ban
-    reviewed_on: 2026-11-28
+    reviewed_on: 2026-12-27
     reason: >-
-      Read by hand: no robot, scraper or automated-access sentence; only a general
+      Read by hand, as for terms-001 on 28 Nov: no robot, scraper or automated-access
+      sentence; "do not sell or release" is about customers' data, and one general
       copyright line.
