@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "id": "signed-001",
+    "check": "signed",
+    "started_utc": "2026-12-27T12:14:39+00:00",
+    "finished_utc": "2026-12-27T12:29:43+00:00",
+    "git_sha": "9e8e4079fc0709d387a56b1a84c1caf82ff45c58",
+    "run_url": "https://github.com/siddharthkumarx/ecommerce-price-monitor/actions/runs/52106882373",
+    "runner": "Linux x86_64 / Python 3.12.3",
+    "user_agent": "ecommerce-price-monitor/0.1 (+https://steadydata.co/bot) and SteadyDataBot/1.0 (+https://steadydata.co/bot)",
+    "keyid": "8GDFCMuB69b76XECQ6DrvHSEDcNgykh-qaHadzsTKTI",
+    "summary": {
+      "unsigned": {
+        "stores": 4,
+        "read_whole": 4,
+        "requests": 29,
+        "answered_429": 0
+      },
+      "signed": {
+        "stores": 4,
+        "read_whole": 4,
+        "requests": 29,
+        "answered_429": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "store": "linsoul",
+      "signed": false,
+      "pages": 4,
+      "products": 804,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          0.1,
+          "robots.txt",
+          "200"
+        ],
+        [
+          4.7,
+          "products.json",
+          "200"
+        ],
+        [
+          9.2,
+          "products.json",
+          "200"
+        ],
+        [
+          15.6,
+          "products.json",
+          "200"
+        ],
+        [
+          22.4,
+          "products.json",
+          "200"
+        ],
+        [
+          27.5,
+          "product .js",
+          "200"
+        ],
+        [
+          32.3,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "angel-dear",
+      "signed": false,
+      "pages": 5,
+      "products": 1206,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          35.4,
+          "robots.txt",
+          "200"
+        ],
+        [
+          40.9,
+          "products.json",
+          "200"
+        ],
+        [
+          46.4,
+          "products.json",
+          "200"
+        ],
+        [
+          52.6,
+          "products.json",
+          "200"
+        ],
+        [
+          57.1,
+          "products.json",
+          "200"
+        ],
+        [
+          62.5,
+          "products.json",
+          "200"
+        ],
+        [
+          66.9,
+          "product .js",
+          "200"
+        ],
+        [
+          72.0,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "maple-landmark",
+      "signed": false,
+      "pages": 4,
+      "products": 777,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          75.3,
+          "robots.txt",
+          "200"
+        ],
+        [
+          79.7,
+          "products.json",
+          "200"
+        ],
+        [
+          86.5,
+          "products.json",
+          "200"
+        ],
+        [
+          93.2,
+          "products.json",
+          "200"
+        ],
+        [
+          97.6,
+          "products.json",
+          "200"
+        ],
+        [
+          103.3,
+          "product .js",
+          "200"
+        ],
+        [
+          108.3,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "bodyguardz",
+      "signed": false,
+      "pages": 4,
+      "products": 853,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          111.5,
+          "robots.txt",
+          "200"
+        ],
+        [
+          116.1,
+          "products.json",
+          "200"
+        ],
+        [
+          122.1,
+          "products.json",
+          "200"
+        ],
+        [
+          129.2,
+          "products.json",
+          "200"
+        ],
+        [
+          136.4,
+          "products.json",
+          "200"
+        ],
+        [
+          141.8,
+          "product .js",
+          "200"
+        ],
+        [
+          148.1,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "linsoul",
+      "signed": true,
+      "pages": 4,
+      "products": 804,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          0.0,
+          "robots.txt",
+          "200"
+        ],
+        [
+          5.8,
+          "products.json",
+          "200"
+        ],
+        [
+          11.5,
+          "products.json",
+          "200"
+        ],
+        [
+          16.1,
+          "products.json",
+          "200"
+        ],
+        [
+          22.8,
+          "products.json",
+          "200"
+        ],
+        [
+          27.7,
+          "product .js",
+          "200"
+        ],
+        [
+          33.6,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "angel-dear",
+      "signed": true,
+      "pages": 5,
+      "products": 1206,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          37.8,
+          "robots.txt",
+          "200"
+        ],
+        [
+          42.7,
+          "products.json",
+          "200"
+        ],
+        [
+          49.1,
+          "products.json",
+          "200"
+        ],
+        [
+          54.1,
+          "products.json",
+          "200"
+        ],
+        [
+          60.9,
+          "products.json",
+          "200"
+        ],
+        [
+          68.0,
+          "products.json",
+          "200"
+        ],
+        [
+          73.3,
+          "product .js",
+          "200"
+        ],
+        [
+          78.3,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "maple-landmark",
+      "signed": true,
+      "pages": 4,
+      "products": 777,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          82.6,
+          "robots.txt",
+          "200"
+        ],
+        [
+          89.0,
+          "products.json",
+          "200"
+        ],
+        [
+          94.7,
+          "products.json",
+          "200"
+        ],
+        [
+          101.6,
+          "products.json",
+          "200"
+        ],
+        [
+          107.5,
+          "products.json",
+          "200"
+        ],
+        [
+          112.2,
+          "product .js",
+          "200"
+        ],
+        [
+          116.9,
+          "product page",
+          "200"
+        ]
+      ]
+    },
+    {
+      "store": "bodyguardz",
+      "signed": true,
+      "pages": 4,
+      "products": 853,
+      "whole": true,
+      "stopped": null,
+      "requests": [
+        [
+          120.3,
+          "robots.txt",
+          "200"
+        ],
+        [
+          126.1,
+          "products.json",
+          "200"
+        ],
+        [
+          131.1,
+          "products.json",
+          "200"
+        ],
+        [
+          136.7,
+          "products.json",
+          "200"
+        ],
+        [
+          142.5,
+          "products.json",
+          "200"
+        ],
+        [
+          148.6,
+          "product .js",
+          "200"
+        ],
+        [
+          155.2,
+          "product page",
+          "200"
+        ]
+      ]
+    }
+  ]
+}
