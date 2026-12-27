@@ -3325,8 +3325,8 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-14T06:17:13Z,barebones-living,6860183502938,40272078897242,pivot-arc-lighter,Pivot Arc Lighter,Default Title,price_down,3999,2999,4999,4999,-25.0
 2026-12-14T06:17:13Z,barebones-living,14887137706352,52546418016624,fire-blower-arc-lighter,Fire Blower & Arc Lighter,Default Title,price_down,7998,5998,9998,9998,-25.0
 2026-12-14T06:17:13Z,big-agnes,7641301221625,46151838662905,big-six-camp-chair,Big Six Camp Chair,Brown Sugar,out_of_stock,24995,24995,24995,24995,
-2026-12-14T06:17:13Z,cleer-audio,9083714797797,46533043552485,enduro-anc-noise-cancelling-headphones-with-60hr-battery-life-midnight-blue,ENDURO ANC,Midnight Blue,out_of_stock,9999,9999,14999,14999,
-2026-12-14T06:17:13Z,cleer-audio,9083714437349,46534593085669,arc-ii-standard-open-ear-earbuds-midnight-blue,ARC II (Discontinued),Stone,new,,12999,,,
+2026-12-14T06:17:13Z,store-309,9083714797797,46533043552485,,ENDURO ANC,Midnight Blue,out_of_stock,9999,9999,14999,14999,
+2026-12-14T06:17:13Z,store-309,9083714437349,46534593085669,,ARC II (Discontinued),Stone,new,,12999,,,
 2026-12-14T06:17:13Z,crosley,12562328027454,54067786285374,cr3504a,Finn Radio Cd Player,Black,out_of_stock,13900,13900,,,
 2026-12-14T06:17:13Z,crosley,12562336514366,54067799195966,cr6237aft,Dean Record Player,Natural,out_of_stock,16900,16900,,,
 2026-12-14T06:17:13Z,crosley,12562353160510,54067819970878,st15,Full-Size Jukebox Stand,Walnut,out_of_stock,23700,23700,,,
@@ -3497,7 +3497,7 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-14T06:17:13Z,hyperx,15439833825437,67825977196701,hyperx-omen-15-inch-gaming-laptop-pc-15-gb0711nr,"HyperX OMEN 15 inch Gaming Laptop PC 15, Windows 11 Home, 15.3"", AMD Ryzen™ 7, 16GB RAM, 1TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Iridescent black",Iridescent black,discount_start,219999,179999,,219999,
 2026-12-14T06:17:13Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,price_down,329999,259999,,329999,-21.2
 2026-12-14T06:17:13Z,hyperx,15439833890973,67825977229469,hyperx-omen-16-inch-gaming-laptop-pc-16-ap1955nr,"HyperX OMEN 16 inch Gaming Laptop PC 16, Windows 11 Home, 16"", AMD Ryzen™ 9, 32GB RAM, 2TB SSD, NVIDIA® GeForce RTX™ 5070, 2.5K, Shadow black",Shadow black aluminum,discount_start,329999,259999,,329999,
-2026-12-14T06:17:13Z,jack-black,8208310894727,43449127600263,black-reserve-body-hair-cleanser,Black Reserve™ Body & Hair Cleanser,3oz tube - 3 pack,out_of_stock,2500,2500,2500,2500,
+2026-12-14T06:17:13Z,store-311,8208310894727,43449127600263,,Black Reserve™ Body & Hair Cleanser,3oz tube - 3 pack,out_of_stock,2500,2500,2500,2500,
 2026-12-14T06:17:13Z,jambys,7182541881429,30318964965461,jambys-1,Jambys,Black / Medium,out_of_stock,5000,5000,6800,6800,
 2026-12-14T06:17:13Z,jambys,4790336782421,32820949418069,black-black-long-jambys,Black Long Jambys,Black / Extra Large,out_of_stock,7200,7200,9800,9800,
 2026-12-14T06:17:13Z,jambys,7196600696917,32903526383701,house-hoodie,House Hoodie,Black / Extra Small,out_of_stock,7200,7200,9800,9800,
@@ -4079,9 +4079,9 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-14T06:17:13Z,pair-of-thieves,7743770820660,45890075820084,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),L / BROWN,removed,2499,,,,
 2026-12-14T06:17:13Z,pair-of-thieves,7743770820660,45890075852852,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),XL / BROWN,removed,2499,,,,
 2026-12-14T06:17:13Z,pair-of-thieves,7743770820660,45890075885620,quick-dry-action-blend-boxer-briefs-brown-underwear-3-pack-106652-2750,Quick Dry Action Blend Boxer Briefs (3-Pack),2XL / BROWN,removed,2499,,,,
-2026-12-14T06:17:13Z,paravel,16083794100604,57310888362364,the-voyager-plus-bundle-nantucket-cream,The Voyager Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,116450,116450,116450,116450,
-2026-12-14T06:17:13Z,paravel,16083822215548,57311044043132,the-weekender-plus-bundle-beige,The Weekender Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,56525,56525,56525,56525,
-2026-12-14T06:17:13Z,paravel,16085306048892,57320102396284,the-short-haul-plus-bundle-beige,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,45475,45475,45475,45475,
+2026-12-14T06:17:13Z,store-312,16083794100604,57310888362364,,The Voyager Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,116450,116450,116450,116450,
+2026-12-14T06:17:13Z,store-312,16083822215548,57311044043132,,The Weekender Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,56525,56525,56525,56525,
+2026-12-14T06:17:13Z,store-312,16085306048892,57320102396284,,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,out_of_stock,45475,45475,45475,45475,
 2026-12-14T06:17:13Z,pique,10327149969506,50589222830178,starter-kit-sampler-pack-glass-bottle-scoop,Premium Carrara Starter Kit,Default Title,price_down,11500,11000,,,-4.3
 2026-12-14T06:17:13Z,polarpro,7594581164217,43273270001849,slate-2-memory-card-case-23,Slate II | Memory Card Case,Desert / SD,out_of_stock,4999,4999,,,
 2026-12-14T06:17:13Z,prodigal,9820458680559,51497542713583,las-perlitas-chiroso-espresso,Las Perlitas Chiroso Espresso,250 grams / October 29,out_of_stock,2700,2700,,,

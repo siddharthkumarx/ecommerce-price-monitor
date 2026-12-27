@@ -3123,7 +3123,7 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-11T06:17:17Z,cat-cloud,15401283682594,67713321730338,parade-tumbler,Ceramic Parade Tumbler (12oz),Default Title,new,,4200,,,
 2026-12-11T06:17:17Z,cat-cloud,15401288007970,67713334706466,storm-cloud-mug,Storm Cloud Mug,Default Title,new,,3200,,,
 2026-12-11T06:17:17Z,cat-cloud,15435248763170,67841723138338,parade-sticker-sheet-7x3-5,"Parade Sticker Sheet (7""x3.5"")",Default Title,new,,300,,,
-2026-12-11T06:17:17Z,cleer-audio,9083714797797,46533043552485,enduro-anc-noise-cancelling-headphones-with-60hr-battery-life-midnight-blue,ENDURO ANC,Midnight Blue,out_of_stock,9999,9999,14999,14999,
+2026-12-11T06:17:17Z,store-309,9083714797797,46533043552485,,ENDURO ANC,Midnight Blue,out_of_stock,9999,9999,14999,14999,
 2026-12-11T06:17:17Z,crosley,12562323308862,54067774521662,cr3043a,Milton Radio,White Sand,out_of_stock,4900,4900,,,
 2026-12-11T06:17:17Z,crosley,12562343166270,54067808272702,cr8017b,Voyager Record Player,Burgundy,back_in_stock,9900,9900,,,
 2026-12-11T06:17:17Z,crosley,12562356928830,54067825443134,cruiser-plus-record-player-cr8005f,CRUISER PLUS RECORD PLAYER,Lemon Yellow,back_in_stock,8900,8900,,,
@@ -5767,7 +5767,7 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-11T06:17:17Z,in-pursuit-of-tea,5657170280614,35921144971430,genmaicha-sample,Genmaicha Sample,Default Title,removed,500,,,,
 2026-12-11T06:17:17Z,innersense-organic-beauty,7566805172400,43449680625840,color-clips-1,Color Clips,Brown,out_of_stock,1800,1800,,,
 2026-12-11T06:17:17Z,innersense-organic-beauty,8129644429488,45608991817904,effortless-style-duo,Effortless Style Duo,Default Title,back_in_stock,4000,4000,,,
-2026-12-11T06:17:17Z,jack-black,8206727970951,43184862363783,the-jetsetter,The Jetsetter,Default Title,removed,5900,,,,
+2026-12-11T06:17:17Z,store-311,8206727970951,43184862363783,,The Jetsetter,Default Title,removed,5900,,,,
 2026-12-11T06:17:17Z,jambys,7182541881429,30318964998229,jambys-1,Jambys,Black / Large,out_of_stock,5000,5000,6800,6800,
 2026-12-11T06:17:17Z,jambys,4790336782421,32820949352533,black-black-long-jambys,Black Long Jambys,Black / Medium,out_of_stock,7200,7200,9800,9800,
 2026-12-11T06:17:17Z,jambys,7196600696917,32903526383701,house-hoodie,House Hoodie,Black / Extra Small,out_of_stock,7200,7200,9800,9800,
@@ -12839,8 +12839,8 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-11T06:17:17Z,stamina-products,10235536539922,52549347115282,stamina-inmotion-compact-strider-green,Stamina InMotion Compact Strider,Green,price_up,22499,24999,24999,24999,11.1
 2026-12-11T06:17:17Z,stamina-products,10235536539922,52549347115282,stamina-inmotion-compact-strider-green,Stamina InMotion Compact Strider,Green,discount_end,22499,24999,24999,24999,
 2026-12-11T06:17:17Z,stamina-products,10235536539922,52549347148050,stamina-inmotion-compact-strider-green,Stamina InMotion Compact Strider,Orange,price_up,22499,24999,,,11.1
-2026-12-11T06:17:17Z,sundown-audio,8393620390198,45386574135606,sundown-audio-sa-series-classic-12-750w-black-motor-car-audio-subwoofer-sub,"SA-Classic 12"" Subwoofer",D2,out_of_stock,35999,35999,,,
-2026-12-11T06:17:17Z,sundown-audio,10654117658934,53873951965494,u-series-v-2-12-subwoofer-used,"Used U-Series v.2 12"" Subwoofer",D4,out_of_stock,40099,40099,54999,54999,
+2026-12-11T06:17:17Z,store-310,8393620390198,45386574135606,,"SA-Classic 12"" Subwoofer",D2,out_of_stock,35999,35999,,,
+2026-12-11T06:17:17Z,store-310,10654117658934,53873951965494,,"Used U-Series v.2 12"" Subwoofer",D4,out_of_stock,40099,40099,54999,54999,
 2026-12-11T06:17:17Z,the-honest-kitchen,9062709985530,48240083337466,valentines-parmesan-pecks-beef-and-blueberry-dog-treat,Valentine's Parmesan Pecks: Beef & Blueberry,8 oz,new,,1199,,1199,
 2026-12-11T06:17:17Z,timbuk2,1431159504938,12733999120426,9551-roller-extending-handle,Roller Extending Handle,M / Gunmetal,back_in_stock,2900,2900,,,
 2026-12-11T06:17:17Z,tivoli-audio,8598722281603,45309710762115,songbook-max-new-colors-bluetooth-sound-system-newcolors,SongBook MAX (New Colors),Blue / Gold,out_of_stock,39999,39999,59999,59999,

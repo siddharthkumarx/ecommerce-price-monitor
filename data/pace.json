@@ -41,14 +41,6 @@
       "resting_since": null,
       "resting_until": null
     },
-    "bella-luna-toys": {
-      "clean_runs": 0,
-      "delay_s": 32.0,
-      "last_rate_limited": "2026-12-27T06:17:10Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "big-agnes": {
       "clean_runs": 0,
       "delay_s": 8.0,
@@ -188,14 +180,6 @@
     "maple-landmark": {
       "clean_runs": 0,
       "delay_s": 16.0,
-      "last_rate_limited": "2026-12-27T06:17:10Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
-    "mockingbird": {
-      "clean_runs": 0,
-      "delay_s": 32.0,
       "last_rate_limited": "2026-12-27T06:17:10Z",
       "rate_limited_runs": 0,
       "resting_since": null,

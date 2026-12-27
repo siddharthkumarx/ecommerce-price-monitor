@@ -1,0 +1,4 @@
+# Findings of gitleaks that were looked at and are no secret.
+# The public key's own id (RFC 7638 thumbprint, sent in clear with every signed request),
+# in the evidence of the signed check signed-001 on branch signed-1227; 27 Dec 2026.
+178845921f3450a92417b09dbd12c042df7540cd:checks/results/signed-001/signed.md:generic-api-key:5

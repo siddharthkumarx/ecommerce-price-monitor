@@ -2222,27 +2222,27 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-05T19:50:43Z,paddletek,4172014125135,47560773566718,phoenix-genesis-pro,Phoenix Genesis Pro,Horizon / 14.3 mm,out_of_stock,8999,8999,8999,8999,
 2026-12-05T19:50:43Z,paddletek,8108648956158,47560778842366,womens-performance-short-sleeve-v-neck-tee,Women's Performance Short Sleeve V-Neck Tee,L / Fuchsia,out_of_stock,5500,5500,,,
 2026-12-05T19:50:43Z,paddletek,9027955032318,47560786215166,bantam-tko-cx,Bantam TKO-CX,Fire Red / 12.7 mm,back_in_stock,19999,19999,,,
-2026-12-05T19:50:43Z,paravel,16081549721980,57291513889148,the-aviator-plus-luggage-set-beige,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,price_down,156500,133025,156500,133025,-15.0
-2026-12-05T19:50:43Z,paravel,16081560502652,57291575820668,the-aviator-plus-luggage-set-black,The Aviator Plus Set of 3 | Mystic Black,Default Title,price_down,156500,133025,156500,133025,-15.0
-2026-12-05T19:50:43Z,paravel,16083748946300,57310711251324,the-aviator-plus-luggage-set-red,The Aviator Plus Set of 3 | Newport Red,Default Title,price_down,156500,133025,156500,133025,-15.0
-2026-12-05T19:50:43Z,paravel,16083751108988,57310730715516,the-aviator-plus-luggage-set-navy,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,price_down,156500,133025,156500,133025,-15.0
-2026-12-05T19:50:43Z,paravel,16083759071612,57310763909500,the-aviator-luggage-set-beige,The Aviator Set of 3 | Nantucket Cream,Default Title,price_down,154000,130900,154000,130900,-15.0
-2026-12-05T19:50:43Z,paravel,16083767984508,57310803689852,the-aviator-luggage-set-black,The Aviator Set of 3 | Mystic Black,Default Title,price_down,154000,130900,154000,130900,-15.0
-2026-12-05T19:50:43Z,paravel,16083769327996,57310806081916,the-aviator-luggage-set-navy,The Aviator Set of 3 | Bar Harbor Navy,Default Title,price_down,154000,130900,154000,130900,-15.0
-2026-12-05T19:50:43Z,paravel,16083771425148,57310811259260,the-aviator-luggage-set-red,The Aviator Set of 3 | Newport Red,Default Title,price_down,154000,130900,154000,130900,-15.0
-2026-12-05T19:50:43Z,paravel,16083779846524,57310836588924,the-voyager-bundle-nantucket-cream,The Voyager Travel Set | Nantucket Cream,Default Title,price_down,134500,114325,134500,114325,-15.0
-2026-12-05T19:50:43Z,paravel,16083794100604,57310888362364,the-voyager-plus-bundle-nantucket-cream,The Voyager Plus Travel Set | Nantucket Cream,Default Title,price_down,137000,116450,137000,116450,-15.0
-2026-12-05T19:50:43Z,paravel,16083809239420,57310965465468,the-weekender-bundle-beige,The Weekender Travel Set | Nantucket Cream,Default Title,price_down,64000,54400,64000,54400,-15.0
-2026-12-05T19:50:43Z,paravel,16083817431420,57310996889980,the-weekender-bundle-navy,The Weekender Travel Set | Bar Harbor Navy,Default Title,price_down,64000,54400,64000,54400,-15.0
-2026-12-05T19:50:43Z,paravel,16083822215548,57311044043132,the-weekender-plus-bundle-beige,The Weekender Plus Travel Set | Nantucket Cream,Default Title,price_down,66500,56525,66500,56525,-15.0
-2026-12-05T19:50:43Z,paravel,16083824247164,57311048728956,the-weekender-plus-bundle-navy,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,price_down,66500,56525,66500,56525,-15.0
-2026-12-05T19:50:43Z,paravel,16083926909308,57311581667708,the-long-haul-bundle-bar-harbor-navy-nantucket-cream,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,price_down,131000,111350,131000,111350,-15.0
-2026-12-05T19:50:43Z,paravel,16085302378876,57320055144828,travel-accessories-bundle-beige,The Accessories Travel Set | Nantucket Cream,Default Title,price_down,15500,13950,15500,13950,-10.0
-2026-12-05T19:50:43Z,paravel,16085302739324,57320087355772,travel-accessories-bundle-navy,The Accessories Travel Set | Bar Harbor Navy,Default Title,price_down,15500,13950,15500,13950,-10.0
-2026-12-05T19:50:43Z,paravel,16085306048892,57320102396284,the-short-haul-plus-bundle-beige,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,price_down,53500,45475,53500,45475,-15.0
-2026-12-05T19:50:43Z,paravel,16085306212732,57320102592892,the-short-haul-plus-bundle-navy,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,price_down,53500,45475,53500,45475,-15.0
-2026-12-05T19:50:43Z,paravel,16085312078204,57320119796092,the-short-haul-bundle-beige,The Short Haul Travel Set | Nantucket Cream,Default Title,price_down,51000,43350,51000,43350,-15.0
-2026-12-05T19:50:43Z,paravel,16085312536956,57320120549756,the-short-haul-bundle-navy,The Short Haul Travel Set | Bar Harbor Navy,Default Title,price_down,51000,43350,51000,43350,-15.0
+2026-12-05T19:50:43Z,store-312,16081549721980,57291513889148,,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,price_down,156500,133025,156500,133025,-15.0
+2026-12-05T19:50:43Z,store-312,16081560502652,57291575820668,,The Aviator Plus Set of 3 | Mystic Black,Default Title,price_down,156500,133025,156500,133025,-15.0
+2026-12-05T19:50:43Z,store-312,16083748946300,57310711251324,,The Aviator Plus Set of 3 | Newport Red,Default Title,price_down,156500,133025,156500,133025,-15.0
+2026-12-05T19:50:43Z,store-312,16083751108988,57310730715516,,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,price_down,156500,133025,156500,133025,-15.0
+2026-12-05T19:50:43Z,store-312,16083759071612,57310763909500,,The Aviator Set of 3 | Nantucket Cream,Default Title,price_down,154000,130900,154000,130900,-15.0
+2026-12-05T19:50:43Z,store-312,16083767984508,57310803689852,,The Aviator Set of 3 | Mystic Black,Default Title,price_down,154000,130900,154000,130900,-15.0
+2026-12-05T19:50:43Z,store-312,16083769327996,57310806081916,,The Aviator Set of 3 | Bar Harbor Navy,Default Title,price_down,154000,130900,154000,130900,-15.0
+2026-12-05T19:50:43Z,store-312,16083771425148,57310811259260,,The Aviator Set of 3 | Newport Red,Default Title,price_down,154000,130900,154000,130900,-15.0
+2026-12-05T19:50:43Z,store-312,16083779846524,57310836588924,,The Voyager Travel Set | Nantucket Cream,Default Title,price_down,134500,114325,134500,114325,-15.0
+2026-12-05T19:50:43Z,store-312,16083794100604,57310888362364,,The Voyager Plus Travel Set | Nantucket Cream,Default Title,price_down,137000,116450,137000,116450,-15.0
+2026-12-05T19:50:43Z,store-312,16083809239420,57310965465468,,The Weekender Travel Set | Nantucket Cream,Default Title,price_down,64000,54400,64000,54400,-15.0
+2026-12-05T19:50:43Z,store-312,16083817431420,57310996889980,,The Weekender Travel Set | Bar Harbor Navy,Default Title,price_down,64000,54400,64000,54400,-15.0
+2026-12-05T19:50:43Z,store-312,16083822215548,57311044043132,,The Weekender Plus Travel Set | Nantucket Cream,Default Title,price_down,66500,56525,66500,56525,-15.0
+2026-12-05T19:50:43Z,store-312,16083824247164,57311048728956,,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,price_down,66500,56525,66500,56525,-15.0
+2026-12-05T19:50:43Z,store-312,16083926909308,57311581667708,,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,price_down,131000,111350,131000,111350,-15.0
+2026-12-05T19:50:43Z,store-312,16085302378876,57320055144828,,The Accessories Travel Set | Nantucket Cream,Default Title,price_down,15500,13950,15500,13950,-10.0
+2026-12-05T19:50:43Z,store-312,16085302739324,57320087355772,,The Accessories Travel Set | Bar Harbor Navy,Default Title,price_down,15500,13950,15500,13950,-10.0
+2026-12-05T19:50:43Z,store-312,16085306048892,57320102396284,,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,price_down,53500,45475,53500,45475,-15.0
+2026-12-05T19:50:43Z,store-312,16085306212732,57320102592892,,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,price_down,53500,45475,53500,45475,-15.0
+2026-12-05T19:50:43Z,store-312,16085312078204,57320119796092,,The Short Haul Travel Set | Nantucket Cream,Default Title,price_down,51000,43350,51000,43350,-15.0
+2026-12-05T19:50:43Z,store-312,16085312536956,57320120549756,,The Short Haul Travel Set | Bar Harbor Navy,Default Title,price_down,51000,43350,51000,43350,-15.0
 2026-12-05T19:50:43Z,pawstruck,8548594066,39433240707138,pawstruck-gift-card,Pawstruck Gift Card,$10.00,removed,1000,,,,
 2026-12-05T19:50:43Z,pawstruck,8548594066,39433240739906,pawstruck-gift-card,Pawstruck Gift Card,$25.00,removed,2500,,,,
 2026-12-05T19:50:43Z,pawstruck,6900945911874,40234153967682,beef-jerky-joint-health-treats,Premium Beef Jerky Treats for Dogs,"Large (9""-10"" Strips) / 15 Strips",back_in_stock,2799,2799,2799,2799,
@@ -2284,28 +2284,28 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-05T19:50:43Z,stamina-products,10235529560338,51669999583506,juvo-board,Juvo Board,Default Title,discount_end,59999,79999,79999,79999,
 2026-12-05T19:50:43Z,stamina-products,10235538309394,51670011150610,stamina-x-fortress,Stamina X Fortress,Default Title,price_up,53999,89999,89999,89999,66.7
 2026-12-05T19:50:43Z,stamina-products,10235538309394,51670011150610,stamina-x-fortress,Stamina X Fortress,Default Title,discount_end,53999,89999,89999,89999,
-2026-12-05T19:50:43Z,sundown-audio,8393882763574,45388023824694,sundown-audio-z-series-zv6-15-2500w-car-audio-subwoofer-sub-z-v-6,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D1,back_in_stock,87999,87999,109999,109999,
-2026-12-05T19:50:43Z,sundown-audio,8489382805814,45748480934198,sundown-audio-logo-t,Sundown Audio Logo T,Small,back_in_stock,1599,1599,1999,1999,
-2026-12-05T19:50:43Z,sundown-audio,8489382805814,45748480966966,sundown-audio-logo-t,Sundown Audio Logo T,Medium,back_in_stock,1599,1599,1999,1999,
-2026-12-05T19:50:43Z,sundown-audio,8489382805814,45748480999734,sundown-audio-logo-t,Sundown Audio Logo T,Large,back_in_stock,1599,1599,1999,1999,
-2026-12-05T19:50:43Z,sundown-audio,8489382805814,45748481032502,sundown-audio-logo-t,Sundown Audio Logo T,X-Large,back_in_stock,1599,1599,1999,1999,
-2026-12-05T19:50:43Z,sundown-audio,8508125184310,45842853888310,honeycomb-logo-banner,Honeycomb Logo Banner,Default Title,removed,3200,,4000,,
-2026-12-05T19:50:43Z,sundown-audio,8508126691638,45842859786550,amp-guts-logo-banner,Amp Guts Logo Banner,Default Title,removed,3200,,4000,,
-2026-12-05T19:50:43Z,sundown-audio,9725206593846,50482919244086,compact-v3-10-subwoofer,"Compact Neo V3 10"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725206593846,50482919309622,compact-v3-10-subwoofer,"Compact Neo V3 10"" Subwoofer",Musical SPL- Higher Musical Output / Dual-2-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725779935542,50483042648374,compact-neo-v3-12-subwoofer-copy,"Compact Neo V3 12"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725781279030,50483070042422,compact-neo-v3-15-subwoofer,"Compact Neo V3 15"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725781770550,50483079119158,compact-neo-v3-18-subwoofer,"Compact Neo V3 18"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725781770550,50483079151926,compact-neo-v3-18-subwoofer,"Compact Neo V3 18"" Subwoofer",Musical SPL- Higher Musical Output / Dual-2-Ohm,back_in_stock,119999,119999,149999,149999,
-2026-12-05T19:50:43Z,sundown-audio,9725781770550,50483079250230,compact-neo-v3-18-subwoofer,"Compact Neo V3 18"" Subwoofer",SPL- Extreme Output (Burp) / Dual-.25-Ohm SPL Burp Only,back_in_stock,143999,143999,179999,179999,
-2026-12-05T19:50:43Z,sundown-audio,9725781770550,50483079348534,compact-neo-v3-18-subwoofer,"Compact Neo V3 18"" Subwoofer",SPL- Extreme Output (Burp) / Dual-.5-Ohm SPL Burp Only,back_in_stock,143999,143999,179999,179999,
-2026-12-05T19:50:43Z,sundown-audio,9991649820982,51336934818102,shims,Shims,NSv6,back_in_stock,9999,9999,,,
-2026-12-05T19:50:43Z,sundown-audio,10013699932470,51366704546102,sundown-audio-feather-flag,Sundown Audio Feather Flag,Default Title,back_in_stock,4574,4574,5717,5717,
-2026-12-05T19:50:43Z,sundown-audio,10360342708534,53097849094454,stereo-integrity-siq-200-4-high-fidelity-4-channel-amplifier-200w-rms-x4-4ω-class-a-b-audiophile-design-full-bandwidth-5hz-150khz-zero-filters-crossovers-eq-amplifier,Stereo Integrity SIQ 200.4 High-Fidelity 4-Channel Amplifier,Default Title,back_in_stock,54320,54320,67900,67900,
-2026-12-05T19:50:43Z,sundown-audio,10360351654198,53097881108790,stereo-integrity-siq-75-4-high-fidelity-4-channel-amplifier-75w-rms-x4-4ω-class-a-b-audiophile-design-full-bandwidth-5hz-150khz-zero-crossovers-eq-amplifier,Stereo Integrity SIQ 75.4 High-Fidelity 4-Channel Amplifier,Default Title,back_in_stock,30320,30320,37900,37900,
-2026-12-05T19:50:43Z,sundown-audio,10655348687158,53881072648502,sa-6-5cs-v-3-6-5-6-1-2-component-car-audio-speakers-tweeters-used,Used Sundown Audio SA6.5CSV3SET Speaker,Default Title,out_of_stock,26099,26099,40999,40999,
-2026-12-05T19:50:43Z,sundown-audio,10657574551862,53887252726070,bt-r1-super-tweeter-used,Used BT-R1 Super Tweeter,4 Ohm,out_of_stock,3999,3999,4999,4999,
-2026-12-05T19:50:43Z,sundown-audio,10658987180342,53887460049206,sundown-audio-sfb-8000d-8000w-full-range-car-audio-amplifier-amp-used,Used Sundown Audio SFB8000 Amplifier,Default Title,back_in_stock,33599,33599,41999,41999,
+2026-12-05T19:50:43Z,store-310,8393882763574,45388023824694,,"Z-Series ZV6 15"" 3250W Subwoofer Z v.6",D1,back_in_stock,87999,87999,109999,109999,
+2026-12-05T19:50:43Z,store-310,8489382805814,45748480934198,,Logo T,Small,back_in_stock,1599,1599,1999,1999,
+2026-12-05T19:50:43Z,store-310,8489382805814,45748480966966,,Logo T,Medium,back_in_stock,1599,1599,1999,1999,
+2026-12-05T19:50:43Z,store-310,8489382805814,45748480999734,,Logo T,Large,back_in_stock,1599,1599,1999,1999,
+2026-12-05T19:50:43Z,store-310,8489382805814,45748481032502,,Logo T,X-Large,back_in_stock,1599,1599,1999,1999,
+2026-12-05T19:50:43Z,store-310,8508125184310,45842853888310,,Honeycomb Logo Banner,Default Title,removed,3200,,4000,,
+2026-12-05T19:50:43Z,store-310,8508126691638,45842859786550,,Amp Guts Logo Banner,Default Title,removed,3200,,4000,,
+2026-12-05T19:50:43Z,store-310,9725206593846,50482919244086,,"Compact Neo V3 10"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725206593846,50482919309622,,"Compact Neo V3 10"" Subwoofer",Musical SPL- Higher Musical Output / Dual-2-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725779935542,50483042648374,,"Compact Neo V3 12"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725781279030,50483070042422,,"Compact Neo V3 15"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725781770550,50483079119158,,"Compact Neo V3 18"" Subwoofer",Musical SPL- Higher Musical Output / Dual-1-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725781770550,50483079151926,,"Compact Neo V3 18"" Subwoofer",Musical SPL- Higher Musical Output / Dual-2-Ohm,back_in_stock,119999,119999,149999,149999,
+2026-12-05T19:50:43Z,store-310,9725781770550,50483079250230,,"Compact Neo V3 18"" Subwoofer",SPL- Extreme Output (Burp) / Dual-.25-Ohm SPL Burp Only,back_in_stock,143999,143999,179999,179999,
+2026-12-05T19:50:43Z,store-310,9725781770550,50483079348534,,"Compact Neo V3 18"" Subwoofer",SPL- Extreme Output (Burp) / Dual-.5-Ohm SPL Burp Only,back_in_stock,143999,143999,179999,179999,
+2026-12-05T19:50:43Z,store-310,9991649820982,51336934818102,,Shims,NSv6,back_in_stock,9999,9999,,,
+2026-12-05T19:50:43Z,store-310,10013699932470,51366704546102,,Feather Flag,Default Title,back_in_stock,4574,4574,5717,5717,
+2026-12-05T19:50:43Z,store-310,10360342708534,53097849094454,,Stereo Integrity SIQ 200.4 High-Fidelity 4-Channel Amplifier,Default Title,back_in_stock,54320,54320,67900,67900,
+2026-12-05T19:50:43Z,store-310,10360351654198,53097881108790,,Stereo Integrity SIQ 75.4 High-Fidelity 4-Channel Amplifier,Default Title,back_in_stock,30320,30320,37900,37900,
+2026-12-05T19:50:43Z,store-310,10655348687158,53881072648502,,Used SA6.5CSV3SET Speaker,Default Title,out_of_stock,26099,26099,40999,40999,
+2026-12-05T19:50:43Z,store-310,10657574551862,53887252726070,,Used BT-R1 Super Tweeter,4 Ohm,out_of_stock,3999,3999,4999,4999,
+2026-12-05T19:50:43Z,store-310,10658987180342,53887460049206,,Used SFB8000 Amplifier,Default Title,back_in_stock,33599,33599,41999,41999,
 2026-12-05T19:50:43Z,the-honest-kitchen,7558717407482,42498518253818,dehydrated-whole-grain-fish-and-oat-dehydrated-dog-food,Wholemade Whole Grain Fish & Oat,10 lb,out_of_stock,10999,10999,10999,10999,
 2026-12-05T19:50:43Z,tom-bihn,5304267335,30946928455,key-straps,Key Straps,"16”, Snaphook-Snaphook / Iberian Webbing",out_of_stock,900,900,,,
 2026-12-05T19:50:43Z,tom-bihn,764997500991,8945059790911,the-truck,Truck,Black Ballistic,out_of_stock,7500,7500,,,

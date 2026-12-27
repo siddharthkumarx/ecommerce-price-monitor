@@ -2525,8 +2525,8 @@ none was answered 429. Those are other pages on another network: a strong hint, 
   hour of the day, or the many catalog requests of a whole run, may be the cause instead.
 - **So the daily run compares.** In one run, on the same runners and in the same minutes,
   one half of the stores is read signed and the other unsigned (`in_signed_half`, fixed per
-  store by a hash of its id: 75 of 160 stores, 16 of the 35 with more than one catalog page,
-  15 of the 34 that met a 429 on 25 to 27 Dec). The request logs then say which half was
+  store by a hash of its id: 75 of 154 stores, 16 of the 33 with more than one catalog page,
+  15 of the 32 that met a 429 on 25 to 27 Dec). The request logs then say which half was
   refused.
 - **What follows from it.** Clearly fewer 429s in the signed half: all stores signed. The
   same in both: signing goes out again, and the hour of the run is looked at next. No 429s
@@ -2536,3 +2536,27 @@ none was answered 429. Those are other pages on another network: a strong hint, 
   from GitHub's network.
 
 Tests: `tests/test_signing.py`.
+
+## D-097 - Terms are read again every 30 days; six stores leave (2026-12-27, branch `terms-off-1227`)
+
+A store that joined on 23 Dec had changed its Terms on 21 Dec: they now ban robots. Our reading was
+of 10 Dec, inside the 30 days that D-084 allows, and the next one was due in March. The dashboard
+says that every store allows being read, so all 160 were read again the same day (`terms-003`, 421
+requests, 35 minutes, no 429).
+
+- **Result:** 152 as before; 8 read as a ban. Each of the 8 was looked at. Two are none (`pupford`,
+  `paddletek`: the same two sentences as on 28 Nov, D-055; `config/terms-review.yml`). **Six are
+  real** and left the list with `--hide-name` (D-044) as Store #309 to #314: four forbid robots or
+  automated access in so many words, two forbid copying or storing anything of the site. Their
+  history stays in `data/` under the number. 154 stores remain; the next shard plan is still four.
+- **Why 30 days.** Five of the 160 read differently within a month of our last reading, because the
+  page changed or a Terms page was found where there was none (the sixth we had read wrongly: its
+  robot clause is of 2024). At 90 days a store could be read for weeks against its own
+  words. `termsread.REREAD_DAYS` is 30; the check stays manual (D-051), the weekly check names the
+  stores due. Next: 26 Jan 2027.
+- **The command.** `pricemon.retire` could not take off a store that joined through
+  `data/lineup.json`, and `--hide-name` missed newer lists of ids in the run log (first-day groups,
+  health, line-up). Now it takes a joined store off with a line in the journal, and replaces an id
+  wherever it stands alone in a run record.
+
+Tests: `tests/test_retire.py`, `tests/test_owner_signals.py`.

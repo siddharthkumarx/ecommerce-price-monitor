@@ -60,7 +60,7 @@ One row per store category, the biggest move in it. Every change is in the [dail
 | Tech accessories | 15 |
 | Toys & kids | 17 |
 
-24 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
+30 stores left the list since 4 Nov 2026; their history stays in the data ([why each left](https://github.com/siddharthkumarx/ecommerce-price-monitor/blob/main/docs/decisions.md)).
 
 A store joins only after clean reads, and one that stops reading cleanly leaves: [how the list is kept](docs/method.md#how-the-store-list-stays-clean).
 

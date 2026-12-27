@@ -6835,8 +6835,8 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-02T06:17:15Z,camille-rose,15491585605781,68108561776789,tropica-super-foam,Tropica Super Foam,Default Title,discount_end,1000,1799,1799,1799,
 2026-12-02T06:17:15Z,camille-rose,15491660480661,68108893290645,tropica-super-sculpt-gel,Tropica Super Sculpt Gel,Default Title,price_up,1000,1799,1799,1799,79.9
 2026-12-02T06:17:15Z,camille-rose,15491660480661,68108893290645,tropica-super-sculpt-gel,Tropica Super Sculpt Gel,Default Title,discount_end,1000,1799,1799,1799,
-2026-12-02T06:17:15Z,cleer-audio,9382382502117,49090200764645,alpha-earpads,ALPHA Earpads,Midnight Blue,out_of_stock,2499,2499,,,
-2026-12-02T06:17:15Z,cleer-audio,9732668096741,51379843432677,arc-5-gaming,ARC 5 Gaming,Black,out_of_stock,19999,19999,22999,22999,
+2026-12-02T06:17:15Z,store-309,9382382502117,49090200764645,,ALPHA Earpads,Midnight Blue,out_of_stock,2499,2499,,,
+2026-12-02T06:17:15Z,store-309,9732668096741,51379843432677,,ARC 5 Gaming,Black,out_of_stock,19999,19999,22999,22999,
 2026-12-02T06:17:15Z,clixo,9486717354274,49157782438178,family-pack,Mega Pack,Default Title,price_up,13900,19999,19999,,43.9
 2026-12-02T06:17:15Z,clixo,9486717354274,49157782438178,family-pack,Mega Pack,Default Title,discount_end,13900,19999,19999,,
 2026-12-02T06:17:15Z,crosley,12562294800702,54067732349246,a2wireless,A2+ Next Gen Home Music System With Bluetooth Aptx-Hd,High Gloss Red,price_up,27900,29900,,,7.2
@@ -10365,29 +10365,29 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-02T06:17:15Z,milani-cosmetics,8167640531120,45813347778736,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,01 Black,removed,1099,,,,
 2026-12-02T06:17:15Z,milani-cosmetics,8167640531120,45813347811504,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,02 Brown,removed,1099,,,,
 2026-12-02T06:17:15Z,milani-cosmetics,8167640531120,45813347844272,stay-put-kohl-kajal-eyeliner,Stay Put Kohl Kajal Eyeliner,03 Nude 1,removed,1099,,,,
-2026-12-02T06:17:15Z,mockingbird,8579083370662,46678399615142,starting-solids-bundle,Starting Solids Bundle,Default Title,removed,23900,,29900,,
-2026-12-02T06:17:15Z,mockingbird,8586088612006,46693061886118,twins-bundle,Twins Bundle,Default Title,removed,71400,,91400,,
-2026-12-02T06:17:15Z,mockingbird,8586093199526,46693066834086,double-stroller-bundle,Double Stroller Bundle,Default Title,removed,62400,,72400,,
-2026-12-02T06:17:15Z,mockingbird,8586105094310,46693088329894,newborn-ready-bundle,Newborn Ready Bundle,Default Title,removed,72400,,86400,,
-2026-12-02T06:17:15Z,mockingbird,15174193578150,55943133167782,first-strolls-bundle,First Strolls Bundle,Default Title,removed,60900,,70900,,
-2026-12-02T06:17:15Z,mockingbird,15236632543398,56202192322726,single-to-double-stroller-bassinet-bundle,Single-to-Double Stroller 3.0 + Bassinet Bundle,Default Title,price_up,60900,66700,70900,70900,9.5
-2026-12-02T06:17:15Z,mockingbird,15291906850982,56402172510374,build-your-own-travel-system,Build Your Own Travel System,Default Title,new,,49900,,52500,
-2026-12-02T06:17:15Z,mockingbird,15227330592934,57538930671782,extra-stroller-canopy-3-0,Extra Stroller Canopy 3.0,Hazelnut,out_of_stock,6000,6000,,,
-2026-12-02T06:17:15Z,mockingbird,15221782282406,57538934079654,mockingbird-double-stroller,Single-to-Double Stroller 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,54900,54900,,,
-2026-12-02T06:17:15Z,mockingbird,15221782282406,57538934112422,mockingbird-double-stroller,Single-to-Double Stroller 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,54900,54900,,,
-2026-12-02T06:17:15Z,mockingbird,15221782282406,57538934145190,mockingbird-double-stroller,Single-to-Double Stroller 3.0,Hazelnut / Charcoal with Black Leather,out_of_stock,54900,54900,,,
-2026-12-02T06:17:15Z,mockingbird,15221904867494,57542881837222,mockingbird-stroller,Single Stroller 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,47500,47500,,,
-2026-12-02T06:17:15Z,mockingbird,15221904867494,57542881869990,mockingbird-stroller,Single Stroller 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,47500,47500,,,
-2026-12-02T06:17:15Z,mockingbird,15227358609574,57542884393126,2nd-seat-kit,2nd Seat Kit 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,17500,17500,,,
-2026-12-02T06:17:15Z,mockingbird,15227358609574,57542884425894,2nd-seat-kit,2nd Seat Kit 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,17500,17500,,,
-2026-12-02T06:17:15Z,mockingbird,15227358609574,57542884458662,2nd-seat-kit,2nd Seat Kit 3.0,Hazelnut / Charcoal with Black Leather,out_of_stock,17500,17500,,,
-2026-12-02T06:17:15Z,mockingbird,15205387763878,57542912573606,stroller-3-0-seat-with-canopy,Stroller Seat with Canopy 3.0,Hazelnut / Silver,out_of_stock,14000,14000,14000,14000,
-2026-12-02T06:17:15Z,mockingbird,15205387763878,57542912606374,stroller-3-0-seat-with-canopy,Stroller Seat with Canopy 3.0,Hazelnut / Charcoal,out_of_stock,14000,14000,14000,14000,
-2026-12-02T06:17:15Z,mockingbird,15849972039846,57555382665382,mockingbird-single-stroller-newborn-ready,Single Stroller 3.0 with Newborn Insert,Hazelnut / Charcoal with Penny Leather,out_of_stock,52000,52000,52000,,
-2026-12-02T06:17:15Z,mockingbird,15849972039846,57555382698150,mockingbird-single-stroller-newborn-ready,Single Stroller 3.0 with Newborn Insert,Hazelnut / Silver with Penny Leather,out_of_stock,52000,52000,52000,,
-2026-12-02T06:17:15Z,mockingbird,15923797524646,57986163736742,first-year-bundle,First Year Bundle,Default Title,removed,104700,,162200,,
-2026-12-02T06:17:15Z,mockingbird,16000514097318,58168267997350,travel-system-bundle,Travel System Bundle,Default Title,removed,51900,,59900,,
-2026-12-02T06:17:15Z,mockingbird,16000514621606,58168268718246,stroller-duo-bundle,Stroller Duo Bundle,Default Title,removed,70800,,94800,,
+2026-12-02T06:17:15Z,store-313,8579083370662,46678399615142,,Starting Solids Bundle,Default Title,removed,23900,,29900,,
+2026-12-02T06:17:15Z,store-313,8586088612006,46693061886118,,Twins Bundle,Default Title,removed,71400,,91400,,
+2026-12-02T06:17:15Z,store-313,8586093199526,46693066834086,,Double Stroller Bundle,Default Title,removed,62400,,72400,,
+2026-12-02T06:17:15Z,store-313,8586105094310,46693088329894,,Newborn Ready Bundle,Default Title,removed,72400,,86400,,
+2026-12-02T06:17:15Z,store-313,15174193578150,55943133167782,,First Strolls Bundle,Default Title,removed,60900,,70900,,
+2026-12-02T06:17:15Z,store-313,15236632543398,56202192322726,,Single-to-Double Stroller 3.0 + Bassinet Bundle,Default Title,price_up,60900,66700,70900,70900,9.5
+2026-12-02T06:17:15Z,store-313,15291906850982,56402172510374,,Build Your Own Travel System,Default Title,new,,49900,,52500,
+2026-12-02T06:17:15Z,store-313,15227330592934,57538930671782,,Extra Stroller Canopy 3.0,Hazelnut,out_of_stock,6000,6000,,,
+2026-12-02T06:17:15Z,store-313,15221782282406,57538934079654,,Single-to-Double Stroller 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,54900,54900,,,
+2026-12-02T06:17:15Z,store-313,15221782282406,57538934112422,,Single-to-Double Stroller 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,54900,54900,,,
+2026-12-02T06:17:15Z,store-313,15221782282406,57538934145190,,Single-to-Double Stroller 3.0,Hazelnut / Charcoal with Black Leather,out_of_stock,54900,54900,,,
+2026-12-02T06:17:15Z,store-313,15221904867494,57542881837222,,Single Stroller 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,47500,47500,,,
+2026-12-02T06:17:15Z,store-313,15221904867494,57542881869990,,Single Stroller 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,47500,47500,,,
+2026-12-02T06:17:15Z,store-313,15227358609574,57542884393126,,2nd Seat Kit 3.0,Hazelnut / Charcoal with Penny Leather,out_of_stock,17500,17500,,,
+2026-12-02T06:17:15Z,store-313,15227358609574,57542884425894,,2nd Seat Kit 3.0,Hazelnut / Silver with Penny Leather,out_of_stock,17500,17500,,,
+2026-12-02T06:17:15Z,store-313,15227358609574,57542884458662,,2nd Seat Kit 3.0,Hazelnut / Charcoal with Black Leather,out_of_stock,17500,17500,,,
+2026-12-02T06:17:15Z,store-313,15205387763878,57542912573606,,Stroller Seat with Canopy 3.0,Hazelnut / Silver,out_of_stock,14000,14000,14000,14000,
+2026-12-02T06:17:15Z,store-313,15205387763878,57542912606374,,Stroller Seat with Canopy 3.0,Hazelnut / Charcoal,out_of_stock,14000,14000,14000,14000,
+2026-12-02T06:17:15Z,store-313,15849972039846,57555382665382,,Single Stroller 3.0 with Newborn Insert,Hazelnut / Charcoal with Penny Leather,out_of_stock,52000,52000,52000,,
+2026-12-02T06:17:15Z,store-313,15849972039846,57555382698150,,Single Stroller 3.0 with Newborn Insert,Hazelnut / Silver with Penny Leather,out_of_stock,52000,52000,52000,,
+2026-12-02T06:17:15Z,store-313,15923797524646,57986163736742,,First Year Bundle,Default Title,removed,104700,,162200,,
+2026-12-02T06:17:15Z,store-313,16000514097318,58168267997350,,Travel System Bundle,Default Title,removed,51900,,59900,,
+2026-12-02T06:17:15Z,store-313,16000514621606,58168268718246,,Stroller Duo Bundle,Default Title,removed,70800,,94800,,
 2026-12-02T06:17:15Z,modkat,8696134352,32700488941631,modkat-xl-litter-box,Modkat XL,White,out_of_stock,18999,18999,,,
 2026-12-02T06:17:15Z,modkat,10747668267201,49326980923585,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"White / Gray / Large - 24"" x 34.5""",out_of_stock,16049,16049,21398,21398,
 2026-12-02T06:17:15Z,modkat,10747668267201,49326981021889,modkat-xl-starter-kit-1,Modkat XL Starter Kit,"White / White / Large - 24"" x 34.5""",out_of_stock,16049,16049,21398,21398,
@@ -13046,96 +13046,96 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-02T06:17:15Z,pair-of-thieves,8897598881844,48099217047604,off-duty-relxed-pants-grey,Off Duty Relaxed Pants,XL / DARK GREY,out_of_stock,2999,2999,,,
 2026-12-02T06:17:15Z,pair-of-thieves,8898339176500,48102779748404,off-duty-relaxed-shorts-grey,Off Duty Relaxed Shorts,M / DARK GREY,out_of_stock,2499,2499,,,
 2026-12-02T06:17:15Z,pair-of-thieves,15472356393012,67989693857844,superfit-mesh-boxer-briefs-black-blue-underwear-2-pack,SuperFit Mesh Boxer Briefs (2-Pack),XL / BLACK/BLUE,out_of_stock,2499,2499,,,
-2026-12-02T06:17:15Z,paravel,16079577350524,57274594328956,aviator-carry-on-luggage-beige,Aviator Carry-On Luggage | Nantucket Cream,Default Title,price_up,32000,40000,40000,40000,25.0
-2026-12-02T06:17:15Z,paravel,16079577350524,57274594328956,aviator-carry-on-luggage-beige,Aviator Carry-On Luggage | Nantucket Cream,Default Title,discount_end,32000,40000,40000,40000,
-2026-12-02T06:17:15Z,paravel,16079642493308,57274844119420,aviator-carry-on-luggage-navy,Aviator Carry-On Luggage | Bar Harbor Navy,Default Title,price_up,32000,40000,40000,40000,25.0
-2026-12-02T06:17:15Z,paravel,16079642493308,57274844119420,aviator-carry-on-luggage-navy,Aviator Carry-On Luggage | Bar Harbor Navy,Default Title,discount_end,32000,40000,40000,40000,
-2026-12-02T06:17:15Z,paravel,16079645114748,57274854048124,aviator-carry-on-luggage-black,Aviator Carry-On Luggage | Mystic Black,Default Title,price_up,32000,40000,40000,40000,25.0
-2026-12-02T06:17:15Z,paravel,16079645114748,57274854048124,aviator-carry-on-luggage-black,Aviator Carry-On Luggage | Mystic Black,Default Title,discount_end,32000,40000,40000,40000,
-2026-12-02T06:17:15Z,paravel,16079645311356,57274854474108,aviator-carry-on-luggage-red,Aviator Carry-On Luggage | Newport Red,Default Title,price_up,32000,40000,40000,40000,25.0
-2026-12-02T06:17:15Z,paravel,16079645311356,57274854474108,aviator-carry-on-luggage-red,Aviator Carry-On Luggage | Newport Red,Default Title,discount_end,32000,40000,40000,40000,
-2026-12-02T06:17:15Z,paravel,16079647998332,57274885964156,aviator-carry-on-plus-luggage-beige,Aviator Carry-On Plus Luggage | Nantucket Cream,Default Title,price_up,34000,42500,42500,42500,25.0
-2026-12-02T06:17:15Z,paravel,16079647998332,57274885964156,aviator-carry-on-plus-luggage-beige,Aviator Carry-On Plus Luggage | Nantucket Cream,Default Title,discount_end,34000,42500,42500,42500,
-2026-12-02T06:17:15Z,paravel,16079651012988,57274900251004,aviator-carry-on-plus-luggage-navy,Aviator Carry-On Plus Luggage | Bar Harbor Navy,Default Title,price_up,34000,42500,42500,42500,25.0
-2026-12-02T06:17:15Z,paravel,16079651012988,57274900251004,aviator-carry-on-plus-luggage-navy,Aviator Carry-On Plus Luggage | Bar Harbor Navy,Default Title,discount_end,34000,42500,42500,42500,
-2026-12-02T06:17:15Z,paravel,16079651635580,57274902086012,aviator-carry-on-plus-luggage-black,Aviator Carry-On Plus Luggage | Mystic Black,Default Title,price_up,34000,42500,42500,42500,25.0
-2026-12-02T06:17:15Z,paravel,16079651635580,57274902086012,aviator-carry-on-plus-luggage-black,Aviator Carry-On Plus Luggage | Mystic Black,Default Title,discount_end,34000,42500,42500,42500,
-2026-12-02T06:17:15Z,paravel,16079651897724,57274902872444,aviator-carry-on-plus-luggage-red,Aviator Carry-On Plus Luggage | Newport Red,Default Title,price_up,34000,42500,42500,42500,25.0
-2026-12-02T06:17:15Z,paravel,16079651897724,57274902872444,aviator-carry-on-plus-luggage-red,Aviator Carry-On Plus Luggage | Newport Red,Default Title,discount_end,34000,42500,42500,42500,
-2026-12-02T06:17:15Z,paravel,16079653044604,57274903495036,aviator-grand-luggage-beige,Aviator Grand Luggage | Nantucket Cream,Default Title,price_up,43600,54500,54500,54500,25.0
-2026-12-02T06:17:15Z,paravel,16079653044604,57274903495036,aviator-grand-luggage-beige,Aviator Grand Luggage | Nantucket Cream,Default Title,discount_end,43600,54500,54500,54500,
-2026-12-02T06:17:15Z,paravel,16079655272828,57274909950332,aviator-grand-luggage-navy,Aviator Grand Luggage | Bar Harbor Navy,Default Title,price_up,43600,54500,54500,54500,25.0
-2026-12-02T06:17:15Z,paravel,16079655272828,57274909950332,aviator-grand-luggage-navy,Aviator Grand Luggage | Bar Harbor Navy,Default Title,discount_end,43600,54500,54500,54500,
-2026-12-02T06:17:15Z,paravel,16079656026492,57274913948028,aviator-grand-luggage-black,Aviator Grand Luggage | Mystic Black,Default Title,price_up,43600,54500,54500,54500,25.0
-2026-12-02T06:17:15Z,paravel,16079656026492,57274913948028,aviator-grand-luggage-black,Aviator Grand Luggage | Mystic Black,Default Title,discount_end,43600,54500,54500,54500,
-2026-12-02T06:17:15Z,paravel,16079657271676,57274943078780,aviator-grand-luggage-red,Aviator Grand Luggage | Newport Red,Default Title,price_up,43600,54500,54500,54500,25.0
-2026-12-02T06:17:15Z,paravel,16079657271676,57274943078780,aviator-grand-luggage-red,Aviator Grand Luggage | Newport Red,Default Title,discount_end,43600,54500,54500,54500,
-2026-12-02T06:17:15Z,paravel,16079659368828,57274947404156,aviator-trunk-luggage-beige,Aviator Trunk Luggage | Nantucket Cream,Default Title,price_up,47600,59500,59500,59500,25.0
-2026-12-02T06:17:15Z,paravel,16079659368828,57274947404156,aviator-trunk-luggage-beige,Aviator Trunk Luggage | Nantucket Cream,Default Title,discount_end,47600,59500,59500,59500,
-2026-12-02T06:17:15Z,paravel,16079659827580,57274948321660,aviator-trunk-luggage-navy,Aviator Trunk Luggage | Bar Harbor Navy,Default Title,price_up,47600,59500,59500,59500,25.0
-2026-12-02T06:17:15Z,paravel,16079659827580,57274948321660,aviator-trunk-luggage-navy,Aviator Trunk Luggage | Bar Harbor Navy,Default Title,discount_end,47600,59500,59500,59500,
-2026-12-02T06:17:15Z,paravel,16079661859196,57274951631228,aviator-trunk-luggage-black,Aviator Trunk Luggage | Mystic Black,Default Title,price_up,47600,59500,59500,59500,25.0
-2026-12-02T06:17:15Z,paravel,16079661859196,57274951631228,aviator-trunk-luggage-black,Aviator Trunk Luggage | Mystic Black,Default Title,discount_end,47600,59500,59500,59500,
-2026-12-02T06:17:15Z,paravel,16079662055804,57274951893372,aviator-trunk-luggage-red,Aviator Trunk Luggage | Newport Red,Default Title,price_up,47600,59500,59500,59500,25.0
-2026-12-02T06:17:15Z,paravel,16079662055804,57274951893372,aviator-trunk-luggage-red,Aviator Trunk Luggage | Newport Red,Default Title,discount_end,47600,59500,59500,59500,
-2026-12-02T06:17:15Z,paravel,16080082895228,57285723718012,luggage-tag-beige,Luggage Tag | Nantucket Cream,Default Title,price_up,3600,4500,4500,4500,25.0
-2026-12-02T06:17:15Z,paravel,16080082895228,57285723718012,luggage-tag-beige,Luggage Tag | Nantucket Cream,Default Title,discount_end,3600,4500,4500,4500,
-2026-12-02T06:17:15Z,paravel,16080091677052,57285811274108,luggage-tag-blue,Luggage Tag | Rockport Mist Blue,Default Title,price_up,3600,4500,4500,4500,25.0
-2026-12-02T06:17:15Z,paravel,16080091677052,57285811274108,luggage-tag-blue,Luggage Tag | Rockport Mist Blue,Default Title,discount_end,3600,4500,4500,4500,
-2026-12-02T06:17:15Z,paravel,16080093118844,57285828673916,luggage-tag-navy,Luggage Tag | Bar Harbor Navy,Default Title,price_up,3600,4500,4500,4500,25.0
-2026-12-02T06:17:15Z,paravel,16080093118844,57285828673916,luggage-tag-navy,Luggage Tag | Bar Harbor Navy,Default Title,discount_end,3600,4500,4500,4500,
-2026-12-02T06:17:15Z,paravel,16080094757244,57285844992380,luggage-tag-red,Luggage Tag | Newport Red,Default Title,price_up,3600,4500,4500,4500,25.0
-2026-12-02T06:17:15Z,paravel,16080094757244,57285844992380,luggage-tag-red,Luggage Tag | Newport Red,Default Title,discount_end,3600,4500,4500,4500,
-2026-12-02T06:17:15Z,paravel,16080113959292,57286014009724,packing-cubes-set-of-4-navy,Packing Cubes (Set of 4) | Bar Harbor Navy,Default Title,price_up,8800,11000,11000,11000,25.0
-2026-12-02T06:17:15Z,paravel,16080113959292,57286014009724,packing-cubes-set-of-4-navy,Packing Cubes (Set of 4) | Bar Harbor Navy,Default Title,discount_end,8800,11000,11000,11000,
-2026-12-02T06:17:15Z,paravel,16080114778492,57286035800444,packing-cubes-set-of-4-beige,Packing Cubes (Set of 4) | Nantucket Cream,Default Title,price_up,8800,11000,11000,11000,25.0
-2026-12-02T06:17:15Z,paravel,16080114778492,57286035800444,packing-cubes-set-of-4-beige,Packing Cubes (Set of 4) | Nantucket Cream,Default Title,discount_end,8800,11000,11000,11000,
-2026-12-02T06:17:15Z,paravel,16080122216828,57286103400828,signature-canvas-tote-bag-beige,Signature Canvas Tote Bag | Nantucket Cream,Default Title,price_up,15600,19500,19500,19500,25.0
-2026-12-02T06:17:15Z,paravel,16080122216828,57286103400828,signature-canvas-tote-bag-beige,Signature Canvas Tote Bag | Nantucket Cream,Default Title,discount_end,15600,19500,19500,19500,
-2026-12-02T06:17:15Z,paravel,16080124412284,57286113001852,signature-canvas-tote-bag-navy,Signature Canvas Tote Bag | Bar Harbor Navy,Default Title,price_up,15600,19500,19500,19500,25.0
-2026-12-02T06:17:15Z,paravel,16080124412284,57286113001852,signature-canvas-tote-bag-navy,Signature Canvas Tote Bag | Bar Harbor Navy,Default Title,discount_end,15600,19500,19500,19500,
-2026-12-02T06:17:15Z,paravel,16081549721980,57291513889148,the-aviator-plus-luggage-set-beige,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,price_up,125200,156500,156500,156500,25.0
-2026-12-02T06:17:15Z,paravel,16081549721980,57291513889148,the-aviator-plus-luggage-set-beige,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,discount_end,125200,156500,156500,156500,
-2026-12-02T06:17:15Z,paravel,16081560502652,57291575820668,the-aviator-plus-luggage-set-black,The Aviator Plus Set of 3 | Mystic Black,Default Title,price_up,125200,156500,156500,156500,25.0
-2026-12-02T06:17:15Z,paravel,16081560502652,57291575820668,the-aviator-plus-luggage-set-black,The Aviator Plus Set of 3 | Mystic Black,Default Title,discount_end,125200,156500,156500,156500,
-2026-12-02T06:17:15Z,paravel,16083748946300,57310711251324,the-aviator-plus-luggage-set-red,The Aviator Plus Set of 3 | Newport Red,Default Title,price_up,125200,156500,156500,156500,25.0
-2026-12-02T06:17:15Z,paravel,16083748946300,57310711251324,the-aviator-plus-luggage-set-red,The Aviator Plus Set of 3 | Newport Red,Default Title,discount_end,125200,156500,156500,156500,
-2026-12-02T06:17:15Z,paravel,16083751108988,57310730715516,the-aviator-plus-luggage-set-navy,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,price_up,125200,156500,156500,156500,25.0
-2026-12-02T06:17:15Z,paravel,16083751108988,57310730715516,the-aviator-plus-luggage-set-navy,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,discount_end,125200,156500,156500,156500,
-2026-12-02T06:17:15Z,paravel,16083759071612,57310763909500,the-aviator-luggage-set-beige,The Aviator Set of 3 | Nantucket Cream,Default Title,price_up,123200,154000,154000,154000,25.0
-2026-12-02T06:17:15Z,paravel,16083759071612,57310763909500,the-aviator-luggage-set-beige,The Aviator Set of 3 | Nantucket Cream,Default Title,discount_end,123200,154000,154000,154000,
-2026-12-02T06:17:15Z,paravel,16083767984508,57310803689852,the-aviator-luggage-set-black,The Aviator Set of 3 | Mystic Black,Default Title,price_up,123200,154000,154000,154000,25.0
-2026-12-02T06:17:15Z,paravel,16083767984508,57310803689852,the-aviator-luggage-set-black,The Aviator Set of 3 | Mystic Black,Default Title,discount_end,123200,154000,154000,154000,
-2026-12-02T06:17:15Z,paravel,16083769327996,57310806081916,the-aviator-luggage-set-navy,The Aviator Set of 3 | Bar Harbor Navy,Default Title,price_up,123200,154000,154000,154000,25.0
-2026-12-02T06:17:15Z,paravel,16083769327996,57310806081916,the-aviator-luggage-set-navy,The Aviator Set of 3 | Bar Harbor Navy,Default Title,discount_end,123200,154000,154000,154000,
-2026-12-02T06:17:15Z,paravel,16083771425148,57310811259260,the-aviator-luggage-set-red,The Aviator Set of 3 | Newport Red,Default Title,price_up,123200,154000,154000,154000,25.0
-2026-12-02T06:17:15Z,paravel,16083771425148,57310811259260,the-aviator-luggage-set-red,The Aviator Set of 3 | Newport Red,Default Title,discount_end,123200,154000,154000,154000,
-2026-12-02T06:17:15Z,paravel,16083779846524,57310836588924,the-voyager-bundle-nantucket-cream,The Voyager Travel Set | Nantucket Cream,Default Title,price_up,107600,134500,134500,134500,25.0
-2026-12-02T06:17:15Z,paravel,16083779846524,57310836588924,the-voyager-bundle-nantucket-cream,The Voyager Travel Set | Nantucket Cream,Default Title,discount_end,107600,134500,134500,134500,
-2026-12-02T06:17:15Z,paravel,16083794100604,57310888362364,the-voyager-plus-bundle-nantucket-cream,The Voyager Plus Travel Set | Nantucket Cream,Default Title,price_up,109600,137000,137000,137000,25.0
-2026-12-02T06:17:15Z,paravel,16083794100604,57310888362364,the-voyager-plus-bundle-nantucket-cream,The Voyager Plus Travel Set | Nantucket Cream,Default Title,discount_end,109600,137000,137000,137000,
-2026-12-02T06:17:15Z,paravel,16083809239420,57310965465468,the-weekender-bundle-beige,The Weekender Travel Set | Nantucket Cream,Default Title,price_up,51200,64000,64000,64000,25.0
-2026-12-02T06:17:15Z,paravel,16083809239420,57310965465468,the-weekender-bundle-beige,The Weekender Travel Set | Nantucket Cream,Default Title,discount_end,51200,64000,64000,64000,
-2026-12-02T06:17:15Z,paravel,16083817431420,57310996889980,the-weekender-bundle-navy,The Weekender Travel Set | Bar Harbor Navy,Default Title,price_up,51200,64000,64000,64000,25.0
-2026-12-02T06:17:15Z,paravel,16083817431420,57310996889980,the-weekender-bundle-navy,The Weekender Travel Set | Bar Harbor Navy,Default Title,discount_end,51200,64000,64000,64000,
-2026-12-02T06:17:15Z,paravel,16083822215548,57311044043132,the-weekender-plus-bundle-beige,The Weekender Plus Travel Set | Nantucket Cream,Default Title,price_up,53200,66500,66500,66500,25.0
-2026-12-02T06:17:15Z,paravel,16083822215548,57311044043132,the-weekender-plus-bundle-beige,The Weekender Plus Travel Set | Nantucket Cream,Default Title,discount_end,53200,66500,66500,66500,
-2026-12-02T06:17:15Z,paravel,16083824247164,57311048728956,the-weekender-plus-bundle-navy,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,price_up,53200,66500,66500,66500,25.0
-2026-12-02T06:17:15Z,paravel,16083824247164,57311048728956,the-weekender-plus-bundle-navy,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,discount_end,53200,66500,66500,66500,
-2026-12-02T06:17:15Z,paravel,16083926909308,57311581667708,the-long-haul-bundle-bar-harbor-navy-nantucket-cream,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,price_up,104800,131000,131000,131000,25.0
-2026-12-02T06:17:15Z,paravel,16083926909308,57311581667708,the-long-haul-bundle-bar-harbor-navy-nantucket-cream,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,discount_end,104800,131000,131000,131000,
-2026-12-02T06:17:15Z,paravel,16085302378876,57320055144828,travel-accessories-bundle-beige,The Accessories Travel Set | Nantucket Cream,Default Title,price_up,12400,15500,15500,15500,25.0
-2026-12-02T06:17:15Z,paravel,16085302378876,57320055144828,travel-accessories-bundle-beige,The Accessories Travel Set | Nantucket Cream,Default Title,discount_end,12400,15500,15500,15500,
-2026-12-02T06:17:15Z,paravel,16085302739324,57320087355772,travel-accessories-bundle-navy,The Accessories Travel Set | Bar Harbor Navy,Default Title,price_up,12400,15500,15500,15500,25.0
-2026-12-02T06:17:15Z,paravel,16085302739324,57320087355772,travel-accessories-bundle-navy,The Accessories Travel Set | Bar Harbor Navy,Default Title,discount_end,12400,15500,15500,15500,
-2026-12-02T06:17:15Z,paravel,16085306048892,57320102396284,the-short-haul-plus-bundle-beige,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,price_up,42800,53500,53500,53500,25.0
-2026-12-02T06:17:15Z,paravel,16085306048892,57320102396284,the-short-haul-plus-bundle-beige,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,discount_end,42800,53500,53500,53500,
-2026-12-02T06:17:15Z,paravel,16085306212732,57320102592892,the-short-haul-plus-bundle-navy,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,price_up,42800,53500,53500,53500,25.0
-2026-12-02T06:17:15Z,paravel,16085306212732,57320102592892,the-short-haul-plus-bundle-navy,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,discount_end,42800,53500,53500,53500,
-2026-12-02T06:17:15Z,paravel,16085312078204,57320119796092,the-short-haul-bundle-beige,The Short Haul Travel Set | Nantucket Cream,Default Title,price_up,40800,51000,51000,51000,25.0
-2026-12-02T06:17:15Z,paravel,16085312078204,57320119796092,the-short-haul-bundle-beige,The Short Haul Travel Set | Nantucket Cream,Default Title,discount_end,40800,51000,51000,51000,
-2026-12-02T06:17:15Z,paravel,16085312536956,57320120549756,the-short-haul-bundle-navy,The Short Haul Travel Set | Bar Harbor Navy,Default Title,price_up,40800,51000,51000,51000,25.0
-2026-12-02T06:17:15Z,paravel,16085312536956,57320120549756,the-short-haul-bundle-navy,The Short Haul Travel Set | Bar Harbor Navy,Default Title,discount_end,40800,51000,51000,51000,
+2026-12-02T06:17:15Z,store-312,16079577350524,57274594328956,,Aviator Carry-On Luggage | Nantucket Cream,Default Title,price_up,32000,40000,40000,40000,25.0
+2026-12-02T06:17:15Z,store-312,16079577350524,57274594328956,,Aviator Carry-On Luggage | Nantucket Cream,Default Title,discount_end,32000,40000,40000,40000,
+2026-12-02T06:17:15Z,store-312,16079642493308,57274844119420,,Aviator Carry-On Luggage | Bar Harbor Navy,Default Title,price_up,32000,40000,40000,40000,25.0
+2026-12-02T06:17:15Z,store-312,16079642493308,57274844119420,,Aviator Carry-On Luggage | Bar Harbor Navy,Default Title,discount_end,32000,40000,40000,40000,
+2026-12-02T06:17:15Z,store-312,16079645114748,57274854048124,,Aviator Carry-On Luggage | Mystic Black,Default Title,price_up,32000,40000,40000,40000,25.0
+2026-12-02T06:17:15Z,store-312,16079645114748,57274854048124,,Aviator Carry-On Luggage | Mystic Black,Default Title,discount_end,32000,40000,40000,40000,
+2026-12-02T06:17:15Z,store-312,16079645311356,57274854474108,,Aviator Carry-On Luggage | Newport Red,Default Title,price_up,32000,40000,40000,40000,25.0
+2026-12-02T06:17:15Z,store-312,16079645311356,57274854474108,,Aviator Carry-On Luggage | Newport Red,Default Title,discount_end,32000,40000,40000,40000,
+2026-12-02T06:17:15Z,store-312,16079647998332,57274885964156,,Aviator Carry-On Plus Luggage | Nantucket Cream,Default Title,price_up,34000,42500,42500,42500,25.0
+2026-12-02T06:17:15Z,store-312,16079647998332,57274885964156,,Aviator Carry-On Plus Luggage | Nantucket Cream,Default Title,discount_end,34000,42500,42500,42500,
+2026-12-02T06:17:15Z,store-312,16079651012988,57274900251004,,Aviator Carry-On Plus Luggage | Bar Harbor Navy,Default Title,price_up,34000,42500,42500,42500,25.0
+2026-12-02T06:17:15Z,store-312,16079651012988,57274900251004,,Aviator Carry-On Plus Luggage | Bar Harbor Navy,Default Title,discount_end,34000,42500,42500,42500,
+2026-12-02T06:17:15Z,store-312,16079651635580,57274902086012,,Aviator Carry-On Plus Luggage | Mystic Black,Default Title,price_up,34000,42500,42500,42500,25.0
+2026-12-02T06:17:15Z,store-312,16079651635580,57274902086012,,Aviator Carry-On Plus Luggage | Mystic Black,Default Title,discount_end,34000,42500,42500,42500,
+2026-12-02T06:17:15Z,store-312,16079651897724,57274902872444,,Aviator Carry-On Plus Luggage | Newport Red,Default Title,price_up,34000,42500,42500,42500,25.0
+2026-12-02T06:17:15Z,store-312,16079651897724,57274902872444,,Aviator Carry-On Plus Luggage | Newport Red,Default Title,discount_end,34000,42500,42500,42500,
+2026-12-02T06:17:15Z,store-312,16079653044604,57274903495036,,Aviator Grand Luggage | Nantucket Cream,Default Title,price_up,43600,54500,54500,54500,25.0
+2026-12-02T06:17:15Z,store-312,16079653044604,57274903495036,,Aviator Grand Luggage | Nantucket Cream,Default Title,discount_end,43600,54500,54500,54500,
+2026-12-02T06:17:15Z,store-312,16079655272828,57274909950332,,Aviator Grand Luggage | Bar Harbor Navy,Default Title,price_up,43600,54500,54500,54500,25.0
+2026-12-02T06:17:15Z,store-312,16079655272828,57274909950332,,Aviator Grand Luggage | Bar Harbor Navy,Default Title,discount_end,43600,54500,54500,54500,
+2026-12-02T06:17:15Z,store-312,16079656026492,57274913948028,,Aviator Grand Luggage | Mystic Black,Default Title,price_up,43600,54500,54500,54500,25.0
+2026-12-02T06:17:15Z,store-312,16079656026492,57274913948028,,Aviator Grand Luggage | Mystic Black,Default Title,discount_end,43600,54500,54500,54500,
+2026-12-02T06:17:15Z,store-312,16079657271676,57274943078780,,Aviator Grand Luggage | Newport Red,Default Title,price_up,43600,54500,54500,54500,25.0
+2026-12-02T06:17:15Z,store-312,16079657271676,57274943078780,,Aviator Grand Luggage | Newport Red,Default Title,discount_end,43600,54500,54500,54500,
+2026-12-02T06:17:15Z,store-312,16079659368828,57274947404156,,Aviator Trunk Luggage | Nantucket Cream,Default Title,price_up,47600,59500,59500,59500,25.0
+2026-12-02T06:17:15Z,store-312,16079659368828,57274947404156,,Aviator Trunk Luggage | Nantucket Cream,Default Title,discount_end,47600,59500,59500,59500,
+2026-12-02T06:17:15Z,store-312,16079659827580,57274948321660,,Aviator Trunk Luggage | Bar Harbor Navy,Default Title,price_up,47600,59500,59500,59500,25.0
+2026-12-02T06:17:15Z,store-312,16079659827580,57274948321660,,Aviator Trunk Luggage | Bar Harbor Navy,Default Title,discount_end,47600,59500,59500,59500,
+2026-12-02T06:17:15Z,store-312,16079661859196,57274951631228,,Aviator Trunk Luggage | Mystic Black,Default Title,price_up,47600,59500,59500,59500,25.0
+2026-12-02T06:17:15Z,store-312,16079661859196,57274951631228,,Aviator Trunk Luggage | Mystic Black,Default Title,discount_end,47600,59500,59500,59500,
+2026-12-02T06:17:15Z,store-312,16079662055804,57274951893372,,Aviator Trunk Luggage | Newport Red,Default Title,price_up,47600,59500,59500,59500,25.0
+2026-12-02T06:17:15Z,store-312,16079662055804,57274951893372,,Aviator Trunk Luggage | Newport Red,Default Title,discount_end,47600,59500,59500,59500,
+2026-12-02T06:17:15Z,store-312,16080082895228,57285723718012,,Luggage Tag | Nantucket Cream,Default Title,price_up,3600,4500,4500,4500,25.0
+2026-12-02T06:17:15Z,store-312,16080082895228,57285723718012,,Luggage Tag | Nantucket Cream,Default Title,discount_end,3600,4500,4500,4500,
+2026-12-02T06:17:15Z,store-312,16080091677052,57285811274108,,Luggage Tag | Rockport Mist Blue,Default Title,price_up,3600,4500,4500,4500,25.0
+2026-12-02T06:17:15Z,store-312,16080091677052,57285811274108,,Luggage Tag | Rockport Mist Blue,Default Title,discount_end,3600,4500,4500,4500,
+2026-12-02T06:17:15Z,store-312,16080093118844,57285828673916,,Luggage Tag | Bar Harbor Navy,Default Title,price_up,3600,4500,4500,4500,25.0
+2026-12-02T06:17:15Z,store-312,16080093118844,57285828673916,,Luggage Tag | Bar Harbor Navy,Default Title,discount_end,3600,4500,4500,4500,
+2026-12-02T06:17:15Z,store-312,16080094757244,57285844992380,,Luggage Tag | Newport Red,Default Title,price_up,3600,4500,4500,4500,25.0
+2026-12-02T06:17:15Z,store-312,16080094757244,57285844992380,,Luggage Tag | Newport Red,Default Title,discount_end,3600,4500,4500,4500,
+2026-12-02T06:17:15Z,store-312,16080113959292,57286014009724,,Packing Cubes (Set of 4) | Bar Harbor Navy,Default Title,price_up,8800,11000,11000,11000,25.0
+2026-12-02T06:17:15Z,store-312,16080113959292,57286014009724,,Packing Cubes (Set of 4) | Bar Harbor Navy,Default Title,discount_end,8800,11000,11000,11000,
+2026-12-02T06:17:15Z,store-312,16080114778492,57286035800444,,Packing Cubes (Set of 4) | Nantucket Cream,Default Title,price_up,8800,11000,11000,11000,25.0
+2026-12-02T06:17:15Z,store-312,16080114778492,57286035800444,,Packing Cubes (Set of 4) | Nantucket Cream,Default Title,discount_end,8800,11000,11000,11000,
+2026-12-02T06:17:15Z,store-312,16080122216828,57286103400828,,Signature Canvas Tote Bag | Nantucket Cream,Default Title,price_up,15600,19500,19500,19500,25.0
+2026-12-02T06:17:15Z,store-312,16080122216828,57286103400828,,Signature Canvas Tote Bag | Nantucket Cream,Default Title,discount_end,15600,19500,19500,19500,
+2026-12-02T06:17:15Z,store-312,16080124412284,57286113001852,,Signature Canvas Tote Bag | Bar Harbor Navy,Default Title,price_up,15600,19500,19500,19500,25.0
+2026-12-02T06:17:15Z,store-312,16080124412284,57286113001852,,Signature Canvas Tote Bag | Bar Harbor Navy,Default Title,discount_end,15600,19500,19500,19500,
+2026-12-02T06:17:15Z,store-312,16081549721980,57291513889148,,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,price_up,125200,156500,156500,156500,25.0
+2026-12-02T06:17:15Z,store-312,16081549721980,57291513889148,,The Aviator Plus Set of 3 | Nantucket Cream,Default Title,discount_end,125200,156500,156500,156500,
+2026-12-02T06:17:15Z,store-312,16081560502652,57291575820668,,The Aviator Plus Set of 3 | Mystic Black,Default Title,price_up,125200,156500,156500,156500,25.0
+2026-12-02T06:17:15Z,store-312,16081560502652,57291575820668,,The Aviator Plus Set of 3 | Mystic Black,Default Title,discount_end,125200,156500,156500,156500,
+2026-12-02T06:17:15Z,store-312,16083748946300,57310711251324,,The Aviator Plus Set of 3 | Newport Red,Default Title,price_up,125200,156500,156500,156500,25.0
+2026-12-02T06:17:15Z,store-312,16083748946300,57310711251324,,The Aviator Plus Set of 3 | Newport Red,Default Title,discount_end,125200,156500,156500,156500,
+2026-12-02T06:17:15Z,store-312,16083751108988,57310730715516,,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,price_up,125200,156500,156500,156500,25.0
+2026-12-02T06:17:15Z,store-312,16083751108988,57310730715516,,The Aviator Plus Set of 3 | Bar Harbor Navy,Default Title,discount_end,125200,156500,156500,156500,
+2026-12-02T06:17:15Z,store-312,16083759071612,57310763909500,,The Aviator Set of 3 | Nantucket Cream,Default Title,price_up,123200,154000,154000,154000,25.0
+2026-12-02T06:17:15Z,store-312,16083759071612,57310763909500,,The Aviator Set of 3 | Nantucket Cream,Default Title,discount_end,123200,154000,154000,154000,
+2026-12-02T06:17:15Z,store-312,16083767984508,57310803689852,,The Aviator Set of 3 | Mystic Black,Default Title,price_up,123200,154000,154000,154000,25.0
+2026-12-02T06:17:15Z,store-312,16083767984508,57310803689852,,The Aviator Set of 3 | Mystic Black,Default Title,discount_end,123200,154000,154000,154000,
+2026-12-02T06:17:15Z,store-312,16083769327996,57310806081916,,The Aviator Set of 3 | Bar Harbor Navy,Default Title,price_up,123200,154000,154000,154000,25.0
+2026-12-02T06:17:15Z,store-312,16083769327996,57310806081916,,The Aviator Set of 3 | Bar Harbor Navy,Default Title,discount_end,123200,154000,154000,154000,
+2026-12-02T06:17:15Z,store-312,16083771425148,57310811259260,,The Aviator Set of 3 | Newport Red,Default Title,price_up,123200,154000,154000,154000,25.0
+2026-12-02T06:17:15Z,store-312,16083771425148,57310811259260,,The Aviator Set of 3 | Newport Red,Default Title,discount_end,123200,154000,154000,154000,
+2026-12-02T06:17:15Z,store-312,16083779846524,57310836588924,,The Voyager Travel Set | Nantucket Cream,Default Title,price_up,107600,134500,134500,134500,25.0
+2026-12-02T06:17:15Z,store-312,16083779846524,57310836588924,,The Voyager Travel Set | Nantucket Cream,Default Title,discount_end,107600,134500,134500,134500,
+2026-12-02T06:17:15Z,store-312,16083794100604,57310888362364,,The Voyager Plus Travel Set | Nantucket Cream,Default Title,price_up,109600,137000,137000,137000,25.0
+2026-12-02T06:17:15Z,store-312,16083794100604,57310888362364,,The Voyager Plus Travel Set | Nantucket Cream,Default Title,discount_end,109600,137000,137000,137000,
+2026-12-02T06:17:15Z,store-312,16083809239420,57310965465468,,The Weekender Travel Set | Nantucket Cream,Default Title,price_up,51200,64000,64000,64000,25.0
+2026-12-02T06:17:15Z,store-312,16083809239420,57310965465468,,The Weekender Travel Set | Nantucket Cream,Default Title,discount_end,51200,64000,64000,64000,
+2026-12-02T06:17:15Z,store-312,16083817431420,57310996889980,,The Weekender Travel Set | Bar Harbor Navy,Default Title,price_up,51200,64000,64000,64000,25.0
+2026-12-02T06:17:15Z,store-312,16083817431420,57310996889980,,The Weekender Travel Set | Bar Harbor Navy,Default Title,discount_end,51200,64000,64000,64000,
+2026-12-02T06:17:15Z,store-312,16083822215548,57311044043132,,The Weekender Plus Travel Set | Nantucket Cream,Default Title,price_up,53200,66500,66500,66500,25.0
+2026-12-02T06:17:15Z,store-312,16083822215548,57311044043132,,The Weekender Plus Travel Set | Nantucket Cream,Default Title,discount_end,53200,66500,66500,66500,
+2026-12-02T06:17:15Z,store-312,16083824247164,57311048728956,,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,price_up,53200,66500,66500,66500,25.0
+2026-12-02T06:17:15Z,store-312,16083824247164,57311048728956,,The Weekender Plus Travel Set | Bar Harbor Navy,Default Title,discount_end,53200,66500,66500,66500,
+2026-12-02T06:17:15Z,store-312,16083926909308,57311581667708,,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,price_up,104800,131000,131000,131000,25.0
+2026-12-02T06:17:15Z,store-312,16083926909308,57311581667708,,The Long Haul Travel Set | Bar Harbor Navy and Nantucket Cream,Default Title,discount_end,104800,131000,131000,131000,
+2026-12-02T06:17:15Z,store-312,16085302378876,57320055144828,,The Accessories Travel Set | Nantucket Cream,Default Title,price_up,12400,15500,15500,15500,25.0
+2026-12-02T06:17:15Z,store-312,16085302378876,57320055144828,,The Accessories Travel Set | Nantucket Cream,Default Title,discount_end,12400,15500,15500,15500,
+2026-12-02T06:17:15Z,store-312,16085302739324,57320087355772,,The Accessories Travel Set | Bar Harbor Navy,Default Title,price_up,12400,15500,15500,15500,25.0
+2026-12-02T06:17:15Z,store-312,16085302739324,57320087355772,,The Accessories Travel Set | Bar Harbor Navy,Default Title,discount_end,12400,15500,15500,15500,
+2026-12-02T06:17:15Z,store-312,16085306048892,57320102396284,,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,price_up,42800,53500,53500,53500,25.0
+2026-12-02T06:17:15Z,store-312,16085306048892,57320102396284,,The Short Haul Plus Travel Set | Nantucket Cream,Default Title,discount_end,42800,53500,53500,53500,
+2026-12-02T06:17:15Z,store-312,16085306212732,57320102592892,,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,price_up,42800,53500,53500,53500,25.0
+2026-12-02T06:17:15Z,store-312,16085306212732,57320102592892,,The Short Haul Plus Travel Set | Bar Harbor Navy,Default Title,discount_end,42800,53500,53500,53500,
+2026-12-02T06:17:15Z,store-312,16085312078204,57320119796092,,The Short Haul Travel Set | Nantucket Cream,Default Title,price_up,40800,51000,51000,51000,25.0
+2026-12-02T06:17:15Z,store-312,16085312078204,57320119796092,,The Short Haul Travel Set | Nantucket Cream,Default Title,discount_end,40800,51000,51000,51000,
+2026-12-02T06:17:15Z,store-312,16085312536956,57320120549756,,The Short Haul Travel Set | Bar Harbor Navy,Default Title,price_up,40800,51000,51000,51000,25.0
+2026-12-02T06:17:15Z,store-312,16085312536956,57320120549756,,The Short Haul Travel Set | Bar Harbor Navy,Default Title,discount_end,40800,51000,51000,51000,
 2026-12-02T06:17:15Z,peak-pilates,8232731410541,45701417402477,fit-reformer-jump-board,fit™ Reformer Jump Board,Walnut - Black fit™,back_in_stock,32500,32500,,,
 2026-12-02T06:17:15Z,peak-pilates,7852279857261,45704773632109,fit-reformer-padded-footplate-extender,fit™ Reformer Padded Platform Extender,Walnut - Black Fit™,back_in_stock,18500,18500,,,
 2026-12-02T06:17:15Z,peak-pilates,8235201134701,67593457664109,fit-reformer,fit™ Reformer,Midnight Black with Walnut / Bundle,back_in_stock,349500,349500,,,
@@ -14107,14 +14107,14 @@ observed_at,store_id,product_id,variant_id,handle,product_title,variant_title,ev
 2026-12-02T06:17:15Z,stamina-products,10235536539922,52549347115282,stamina-inmotion-compact-strider-green,Stamina InMotion Compact Strider,Green,price_up,9999,17499,24999,24999,75.0
 2026-12-02T06:17:15Z,stamina-products,10235536539922,52549347148050,stamina-inmotion-compact-strider-green,Stamina InMotion Compact Strider,Orange,price_up,9999,17499,,,75.0
 2026-12-02T06:17:15Z,stamina-products,10407422787858,52605398548754,denise-austin-home-fitness-trampoline,Denise Austin Home Fitness Trampoline,Default Title,price_up,10499,24499,34999,34999,133.3
-2026-12-02T06:17:15Z,sundown-audio,8393576743222,45386391060790,sundown-audio-e-series-v-4-10-500w-car-audio-subwoofer-sub,"E-Series V.4 10"" Subwoofer",D4,out_of_stock,19199,19199,23999,23999,
-2026-12-02T06:17:15Z,sundown-audio,8393600663862,45386492215606,sundown-audio-sml-series-10-500w-shallow-mount-car-audio-subwoofer-sub,"SML-Series 10"" Thin Subwoofer",D4,back_in_stock,20799,20799,25999,25999,
-2026-12-02T06:17:15Z,sundown-audio,8393639887158,45386665328950,sundown-audio-sa-series-v-2-10-1000w-car-audio-subwoofer-sub,"SA-Series v.2 10"" Subwoofer",D4,out_of_stock,32799,32799,40999,40999,
-2026-12-02T06:17:15Z,sundown-audio,8393882108214,45388021924150,sundown-audio-x-series-15-2000w-x-15-car-audio-subwoofer-sub-x15,"X-Series v.3 15"" Subwoofer",D2,out_of_stock,63199,63199,78999,78999,
-2026-12-02T06:17:15Z,sundown-audio,8710440878390,46889570337078,saev4-1500-1d-1500w-class-d-amplifier,SAEv4-1500.1D Amplifier,Default Title,out_of_stock,35999,35999,44999,44999,
-2026-12-02T06:17:15Z,sundown-audio,8916606222646,47449621528886,nightshade-ns-series-ns6-12-3500w-subwoofer-ns-v-6,"Nightshade NS-Series NS6 12"" 3500W Subwoofer NS v.6",D2,out_of_stock,87999,87999,109999,109999,
-2026-12-02T06:17:15Z,sundown-audio,10068029309238,51513270632758,u-series-v-2-15-subwoofer-used,"Used U-Series v.2 15"" Subwoofer",D2,out_of_stock,44766,44766,,,
-2026-12-02T06:17:15Z,sundown-audio,10658987180342,53887460049206,sundown-audio-sfb-8000d-8000w-full-range-car-audio-amplifier-amp-used,Used Sundown Audio SFB8000 Amplifier,Default Title,out_of_stock,33599,33599,41999,41999,
+2026-12-02T06:17:15Z,store-310,8393576743222,45386391060790,,"E-Series V.4 10"" Subwoofer",D4,out_of_stock,19199,19199,23999,23999,
+2026-12-02T06:17:15Z,store-310,8393600663862,45386492215606,,"SML-Series 10"" Thin Subwoofer",D4,back_in_stock,20799,20799,25999,25999,
+2026-12-02T06:17:15Z,store-310,8393639887158,45386665328950,,"SA-Series v.2 10"" Subwoofer",D4,out_of_stock,32799,32799,40999,40999,
+2026-12-02T06:17:15Z,store-310,8393882108214,45388021924150,,"X-Series v.3 15"" Subwoofer",D2,out_of_stock,63199,63199,78999,78999,
+2026-12-02T06:17:15Z,store-310,8710440878390,46889570337078,,SAEv4-1500.1D Amplifier,Default Title,out_of_stock,35999,35999,44999,44999,
+2026-12-02T06:17:15Z,store-310,8916606222646,47449621528886,,"Nightshade NS-Series NS6 12"" 3500W Subwoofer NS v.6",D2,out_of_stock,87999,87999,109999,109999,
+2026-12-02T06:17:15Z,store-310,10068029309238,51513270632758,,"Used U-Series v.2 15"" Subwoofer",D2,out_of_stock,44766,44766,,,
+2026-12-02T06:17:15Z,store-310,10658987180342,53887460049206,,Used SFB8000 Amplifier,Default Title,out_of_stock,33599,33599,41999,41999,
 2026-12-02T06:17:15Z,sunski,8884987729,32145283281,dipsea,Dipsea,Tortoise Aqua,price_up,3800,5800,5800,5800,52.6
 2026-12-02T06:17:15Z,sunski,8884987729,32145283281,dipsea,Dipsea,Tortoise Aqua,discount_end,3800,5800,5800,5800,
 2026-12-02T06:17:15Z,sunski,9851453009,37123983633,avila,Avila,Black Slate,price_up,4400,6800,6800,6800,54.5
