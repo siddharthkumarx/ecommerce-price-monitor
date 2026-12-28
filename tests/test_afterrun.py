@@ -115,11 +115,45 @@ def test_the_held_run_of_1_december_is_red_with_its_reason_and_no_hand_restart()
 
 
 @pytest.mark.parametrize(
-    ("published", "verdict"), [(150, "GREEN"), (149, "YELLOW"), (140, "YELLOW"), (139, "RED")]
+    ("published", "listed", "verdict"),
+    [
+        # 160 listed, the size the limits were made for: 150 and 140, as before
+        (150, 160, "GREEN"),
+        (149, 160, "YELLOW"),
+        (140, 160, "YELLOW"),
+        (139, 160, "RED"),
+        # 154 listed since 28 Dec 2026 (D-097): the same share, 15 of 16 and 7 of 8 (D-098)
+        (145, 154, "GREEN"),
+        (144, 154, "YELLOW"),
+        (143, 154, "YELLOW"),  # the run of 28 Dec stays a yellow day
+        (135, 154, "YELLOW"),
+        (134, 154, "RED"),
+        # a longer list never asks for less than its share
+        (187, 200, "YELLOW"),
+        (174, 200, "RED"),
+    ],
 )
-def test_the_floor_of_stores(published: int, verdict: str) -> None:
-    page = dash(stores=f"{published} of 158 stores")
-    assert judge({"stores_published": published}, pages=pages(dashboard=page)).verdict == verdict
+def test_the_floor_of_stores_is_a_share_of_the_list(
+    published: int, listed: int, verdict: str
+) -> None:
+    run = {"stores_published": published, "stores_ok": published, "stores_total": listed}
+    page = dash(stores=f"{published} of {listed} stores")
+    home = site(ok=str(published)).replace(">158<", f">{listed}<")
+    shown = pages(dashboard=page, home=home, live=home)
+    assert judge(run, pages=shown).verdict == verdict
+
+
+def test_a_list_that_breaks_down_in_a_day_is_red_though_all_its_stores_were_read() -> None:
+    run = {"stores_published": 30, "stores_ok": 30, "stores_total": 30}
+    home = site(ok="30").replace(">158<", ">30<")
+    shown = pages(dashboard=dash(stores="30 of 30 stores"), home=home, live=home)
+    before = {**BEFORE, "stores_total": 158}
+    assert judge(run, before=before, pages=shown).verdict == "RED"
+
+
+@pytest.mark.parametrize("listed", [None, 0, "many"])
+def test_a_run_without_the_size_of_its_list_keeps_the_old_limits(listed: object) -> None:
+    assert afterrun.floors(listed) == (150, 140)
 
 
 def test_no_rows_is_red() -> None:

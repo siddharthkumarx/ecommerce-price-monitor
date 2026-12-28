@@ -179,3 +179,59 @@ def test_a_proof_whose_re_read_was_refused_counts_by_its_own_date(tmp_path: Path
     assert verdict("proven 2026-11-05" + refused).startswith("DIFFERS")  # far too old
     # An earlier run of the same day proved it (a same-day retry): as good as yesterday's.
     assert not verdict(f"proven {last['started_at'][:10]}").startswith("DIFFERS")
+
+
+def test_a_held_store_that_showed_us_dollars_counts_as_one_that_showed_them(tmp_path: Path) -> None:
+    """28 Dec 2026: the run read a store's page, saw US dollars, and a check then held the
+    store for its new size. The page counted it, as its words say; the recount did not."""
+    root = _copy(tmp_path)
+    name = "README: stores that showed US dollars today, and on an earlier day"
+
+    def verdict() -> str:
+        rows = {row[0]: row for row in _recount().recount(root).rows}
+        return str(rows[name][3])
+
+    assert not verdict().startswith("DIFFERS")
+    path = root / "data" / "runs.jsonl"
+    runs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+    last = [r for r in runs if r.get("published")][-1]
+    detail_path = root / "data" / last["detail"]
+    detail = json.loads(detail_path.read_text(encoding="utf-8"))
+    showed = [s for s in detail["stores"] if (s["status"], s["currencies"]) == ("ok", ["USD"])]
+    if not showed:  # a day on which every proof was an earlier one
+        return
+    store = showed[0]
+    store["status"] = "held"
+    store["currency_check"] = "not proven"  # what some holds leave behind
+    last["published"].remove(store["store_id"])
+    path.write_text("".join(json.dumps(r) + "\n" for r in runs), encoding="utf-8")
+    detail_path.write_text(json.dumps(detail), encoding="utf-8")
+    assert not verdict().startswith("DIFFERS")
+    store["currencies"] = []  # one store less showed them: a wrong page
+    detail_path.write_text(json.dumps(detail), encoding="utf-8")
+    assert verdict().startswith("DIFFERS")
+
+
+def test_a_part_of_a_second_is_no_difference_in_minutes(tmp_path: Path) -> None:
+    """25 Dec 2026: 3,891.7 seconds on the clock are 64.9 minutes, the two times of the record
+    are 3,891 seconds apart, 64.8 minutes."""
+    root = _copy(tmp_path)
+    path = root / "data" / "runs.jsonl"
+    runs = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+    last = [r for r in runs if r.get("published")][-1]
+    last["started_at"], last["finished_at"] = "2026-12-25T06:17:11Z", "2026-12-25T07:22:02Z"
+    path.write_text("".join(json.dumps(r) + "\n" for r in runs), encoding="utf-8")
+    readme = root / "README.md"
+    text = readme.read_text(encoding="utf-8")
+
+    def verdict(minutes: str) -> str:
+        told, n = re.subn(r"(page requests in )[\d.]+( minutes)", rf"\g<1>{minutes}\2", text)
+        assert n == 1
+        readme.write_text(told, encoding="utf-8")
+        rows = {row[0]: row for row in _recount().recount(root).rows}
+        return str(rows["README: page requests, in minutes"][3])
+
+    assert not verdict("64.9").startswith("DIFFERS")
+    assert not verdict("64.8").startswith("DIFFERS")
+    assert verdict("65.0").startswith("DIFFERS")
+    assert verdict("64.7").startswith("DIFFERS")

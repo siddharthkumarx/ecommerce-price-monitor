@@ -459,7 +459,9 @@ def recount(root: Path) -> Recount:
         )
     m = re.search(r"(\d+) stores? showed US dollars on (?:their|its) page, (\d+) more", readme)
     if m:
-        today = sum(1 for s in stores if s.get("currency_check") == "proven today")
+        # Every store whose page showed US dollars and nothing else in this run, also one that a
+        # check held after (as above). Not the label "proven today": a held store can lose it.
+        today = sum(1 for s in detail.get("stores") or [] if s.get("currencies") == ["USD"])
         # A proof of the last 7 days counts, also on a day its weekly re-read was refused
         # ("proven 2026-12-20; re-proof due (weekly re-proof) not done: ..."), and one of an
         # earlier run of the same day (a same-day retry).
@@ -480,11 +482,15 @@ def recount(root: Path) -> Recount:
         )
     m = re.search(r"([\d,]+) page requests in ([\d.]+) minutes", readme)
     if m:
-        took = (when(last["finished_at"]) - when(last["started_at"])).total_seconds() / 60
+        # The page counts parts of a second, the two times are whole seconds: the same run can
+        # round to 64.9 and 64.8 minutes. Within that second (and 3 of rounding) it is the same.
+        seconds = (when(last["finished_at"]) - when(last["started_at"])).total_seconds()
+        told = float(m.group(2))
+        took = told if abs(told * 60 - seconds) <= 4 else round(seconds / 60, 1)
         out.claim(
             "README: page requests, in minutes",
             (number(m.group(1)), float(m.group(2))),
-            (sum(int(s.get("requests") or 0) for s in detail.get("stores") or []), round(took, 1)),
+            (sum(int(s.get("requests") or 0) for s in detail.get("stores") or []), took),
             "README.md",
         )
     m = re.search(r"(\d+) stores? left the list", readme)

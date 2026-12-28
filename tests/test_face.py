@@ -187,3 +187,39 @@ def test_a_website_page_that_was_not_read_proves_nothing_about_the_offer() -> No
     report = judge({face.ROOT + "pricing/": (0, "")})
     assert report.verdict == "GREEN"
     assert f"not compared: lowest price a month, {face.ROOT}pricing/ was not read" in report.notes
+
+
+@pytest.mark.parametrize(
+    ("path", "words", "found"),
+    [
+        # what the four pages said on 28 Dec 2026
+        ("services/product-data-extraction/", "then you pick a plan or it simply ends", True),
+        ("services/product-data-extraction/", "daily or weekly on a fixed schedule", True),
+        ("services/white-label-data/", "Plans from $99 a month. Month-to-month.", True),
+        ("services/white-label-data/", "then the 14-day free pilot", True),
+        ("services/custom-data-feeds/", "From $99 a month, setup included.", True),
+        ("solutions/map-monitoring/", "Which plan fits?", True),
+        ("solutions/map-monitoring/", "Daily Monitor $249 /month", True),
+        # what they say now, and the plans' words where they belong
+        ("services/product-data-extraction/", "$99 once for 1 store, delivered once.", False),
+        ("services/white-label-data/", "from $59 a month per client, a free 30-day pilot", False),
+        ("services/custom-data-feeds/", "A fixed monthly price for your feed", False),
+        ("solutions/map-monitoring/", "Never part of the listed plans. Listed at $99.99.", False),
+        ("solutions/stock-availability/", "Which plan fits? From $99 a month.", False),
+    ],
+)
+def test_a_page_with_its_own_offer_does_not_carry_the_plans_words(
+    path: str, words: str, found: bool
+) -> None:
+    url = face.ROOT + path
+    sitemap = pages()[face.SITEMAP][1] + f"<url><loc>{url}</loc></url>"
+    page = f"<h1>Service</h1>{TEXT}<p>{words}</p>"
+    report = judge({face.SITEMAP: (200, sitemap), url: (200, page)})
+    assert report.verdict == ("YELLOW" if found else "GREEN")
+    assert any(url in r for r in report.reasons) is found
+
+
+def test_a_page_with_its_own_offer_that_was_not_read_is_said() -> None:
+    report = judge()  # the four pages are not in this sitemap
+    assert report.verdict == "GREEN"
+    assert sum(n.startswith("not compared: the offer of") for n in report.notes) == 4

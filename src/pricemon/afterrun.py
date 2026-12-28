@@ -7,9 +7,9 @@ for a passing cause. This check looks at the result, about an hour after the slo
 a reader does: ``data/status.json``, the public feed, and the pages that show the numbers.
 
 - RED (exit 1, so GitHub's failure email goes out): no run by 07:30 UTC, a held or crashed
-  run, no rows, under 140 stores published, a feed that is not the run's, or a page that
+  run, no rows, under 7 of 8 stores published, a feed that is not the run's, or a page that
   shows an empty number or a number that is not the run's.
-- YELLOW (exit 0, a line on the ``after-run`` issue): 140 to 149 stores, a store that was
+- YELLOW (exit 0, a line on the ``after-run`` issue): under 15 of 16 stores, a store that was
   not updated two runs in a row, the site still on the run before after 12:30 UTC, no
   page readable at all, or the jobs or comparison dashboard broken.
 - With ``--face`` also every page a visitor can open (``face.py``, D-094).
@@ -41,6 +41,9 @@ from pricemon.schedule import latest_slot
 
 RUN_DUE = (7, 30)  # UTC: a run of the 06:17 slot has started long before this
 SITE_DUE = (12, 30)  # UTC: from here on yesterday's numbers on the site are late
+# The least stores a run must publish, as a share of the list (D-098): made for 160 listed
+# stores as 150 and 140, and no longer right in numbers when the list is shorter or longer.
+LIST_SIZE = 160
 MIN_GREEN = 150
 MIN_YELLOW = 140
 PUBLISHED = frozenset({"ok", "partial"})
@@ -83,6 +86,12 @@ class Report:
         lines += [f"- {r}" for r in self.reasons]
         lines += [f"- note: {n}" for n in self.notes]
         return "\n".join([*lines, "", self.marker, ""])
+
+
+def floors(listed: object) -> tuple[int, int]:
+    """The least stores for GREEN and for YELLOW, for a list of this many stores."""
+    size = listed if isinstance(listed, int) and listed > 0 else LIST_SIZE
+    return -(-size * MIN_GREEN // LIST_SIZE), -(-size * MIN_YELLOW // LIST_SIZE)
 
 
 def _parse(value: object) -> datetime | None:
@@ -254,6 +263,10 @@ def check(
     published = int(run.get("stores_published") or 0)
     rows = int(run.get("rows_published") or 0)
     total = run.get("stores_total")
+    # Measured on the longer of today's and yesterday's list: a list that breaks down in one
+    # day must not make its own few stores look complete.
+    sizes = [n for n in (total, previous.get("stores_total")) if isinstance(n, int)]
+    green, yellow = floors(max(sizes, default=None))
     report.numbers = (
         f"Run {report.run_id}: {run.get('status')}, {published} of {total} stores published, "
         f"{rows:,} rows, {int(run.get('rows_live') or 0):,} live."
@@ -272,10 +285,10 @@ def check(
         return report
     if rows <= 0:
         report.add("RED", "the run published no rows")
-    elif published < MIN_YELLOW:
-        report.add("RED", f"only {published} stores published (under {MIN_YELLOW})")
-    elif published < MIN_GREEN:
-        report.add("YELLOW", f"{published} stores published (under {MIN_GREEN})")
+    elif published < yellow:
+        report.add("RED", f"only {published} of {total} stores published (under {yellow})")
+    elif published < green:
+        report.add("YELLOW", f"{published} of {total} stores published (under {green})")
 
     before = _parse(previous.get("started_at"))
     for store in run.get("stores_not_updated") or []:

@@ -4,7 +4,8 @@
 asks the plain question for all of them, once a look, without knowing the run:
 
 - steadydata.co: every page of the sitemap opens, has a headline and text, shows no empty
-  number, and links to no page of ours that is gone; the two request forms are there.
+  number, and links to no page of ours that is gone; the two request forms are there. A page
+  with its own offer does not carry the words of the monthly plans (D-098).
 - compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
   what is shown is at most two days old.
 - monitor.steadydata.co offers what the website offers: the same free sample and lowest price.
@@ -40,6 +41,19 @@ OFFER = (
     ("products in the free sample", r"up to (\d+) of your products", ROOT + "free-sample/"),
     ("hours to the free sample", r"within (\d+) hours you see", ROOT + "free-sample/"),
     ("lowest price a month", r"from \$(\d+) a month", ROOT + "pricing/"),
+)
+# Pages that sell something else than a monthly plan, and the plans' words that would tell a
+# buyer a second, wrong offer there (D-098). The menu's own words are on every page: not used.
+PLAN_WORDS = r"Weekly Watch|Daily Monitor|Pricing Desk|\$249\b|\$449\b|pick a plan|which plan fits"
+OWN_OFFER = (
+    (
+        "services/product-data-extraction/",
+        "a file delivered once",
+        r"weekly on a fixed schedule",
+    ),
+    ("services/white-label-data/", "partner prices", r"from \$99\b|14-day"),
+    ("services/custom-data-feeds/", "a fixed quote", r"from \$99\b"),
+    ("solutions/map-monitoring/", "a fixed quote", r"14-day"),
 )
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
@@ -133,6 +147,17 @@ def _site(
     return words
 
 
+def _own_offer(words: dict[str, str], report: Report) -> None:
+    """A page with its own offer tells only that one. A page that was not read says nothing."""
+    for path, offer, plans in OWN_OFFER:
+        if ROOT + path not in words:
+            report.notes.append(f"not compared: the offer of {ROOT}{path}, it was not read")
+            continue
+        found = re.search(f"{plans}|{PLAN_WORDS}", words[ROOT + path], re.IGNORECASE)
+        if found:
+            report.add("YELLOW", f'{ROOT}{path} sells {offer} and also says "{found.group(0)}"')
+
+
 def _offer(page: _Reader, words: dict[str, str], report: Report) -> None:
     """The dashboard promises what the website promises. A website page that was not read
     proves nothing; one that no longer says it this way needs a new word here."""
@@ -191,6 +216,7 @@ def check_face(
 ) -> None:
     """Adds what a visitor would meet to the report of the day."""
     words = _site(report, get, pause)
+    _own_offer(words, report)
     page = _opens(MONITOR, get(MONITOR), report)
     if page is not None:
         _offer(page, words, report)

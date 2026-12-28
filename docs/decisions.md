@@ -2517,3 +2517,26 @@ requests, 35 minutes, no 429).
   wherever it stands alone in a run record.
 
 Tests: `tests/test_retire.py`, `tests/test_owner_signals.py`.
+
+## D-098 - The after-run check counts by share of the list, and reads four pages for a second offer (2026-12-28, branch `fix-1228-limits`)
+
+- **The limits.** 150 stores for GREEN and 140 for no RED were set for 160 listed stores (D-090).
+  Since D-097 the list has 154, and it may shrink again on 2 Jan. A fixed number then turns a day
+  with the same share of stores red. The check now asks for the same share: 15 of 16 for GREEN,
+  7 of 8 for no RED, rounded up: 150 and 140 of 160, 145 and 135 of 154. It is measured on the
+  longer of today's and yesterday's list, so a list that breaks down in one day stays RED. The run
+  of 28 Dec (143 of 154) stays YELLOW. The same-day retry (D-087) and the floor of the list itself (D-084) keep their
+  150: they are about the list, not about a day.
+- **A second offer.** On 28 Dec four pages of steadydata.co sold one thing and carried the words of
+  the monthly plans too: "daily or weekly" for a file delivered once, $99 beside the partner price
+  of $59, a 14-day pilot beside the agencies' 30 days, the three plans under "never part of the
+  listed plans". The pages are repaired (steadydata-site, `_dev/tests/own_offer.py`); the free
+  check reads the live ones for those words.
+- **The recount and a held store.** `scripts/recount.py` was red on the run of 28 Dec: the page said
+  34 stores showed US dollars on their page, the recount found 33. The page was right by its own
+  words: the 34th store was read, showed dollars, and was held afterwards because its catalog grew
+  from 1,740 to 2,357 rows. The recount now counts it too, as it already did for the second source.
+- **The recount and the minutes.** It was red on 25 Dec too: 64.9 minutes on the page, 64.8 from the
+  record's two times, which are whole seconds. Less than that second is no difference any more.
+
+Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
