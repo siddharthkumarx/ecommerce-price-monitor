@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-27T12:18:12Z",
+  "generated_at": "2026-12-28T07:45:57Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 54,
-  "runs_total": 68,
-  "runs_good": 66,
+  "days_running": 55,
+  "runs_total": 69,
+  "runs_good": 67,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 59,
+    "delivered": 60,
     "complete_share": 0.9,
-    "delivered_complete": 51,
+    "delivered_complete": 52,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 42,
-      "on_time": 42,
+      "slots": 43,
+      "on_time": 43,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 60,
-    "on_time": 42,
+    "slots": 61,
+    "on_time": 43,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,22 +54,24 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261227T061710Z",
-    "started_at": "2026-12-27T06:17:10Z",
+    "run_id": "20261228T061709Z",
+    "started_at": "2026-12-28T06:17:09Z",
     "status": "partial",
-    "duration_s": 5996.4,
-    "stores_ok": 145,
-    "stores_total": 160,
-    "stores_published": 145,
-    "stores_stale": 15,
-    "stores_ok_share": 0.906,
-    "rows_live": 107390,
-    "rows_observed": 78359,
-    "rows_published": 78359,
-    "rows_carried": 29031,
-    "hold_reasons": [],
+    "duration_s": 5328.2,
+    "stores_ok": 143,
+    "stores_total": 154,
+    "stores_published": 143,
+    "stores_stale": 11,
+    "stores_ok_share": 0.929,
+    "rows_live": 103877,
+    "rows_observed": 83244,
+    "rows_published": 80887,
+    "rows_carried": 22990,
+    "hold_reasons": [
+      "bad-birdie: rows rose from 1740 to 2357"
+    ],
     "held_label": null,
-    "next_run_at": "2026-12-28T06:17:00Z",
+    "next_run_at": "2026-12-29T06:17:00Z",
     "stores_not_updated": [
       {
         "last_ok_at": "2026-12-25T06:17:11Z",
@@ -79,15 +81,15 @@
       },
       {
         "last_ok_at": "2026-12-23T06:17:13Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
+        "reason": "held by a check: bad-birdie: rows rose from 1740 to 2357",
+        "status": "held",
         "store_id": "bad-birdie"
       },
       {
-        "last_ok_at": "2026-12-26T06:17:14Z",
+        "last_ok_at": "2026-12-27T06:17:10Z",
         "reason": "retries exhausted: http 429",
         "status": "failed",
-        "store_id": "big-agnes"
+        "store_id": "get-rx-d"
       },
       {
         "last_ok_at": "2026-12-25T06:17:11Z",
@@ -120,28 +122,10 @@
         "store_id": "maple-landmark"
       },
       {
-        "last_ok_at": "2026-12-26T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "store-313"
-      },
-      {
-        "last_ok_at": "2026-12-26T06:17:14Z",
-        "reason": "/products.json page 1: http 404, not a catalog",
-        "status": "failed",
-        "store_id": "newton-baby"
-      },
-      {
         "last_ok_at": "2026-12-24T06:17:14Z",
         "reason": "retries exhausted: http 429",
         "status": "failed",
         "store_id": "wildbird"
-      },
-      {
-        "last_ok_at": "2026-12-26T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "taos-footwear"
       },
       {
         "last_ok_at": "2026-12-24T06:17:14Z",
@@ -154,18 +138,12 @@
         "reason": "retries exhausted: http 429",
         "status": "failed",
         "store_id": "gill-marine"
-      },
-      {
-        "last_ok_at": "2026-12-24T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "store-314"
       }
     ],
     "stores_resting": 0,
     "resting": []
   },
-  "rows_today": 78359,
-  "stores_read_today": 145,
-  "stores_listed": 160
+  "rows_today": 80887,
+  "stores_read_today": 143,
+  "stores_listed": 154
 }
