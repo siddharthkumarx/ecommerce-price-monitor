@@ -2540,3 +2540,12 @@ Tests: `tests/test_retire.py`, `tests/test_owner_signals.py`.
   record's two times, which are whole seconds. Less than that second is no difference any more.
 
 Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
+
+## D-099 - The free check finds a year that is over in a title or headline (2026-12-29, branch `fix-1229-year`)
+
+- A guide of steadydata.co was called "How to choose ... (2026)", three days before 2027. The title has no
+  year now. The check calls a page YELLOW when a year in brackets in its title or headline is over.
+- A report about a month ("US online store prices, November 2026") has no brackets and keeps its date.
+- **The recount and a store that rests.** `scripts/recount.py` was red on the run of 29 Dec: the first store to
+  rest (D-056) since it was written has live rows, and the recount only knew stores that were not updated.
+  The run log lists the two apart; the recount reads both now. The published numbers were right.

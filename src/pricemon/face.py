@@ -5,7 +5,8 @@ asks the plain question for all of them, once a look, without knowing the run:
 
 - steadydata.co: every page of the sitemap opens, has a headline and text, shows no empty
   number, and links to no page of ours that is gone; the two request forms are there. A page
-  with its own offer does not carry the words of the monthly plans (D-098).
+  with its own offer does not carry the words of the monthly plans (D-098). No title or
+  headline names a year in brackets that is over (D-099).
 - compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
   what is shown is at most two days old.
 - monitor.steadydata.co offers what the website offers: the same free sample and lowest price.
@@ -55,6 +56,8 @@ OWN_OFFER = (
     ("services/custom-data-feeds/", "a fixed quote", r"from \$99\b"),
     ("solutions/map-monitoring/", "a fixed quote", r"14-day"),
 )
+HEADLINE = re.compile(r"<(title|h1)\b[^>]*>(.*?)</\1>", re.S)
+YEAR = re.compile(r"\((20\d\d)\)")
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
 MAX_AGE = timedelta(hours=48)
@@ -108,7 +111,10 @@ def _links(url: str, html: str) -> set[str]:
 
 
 def _site(
-    report: Report, get: Callable[[str], Answer], pause: Callable[[float], None]
+    report: Report,
+    now: datetime,
+    get: Callable[[str], Answer],
+    pause: Callable[[float], None],
 ) -> dict[str, str]:
     """Checks every page of the sitemap; returns the words of those it could read."""
     words: dict[str, str] = {}
@@ -134,6 +140,9 @@ def _site(
         words[url] = " ".join(" ".join(page.texts).split())
         if not re.search(r"<h1\b", answer[1]):
             report.add("RED", f"{url} has no headline")
+        heads = " ".join(m.group(2) for m in HEADLINE.finditer(answer[1]))
+        for year in sorted({y for y in YEAR.findall(heads) if int(y) < now.year}):
+            report.add("YELLOW", f"{url} still says ({year}) in its title or headline")
         if url in FORMS and not FORM_ACTION.search(answer[1]):
             report.add("RED", f"{url} has no request form")
         for target in _links(url, answer[1]):
@@ -215,7 +224,7 @@ def check_face(
     pause: Callable[[float], None] = time.sleep,
 ) -> None:
     """Adds what a visitor would meet to the report of the day."""
-    words = _site(report, get, pause)
+    words = _site(report, now, get, pause)
     _own_offer(words, report)
     page = _opens(MONITOR, get(MONITOR), report)
     if page is not None:

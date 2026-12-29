@@ -340,6 +340,8 @@ def recount(root: Path) -> Recount:
             {row["store_id"] for row in snapshot}
             - set(last["published"])
             - {str(s.get("store_id")) for s in last.get("stores_not_updated") or []}
+            # a store that rests (D-056) is listed apart; its last good rows stay live, dated
+            - {str(s.get("store_id")) for s in last.get("stores_resting") or []}
         ),
         "snapshot.csv",
     )

@@ -67,6 +67,20 @@ def test_the_zero_of_26_december_is_red(shown: str) -> None:
     assert judge({face.JOBS: (200, jobs(roles=shown))}).verdict == "RED"
 
 
+def test_a_year_that_is_over_is_yellow_from_the_first_of_january() -> None:
+    guide = face.ROOT + "guides/g1/"
+    body = f"<title>How to choose (2026)</title><h1>Prices, November 2026</h1>{TEXT}"
+    new_year = datetime(2027, 1, 1, 0, 11, tzinfo=UTC)
+    fresh = {
+        face.COMPARE: (200, compare(prices="2026-12-31 14:27", held=False)),
+        face.JOBS: (200, jobs(day="2026-12-31")),
+    }
+    assert judge({guide: (200, body)}).verdict == "GREEN"  # 2026 is not over yet
+    report = judge({**fresh, guide: (200, body)}, new_year)
+    assert report.reasons == [f"YELLOW: {guide} still says (2026) in its title or headline"]
+    assert judge(fresh, new_year).verdict == "GREEN"  # a report on a month keeps its date
+
+
 def test_old_data_is_yellow_after_two_days() -> None:
     late = datetime(2026, 12, 26, 15, 8, tzinfo=UTC)
     report = judge(now=late)
