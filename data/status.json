@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-28T07:45:57Z",
+  "generated_at": "2026-12-29T07:11:09Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 55,
-  "runs_total": 69,
-  "runs_good": 67,
+  "days_running": 56,
+  "runs_total": 70,
+  "runs_good": 68,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 60,
+    "delivered": 61,
     "complete_share": 0.9,
-    "delivered_complete": 52,
+    "delivered_complete": 53,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 43,
-      "on_time": 43,
+      "slots": 44,
+      "on_time": 44,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 61,
-    "on_time": 43,
+    "slots": 62,
+    "on_time": 44,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,96 +54,42 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261228T061709Z",
-    "started_at": "2026-12-28T06:17:09Z",
+    "run_id": "20261229T061713Z",
+    "started_at": "2026-12-29T06:17:13Z",
     "status": "partial",
-    "duration_s": 5328.2,
-    "stores_ok": 143,
+    "duration_s": 3236.2,
+    "stores_ok": 152,
     "stores_total": 154,
-    "stores_published": 143,
-    "stores_stale": 11,
-    "stores_ok_share": 0.929,
-    "rows_live": 103877,
-    "rows_observed": 83244,
-    "rows_published": 80887,
-    "rows_carried": 22990,
+    "stores_published": 152,
+    "stores_stale": 2,
+    "stores_ok_share": 0.987,
+    "rows_live": 104262,
+    "rows_observed": 94583,
+    "rows_published": 94583,
+    "rows_carried": 9679,
     "hold_reasons": [
-      "bad-birdie: rows rose from 1740 to 2357"
+      "bad-birdie: rows rose from 1740 to 2307"
     ],
     "held_label": null,
-    "next_run_at": "2026-12-29T06:17:00Z",
+    "next_run_at": "2026-12-30T06:17:00Z",
     "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-25T06:17:11Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "linsoul"
-      },
-      {
-        "last_ok_at": "2026-12-23T06:17:13Z",
-        "reason": "held by a check: bad-birdie: rows rose from 1740 to 2357",
-        "status": "held",
-        "store_id": "bad-birdie"
-      },
-      {
-        "last_ok_at": "2026-12-27T06:17:10Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "get-rx-d"
-      },
-      {
-        "last_ok_at": "2026-12-25T06:17:11Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "fringe-studio"
-      },
-      {
-        "last_ok_at": "2026-12-24T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "bodyguardz"
-      },
-      {
-        "last_ok_at": "2026-12-26T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "sabrent"
-      },
-      {
-        "last_ok_at": "2026-12-24T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "angel-dear"
-      },
-      {
-        "last_ok_at": "2026-12-26T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "maple-landmark"
-      },
-      {
-        "last_ok_at": "2026-12-24T06:17:14Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "wildbird"
-      },
       {
         "last_ok_at": "2026-12-24T06:17:14Z",
         "reason": "retries exhausted: http 429",
         "status": "failed",
         "store_id": "freda-salvador"
-      },
-      {
-        "last_ok_at": "2026-12-25T06:17:11Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "gill-marine"
       }
     ],
-    "stores_resting": 0,
-    "resting": []
+    "stores_resting": 1,
+    "resting": [
+      {
+        "store_id": "angel-dear",
+        "until": "2027-01-05T06:17:13Z",
+        "last_ok_at": "2026-12-24T06:17:14Z"
+      }
+    ]
   },
-  "rows_today": 80887,
-  "stores_read_today": 143,
+  "rows_today": 94583,
+  "stores_read_today": 152,
   "stores_listed": 154
 }
