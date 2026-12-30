@@ -71,7 +71,7 @@ A store joins only after clean reads, and one that stops reading cleanly leaves:
 - **Doubtful data is held back, not guessed.** A row, a store or a whole run that looks wrong is held, and the last good data stays live. Latest run: 0 rows set aside, not held.
 - **Nothing silently missing.** A store that was not updated keeps its last good prices, marked with the day they were read. Latest run: 144 of 154 stores updated; 9 kept their previous prices; 1 resting.
 - **A store that moved is taken out, not shown stale.** Now: none.
-- **Collected politely.** Public pages only, robots.txt respected, one page every few seconds. Latest run: 553 page requests in 85.9 minutes, and no store blocked us.
+- **Collected politely.** Public pages only, robots.txt respected, one page every few seconds. Latest run: 553 page requests in 85.9 minutes, and 8 stores asked us to slow down before their catalog was read: we stopped there, and the last good prices stayed live.
 
 Every rule behind these lines: [docs/method.md](docs/method.md).
 

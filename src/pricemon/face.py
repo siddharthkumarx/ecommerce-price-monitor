@@ -14,7 +14,9 @@ asks the plain question for all of them, once a look, without knowing the run:
 
 RED: a visitor meets something dead, empty or zero. YELLOW: old data, or a page that no longer
 has the words this check looks for. A page that could not be reached is "not read", never a
-fault. It reads our own pages only, never a store. Standard library only.
+fault. A page that turns this computer away (HTTP 403, 429) may be open to everybody else:
+another computer looks first, and only its refusal is a fault (D-100). It reads our own pages
+only, never a store. Standard library only.
 """
 
 from __future__ import annotations
@@ -61,6 +63,9 @@ YEAR = re.compile(r"\((20\d\d)\)")
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
 MAX_AGE = timedelta(hours=48)
+# "Not you", said to one computer: on 29 Dec 2026 steadydata.co answered 403 to one GitHub
+# machine at 15:51, and a second one read all 57 pages two minutes later (D-100).
+REFUSALS = (403, 429)
 
 Answer = tuple[int, str]  # HTTP status and text; status 0 = could not be reached
 
@@ -82,11 +87,22 @@ def fetch(url: str) -> Answer:
     return answer
 
 
-def _opens(url: str, answer: Answer, report: Report) -> _Reader | None:
+def _turned_away(url: str, status: int, report: Report, last_look: bool) -> bool:
+    """This computer was refused and another one will look: noted, not judged."""
+    if last_look or status not in REFUSALS:
+        return False
+    report.refused.append(url)
+    report.notes.append(f"refused here, another computer looks: {url} (HTTP {status})")
+    return True
+
+
+def _opens(url: str, answer: Answer, report: Report, last_look: bool) -> _Reader | None:
     """The page as a visitor reads it, or None when there is nothing to read."""
     status, html = answer
     if status == 0:
         report.notes.append(f"not read: {url}")
+        return None
+    if _turned_away(url, status, report, last_look):
         return None
     if status != 200:
         report.add("RED", f"{url} does not open (HTTP {status})")
@@ -115,12 +131,15 @@ def _site(
     now: datetime,
     get: Callable[[str], Answer],
     pause: Callable[[float], None],
+    last_look: bool,
 ) -> dict[str, str]:
     """Checks every page of the sitemap; returns the words of those it could read."""
     words: dict[str, str] = {}
     status, xml = get(SITEMAP)
     if status == 0:
         report.notes.append(f"not read: {SITEMAP}")
+        return words
+    if _turned_away(SITEMAP, status, report, last_look):
         return words
     pages = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", xml)
     if status != 200 or not pages:
@@ -133,7 +152,7 @@ def _site(
     for url in pages:
         pause(0.5)
         answer = get(url)
-        page = _opens(url, answer, report)
+        page = _opens(url, answer, report, last_look)
         if page is None:
             continue
         opened += 1
@@ -150,7 +169,7 @@ def _site(
     for target in sorted(set(linked) - set(pages)):
         pause(0.5)
         code = get(target)[0]
-        if code >= 400:
+        if code >= 400 and not _turned_away(target, code, report, last_look):
             report.add("RED", f"{linked[target]} links to {target}, which is gone (HTTP {code})")
     report.notes.append(f"steadydata.co: {opened} of {len(pages)} pages open")
     return words
@@ -222,21 +241,22 @@ def check_face(
     now: datetime,
     get: Callable[[str], Answer] = fetch,
     pause: Callable[[float], None] = time.sleep,
+    last_look: bool = False,
 ) -> None:
     """Adds what a visitor would meet to the report of the day."""
-    words = _site(report, now, get, pause)
+    words = _site(report, now, get, pause, last_look)
     _own_offer(words, report)
-    page = _opens(MONITOR, get(MONITOR), report)
+    page = _opens(MONITOR, get(MONITOR), report, last_look)
     if page is not None:
         _offer(page, words, report)
-    page = _opens(COMPARE, get(COMPARE), report)
+    page = _opens(COMPARE, get(COMPARE), report, last_look)
     if page is not None:
         _number(COMPARE, page, "Products compared", report)
         stamp = r"(\d{4}-\d\d-\d\d \d\d:\d\d) UTC"
         held = "Prices from " in " ".join(page.texts)
         _age(COMPARE, page, f"Prices from {stamp}" if held else stamp, now, report)
-    page = _opens(JOBS, get(JOBS), report)
+    page = _opens(JOBS, get(JOBS), report, last_look)
     if page is not None:
         _number(JOBS, page, "Open roles", report)
         _age(JOBS, page, r"Latest run (\d{4}-\d\d-\d\d)", now, report)
-    _opens(FOUNDER, get(FOUNDER), report)
+    _opens(FOUNDER, get(FOUNDER), report, last_look)

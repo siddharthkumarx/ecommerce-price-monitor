@@ -69,6 +69,13 @@ class Report:
     reasons: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     numbers: str = ""
+    refused: list[str] = field(default_factory=list)  # pages that turned this computer away
+
+    @property
+    def again(self) -> bool:
+        """Another computer has to look before anything is said (D-100). A finding of its own
+        that is RED does not wait for that."""
+        return bool(self.refused) and self.verdict != "RED"
 
     def add(self, verdict: str, reason: str) -> None:
         if ORDER[verdict] > ORDER[self.verdict]:
@@ -398,6 +405,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--now", default="", help="ISO time to judge at (default: now)")
     p.add_argument("--pages", action="store_true", help="read the monitor's own pages too")
     p.add_argument("--face", action="store_true", help="open every page a visitor can (D-094)")
+    p.add_argument("--last-look", action="store_true", help="a refusal is a fault now (D-100)")
     p.add_argument("--wait", type=int, default=0, help="seconds to wait for the site")
     p.add_argument("--json", type=Path, default=None)
     p.add_argument("--out", type=Path, default=None)
@@ -418,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.face:
         from pricemon.face import check_face  # it reads this module
 
-        check_face(report, clock())
+        check_face(report, clock(), last_look=a.last_look)
     print(report.markdown())
     if a.out:
         a.out.write_text(report.markdown())
@@ -431,6 +439,7 @@ def main(argv: list[str] | None = None) -> int:
                     "run_id": report.run_id,
                     "marker": report.marker,
                     "reasons": report.reasons,
+                    "again": report.again,
                 },
                 indent=1,
             )

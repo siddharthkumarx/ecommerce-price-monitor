@@ -2549,3 +2549,18 @@ Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
 - **The recount and a store that rests.** `scripts/recount.py` was red on the run of 29 Dec: the first store to
   rest (D-056) since it was written has live rows, and the recount only knew stores that were not updated.
   The run log lists the two apart; the recount reads both now. The published numbers were right.
+
+## D-100 - A refusal is looked at from a second computer, and the README says who slowed us (2026-12-30, branch `fix-1230-refused`)
+
+- **Problem.** On 29 Dec at 15:51 the free check called steadydata.co closed (RED, HTTP 403 for the sitemap). The
+  site was open: it had refused that one GitHub machine, 1 of 16 looks, and a second machine read all 57 pages two
+  minutes later. From January this check is the main guard of our pages, so a false alarm costs as much as a miss.
+- **Now.** HTTP 403 and 429 from a page of ours are noted, not judged. The job then says nothing (no issue, no mail)
+  and a second job, on another machine, looks at everything again with `--last-look`: a page that refuses this one
+  too is RED. Any other error (404, 5xx, an empty page, a zero) is RED at once, as before, also when some other page
+  refused us in the same look.
+- **Rejected:** asking the same page again from the same machine (the refusal is about its address), and leaving 403
+  out of the check (a site that really shuts everybody out would stay unseen).
+- **README.** The line on polite collection said "no store blocked us" on days when stores had answered "slow down"
+  (HTTP 429) until they were left out: 8 of 154 on 30 Dec. It names their number now, in the words of the dashboard
+  (D-095), and says "no store turned us away" only when that is true.

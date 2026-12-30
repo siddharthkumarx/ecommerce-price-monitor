@@ -5,6 +5,7 @@ The texts are those of the live pages of 26 Dec 2026. On that day compare.steady
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -46,10 +47,14 @@ def pages() -> dict[str, tuple[int, str]]:
     return found
 
 
-def judge(changed: dict[str, tuple[int, str]] | None = None, now: datetime = NOW) -> Report:
+def judge(
+    changed: dict[str, tuple[int, str]] | None = None,
+    now: datetime = NOW,
+    last_look: bool = False,
+) -> Report:
     known = {**pages(), **(changed or {})}
     report = Report(day="2026-12-26")
-    face.check_face(report, now, lambda url: known.get(url, (404, "")), lambda _: None)
+    face.check_face(report, now, lambda url: known.get(url, (404, "")), lambda _: None, last_look)
     return report
 
 
@@ -161,9 +166,63 @@ def test_the_workflow_asks_for_it(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert "--pages --face" in steps
 
     seen: list[Report] = []
-    monkeypatch.setattr(face, "check_face", lambda report, now: seen.append(report))
-    main(["--data", str(root / "data"), "--face", "--out", str(tmp_path / "a.md")])
-    assert len(seen) == 1
+    looks: list[bool] = []
+
+    def look(report: Report, now: datetime, last_look: bool) -> None:
+        seen.append(report)
+        looks.append(last_look)
+        report.refused.append(face.SITEMAP)
+
+    monkeypatch.setattr(face, "check_face", look)
+    out = tmp_path / "a.json"
+    common = ["--data", str(root / "data"), "--face", "--json", str(out)]
+    main(common)
+    main([*common, "--last-look"])
+    assert (len(seen), looks) == (2, [False, True])
+    assert json.loads(out.read_text())["again"] is seen[1].again
+
+
+# -- a page that turns one computer away (D-100) -------------------------------------------
+@pytest.mark.parametrize("code", [403, 429])
+@pytest.mark.parametrize("url", [face.SITEMAP, face.ROOT + "guides/g7/", face.MONITOR])
+def test_a_refusal_is_looked_at_from_another_computer_first(url: str, code: int) -> None:
+    """29 Dec 2026, 15:51: HTTP 403 for the sitemap, and the site was open."""
+    first = judge({url: (code, "")})
+    assert (first.verdict, first.reasons, first.again) == ("GREEN", [], True)
+    assert f"refused here, another computer looks: {url} (HTTP {code})" in first.notes
+    second = judge({url: (code, "")}, last_look=True)
+    assert (second.verdict, second.again) == ("RED", False)
+    assert url in second.reasons[0]
+
+
+def test_a_refused_link_waits_and_a_dead_one_does_not() -> None:
+    gone = face.ROOT + "old/"
+    body = f'<h1>Prices</h1>{TEXT}<a href="/old/">Old</a>'
+    page = {face.ROOT + "guides/g7/": (200, body)}
+    assert judge({**page, gone: (403, "")}).again
+    assert judge({**page, gone: (403, "")}, last_look=True).verdict == "RED"
+    dead = judge({**page, gone: (404, "")})
+    assert (dead.verdict, dead.again) == ("RED", False)
+
+
+def test_a_fault_seen_with_our_own_eyes_does_not_wait_for_a_second_look() -> None:
+    zero = (200, compare(products="0"))
+    report = judge({face.SITEMAP: (403, ""), face.COMPARE: zero})
+    assert (report.verdict, report.again) == ("RED", False)
+
+
+def test_the_second_look_is_the_first_one_from_another_computer() -> None:
+    root = Path(__file__).resolve().parents[1]
+    jobs_ = yaml.safe_load((root / ".github/workflows/afterrun.yml").read_text())["jobs"]
+    first, second = jobs_["check"], jobs_["second"]
+    assert second["needs"] == "check"
+    assert second["if"] == "${{ needs.check.outputs.again == 'true' }}"
+    assert first["outputs"]["again"] == "${{ steps.check.outputs.again }}"
+    assert second["steps"] == first["steps"]
+    assert (first["env"]["LAST_LOOK"], second["env"]["LAST_LOOK"]) == ("", "yes")
+    speaks = [s for s in first["steps"] if any(w in s.get("name", "") for w in ("issue", "mail"))]
+    assert len(speaks) == 2
+    assert all("steps.check.outputs.again != 'true'" in s["if"] for s in speaks)
 
 
 # -- the dashboard's offer is the website's offer (D-095) ---------------------------------

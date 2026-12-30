@@ -32,9 +32,14 @@ jobs:
     permissions:
       contents: read
       issues: write
+    # A page that turns this computer away may be open to everybody else (D-100): then this job
+    # says nothing, and the next one looks from another computer.
+    outputs:
+      again: ${{ steps.check.outputs.again }}
     env:
       GH_TOKEN: ${{ github.token }}
-    steps:
+      LAST_LOOK: ""
+    steps: &look
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.repository.default_branch }}
@@ -51,7 +56,7 @@ jobs:
         run: |
           code=0
           PYTHONPATH=src python3 -m pricemon.afterrun --data data --pages --face --wait 1500 \
-            --json after.json --out after.md || code=$?
+            --json after.json --out after.md ${LAST_LOOK:+--last-look} || code=$?
           if [ ! -s after.json ]; then
             echo "::error::the check itself failed (exit $code): nothing was judged"
             printf 'After-run check: RED\n\nThe check itself failed: nothing was judged.\n\n<!-- after-run failed -->\n' > after.md
@@ -63,11 +68,13 @@ jobs:
           report = json.load(open("after.json"))
           print("verdict=" + report["verdict"])
           print("marker=" + report["marker"])
+          print("again=" + str(bool(report.get("again"))).lower())
           PY
 
       # One open issue labelled after-run while something is wrong; the same finding on the
       # same day is written once; GREEN closes it. GitHub mails the owner for each line.
       - name: Keep the after-run issue true
+        if: ${{ steps.check.outputs.again != 'true' }}
         env:
           VERDICT: ${{ steps.check.outputs.verdict }}
           MARKER: ${{ steps.check.outputs.marker }}
@@ -98,7 +105,7 @@ jobs:
       # step starts it on time and waits until it has ended, so a mail that never runs is
       # noticed here. Only on the start by the daily run's end, so once a day.
       - name: Start the daily mail and see it end
-        if: ${{ !cancelled() && github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && steps.check.outputs.again != 'true' && github.event_name == 'workflow_run' && github.event.workflow_run.event == 'workflow_dispatch' }}
         env:
           GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
           MAIL_REPO: ${{ vars.DAILY_MAIL_REPO }}
@@ -131,3 +138,17 @@ jobs:
         run: |
           echo "::error::$(grep -m1 '^- RED' after.md || head -1 after.md)"
           exit 1
+
+  # The same look from a second computer. A page that refuses this one too is a fault.
+  second:
+    needs: check
+    if: ${{ needs.check.outputs.again == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAST_LOOK: "yes"
+    steps: *look

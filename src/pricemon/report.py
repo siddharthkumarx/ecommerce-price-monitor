@@ -288,6 +288,10 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "usd_stores": usd_stores,
         "usd_reused": usd_reused,
         "blocked": blocked,
+        # Not updated because the store kept answering "slow down" (D-100).
+        "slowed": sum(
+            1 for e in run.get("stores_not_updated") or [] if "429" in str(e.get("reason") or "")
+        ),
         "held": run.get("status") == "held",
         "hold_reasons": [h["message"] for h in run.get("guard", {}).get("holds", [])],
         "requests": run.get("requests", 0),

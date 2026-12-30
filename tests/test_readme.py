@@ -13,7 +13,7 @@ from pricemon import wording
 from pricemon.outputs import parse_iso, read_runs
 from pricemon.readme import ROOT, check_rendered, context, render
 from pricemon.readme import main as readme_main
-from pricemon.report import collect
+from pricemon.report import _quality, collect
 from pricemon.run import RunConfig, process
 from pricemon.visuals import (
     Incident,
@@ -105,6 +105,43 @@ def test_readme_renders_clean_and_in_order(two_runs: tuple[Path, Path]) -> None:
         "Built and maintained by Siddharth Kumar, Founder of SteadyData · "
         "[steadydata.co](https://steadydata.co)"
     )
+
+
+@pytest.mark.parametrize(
+    ("blocked", "reasons", "says"),
+    [
+        (0, [], ", and no store turned us away."),
+        (0, ["held by a check: rows fell from 230 to 157"], ", and no store turned us away."),
+        (
+            0,
+            ["retries exhausted: http 429"],
+            ", and 1 store asked us to slow down before its catalog was read: we stopped there, "
+            "and the last good prices stayed live.",
+        ),
+        (
+            2,
+            ["retries exhausted: http 429"] * 8 + ["blocked: http 403"] * 2,
+            ", and 2 stores blocked us (their last good prices stayed live); 8 stores asked us "
+            "to slow down before their catalog was read: we stopped there, and the last good "
+            "prices stayed live.",
+        ),
+    ],
+)
+def test_the_readme_says_who_turned_us_away(
+    two_runs: tuple[Path, Path], blocked: int, reasons: list[str], says: str
+) -> None:
+    """30 Dec 2026: "no store blocked us", on a day when 8 stores had answered 429 (D-100)."""
+    data, stores = two_runs
+    ctx = context(data, stores, ROOT / "config" / "public.yml")
+    late = [{"store_id": f"s{i}", "reason": r} for i, r in enumerate(reasons)]
+    ctx["q"] = {
+        **ctx["q"],
+        **{k: v for k, v in _quality({"stores_not_updated": late}).items() if k == "slowed"},
+        "blocked": blocked,
+    }
+    text = render(ROOT / "templates" / "README.md.j2", ctx)
+    line = next(row for row in text.splitlines() if row.startswith("- **Collected politely.**"))
+    assert line.endswith(says), line
 
 
 def test_the_pages_show_no_count_the_raw_files_cannot_give(two_runs: tuple[Path, Path]) -> None:
