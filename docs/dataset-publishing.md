@@ -6,6 +6,9 @@ Kaggle dataset. It stays off until the two repository secrets `HF_TOKEN` and
 `KAGGLE_KEY` exist; each run logs which upload it skipped and why. Tokens go into
 GitHub secrets only, never into a file of the repository.
 
+**The Kaggle upload rests since 30 Dec 2026** (D-101): its tool brings a package with an open
+security advisory. Hugging Face is not affected. Steps 15 to 19 and 24 to 26 wait until then.
+
 The names are set in `config/public.yml`: `huggingface_dataset` and `kaggle_dataset`
 (both `siddharthkumarx/us-online-store-prices`). If your Hugging Face or Kaggle
 username is not `siddharthkumarx`, change the part before the `/` there first (a small

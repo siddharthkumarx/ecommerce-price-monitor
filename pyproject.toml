@@ -30,9 +30,9 @@ dev = [
     "ruff>=0.17.3,<0.18",
     "types-pyyaml>=6.0.12",
 ]
+# The Kaggle upload tool is out while it brings bleach with an open advisory (D-101).
 publish = [
     "huggingface-hub==2.5.0",
-    "kaggle==2.2.5",
     "six>=1.17",
 ]
 

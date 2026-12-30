@@ -504,6 +504,14 @@ def test_uploads_are_off_until_their_secret_exists_and_run_from_main_only() -> N
     assert "${{ inputs" not in by_name["Build the release"]["run"]
 
 
+def test_the_kaggle_upload_is_on_only_while_its_tool_is_in_the_lock() -> None:
+    """D-101: the tool is out while it brings a package with an open advisory, and then the
+    gate never opens the step, whatever secret is set."""
+    gate = _workflow()["jobs"]["release"]["steps"][0]["run"]
+    locked = 'name = "kaggle"' in (ROOT / "uv.lock").read_text(encoding="utf-8")
+    assert ("kaggle=true" in gate) is locked
+
+
 def test_no_token_is_committed_for_the_dataset_mirrors() -> None:
     tracked = subprocess.run(
         ["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True

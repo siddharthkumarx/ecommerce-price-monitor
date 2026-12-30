@@ -2563,4 +2563,15 @@ Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
   out of the check (a site that really shuts everybody out would stay unseen).
 - **README.** The line on polite collection said "no store blocked us" on days when stores had answered "slow down"
   (HTTP 429) until they were left out: 8 of 154 on 30 Dec. It names their number now, in the words of the dashboard
-  (D-095), and says "no store turned us away" only when that is true.
+  (D-095), and says "no store turned us away" only when that is true. The count is the feed's own
+  ("rate-limited"): a second source that was refused, or one machine refused by every store, blames no store.
+
+## D-101 - The Kaggle upload rests (2026-12-30, branch `fix-1230-refused`)
+
+- **Problem.** pip-audit turned red on GHSA-g75f-g53v-794x: bleach 6.4.0, no fixed version. It comes with `kaggle`,
+  the upload tool of the monthly dataset (D-059). That upload has never run.
+- **Now.** `kaggle` is out of the `publish` group and the lock and the gate of
+  `dataset.yml` says that the Kaggle upload rests, also when `KAGGLE_KEY` is set. Hugging Face is as before.
+- **Rejected:** telling pip-audit to skip the advisory. The package was not needed, so taking it out is the repair.
+- **Back** when a `kaggle` release no longer needs bleach, or bleach has a fix: add `kaggle==<version>` to the group,
+  `uv lock`, and `kaggle=true` in the gate (`tests/test_dataset.py` holds the two together).

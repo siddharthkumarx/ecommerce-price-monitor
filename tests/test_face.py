@@ -209,6 +209,8 @@ def test_a_fault_seen_with_our_own_eyes_does_not_wait_for_a_second_look() -> Non
     zero = (200, compare(products="0"))
     report = judge({face.SITEMAP: (403, ""), face.COMPARE: zero})
     assert (report.verdict, report.again) == ("RED", False)
+    said = f"YELLOW: {face.SITEMAP} refused this computer, and no other one has looked"
+    assert said in report.reasons  # a new finding, so the open issue gets a new line
 
 
 def test_the_second_look_is_the_first_one_from_another_computer() -> None:

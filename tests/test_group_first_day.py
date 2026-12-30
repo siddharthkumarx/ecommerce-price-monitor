@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.alert import needs_alert, render
-from pricemon.feed import _resting, _stale_reason
+from pricemon.feed import _resting, stale_reason
 from pricemon.fetch import StoreFetch
 from pricemon.pace import GROUP_REST, PaceState, StorePace, load_pace, rest_group, update_pace
 from pricemon.run import RunConfig, process, split_resting
@@ -91,7 +91,7 @@ def test_a_weak_first_day_rests_the_new_group_and_the_run_says_so(tmp_path: Path
     assert {r["store_id"] for r in rec2["stores_resting"]} == set(NEW)
     assert all(r["reason"].startswith(GROUP_REST) for r in rec2["stores_resting"])
     assert [r["reason"] for r in _resting(rec2, {})] == ["new store group"] * 2
-    assert _stale_reason(rec2["stores_resting"][0]) == "resting (new store group)"
+    assert stale_reason(rec2["stores_resting"][0]) == "resting (new store group)"
 
 
 def test_a_first_day_at_95_percent_or_more_rests_nothing(tmp_path: Path) -> None:

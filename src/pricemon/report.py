@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from pricemon.display import Display, load_display
+from pricemon.feed import stale_reason
 from pricemon.guard import SUSPICIOUS_HIGH, SUSPICIOUS_LOW
 from pricemon.outputs import (
     build_status,
@@ -288,9 +289,10 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "usd_stores": usd_stores,
         "usd_reused": usd_reused,
         "blocked": blocked,
-        # Not updated because the store kept answering "slow down" (D-100).
+        # Not updated because the store itself kept asking us to slow down, as the feed counts
+        # it: a second source that said so, or a machine refused by everybody, is not one (D-100).
         "slowed": sum(
-            1 for e in run.get("stores_not_updated") or [] if "429" in str(e.get("reason") or "")
+            1 for e in run.get("stores_not_updated") or [] if stale_reason(e) == "rate-limited"
         ),
         "held": run.get("status") == "held",
         "hold_reasons": [h["message"] for h in run.get("guard", {}).get("holds", [])],

@@ -48,7 +48,7 @@ jobs:
             echo "::notice::Hugging Face upload skipped: the repository secret HF_TOKEN is not set (docs/dataset-publishing.md)."
           fi
           if [ -n "$KAGGLE_KEY" ]; then
-            kaggle=true
+            echo "::notice::Kaggle upload rests: its tool brings a package with an open security advisory and is out of uv.lock (docs/decisions.md D-101)."
           else
             echo "::notice::Kaggle upload skipped: the repository secret KAGGLE_KEY is not set (docs/dataset-publishing.md)."
           fi

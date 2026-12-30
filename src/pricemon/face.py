@@ -260,3 +260,7 @@ def check_face(
         _number(JOBS, page, "Open roles", report)
         _age(JOBS, page, r"Latest run (\d{4}-\d\d-\d\d)", now, report)
     _opens(FOUNDER, get(FOUNDER), report, last_look)
+    if report.refused and not report.again:
+        # RED for another reason: no second look follows, so the refusals are said now.
+        for url in report.refused:
+            report.add("YELLOW", f"{url} refused this computer, and no other one has looked")

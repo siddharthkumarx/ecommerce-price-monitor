@@ -293,7 +293,7 @@ _STALE_REASONS: tuple[tuple[str, str], ...] = (
 )
 
 
-def _stale_reason(entry: dict[str, Any]) -> str:
+def stale_reason(entry: dict[str, Any]) -> str:
     if entry.get("status") == "resting":
         return f"resting ({_rest_word(entry)})"
     if entry.get("status") == "quarantined" or entry.get("health") == "quarantined":
@@ -316,7 +316,7 @@ def stale(run: dict[str, Any]) -> dict[str, Any]:
     oldest: str | None = None
     reasons: dict[str, int] = {}
     for e in entries:
-        label = _stale_reason(e)
+        label = stale_reason(e)
         reasons[label] = reasons.get(label, 0) + 1
         when = e.get("last_ok_at")
         if not when:
