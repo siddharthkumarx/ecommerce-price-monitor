@@ -134,16 +134,17 @@ def test_the_end_of_the_daily_run_starts_the_retry_workflow() -> None:
     waits = [n for n in jobs if n.startswith("wait-")]
     assert len(waits) == RETRY_WAITS
     assert "workflow_run" in jobs["look"]["if"]
-    # A normal day ends after the look: no waiting job.
-    assert jobs[waits[0]]["if"] == "${{ needs.look.outputs.retry == 'true' }}"
     for name in waits:
+        # A normal day ends after the look: no waiting job (D-104: also when one breaks).
+        assert "needs.look.outputs.retry != 'false'" in jobs[name]["if"]
+        assert "needs.look.result != 'skipped'" in jobs[name]["if"]
         assert jobs[name]["timeout-minutes"] * 60 > RETRY_WAIT_STEP.total_seconds()
         assert jobs[name]["timeout-minutes"] <= 45
         assert jobs[name]["permissions"] == {"contents": "read"}
     # Skipped jobs before it must not skip the retry of a click or of the cron.
     assert set(jobs["retry"]["needs"]) == {"look", *waits}
     assert "!cancelled()" in jobs["retry"]["if"]
-    assert "github.event_name != 'workflow_run'" in jobs["retry"]["if"]
+    assert "needs.look.outputs.retry != 'false'" in jobs["retry"]["if"]
     # A run that waits holds back no click: the lock is on the last job only.
     assert "concurrency" not in wf
     assert jobs["retry"]["concurrency"] == {"group": "retry", "cancel-in-progress": False}

@@ -5,9 +5,11 @@
 # one retry a slot: the retry's own gate checks again, and a retry covers its slot.
 # The retry reads the stores like any run: same pace, same 429 handling.
 # Two ways start it (D-102). The end of every daily run: "look" asks the rule whether the
-# run needs a second one, and only then two short jobs wait until it is due. On a normal
+# run needs a second one, and only then short jobs wait until it is due. On a normal
 # day that is one job of a few seconds. And the cron lines below, which GitHub starts hours
 # late: the second way. The step "busy" and the retry's own gate keep it to one a day.
+# A run that the watchdog started sends no event when it ends (GitHub sends none for what
+# the workflow token starts): the watchdog starts this workflow with after=daily (D-104).
 # Keep the cron lines identical to RETRY_CRONS in src/pricemon/schedule.py (tested).
 name: retry
 
@@ -21,13 +23,30 @@ on:
     - cron: "7 9 * * *"
     - cron: "13 10 * * *"
   workflow_dispatch:
+    inputs:
+      after:
+        description: "daily = a daily run has just started or ended: look, wait until a second run is due, start it if the rule says so; empty = a click by hand, which waits for nothing"
+        required: false
+        type: string
+        default: ""
+      lost:
+        description: "With after=daily: the time (UTC) that stands in for the end of the run while it has no record"
+        required: false
+        type: string
+        default: ""
 
 permissions: {}
+
+env:
+  # A daily run may leave no record of its slot: its machine died, it was stopped, or its
+  # files were not pushed (INC-036). Its end then stands in for the record (D-104). The run
+  # log decides, never the run's colour (D-088); a check of the trigger reads no store.
+  LOST: ${{ github.event_name == 'workflow_run' && !endsWith(github.event.workflow_run.display_title, 'slot check') && github.event.workflow_run.updated_at || inputs.lost }}
 
 jobs:
   # After a daily run: does it need a second one today?
   look:
-    if: ${{ github.event_name == 'workflow_run' }}
+    if: ${{ github.event_name == 'workflow_run' || inputs.after == 'daily' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -47,14 +66,16 @@ jobs:
       - name: Does today's run need a second one?
         id: look
         run: |
-          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl | tee look.txt
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl --lost "$LOST" | tee look.txt
           grep -E '^retry=' look.txt >> "$GITHUB_OUTPUT"
           echo "### $(sed -n 's/^reason=//p' look.txt)" >> "$GITHUB_STEP_SUMMARY"
 
-  # Waits until the retry is due, in jobs that stay under 45 minutes (D-020).
+  # Waits until the retry is due, in jobs that stay under 45 minutes (D-020). Each asks the
+  # rule again and waits only for what is left, so one that breaks is made good by the next,
+  # and after a broken look they say themselves that there is nothing to wait for (D-104).
   wait-1:
     needs: look
-    if: ${{ needs.look.outputs.retry == 'true' }}
+    if: ${{ !cancelled() && needs.look.result != 'skipped' && needs.look.outputs.retry != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -65,12 +86,31 @@ jobs:
 
       - name: Wait until the retry is due
         run: |
-          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl | tee look.txt
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl --lost "$LOST" | tee look.txt
           wait_s="$(sed -n 's/^wait_s=//p' look.txt)"
           sleep "${wait_s:-0}"
 
   wait-2:
-    needs: wait-1
+    needs: [look, wait-1]
+    if: ${{ !cancelled() && needs.look.result != 'skipped' && needs.look.outputs.retry != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps: *wait
+
+  wait-3:
+    needs: [look, wait-2]
+    if: ${{ !cancelled() && needs.look.result != 'skipped' && needs.look.outputs.retry != 'false' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps: *wait
+
+  wait-4:
+    needs: [look, wait-3]
+    if: ${{ !cancelled() && needs.look.result != 'skipped' && needs.look.outputs.retry != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -78,10 +118,10 @@ jobs:
     steps: *wait
 
   retry:
-    needs: [look, wait-1, wait-2]
-    # A look of the cron or a click by hand waits for nothing. After a daily run: only when
-    # the look said yes; a waiting job that broke does not cost the day its second run.
-    if: ${{ !cancelled() && (github.event_name != 'workflow_run' || needs.look.outputs.retry == 'true') }}
+    needs: [look, wait-1, wait-2, wait-3, wait-4]
+    # A look of the cron or a click by hand waits for nothing (its look is skipped). After a
+    # daily run: unless the look said no; a job that broke does not cost the day its second run.
+    if: ${{ !cancelled() && needs.look.outputs.retry != 'false' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     # On the job, not the workflow: a run that waits must not hold back a click by hand.
@@ -101,7 +141,7 @@ jobs:
       - name: Is a retry due?
         id: decide
         run: |
-          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl --due | tee retry.txt
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl --due --lost "$LOST" | tee retry.txt
           grep -E '^(slot|retry|at)=' retry.txt >> "$GITHUB_OUTPUT"
           echo "### $(sed -n 's/^reason=//p' retry.txt)" >> "$GITHUB_STEP_SUMMARY"
 

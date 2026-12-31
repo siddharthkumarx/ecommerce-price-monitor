@@ -68,6 +68,11 @@ jobs:
           DAILY_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/daily.yml
         run: |
           gh workflow run daily.yml --ref "$BRANCH" -f slot="$SLOT" -f by=watchdog
+          # GitHub sends no event at the end of a run that this token started, so the second
+          # run of such a day is prepared here (D-104): retry.yml waits, asks the rule on the
+          # way and does nothing when the run published. Not worth losing the alert for.
+          gh workflow run retry.yml --ref "$BRANCH" -f after=daily -f lost="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            || echo "::warning::the second run of the day was not prepared"
           {
             printf 'No `daily` run filled the %s slot by %s UTC, so the watchdog started one by hand.\n\n' \
               "$SLOT" "$(date -u +%Y-%m-%dT%H:%MZ)"

@@ -43,7 +43,7 @@ from pricemon.outputs import (
     snapshot_summary,
     store_summary,
 )
-from pricemon.schedule import COMPLETE_SHARE, RETRY_BY, slot_states
+from pricemon.schedule import COMPLETE_SHARE, run_place, slot_states
 from pricemon.stores import CATEGORY_TITLES, Store, category_title
 
 ASSETS = Path(__file__).parent / "site_assets"
@@ -960,7 +960,6 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # 2026) is labelled with the last good data's date and the next run (D-087).
     gaps = {str(r["started_at"])[:10]: NO_RUN for r in runs if r.get("status") not in GOOD_STATUSES}
     gaps.update({d: h["label"] for d, h in held_days(runs).items()})
-    states = {s.run_id: s.state for s in slot_states(runs, now) if s.run_id}
 
     variants = sum(int(s["variants"]) for s in summary.values())
     in_stock = sum(int(s["in_stock"]) for s in summary.values())
@@ -1274,7 +1273,6 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         else '<p class="note">No changes recorded yet.</p>'
     )
 
-    state_words = {"on_time": "on time", "late": "late", "held": "held"}
     run_rows = []
     for r in list(reversed(runs))[:14]:
         run_id = esc(r["run_id"])
@@ -1287,14 +1285,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             [
                 td(r["started_at"][:16].replace("T", " ")),
                 "<td>" + tag(r["status"], "good" if r["status"] == "ok" else "look") + "</td>",
-                td(
-                    state_words.get(
-                        states.get(r["run_id"], ""),
-                        "second run"
-                        if (r.get("dispatch") or {}).get("by") == RETRY_BY
-                        else "extra run",
-                    )
-                ),
+                td(run_place(r, runs, now)),
                 td(f"{(r.get('duration_s') or 0) / 60:.1f} min", num=True),
                 td(
                     # Stores the run published: 0 for a held run (D-065).
