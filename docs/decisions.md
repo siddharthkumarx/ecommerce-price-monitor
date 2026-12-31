@@ -2592,3 +2592,12 @@ Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
   that no run has read yet says "new on the list · waits for its first read", with "-" and not 0.
 - **Rejected:** a cron line on the owner's server (one more hand step, one more place that can fail); one job
   that sleeps 90 minutes (D-020); showing the run of the day before as if it were today's.
+
+## D-103 - The dashboard counts joining stores as the README does (2026-12-31, branch `new-count-1231`)
+
+- **Problem.** The second run of 31 Dec: the README said "201 new product options" and that three joined stores'
+  1,781 rows are a starting point; the dashboard said "New 1,982" and 4,480 changes for the same run.
+- **Now.** The list "Changes in the latest run" and the column "Changes" of the runs table leave out the first rows
+  of the stores that joined, and the list says so in a sentence. A test holds the dashboard, the run log and the
+  feed's daily numbers together. The runs table calls the same-day retry "second run", not "extra run".
+- **Unchanged:** the change log and the feed: they keep every row, with `baseline_rows` beside it.

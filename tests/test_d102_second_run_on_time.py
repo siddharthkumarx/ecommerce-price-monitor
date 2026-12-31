@@ -24,7 +24,14 @@ from pricemon.schedule import (
     retry_decision,
     retry_wait_s,
 )
-from pricemon.site import _not_updated, pill_text, second_run_text, stopped_early
+from pricemon.site import (
+    _not_updated,
+    joined_text,
+    pill_text,
+    real_changes,
+    second_run_text,
+    stopped_early,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SLOT = "2026-12-31T06:17:00Z"
@@ -182,3 +189,40 @@ def test_a_store_never_read_is_new_not_empty() -> None:
     assert _not_updated(new, 0) == "new on the list · waits for its first read"
     read = {**new, "last_ok_at": "2026-12-30T06:17:14Z"}
     assert _not_updated(read, 5) == "not updated · prices of 30 Dec"
+
+
+# -- the stores that join in a run -------------------------------------------------------
+def test_a_joining_stores_first_rows_are_no_new_products() -> None:
+    """31 Dec 2026: three stores joined with 1,781 rows. The dashboard said "New 1,982",
+    the README "201 new product options", for one and the same run."""
+    run = {"events": {"new": 1982, "price_up": 700}, "baseline_rows": 1781, "stores_added": "abc"}
+    assert real_changes(run) == {"new": 201, "price_up": 700}
+    assert joined_text(run) == (
+        "3 stores joined in this run: their 1,781 product options are a starting point, not changes"
+    )
+    one = {"events": {"new": 1}, "baseline_rows": 1, "stores_added": ["a"]}
+    assert real_changes(one) == {"new": 0}
+    assert joined_text(one) == (
+        "1 store joined in this run: its 1 product option is a starting point, not a change"
+    )
+    plain = {"events": {"new": 5}, "stores_added": []}
+    assert real_changes(plain) == {"new": 5}
+    assert joined_text(plain) == ""
+    assert real_changes(None) == {}
+    assert joined_text(None) == ""
+
+
+def test_the_dashboard_and_the_readme_name_the_same_number_of_new_products() -> None:
+    """On the committed data: the page's own list against the feed's daily numbers."""
+    import json
+
+    runs = [json.loads(x) for x in (ROOT / "data" / "runs.jsonl").read_text().splitlines() if x]
+    feed = json.loads((ROOT / "data" / "public" / "feed.json").read_text())
+    for day in feed["daily"][-14:]:
+        same = [
+            r
+            for r in runs
+            if r["started_at"].startswith(day["date"]) and r["status"] in ("ok", "partial")
+        ]
+        ours = sum(real_changes(r).get("new", 0) for r in same)
+        assert ours == day["new"] - day["baseline_rows"], day["date"]

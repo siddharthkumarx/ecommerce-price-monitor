@@ -43,7 +43,7 @@ from pricemon.outputs import (
     snapshot_summary,
     store_summary,
 )
-from pricemon.schedule import COMPLETE_SHARE, slot_states
+from pricemon.schedule import COMPLETE_SHARE, RETRY_BY, slot_states
 from pricemon.stores import CATEGORY_TITLES, Store, category_title
 
 ASSETS = Path(__file__).parent / "site_assets"
@@ -735,6 +735,27 @@ def why_counts(run: dict[str, Any]) -> list[tuple[str, int]]:
     )
 
 
+def real_changes(run: dict[str, Any] | None) -> dict[str, int]:
+    """The run's changes by kind, without the first rows of the stores that joined in it:
+    those are a starting point, not new products (the README and the feed say so too)."""
+    counts = {k: int(v or 0) for k, v in ((run or {}).get("events") or {}).items()}
+    if "new" in counts:
+        counts["new"] = max(0, counts["new"] - int((run or {}).get("baseline_rows") or 0))
+    return counts
+
+
+def joined_text(run: dict[str, Any] | None) -> str:
+    """ "3 stores joined in this run: their 1,781 product options are a starting point,
+    not changes": "" when none joined."""
+    n = len((run or {}).get("stores_added") or [])
+    rows = int((run or {}).get("baseline_rows") or 0)
+    if not n or not rows:
+        return ""
+    who = "1 store joined in this run: its" if n == 1 else f"{n} stores joined in this run: their"
+    what = "1 product option is" if rows == 1 else f"{rows:,} product options are"
+    return f"{who} {what} a starting point, not {'a change' if rows == 1 else 'changes'}"
+
+
 def run_headline(run: dict[str, Any]) -> str:
     """ "150 of 152 stores (1 asked us to slow down, 1 held by a check)": the stores a run
     published of the stores it read, and why the others were not published."""
@@ -1019,7 +1040,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         ]
     )
 
-    counts = (last_good or {}).get("events") or {}
+    counts = real_changes(last_good)
     event_items = "".join(
         f'<li><span class="name"><span class="mark {EVENT_TONE[k] if counts.get(k) else ""}" '
         f'aria-hidden="true"></span>{esc(EVENT_LABELS[k])}</span>'
@@ -1050,6 +1071,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     else:
         changes_title = "Changes in the latest run"
         changes_lede = f"{when_label(last_good['started_at'])} · {run_headline(last_good)}"
+    if last_good and (joined := joined_text(last_good)):
+        changes_lede = f"{changes_lede.rstrip('.')}. {joined}."
 
     charts = "".join(
         [
@@ -1264,7 +1287,14 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             [
                 td(r["started_at"][:16].replace("T", " ")),
                 "<td>" + tag(r["status"], "good" if r["status"] == "ok" else "look") + "</td>",
-                td(state_words.get(states.get(r["run_id"], ""), "extra run")),
+                td(
+                    state_words.get(
+                        states.get(r["run_id"], ""),
+                        "second run"
+                        if (r.get("dispatch") or {}).get("by") == RETRY_BY
+                        else "extra run",
+                    )
+                ),
                 td(f"{(r.get('duration_s') or 0) / 60:.1f} min", num=True),
                 td(
                     # Stores the run published: 0 for a held run (D-065).
@@ -1273,7 +1303,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     num=True,
                 ),
                 td(f"{r.get('rows_live', 0):,}", num=True),
-                td(f"{sum((r.get('events') or {}).values()):,}", num=True),
+                td(f"{sum(real_changes(r).values()):,}", num=True),
                 id_cell,
             ]
         )
