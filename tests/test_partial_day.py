@@ -148,7 +148,7 @@ def test_the_dashboard_says_complete_and_partial_apart(tmp_path: Path) -> None:
     cfg, _ = _partial_day(tmp_path)
     page = build(cfg.data, cfg.stores, tmp_path / "site", now=NOW).read_text()
     # D-084: the last 7 days lead, the count since the first run under it.
-    assert 'Daily runs complete</span><span class="value small">Last 7 days: 1 of 3' in page
+    assert 'Daily runs complete</span> <span class="value small">Last 7 days: 1 of 3' in page
     assert "All time: 1 of 3 updated 90 % of the stores or more" in page
     assert "1 more in part" in page
     assert "12 read 3 Dec · 18 kept from earlier runs" in page

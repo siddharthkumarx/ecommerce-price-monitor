@@ -2663,3 +2663,19 @@ The dashboard, the README, `feed.json` and `status.json` were built again from t
     the holiday weeks are over: 32 of the 60 lost stores with a next run were read in it.
 
 Tests: `tests/test_d105_true_on_every_day.py`.
+
+## D-106 - What a phone shows of the dashboard's tables (2026-12-31, branch `fix-1231-phone`)
+
+- **Problem, seen at 390 px on 31 Dec.** "Recent changes" ended after the store's name: the product, what changed and
+  both prices stood outside the screen, and nothing said so. The same with the sale, price and status columns of
+  "Stores" and the store count of "Runs". The page was 19 phone screens long, with the way to a free sample under all
+  of them. "Stores read: 31 Dec: 158" stood under "updated 15 of 158 stores" (the number is the length of the list).
+- **Now.** On a phone a change is a small card with store, time, product, what changed and both prices. A wider table
+  says "Swipe sideways for more columns" and keeps its first column and its caption in sight. The two long tables show
+  20 and 12 rows and a "Show all" button (a checkbox and its label, no script); every row stays in the page's text. The
+  count is called "Stores on the list". A store listed since the last published run shows "-", not "0" options.
+- `check_page` refuses a table with more than four columns that does not say what a phone does with them.
+- **The same page without its layout** (a search engine, an AI reader) said "Prices live106,19699,160 read 31 Dec":
+  a label and its number stood apart by their style alone. The page is built with a space between them (`apart`, as on
+  the comparison since its D-031); it looks the same.
+- Tests: `tests/test_dashboard_clean.py`.

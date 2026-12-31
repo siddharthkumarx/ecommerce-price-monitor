@@ -86,7 +86,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     assert "on time" in text  # the 5 Nov run started at its 06:17 slot
     # Headline: delivery with the 90 % floor (D-065); the on-time count waits for the
     # on-time trigger (INC-009).
-    assert 'Daily runs complete</span><span class="value small">Last 7 days: 2 of 2</span>' in text
+    assert 'Daily runs complete</span> <span class="value small">Last 7 days: 2 of 2</span>' in text
     assert "All time: 2 of 2 updated 90 % of the stores or more" in text
     assert "On time: counted from the next run" in text
     assert "Runs on time" not in text
