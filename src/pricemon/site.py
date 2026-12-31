@@ -160,7 +160,7 @@ def _table(caption: str, head: list[tuple[str, bool]], rows: list[list[str]], la
     body = "".join("<tr>" + "".join(r) + "</tr>" for r in rows)
     return (
         f'<div class="scroll" role="region" aria-label="{esc(label)}" tabindex="0">'
-        f"<table><caption>{esc(caption)}</caption><thead><tr>{ths}</tr></thead>"
+        f'<table><caption><span class="cap">{esc(caption)}</span></caption><thead><tr>{ths}</tr></thead>'
         f"<tbody>{body}</tbody></table></div>"
     )
 
@@ -439,8 +439,9 @@ def _half(
 
 
 def steps(days: list[dict[str, Any]]) -> list[tuple[int, str]]:
-    """(axis index, "<day>: <n>", under the heading "Stores read") wherever the stores a day's last run read
-    changed, up or down: the same count as that run's headline (its stores_total)."""
+    """(axis index, "<day>: <n>", under the heading "Stores on the list") wherever the list
+    of a day's last run changed, up or down: the "of N stores" of that run's headline
+    (its stores_total), not the stores it could read (D-105)."""
     out: list[tuple[int, str]] = []
     prev = 0
     for i, r in enumerate(days):
@@ -556,7 +557,7 @@ def chart(
     )
     marks = steps(days)
     step_list = (
-        '<div class="steps"><b>Stores read:</b><ul>'
+        '<div class="steps"><b>Stores on the list:</b><ul>'
         + "".join(
             f'<li class="{_out_classes(n - 1 - i).strip()}">{esc(text)}</li>'
             if _out_classes(n - 1 - i)
@@ -686,7 +687,13 @@ WHY_ORDER = (
 
 # The words a visitor reads for a reason (D-095): "rate-limited" and "failed" are the run
 # log's words. A 429 is the store's server asking for fewer requests, and it is obeyed.
-READER_WORDS = {"rate-limited": "asked us to slow down", "failed": "not updated"}
+READER_WORDS = {
+    "rate-limited": "asked us to slow down",
+    "failed": "not updated",
+    "blocked": "blocked us",
+}
+# A run's status in a visitor's words: the run log's "crashed" reads as a broken service.
+STATUS_WORDS = {"crashed": "not finished"}
 # An answer that was no catalog, or no answer: such a store was really not read.
 UNREAD = re.compile(r"\bhttp \d{3}\b|network error|http error|not a catalog|unreachable")
 
@@ -696,18 +703,21 @@ def why_word(entry: dict[str, Any]) -> str:
     status, reason = str(entry.get("status") or ""), str(entry.get("reason") or "").lower()
     if status in ("held", "mismatch", "excluded"):
         return "held by a check"  # read, but a check did not pass
-    if "no second-source check" in reason and "429" not in reason:
-        return "held by a check"  # read, but its second source was not there
+    if "no second-source check" in reason:
+        # Read, but its second source was not there, or asked us to slow down: the README
+        # and the feed do not count that as the store's catalog refused either (D-100).
+        return "held by a check"
     if status in ("resting", "quarantined", "moved", "benched"):
         return status
     if "run halted" in reason or "runner was refused" in reason or "time budget" in reason:
         return "not reached by the run"
-    if "429" in reason or "rate-limited" in reason or "rate limit" in reason:
-        return "rate-limited"
+    # Before the 429: a block page can come with that code (31 Dec 2026).
     if "block" in reason or "challenge" in reason:
         return "blocked"
     if "currency" in reason:
         return "dollars not proven"
+    if "429" in reason or "rate-limited" in reason or "rate limit" in reason:
+        return "rate-limited"
     if "host outside config" in reason:
         return "served from another address"
     return "could not be read" if UNREAD.search(reason) else "failed"
@@ -769,9 +779,10 @@ def run_headline(run: dict[str, Any]) -> str:
 
 
 def _others_kept(run: dict[str, Any], live: Collection[str]) -> str:
-    """ ". The other 2 show their last good prices, each with its date.": said only when
-    it is true of every store the run did not publish: it has live rows (``live``: the
-    stores in the snapshot) and the day they were read is known."""
+    """ ". The other 2 show their last good prices, each with its date": what the stores
+    show that the run did not publish. Said only of a store with live rows (``live``: the
+    stores in the snapshot) whose day is known; a store that no run has read yet is said to
+    be new (D-105), and one that has no live row any more is not spoken of."""
     left = int(run.get("stores_total") or 0) - int(
         run.get("stores_published") or published_counts(run)["stores_published"]
     )
@@ -781,12 +792,26 @@ def _others_kept(run: dict[str, Any], live: Collection[str]) -> str:
     if not isinstance(resting, list):
         resting = run.get("resting") or []
     entries = [*(run.get("stores_not_updated") or []), *resting]
-    kept = {str(e.get("store_id")) for e in entries if e.get("last_ok_at")} & set(live)
-    if left < 1 or len(kept) != left:
+    kept = len({str(e.get("store_id")) for e in entries if e.get("last_ok_at")} & set(live))
+    # A record that does not say when its stores were last read (before 6 Dec) names none.
+    unread = {str(e.get("store_id")) for e in entries if e.get("last_ok_at", "?") is None}
+    new = len(unread - set(live))
+    if left < 1:
         return ""
-    if left == 1:
-        return ". The other one shows its last good prices, with their date."
-    return f". The other {left:,} show their last good prices, each with its date."
+    text = ""
+    if kept == left == 1:
+        text = ". The other one shows its last good prices, with their date"
+    elif kept == left and not stopped_early(run):
+        text = f". The other {left:,} show their last good prices, each with its date"
+    elif kept == 1:
+        text = ". 1 other shows its last good prices, with their date"
+    elif kept:
+        text = f". {kept:,} others show their last good prices, each with its date"
+    if new:
+        text += f". {new:,} new " + (
+            "store waits for its first read" if new == 1 else "stores wait for their first read"
+        )
+    return f"{text}." if text else ""
 
 
 def stopped_early(run: dict[str, Any]) -> bool:
@@ -809,25 +834,40 @@ def second_run_text(run: dict[str, Any] | None) -> str:
     return f"a second run is planned for about {parse_iso(nxt['at']):%H:%M} UTC the same day"
 
 
+def _sentence(text: str) -> str:
+    return f" {text[0].upper()}{text[1:]}." if text else ""
+
+
 def _stopped_text(run: dict[str, Any], live: Collection[str], second: str) -> str:
-    """The status line of a run that stopped early (D-102): what is live, how old it is
-    and what comes next, not only a small number."""
+    """The status line of a run that stopped early (D-102): what is live comes first
+    (D-105), then how old it is and what comes next, not only a small number."""
     total = int(run.get("stores_total") or 0)
     published = int(run.get("stores_published") or published_counts(run)["stores_published"])
-    resting = run.get("stores_resting")
-    if not isinstance(resting, list):
-        resting = run.get("resting") or []
-    entries = [*(run.get("stores_not_updated") or []), *resting]
-    kept = {str(e.get("store_id")) for e in entries if e.get("last_ok_at")} & set(live)
-    text = (
-        f"The run of {when_label(run['started_at'])} stopped early, after {published} of "
-        f"{total} stores."
+    head = f"Live prices from {len(set(live)):,} of {total:,} stores. " if live else ""
+    text = f"The run of {when_label(run['started_at'])} stopped early, after {published} stores"
+    return f"{head}{text}{_others_kept(run, live) or '.'}{_sentence(second)}"
+
+
+def run_card(run: dict[str, Any]) -> str:
+    """The latest run's card: "153 of 158 stores published · 1 resting · 53.7 min". A word
+    before it only when the day is not a complete one (D-065): "partial" beside "Last 7
+    days: 7 of 7" said two things of one run (D-105)."""
+    # Stores this run published: 0 for a held run (D-061, D-065).
+    published, total = int(run.get("stores_published") or 0), int(run.get("stores_total") or 0)
+    status = str(run.get("status") or "")
+    word = ""
+    if stopped_early(run):
+        word = "stopped early · "
+    elif status not in GOOD_STATUSES:
+        word = f"{STATUS_WORDS.get(status, status)} · "
+    elif published < COMPLETE_SHARE * total:
+        word = f"{status} · "
+    resting = int(run.get("stores_resting") or 0)
+    return (
+        f"{word}{published} of {total} stores published"
+        + (f" · {resting} resting" if resting else "")
+        + f" · {(run.get('duration_s') or 0) / 60:.1f} min"
     )
-    if kept:
-        text += f" {len(kept):,} others show their last good prices, each with its date."
-    if second:
-        text += f" {second[0].upper()}{second[1:]}."
-    return text
 
 
 def pill_text(
@@ -836,23 +876,20 @@ def pill_text(
     live: Collection[str] = (),
     second: str = "",
 ) -> str:
-    """The status line in plain words (D-084, D-095): "Latest run 12 Dec 2026, 06:17 UTC:
+    """The status line in plain words (D-084, D-095): "Prices updated 12 Dec 2026, 06:17 UTC:
     150 of 152 stores (1 asked us to slow down, 1 held by a check). The other 2 show their
     last good prices, each with its date.". ``live``: the stores with live rows; ``second``:
     the words of ``second_run_text``, for a run that stopped early (D-102)."""
-    head = f"Latest run {when_label(last['started_at'])}: "
+    when = when_label(last["started_at"])
     if stopped_early(last):
         return _stopped_text(last, live, second)
     if last.get("status") in GOOD_STATUSES:
-        return head + run_headline(last) + _others_kept(last, live)
+        return f"Prices updated {when}: {run_headline(last)}{_others_kept(last, live)}"
     if last.get("status") == "held":
         # A held run (D-087): the label, from the run records only.
         return str(last.get("held_label") or held_label(last, last_good))
-    reasons = "; ".join(str(r) for r in last.get("hold_reasons") or []) or str(last["status"])
-    text = head + f"{last['status']}, nothing published ({reasons})"
-    if last_good:
-        text += f"; live prices from the run of {when_label(last_good['started_at'])}"
-    return text
+    kept = f"The prices of {when_label(last_good['started_at'])} stay live. " if last_good else ""
+    return f"{kept}The run of {when} did not finish and published nothing.{_sentence(second)}"
 
 
 def last_days_complete(runs: list[dict[str, Any]], now: datetime, n: int = 7) -> tuple[int, int]:
@@ -965,9 +1002,6 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     in_stock = sum(int(s["in_stock"]) for s in summary.values())
     discounted = sum(int(s["discounted"]) for s in summary.values())
 
-    # Resting stores (D-056): said next to the status, never hidden, never "ok".
-    resting_n = int((last or {}).get("stores_resting") or 0)
-    resting_txt = f" · {resting_n} resting" if resting_n else ""
     second = second_run_text(runs[-1]) if runs else ""
     if last:
         tone = "good" if last["status"] == "ok" else "look"
@@ -997,24 +1031,16 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         live_sub = f"product options in {len(stores)} stores, all read {good_day}"
     kpis = "".join(
         [
+            # The live prices lead, their age stands in the status line above (D-105).
+            _kpi("Prices live", f"{variants:,}", live_sub, wide=True),
+            _kpi("In stock", pct(in_stock, variants), f"{in_stock:,} of {variants:,}"),
+            _kpi("On sale", pct(discounted, variants), "below their “was” price"),
             _kpi(
                 "Latest run",
                 when_label(last["started_at"]) if last else "none yet",
-                (
-                    # Stores this run published: 0 for a held run (D-061, D-065).
-                    f"{'stopped early' if stopped_early(last) else last['status']} · "
-                    f"{int(last.get('stores_published') or 0)} of "
-                    f"{last.get('stores_total', 0)} stores published{resting_txt} · "
-                    f"{(last.get('duration_s') or 0) / 60:.1f} min"
-                )
-                if last
-                else "",
+                run_card(last) if last else "",
                 small=True,
-                wide=True,
             ),
-            _kpi("Prices live", f"{variants:,}", live_sub),
-            _kpi("In stock", pct(in_stock, variants), f"{in_stock:,} of {variants:,}"),
-            _kpi("On sale", pct(discounted, variants), "below their “was” price"),
             _kpi(
                 "Days running",
                 str(status["days_running"]),
@@ -1026,8 +1052,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 "Daily runs complete",
                 "Last 7 days: {} of {}".format(*week) if week[1] else "-",
                 [
-                    f"All time: {schedule.get('delivered_complete', 0)} of {slots_n}, 90 % of "
-                    "the stores or more"
+                    f"All time: {schedule.get('delivered_complete', 0)} of {slots_n} updated "
+                    "90 % of the stores or more"
                     + (f" · {partial_n} more in part" if partial_n else "")
                     + (f" · {held_n} held" if held_n else "")
                     + (f" · {missed_n} missed" if missed_n else ""),
@@ -1065,13 +1091,21 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         changes_title = "Changes in the latest published run"
         changes_lede = (
             f"{when_label(last_good['started_at'])} · {run_headline(last_good)}. The newest "
-            f"run, {when_label(runs[-1]['started_at'])}, was {unpublished} and published nothing."
+            f"run, {when_label(runs[-1]['started_at'])}, did not finish and published nothing."
         )
     else:
         changes_title = "Changes in the latest run"
         changes_lede = f"{when_label(last_good['started_at'])} · {run_headline(last_good)}"
     if last_good and (joined := joined_text(last_good)):
         changes_lede = f"{changes_lede.rstrip('.')}. {joined}."
+    if last_good:
+        # The charts add a day's runs up; this list is one run's (D-105).
+        same_day = sum(r["started_at"][:10] == last_good["started_at"][:10] for r in good_runs)
+        if same_day > 1:
+            changes_lede = (
+                f"{changes_lede.rstrip('.')}. The charts above count the {same_day} runs of "
+                "the day together."
+            )
 
     charts = "".join(
         [
@@ -1134,18 +1168,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     if url
                     else f"<td>{name}</td>",
                     td(category_title(cat), cls="hide-sm"),
-                    # "-", not 0, for a store that no run has read yet (D-102).
-                    td(f"{v:,}" if v or not state or state.get("last_ok_at") else "-", num=True),
-                    td(pct(int(agg.get("in_stock", 0)), v), num=True),
-                    td(pct(int(agg.get("discounted", 0)), v), num=True),
-                    td(
-                        f"{agg['avg_discount_pct']}%"
-                        if agg.get("avg_discount_pct") is not None
-                        else "-",
-                        num=True,
-                    ),
-                    td(usd(agg.get("median_price_cents")) or "-", num=True),
-                    "<td>"
+                    '<td class="wrap-sm">'
                     + (
                         tag(
                             (
@@ -1167,6 +1190,17 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                         else (tag("updated", "good") if last_good else "-")
                     )
                     + "</td>",
+                    # "-", not 0, for a store that no run has read yet (D-102).
+                    td(f"{v:,}" if v or not state or state.get("last_ok_at") else "-", num=True),
+                    td(pct(int(agg.get("in_stock", 0)), v), num=True),
+                    td(pct(int(agg.get("discounted", 0)), v), num=True),
+                    td(
+                        f"{agg['avg_discount_pct']}%"
+                        if agg.get("avg_discount_pct") is not None
+                        else "-",
+                        num=True,
+                    ),
+                    td(usd(agg.get("median_price_cents")) or "-", num=True),
                 ]
             )
     # Only the stores on today's list (D-084): retired, moved and benched stores leave
@@ -1192,12 +1226,12 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         [
             ("Store", False),
             ("Category", False),
+            ("Last published run", False),
             ("Options", True),
             ("In stock", True),
             ("On sale", True),
             ("Avg discount", True),
             ("Median price", True),
-            ("Last published run", False),
         ],
         store_rows,
         "Stores table",
@@ -1229,8 +1263,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         pct_values = [g["price_change_pct"] for g in group if g["price_change_pct"]]
         event_rows.append(
             [
-                td(e["observed_at"][:16].replace("T", " ")),
-                td(display.name(e["store_id"])),
+                td(display.name(e["store_id"]), cls="wrap-sm"),
                 f'<td class="wrap-cell">{product_cell(e, group)}'
                 + (
                     f' <span class="muted">{esc(e["variant_title"])}</span>'
@@ -1242,6 +1275,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 td(usd(e["old_price_cents"]), num=True),
                 td(usd(e["new_price_cents"]), num=True),
                 td(f"{float(pct_values[0]):+.1f}%" if pct_values else "", num=True),
+                td(e["observed_at"][:16].replace("T", " ")),
             ]
         )
     newest_file = newest_change_file(data)
@@ -1258,13 +1292,13 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         _table(
             f"Latest {len(event_rows)} changed product options, newest first.",
             [
-                ("UTC", False),
                 ("Store", False),
                 ("Product", False),
                 ("What changed", False),
                 ("Before", True),
                 ("Now", True),
                 ("Change", True),
+                ("UTC", False),
             ],
             event_rows,
             "Recent changes table",
@@ -1284,7 +1318,12 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         run_rows.append(
             [
                 td(r["started_at"][:16].replace("T", " ")),
-                "<td>" + tag(r["status"], "good" if r["status"] == "ok" else "look") + "</td>",
+                "<td>"
+                + tag(
+                    STATUS_WORDS.get(r["status"], r["status"]),
+                    "good" if r["status"] == "ok" else "look",
+                )
+                + "</td>",
                 td(run_place(r, runs, now)),
                 td(f"{(r.get('duration_s') or 0) / 60:.1f} min", num=True),
                 td(
@@ -1302,12 +1341,12 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         _table(
             "Most recent runs. Partial: some stores were not updated; from "
             f"{COMPLETE_SHARE:.0%} of the stores a day counts as complete. "
-            "On time: started within 2 hours of its scheduled slot. "
+            "On time: started within 2 hours of its scheduled time. "
             + str(schedule.get("note") or ""),
             [
                 ("Started UTC", False),
                 ("Status", False),
-                ("Slot", False),
+                ("Start", False),
                 ("Duration", True),
                 ("Stores published", True),
                 ("Prices live", True),
@@ -1368,10 +1407,10 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
 </div>
 <div class="hero">
 <h1>Every price, sale and stock change from {len(stores)} US online stores</h1>
-<p class="lede">{esc(description)} Each run is due to read every store's public catalog, politely;
-a store's prices are published only after one of its products matched a second source, that day
-or in the 7 days before, and every change is logged.</p>
 <p class="status" role="status">{pill}</p>
+<p class="lede">Direct-to-consumer brands on Shopify. Each daily run is due to read every store;
+a store's prices go live only after one of its products matched a second source, that day or in
+the 7 days before.</p>
 </div>
 </div>
 </header>

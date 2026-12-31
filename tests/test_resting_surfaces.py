@@ -159,7 +159,7 @@ def test_dashboard_shows_resting(resting_run: tuple[Path, Path, dict[str, Any]])
     data, stores, _ = resting_run
     page = build(data, stores, data.parent / "site", now=NOW).read_text()
     # D-084: the status says why in plain words.
-    assert "Latest run 4 Dec 2026, 06:17 UTC: 1 of 2 stores (1 resting)" in page
+    assert "Prices updated 4 Dec 2026, 06:17 UTC: 1 of 2 stores (1 resting)" in page
     assert (
         'class="dot look" aria-hidden="true"></span>resting until 11 Dec · prices of 1 Dec</span>'
         in page

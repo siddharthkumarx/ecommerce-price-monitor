@@ -77,7 +77,9 @@ def _halted(**over: Any) -> dict[str, Any]:
     return {**run, **over}
 
 
-LIVE = {f"b{i}" for i in range(4)} | {f"s{i}" for i in range(137)} | {"r"}
+# The stores with live rows: those kept from earlier runs and those the run published.
+KEPT = {f"b{i}" for i in range(4)} | {f"s{i}" for i in range(137)} | {"r"}
+LIVE = KEPT | {f"p{i}" for i in range(15)}
 
 
 # -- the second run comes on time ------------------------------------------------------
@@ -155,9 +157,9 @@ def test_a_run_that_stopped_early_says_what_is_live_and_what_comes_next() -> Non
     run = _halted()
     assert stopped_early(run)
     assert pill_text(run, run, LIVE, second_run_text(run)) == (
-        "The run of 31 Dec 2026, 06:17 UTC stopped early, after 15 of 158 stores. 142 others "
-        "show their last good prices, each with its date. A second run is planned for about "
-        "07:53 UTC the same day."
+        "Live prices from 157 of 158 stores. The run of 31 Dec 2026, 06:17 UTC stopped early, "
+        "after 15 stores. 142 others show their last good prices, each with its date. 1 new "
+        "store waits for its first read. A second run is planned for about 07:53 UTC the same day."
     )
     # As status.json holds the resting stores: counted, and listed under "resting".
     listed = {**run, "stores_resting": 1, "resting": run["stores_resting"]}

@@ -131,7 +131,7 @@ def test_store_counts_are_listed_where_they_change_and_days_in_part_are_striped(
     days = axis_days(rows)
     assert steps(days) == [(1, "27 Nov: 71"), (2, "28 Nov: 117"), (4, "30 Nov: 110")]
     html = _price_chart(rows)
-    assert '<div class="steps"><b>Stores read:</b><ul>' in html
+    assert '<div class="steps"><b>Stores on the list:</b><ul>' in html
     assert "<li>27 Nov: 71</li><li>28 Nov: 117</li><li>30 Nov: 110</li>" in html
     assert 'class="step"' not in html
     assert "step-label" not in html

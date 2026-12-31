@@ -853,5 +853,8 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
 - **What was wrong, 2:** the dashboard said "15 of 158 stores (138 not reached by the run, ...)" and nothing
   about the prices that were live or the second run to come. Four new stores stood there with "0" products.
 - **Fix:** D-102. Tests: `tests/test_d102_second_run_on_time.py`.
+- **Second look, the same day:** the new way to the second run was attacked and six holes in it closed (D-104); the
+  README of the first run had counted the same four stores twice, as "blocked us" and as "asked us to slow down",
+  and said that 142 stores kept their last good prices where 138 had any (D-105).
 - **Also found:** `tests/test_recount.py` needed a price drop in the newest run's sentence of the README. A day
   without one turned the tests of the repo red. The test now changes whichever count comes first.

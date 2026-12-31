@@ -10,8 +10,15 @@ from typing import Any
 
 import pytest
 
-from pricemon.schedule import RETRY_WAIT_STEP, RETRY_WAITS, gate, next_run, retry_decision
-from pricemon.site import run_place, second_run_text
+from pricemon.schedule import (
+    RETRY_WAIT_STEP,
+    RETRY_WAITS,
+    gate,
+    next_run,
+    retry_decision,
+    run_place,
+)
+from pricemon.site import second_run_text
 from tests.retry_machine import Machine, load, stamp
 
 SLOT = "2026-12-31T06:17:00Z"
@@ -145,14 +152,15 @@ def test_a_short_run_by_hand_moves_the_second_run_to_90_minutes_after_it(day: Ma
 
 
 # -- midnight -----------------------------------------------------------------------------
-LATE = {"start": "20:20:00", "end": "23:10:00", "by": "watchdog"}
+def _late() -> dict[str, Any]:
+    return _run("20:20:00", "23:10:00", by="watchdog")
 
 
 def test_no_second_run_on_another_day() -> None:
     """D-087: "never on another day". A run that the watchdog started late ends at 23:10:
     90 minutes later it is the next day, whose own run is six hours away."""
     now = datetime(2026, 12, 31, 23, 11, tzinfo=UTC)
-    assert retry_decision([_run(**LATE)], SLOT, now=now)["retry"] == "false"
+    assert retry_decision([_late()], SLOT, now=now)["retry"] == "false"
     early = _run()
     night = datetime(2027, 1, 1, 0, 30, tzinfo=UTC)
     assert retry_decision([early], SLOT, now=night)["retry"] == "false"
@@ -160,7 +168,7 @@ def test_no_second_run_on_another_day() -> None:
 
 
 def test_the_page_promises_no_second_run_after_midnight() -> None:
-    late = _run(**LATE)
+    late = _late()
     plan = next_run([], late, datetime(2026, 12, 31, 23, 10, tzinfo=UTC))
     assert plan == {"at": "2027-01-01T06:17:00Z", "why": "daily"}
     assert second_run_text({**late, "next_run": plan}) == ""

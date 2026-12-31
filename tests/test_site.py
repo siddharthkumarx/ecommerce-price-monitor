@@ -55,7 +55,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     assert "Alpha &amp; Co" in text  # escaped
     assert ">34<" in text  # variants live (30 + 4)
     assert ">88%<" in text  # discounted: 30 of 34
-    assert "Latest run 5 Nov 2026, 06:17 UTC: 2 of 2 stores" in text
+    assert "Prices updated 5 Nov 2026, 06:17 UTC: 2 of 2 stores" in text
     assert 'Price down</span> · <span class="tag">' in text  # one row per sale
     assert (tmp_path / "site" / "fonts" / "plus-jakarta-sans-latin-400-normal.woff2").exists()
     assert not list((tmp_path / "site" / "fonts").glob("instrument-sans*"))
@@ -87,7 +87,7 @@ def test_dashboard_from_real_pipeline_outputs(tmp_path: Path) -> None:
     # Headline: delivery with the 90 % floor (D-065); the on-time count waits for the
     # on-time trigger (INC-009).
     assert 'Daily runs complete</span><span class="value small">Last 7 days: 2 of 2</span>' in text
-    assert "All time: 2 of 2, 90 % of the stores or more" in text
+    assert "All time: 2 of 2 updated 90 % of the stores or more" in text
     assert "On time: counted from the next run" in text
     assert "Runs on time" not in text
 

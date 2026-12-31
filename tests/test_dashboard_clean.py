@@ -72,7 +72,7 @@ RUN_1212: dict[str, Any] = {
 def test_the_status_says_why_in_plain_words() -> None:
     live = {"advanced-elements", "saint-frank-coffee", "a"}
     said = (
-        "Latest run 12 Dec 2026, 06:17 UTC: 150 of 152 stores (1 asked us to slow down, "
+        "Prices updated 12 Dec 2026, 06:17 UTC: 150 of 152 stores (1 asked us to slow down, "
         "1 held by a check)"
     )
     kept = ". The other 2 show their last good prices, each with its date."
@@ -87,7 +87,9 @@ def test_the_status_says_why_in_plain_words() -> None:
     assert pill_text(rests, RUN_1212, live).endswith(kept.replace("2", "3"))
     # Said only when it is true: a store never read, one that moved and one that is back
     # on the list have no live row.
-    assert pill_text(RUN_1212, RUN_1212, live - {"advanced-elements"}) == said
+    assert pill_text(RUN_1212, RUN_1212, live - {"advanced-elements"}) == (
+        said + ". 1 other shows its last good prices, with their date."
+    )
     read = {"store_id": "a", "status": "failed", "last_ok_at": "2026-12-11T06:17:17Z"}
 
     def one(**entry: Any) -> str:

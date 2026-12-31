@@ -281,15 +281,19 @@ _STALE_REASONS: tuple[tuple[str, str], ...] = (
     # Served from a host outside the config: perhaps another shop (D-067).
     ("host outside config", "host changed"),
     ("currency not proven", "currency not proven"),
+    ("no currency proof", "currency not proven"),
     ("held by a check", "held by a check"),
     ("no second-source check", "second source not checked"),
     ("time budget", "not reached in the time budget"),
+    # Before the 429: a block page can come with that code, and one store has one reason
+    # (31 Dec 2026: the README counted four stores as both, D-105).
+    ("blocked", "blocked"),
     ("http 429", "rate-limited"),
     ("http 503", "rate-limited"),
-    ("blocked", "blocked"),
     # The catalog answer said of itself it was a day old (INC-028).
     ("its catalog answer is", "catalog answer a day old"),
     ("not read", "not read"),
+    ("run halted", "not read"),
 )
 
 

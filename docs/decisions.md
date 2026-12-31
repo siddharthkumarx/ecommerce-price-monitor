@@ -2601,3 +2601,65 @@ Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
   of the stores that joined, and the list says so in a sentence. A test holds the dashboard, the run log and the
   feed's daily numbers together. The runs table calls the same-day retry "second run", not "extra run".
 - **Unchanged:** the change log and the feed: they keep every row, with `baseline_rows` beside it.
+
+## D-104 - The second run holds when the first leaves no record, and gives way to a good run by hand (2026-12-31, branch `monitor-audit-0101`)
+
+- **Problem.** D-102 was played through with the real jobs and steps of `retry.yml`, and `gh`, the clock and the
+  run log played by a test (`tests/retry_machine.py`: no workflow is started, no store is asked). A normal day, two
+  end events at once and a late event that skips were sound. These were not:
+  - a run that died, was cancelled or could not push its record got no second run until the late cron lines;
+  - a good run by hand during the wait did not stop the second run;
+  - a run that ended after midnight could plan its second run for the next day, and the page promised "the same day";
+  - one broken job (the look or one wait) cost the day its second run;
+  - a run that the watchdog started sends no end event (GitHub does not pass on what the workflow token started);
+  - the runs table called the second run "on time" and the held first run "extra run".
+- **Now.** `retry_decision` counts a slot without a record as died when the caller says when it ended (`--lost`). A
+  later run that published at least the floor of 150 stores (D-087) ends the matter; any other run moves the second
+  run to 90 minutes after the newest end. It is due on the slot's own UTC day or not at all. There are four waits, not
+  two, and a job goes on when the one before it broke, but not when the look said no. The watchdog, which may already
+  start workflows, starts `retry.yml` with its own run. The runs table has one rule for its words (`run_place`).
+- **Unchanged on purpose:** one second run a day, the 90 minutes, the breaker, the pace, who may write or start a
+  workflow (`WRITERS` in `tests/test_grade_security.py`).
+- **Open, for the owner.** The check after the run (D-090) does not start by itself after a second run or a watchdog
+  run, for the same reason (the workflow token); its cron lines look the same day, hours late. Closing this needs one
+  more job that may start workflows, so it was not built.
+
+Tests: `tests/test_d104_second_run_attacked.py`.
+
+## D-105 - The page says only what is true on every recorded day, and says the prices first (2026-12-31, branch `monitor-audit-0101`)
+
+The dashboard, the README, `feed.json` and `status.json` were built again from the committed data for each of the last
+30 runs, and every number was counted again from the raw files.
+
+- **Wrong or missing, now right:**
+  - "Stores read: 31 Dec: 158" under the charts counted the stores on the list. It says "Stores on the list".
+  - One new store that no run had read took the whole sentence about the other stores off the status line. It now says
+    how many show their last good prices and how many new stores wait for their first read. The README said that such a
+    store "keeps its last good prices"; it counts the two apart.
+  - A block page that comes with HTTP 429 was counted twice in the README (31 Dec: "4 blocked us; 4 asked us to slow
+    down", the same four). One store has one reason: blocked comes first.
+  - The dashboard and the README disagreed on who asked us to slow down (26 Dec: 11 and 9). The rule of D-100 holds on
+    both: a store whose catalog was read and only its second source refused is "held by a check".
+  - The feed filed the stores that a stopped run did not reach under "other". They are "not read".
+  - On a day with two runs the charts add both up and the list below shows one. A sentence says so on such a day.
+- **For a visitor.** The status line stands right under the headline, before the method, and begins with the prices and
+  their date: "Prices updated ...", "Live prices from 154 of 158 stores. The run of ... stopped early, after 15
+  stores." or "The prices of ... stay live." The card "Prices live" comes first. The card "Latest run" says "partial"
+  only under 90 % of the stores (D-065), as the card "Daily runs complete" counts. "Crashed" is "not finished". On a
+  phone the captions of the tables can be read without scrolling sideways, the stores table shows how fresh a store is
+  beside its name, and the recent changes begin with store and product, not with the time.
+- **Unchanged:** every field of the feed, the label of a held run (D-087), the data files. The README and the pages
+  change with the next daily run.
+- **Looked at and not changed: the stores that answer 429** (20 to 31 Dec, 13 runs, 62 stores lost in a run).
+  - *A later second try.* A store that answered again did so within 7 minutes of its first refusal (15 times). 89 more
+    requests between 7 and 30 minutes after it: all refused. The late pass (D-056) brought back 1 store of 43.
+  - *Fewer requests.* The refusals fall on stores of two pages or more (23 of 195 store days since 24 Dec, after three
+    clean runs; one-page stores 1 of 970), mostly at page 2 or 3. A page holds 250 products, the most a store gives.
+  - *A better order.* The same stores were refused 8 of 65 times in the first third of a shard, 4 of 65 in the middle
+    and 11 of 65 in the last: no order is proven better.
+  - *A slower pace.* D-095 stands: the pause before a refused page was not shorter (23 seconds in the middle case,
+    19 before a page that worked).
+  - No store was left unread for lack of time in these runs, so stopping sooner brings none back either. Look again when
+    the holiday weeks are over: 32 of the 60 lost stores with a next run were read in it.
+
+Tests: `tests/test_d105_true_on_every_day.py`.

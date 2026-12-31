@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 from collections import Counter, defaultdict
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -266,7 +267,7 @@ def _changes(
     return changes, dict(counts), left_out
 
 
-def _quality(run: dict[str, Any]) -> dict[str, Any]:
+def _quality(run: dict[str, Any], live: Collection[str] | None = None) -> dict[str, Any]:
     # From the per-store reports, or from the slim run log line (D-066).
     summary = store_summary(run)
     js_checked, js_match = summary["js_checked"], summary["js_match"]
@@ -275,6 +276,9 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
     # usd_reused: stores published on a USD proof from an earlier run (D-060).
     usd_stores, usd_reused = summary["usd_stores"], summary["usd_reused"]
     blocked = summary["blocked"]
+    left = run.get("stores_not_updated") or []
+    new = [e for e in left if e.get("last_ok_at", "?") is None]
+    kept = [e for e in left if e not in new and (live is None or e["store_id"] in live)]
     return {
         "stores_total": run.get("stores_total", 0),
         "stores_ok": run.get("stores_ok", 0),
@@ -294,6 +298,12 @@ def _quality(run: dict[str, Any]) -> dict[str, Any]:
         "slowed": sum(
             1 for e in run.get("stores_not_updated") or [] if stale_reason(e) == "rate-limited"
         ),
+        # A store that no run has read has no last good prices to keep, and one without a
+        # live row shows none (D-105). ``live``: the stores in the snapshot.
+        "kept": len(kept),
+        "new": len(new),
+        "blocked_new": sum(1 for e in new if stale_reason(e) == "blocked"),
+        "slowed_new": sum(1 for e in new if stale_reason(e) == "rate-limited"),
         "held": run.get("status") == "held",
         "hold_reasons": [h["message"] for h in run.get("guard", {}).get("holds", [])],
         "requests": run.get("requests", 0),
@@ -355,7 +365,7 @@ def collect(
         facts.changes, facts.change_counts, facts.changes_left_out = _changes(data, run, display)
         events = run.get("events") or {}
         facts.first_run = bool(events) and {k for k, v in events.items() if v} <= {"new"}
-        facts.quality = _quality(run)
+        facts.quality = _quality(run, {r["store_id"] for r in rows})
         for r in facts.quality["resting"]:
             r["name"] = display.name(r["store_id"])
     return facts
