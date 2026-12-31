@@ -334,7 +334,7 @@ def test_a_store_no_published_run_has_read_is_not_called_read(tmp_path: Path) ->
     _stores_yml(tmp_path / "stores.yml", ["a", "free", "newcomer"])
     text = _text(build(cfg.data, cfg.stores, tmp_path / "site", now=D0 + timedelta(hours=1)))
     assert "Store free Home 0 - - - - read · no priced products" in text
-    assert "Store newcomer Home 0 - - - - not read yet" in text
+    assert "Store newcomer Home - - - - - not read yet" in text
 
 
 def test_a_price_too_small_to_be_cents_is_no_price_not_free() -> None:

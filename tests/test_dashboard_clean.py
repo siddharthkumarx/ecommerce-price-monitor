@@ -25,6 +25,7 @@ from pricemon.site import (
     DEFAULT_RANGE,
     RANGES,
     PageError,
+    apart,
     axis_days,
     build,
     chart,
@@ -331,3 +332,72 @@ def test_the_page_links_the_full_change_file(tmp_path: Path) -> None:
     names = re.findall(r"<tr><td>[^<]*</td><td>([^<]*)</td>", recent)
     assert len(names) <= 60
     assert all(names.count(n) <= 3 for n in names)
+
+
+# -- D-104: what a phone shows of the tables -------------------------------------------------
+def _site_of(tmp_path: Path, n: int) -> str:
+    """The page of a run over ``n`` stores with four options each."""
+    ids = [f"s{i:02d}" for i in range(n)]
+    tmp_path.mkdir(exist_ok=True)
+    stores = _stores_yml(tmp_path / "stores.yml", ids)
+    now = datetime(2026, 12, 31, 6, 17, tzinfo=UTC)
+    cfg = RunConfig(stores=stores, data=tmp_path / "data")
+    process(cfg, [fetched(i, catalog(4), now) for i in ids], now, time.monotonic())
+    return build(cfg.data, stores, tmp_path / "site", now=now).read_text(encoding="utf-8")
+
+
+def test_a_wide_table_says_what_a_phone_does_with_its_columns(tmp_path: Path) -> None:
+    """31 Dec 2026, 390 px: "Recent changes" ended after the store's name. The product, what
+    changed and both prices stood outside the screen, and nothing said so."""
+    page = _site_of(tmp_path, 3)
+    found = re.findall(r'<div class="(scroll[^"]*)" role="region" aria-label="([^"]*)"', page)
+    by_label = {label: kind for kind, label in found}
+    assert by_label["Stores table"] == by_label["Runs table"] == "scroll wide"
+    css = (ROOT / "src/pricemon/site_assets/style.css").read_text(encoding="utf-8")
+    assert 'content:"Swipe sideways for more columns"' in css
+    assert ".stack tr{display:flex" in css
+    with pytest.raises(PageError, match="hides columns on a phone"):
+        check_page(page.replace('class="scroll wide"', 'class="scroll"'))
+
+
+def test_a_long_table_shows_its_first_rows_and_a_button_for_all(tmp_path: Path) -> None:
+    page = _site_of(tmp_path, 25)
+    table = page.split('aria-label="Stores table"', 1)[1].split("</table>", 1)[0]
+    assert table.count("<tr>") == 1 + 20  # the head and the first 20
+    assert table.count('<tr class="more">') == 5  # in the text, for search and "Show all"
+    assert '<label class="show-all" for="all-stores">' in page
+    assert "Show all 25 stores" in page
+    assert re.search(r'<input class="sr-only" type="checkbox" id="all-stores">', page)
+    # A short list has no button.
+    assert "all-stores" not in _site_of(tmp_path / "short", 3)
+
+
+def test_show_all_does_not_throw_the_reader_back_to_the_top() -> None:
+    """The checkbox stood above the table: a click on its label scrolled 900 px up."""
+    css = (ROOT / "src/pricemon/site_assets/style.css").read_text(encoding="utf-8")
+    assert ".fold{position:relative}.fold>input{bottom:" in css
+    assert ".fold>input:checked~.show-all{overflow-anchor:none}" in css
+
+
+def test_the_count_beside_the_chart_is_the_list_not_the_stores_read() -> None:
+    """31 Dec 2026: "Stores read: 31 Dec: 158" stood under "updated 15 of 158 stores"."""
+    day = dict.fromkeys(KEYS, 0)
+    rows = [
+        {**day, "date": "2026-12-30", "stores_published": 144, "stores_total": 154},
+        {**day, "date": "2026-12-31", "stores_published": 15, "stores_total": 158},
+    ]
+    html = chart("c", "T", rows, ("price_up", "Up", "look"), ("price_down", "Down", "good"))
+    assert "<b>Stores on the list:</b>" in html
+    assert "31 Dec: 158" in html
+    assert "Stores read" not in html
+
+
+def test_words_and_numbers_stand_apart_without_the_layout(tmp_path: Path) -> None:
+    """31 Dec 2026: the live page read "Prices live106,19699,160 read 31 Dec" without it."""
+    page = _site_of(tmp_path, 3)
+    body = re.sub(r"<(script|style|svg)\b.*?</\1>", "", page[page.index("<main") :], flags=re.S)
+    block = r"</?(?:li|p|ul|h\d|div|section|figure|figcaption|table|t[rdh]|details|summary)\b[^>]*>"
+    text = re.sub(r"<[^>]+>", "", re.sub(block, "\n", body))
+    assert re.findall(r"[a-z]{3}\d[\d,.]+|\d[A-Z][a-z]+|\d,\d{4,}", text) == []
+    assert "Prices live 12 product options" in " ".join(text.split())
+    assert apart("<b>10</b>% of <a>it</a>.") == "<b>10</b>% of <a>it</a>."

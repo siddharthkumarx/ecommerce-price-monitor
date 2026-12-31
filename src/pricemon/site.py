@@ -127,6 +127,16 @@ def when_label(ts: str) -> str:
     return parse_iso(ts).strftime("%-d %b %Y, %H:%M UTC")
 
 
+# A label and its number stand side by side by their style alone: a search engine or an AI
+# reader read "Prices live106,19699,160 read 31 Dec" (D-104). A space between them changes
+# nothing on the screen. An empty mark (a dot, a swatch) has no word to keep apart.
+_SIDE_BY_SIDE = re.compile(r"(?<=[^>])(</(?:span|b|i|a|label)>)(?=<(?!/|br|img)|[^\s<.,;:!?)%])")
+
+
+def apart(html: str) -> str:
+    return _SIDE_BY_SIDE.sub(r"\1 ", html)
+
+
 def _kpi(label: str, value: str, sub: str = "", small: bool = False, wide: bool = False) -> str:
     cls = "value small" if small else "value"
     sub_html = f'<span class="sub">{esc(sub)}</span>' if sub else ""
@@ -145,7 +155,18 @@ def _kpi_lines(label: str, value: str, subs: list[str]) -> str:
     )
 
 
-def _table(caption: str, head: list[tuple[str, bool]], rows: list[list[str]], label: str) -> str:
+def _table(
+    caption: str,
+    head: list[tuple[str, bool]],
+    rows: list[list[str]],
+    label: str,
+    kind: str = "",
+    first: int = 0,
+) -> str:
+    """``kind`` says what a narrow screen does with the columns it has no room for (D-104):
+    "wide" tells the reader to swipe, "stack" shows a row as a small card, "" fits.
+    ``first``: the rows shown before "Show all" (0: every row)."""
+
     def th(h: str, num: bool) -> str:
         classes = " ".join(
             c for c in ("num" if num else "", "hide-sm" if h == "Category" else "") if c
@@ -157,11 +178,26 @@ def _table(caption: str, head: list[tuple[str, bool]], rows: list[list[str]], la
         )
 
     ths = "".join(th(h, num) for h, num in head)
-    body = "".join("<tr>" + "".join(r) + "</tr>" for r in rows)
+    body = "".join(
+        ('<tr class="more">' if first and i >= first else "<tr>") + "".join(r) + "</tr>"
+        for i, r in enumerate(rows)
+    )
     return (
-        f'<div class="scroll" role="region" aria-label="{esc(label)}" tabindex="0">'
-        f"<table><caption>{esc(caption)}</caption><thead><tr>{ths}</tr></thead>"
+        f'<div class="{f"scroll {kind}".strip()}" role="region" aria-label="{esc(label)}" tabindex="0">'
+        f"<table><caption><span>{esc(caption)}</span></caption><thead><tr>{ths}</tr></thead>"
         f"<tbody>{body}</tbody></table></div>"
+    )
+
+
+def show_all(tid: str, table: str, rows: int, first: int, what: str) -> str:
+    """The table with its first rows and a "Show all" button (D-104): a checkbox and its
+    label, no script, like the chart ranges. Every row is in the page's text."""
+    if rows <= first:
+        return table
+    return (
+        f'<div class="fold"><input class="sr-only" type="checkbox" id="{tid}">{table}'
+        f'<label class="show-all" for="{tid}"><span class="few">Show all {rows:,} {esc(what)}</span>'
+        f'<span class="all">Show the first {first} only</span></label></div>'
     )
 
 
@@ -257,6 +293,12 @@ IN_PART_NOTE = "Striped bars: days delivered in part (under 90 % of the stores u
 # three radio buttons and CSS choose the range.
 RANGES: tuple[tuple[str, str, int], ...] = (("7d", "7D", 7), ("1m", "1M", 30), ("all", "All", 0))
 DEFAULT_RANGE = "1m"
+
+# The rows of the two long tables shown before "Show all" (D-104): the page was 19 phone
+# screens long, and the way to a free sample stood under all of them.
+STORES_FIRST = 20
+PHONE_COLUMNS = 4  # a table with more columns does not fit 390 px
+CHANGES_FIRST = 12
 
 
 def _in_range(age: int, days: int) -> bool:
@@ -439,8 +481,9 @@ def _half(
 
 
 def steps(days: list[dict[str, Any]]) -> list[tuple[int, str]]:
-    """(axis index, "<day>: <n>", under the heading "Stores read") wherever the stores a day's last run read
-    changed, up or down: the same count as that run's headline (its stores_total)."""
+    """(axis index, "<day>: <n>", under the heading "Stores on the list") wherever the list of the
+    day's last run got longer or shorter: the same count as that run's headline (its
+    stores_total). Not the stores read: on 31 Dec 2026 a run read 15 of 158 (D-104)."""
     out: list[tuple[int, str]] = []
     prev = 0
     for i, r in enumerate(days):
@@ -556,7 +599,7 @@ def chart(
     )
     marks = steps(days)
     step_list = (
-        '<div class="steps"><b>Stores read:</b><ul>'
+        '<div class="steps"><b>Stores on the list:</b><ul>'
         + "".join(
             f'<li class="{_out_classes(n - 1 - i).strip()}">{esc(text)}</li>'
             if _out_classes(n - 1 - i)
@@ -596,7 +639,12 @@ def chart(
             td(coverage(r), num=True),
         ]
         if "gap" not in r
-        else [td(day_label(r["date"])), td("-", num=True), td("-", num=True), td(str(r["gap"]))]
+        else [
+            td(day_label(r["date"])),
+            td("-", num=True),
+            td("-", num=True),
+            td(str(r["gap"]), cls="held-cell"),
+        ]
         for r in reversed(days)
         if "gap" not in r or str(r["gap"]).startswith(HELD_LABEL)
     ]
@@ -1129,14 +1177,18 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             rest = resting.get(s.id)
             url = display.store_url(s.id)
             name = esc(display.name(s.id))
+            unread = not v and (
+                (covered is not None and s.id not in covered and not state and not rest)
+                or (state is not None and not state.get("last_ok_at"))
+            )
             store_rows.append(
                 [
                     f'<td><a href="{esc(url)}" rel="nofollow noopener">{name}</a></td>'
                     if url
                     else f"<td>{name}</td>",
                     td(category_title(cat), cls="hide-sm"),
-                    # "-", not 0, for a store that no run has read yet (D-102).
-                    td(f"{v:,}" if v or not state or state.get("last_ok_at") else "-", num=True),
+                    # "-", not 0, for a store that no run has read yet (D-102, D-104).
+                    td("-" if unread else f"{v:,}", num=True),
                     td(pct(int(agg.get("in_stock", 0)), v), num=True),
                     td(pct(int(agg.get("discounted", 0)), v), num=True),
                     td(
@@ -1202,7 +1254,10 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
         ],
         store_rows,
         "Stores table",
+        kind="wide",
+        first=STORES_FIRST,
     )
+    store_table = show_all("all-stores", store_table, len(store_rows), STORES_FIRST, "stores")
 
     # One row per variant and run: a sale is "Price down · Sale started". At most 3 rows
     # per store and 60 in all, newest first, stores on today's list only (D-084).
@@ -1269,9 +1324,14 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             ],
             event_rows,
             "Recent changes table",
+            kind="stack",
+            first=CHANGES_FIRST,
         )
         if event_rows
         else '<p class="note">No changes recorded yet.</p>'
+    )
+    events_table = show_all(
+        "all-changes", events_table, len(event_rows), CHANGES_FIRST, "changes listed here"
     )
 
     state_words = {"on_time": "on time", "late": "late", "held": "held"}
@@ -1325,6 +1385,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
             ],
             run_rows,
             "Runs table",
+            kind="wide",
         )
         if run_rows
         else '<p class="note">No runs yet.</p>'
@@ -1337,7 +1398,7 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     )
     first_good = good_runs[0] if good_runs else None
     structured = ld_json(structured_data(len(stores), first_good, last_good, description))
-    return f"""<!doctype html>
+    return apart(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1458,7 +1519,7 @@ and the store is removed within 24 hours.</p>
 </footer>
 </body>
 </html>
-"""
+""")
 
 
 RAW_URL = "https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main"
@@ -1596,7 +1657,8 @@ class PageError(ValueError):
 def check_page(text: str) -> None:
     """The page's own checks, run on every build (D-084): no script but the JSON-LD data
     block; no store named by a number ("Store #n"); every drawn bar number carries its
-    day and series in words; 1M is the range shown without a script."""
+    day and series in words; 1M is the range shown without a script; a table with more
+    columns than a phone holds says what a phone does with them (D-104)."""
     if re.findall(r"<script(?![^>]*application/ld\+json)", text):
         raise PageError("the page holds a script")
     if "Store #" in text:
@@ -1604,6 +1666,9 @@ def check_page(text: str) -> None:
     for val in re.findall(r'<span class="val [^"]*">(.*?)</span></span>', text):
         if not val.startswith('<span class="sr-only">'):
             raise PageError(f"a bar label without its words: {val[:60]}")
+    for kind, head in re.findall(r'<div class="scroll([^"]*)".*?<thead>(.*?)</thead>', text, re.S):
+        if head.count("<th ") > PHONE_COLUMNS and kind.strip() not in ("wide", "stack"):
+            raise PageError(f"a table hides columns on a phone: {re.sub('<[^>]+>', ' ', head)}")
     if '<figure class="card chart" aria-labelledby="c-price-h"><h3' in text and (
         f'id="r-{DEFAULT_RANGE}" value="{DEFAULT_RANGE}" checked>' not in text
     ):
