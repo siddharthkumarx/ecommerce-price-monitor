@@ -164,7 +164,7 @@ history or Sheet: the last good data stays live, and the dashboard and the feed 
 it labelled "Held for a check · last good data <date> · next run <time>", never an
 empty day (D-087). A slot run that ended held, crashed or with under 150 stores
 published for a run-wide transient cause is run once more about 90 minutes later
-(`retry.yml`, D-087). If the same rows-drop hold, of a store or of the run, repeats in the
+(`retry.yml`, D-087, started by the end of the run, D-102). If the same rows-drop hold, of a store or of the run, repeats in the
 next run with the same lower count (within 10 %, D-056) the condition is treated as
 real and accepted (recorded as `accepted_after_repeat` and a plain note such as
 "pebblebee: catalog shrank from 61 to 11" in `runs.jsonl`), so a genuine catalog

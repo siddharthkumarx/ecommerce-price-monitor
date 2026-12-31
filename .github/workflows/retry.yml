@@ -4,10 +4,18 @@
 # it ended; a cause of the stores' own, or a data check, is not retried. Never more than
 # one retry a slot: the retry's own gate checks again, and a retry covers its slot.
 # The retry reads the stores like any run: same pace, same 429 handling.
+# Two ways start it (D-102). The end of every daily run: "look" asks the rule whether the
+# run needs a second one, and only then two short jobs wait until it is due. On a normal
+# day that is one job of a few seconds. And the cron lines below, which GitHub starts hours
+# late: the second way. The step "busy" and the retry's own gate keep it to one a day.
 # Keep the cron lines identical to RETRY_CRONS in src/pricemon/schedule.py (tested).
 name: retry
 
 on:
+  workflow_run:
+    workflows: ["daily"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "23 8 * * *"
     - cron: "7 9 * * *"
@@ -16,14 +24,70 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: retry
-  cancel-in-progress: false
-
 jobs:
-  retry:
+  # After a daily run: does it need a second one today?
+  look:
+    if: ${{ github.event_name == 'workflow_run' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      retry: ${{ steps.look.outputs.retry }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: &sparse
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: |
+            data/runs.jsonl
+            src/pricemon
+          sparse-checkout-cone-mode: false
+
+      - name: Does today's run need a second one?
+        id: look
+        run: |
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl | tee look.txt
+          grep -E '^retry=' look.txt >> "$GITHUB_OUTPUT"
+          echo "### $(sed -n 's/^reason=//p' look.txt)" >> "$GITHUB_STEP_SUMMARY"
+
+  # Waits until the retry is due, in jobs that stay under 45 minutes (D-020).
+  wait-1:
+    needs: look
+    if: ${{ needs.look.outputs.retry == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps: &wait
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: *sparse
+
+      - name: Wait until the retry is due
+        run: |
+          PYTHONPATH=src python3 -m pricemon.schedule retry --runs data/runs.jsonl | tee look.txt
+          wait_s="$(sed -n 's/^wait_s=//p' look.txt)"
+          sleep "${wait_s:-0}"
+
+  wait-2:
+    needs: wait-1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps: *wait
+
+  retry:
+    needs: [look, wait-1, wait-2]
+    # A look of the cron or a click by hand waits for nothing. After a daily run: only when
+    # the look said yes; a waiting job that broke does not cost the day its second run.
+    if: ${{ !cancelled() && (github.event_name != 'workflow_run' || needs.look.outputs.retry == 'true') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # On the job, not the workflow: a run that waits must not hold back a click by hand.
+    concurrency:
+      group: retry
+      cancel-in-progress: false
     # Starts the daily workflow; it reads no store and pushes nothing.
     permissions:
       contents: read
@@ -32,13 +96,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          persist-credentials: false
-          sparse-checkout: |
-            data/runs.jsonl
-            src/pricemon
-          sparse-checkout-cone-mode: false
+        with: *sparse
 
       - name: Is a retry due?
         id: decide

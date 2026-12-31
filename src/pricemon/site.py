@@ -181,6 +181,8 @@ def _not_updated(state: dict[str, Any], rows: int) -> str:
     """A store the latest run did not update: "not updated · prices of 3 Dec", "held by a
     check · prices of 3 Dec". Never the run log's own word "failed": a buyer reads it as a
     broken service (D-095)."""
+    if not rows and not state.get("last_ok_at"):
+        return "new on the list · waits for its first read"  # never read yet (D-102)
     held = why_word(state) == "held by a check"
     return f"{'held by a check' if held else 'not updated'}{_prices_of(state, rows)}"
 
@@ -766,13 +768,60 @@ def _others_kept(run: dict[str, Any], live: Collection[str]) -> str:
     return f". The other {left:,} show their last good prices, each with its date."
 
 
+def stopped_early(run: dict[str, Any]) -> bool:
+    """A run that published, but stopped before it had read most of its stores (D-102):
+    some stores were not reached and the day is one "in part" (D-065)."""
+    published = int(run.get("stores_published") or published_counts(run)["stores_published"])
+    return (
+        run.get("status") in GOOD_STATUSES
+        and published < COMPLETE_SHARE * int(run.get("stores_total") or 0)
+        and dict(why_counts(run)).get("not reached by the run", 0) > 0
+    )
+
+
+def second_run_text(run: dict[str, Any] | None) -> str:
+    """ "a second run is planned for about 07:53 UTC the same day": only for a run whose
+    record says that it is run once more (D-087); its time is that record's."""
+    nxt = (run or {}).get("next_run") or {}
+    if nxt.get("why") != "retry" or not nxt.get("at"):
+        return ""
+    return f"a second run is planned for about {parse_iso(nxt['at']):%H:%M} UTC the same day"
+
+
+def _stopped_text(run: dict[str, Any], live: Collection[str], second: str) -> str:
+    """The status line of a run that stopped early (D-102): what is live, how old it is
+    and what comes next, not only a small number."""
+    total = int(run.get("stores_total") or 0)
+    published = int(run.get("stores_published") or published_counts(run)["stores_published"])
+    resting = run.get("stores_resting")
+    if not isinstance(resting, list):
+        resting = run.get("resting") or []
+    entries = [*(run.get("stores_not_updated") or []), *resting]
+    kept = {str(e.get("store_id")) for e in entries if e.get("last_ok_at")} & set(live)
+    text = (
+        f"The run of {when_label(run['started_at'])} stopped early, after {published} of "
+        f"{total} stores."
+    )
+    if kept:
+        text += f" {len(kept):,} others show their last good prices, each with its date."
+    if second:
+        text += f" {second[0].upper()}{second[1:]}."
+    return text
+
+
 def pill_text(
-    last: dict[str, Any], last_good: dict[str, Any] | None, live: Collection[str] = ()
+    last: dict[str, Any],
+    last_good: dict[str, Any] | None,
+    live: Collection[str] = (),
+    second: str = "",
 ) -> str:
     """The status line in plain words (D-084, D-095): "Latest run 12 Dec 2026, 06:17 UTC:
     150 of 152 stores (1 asked us to slow down, 1 held by a check). The other 2 show their
-    last good prices, each with its date.". ``live``: the stores with live rows."""
+    last good prices, each with its date.". ``live``: the stores with live rows; ``second``:
+    the words of ``second_run_text``, for a run that stopped early (D-102)."""
     head = f"Latest run {when_label(last['started_at'])}: "
+    if stopped_early(last):
+        return _stopped_text(last, live, second)
     if last.get("status") in GOOD_STATUSES:
         return head + run_headline(last) + _others_kept(last, live)
     if last.get("status") == "held":
@@ -899,9 +948,10 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
     # Resting stores (D-056): said next to the status, never hidden, never "ok".
     resting_n = int((last or {}).get("stores_resting") or 0)
     resting_txt = f" · {resting_n} resting" if resting_n else ""
+    second = second_run_text(runs[-1]) if runs else ""
     if last:
         tone = "good" if last["status"] == "ok" else "look"
-        pill = f'<span class="dot {tone}" aria-hidden="true"></span>{esc(pill_text(last, last_good, set(summary)))}'
+        pill = f'<span class="dot {tone}" aria-hidden="true"></span>{esc(pill_text(last, last_good, set(summary), second))}'
     else:
         pill = '<span class="dot" aria-hidden="true"></span>No runs yet'
 
@@ -932,7 +982,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                 when_label(last["started_at"]) if last else "none yet",
                 (
                     # Stores this run published: 0 for a held run (D-061, D-065).
-                    f"{last['status']} · {int(last.get('stores_published') or 0)} of "
+                    f"{'stopped early' if stopped_early(last) else last['status']} · "
+                    f"{int(last.get('stores_published') or 0)} of "
                     f"{last.get('stores_total', 0)} stores published{resting_txt} · "
                     f"{(last.get('duration_s') or 0) / 60:.1f} min"
                 )
@@ -1061,7 +1112,8 @@ def render(data: Path, stores: list[Store], now: datetime, display: Display | No
                     if url
                     else f"<td>{name}</td>",
                     td(category_title(cat), cls="hide-sm"),
-                    td(f"{v:,}", num=True),
+                    # "-", not 0, for a store that no run has read yet (D-102).
+                    td(f"{v:,}" if v or not state or state.get("last_ok_at") else "-", num=True),
                     td(pct(int(agg.get("in_stock", 0)), v), num=True),
                     td(pct(int(agg.get("discounted", 0)), v), num=True),
                     td(

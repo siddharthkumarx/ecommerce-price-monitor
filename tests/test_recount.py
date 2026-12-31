@@ -60,7 +60,14 @@ def test_a_wrong_number_on_the_page_is_found(tmp_path: Path) -> None:
     status_path.write_text(json.dumps(status), encoding="utf-8")
     readme = root / "README.md"
     text = readme.read_text(encoding="utf-8")
-    readme.write_text(text.replace(" price drops", "1 price drops", 1), encoding="utf-8")
+    # Any count of the day's sentence, made ten times too big: a day can have no price drop
+    # at all (31 Dec 2026), and then the README does not name that kind.
+    wrong = re.sub(r"(?m)^(In the run of [^:]+: [\d,]+)", r"\g<1>1", text, count=1)
+    if wrong == text:  # a day on which nothing changed
+        day = "No prices, sales or stock changed in the run of"
+        wrong = text.replace(day, f"In the run of 1 January 2026: 1 price drop.\n\n{day}", 1)
+    assert wrong != text
+    readme.write_text(wrong, encoding="utf-8")
     result = _recount().recount(root)
     differ = {row[0] for row in result.rows if row[3].startswith("DIFFERS")}
     assert "due runs missed" in differ

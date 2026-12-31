@@ -28,8 +28,9 @@ names the active slot within ``AUTO_WINDOW`` of now, or skips (D-030).
     python -m pricemon.schedule retry --runs data/runs.jsonl --due
 
 decides the one same-day retry (D-087) for the latest slot: it prints ``slot=``,
-``retry=``, ``reason=`` and ``at=`` (``RETRY_AFTER`` after the slot's run ended); the
-retry workflow (``RETRY_CRONS``) starts it when it is due. A slot run that ended
+``retry=``, ``reason=``, ``at=`` (``RETRY_AFTER`` after the slot's run ended) and
+``wait_s=``; the retry workflow, started by the end of the daily run (D-102) and by
+``RETRY_CRONS``, starts it when it is due. A slot run that ended
 held, crashed or with under ``MIN_PUBLISHED`` stores published for a run-wide
 transient cause (the runner, the time budget, edge throttling, the network) is run
 once more; a cause of the stores' own, or a data check, is not. Never more than one retry a slot.
@@ -505,6 +506,13 @@ RETRY_BY = "retry"
 # half hour, and away from the watchdog's 08:47.
 RETRY_CRONS: tuple[str, ...] = ("23 8 * * *", "7 9 * * *", "13 10 * * *")
 RETRY_EARLY = timedelta(minutes=25)
+# GitHub starts those looks 6 to 11 hours late (21 to 30 Dec 2026), so on 31 Dec a run
+# that had stopped after 15 stores stood on the pages all day. The end of the daily run
+# itself starts the retry workflow now (D-102): it waits until the retry is due, in
+# RETRY_WAITS jobs of at most RETRY_WAIT_STEP each, so no job breaks the 45-minute rule
+# (D-020). The looks above stay as the second way.
+RETRY_WAITS = 2
+RETRY_WAIT_STEP = timedelta(minutes=43)
 # Words of a store's "not updated" reason that name a run-wide transient cause: the
 # shard's runner, the time budget, the shared edge, or the shard job itself.
 TRANSIENT_REASONS = (
@@ -626,6 +634,15 @@ def retry_decision(
     return later(f"{published} of {total} stores published; {cause}")
 
 
+def retry_wait_s(at: str, now: datetime) -> int:
+    """Seconds one waiting job sleeps towards the time a retry is due (D-102): never
+    more than ``RETRY_WAIT_STEP``, 0 when it is due already or no time is given."""
+    if not at:
+        return 0
+    left = int((_parse(at) - now).total_seconds())
+    return max(0, min(left, int(RETRY_WAIT_STEP.total_seconds())))
+
+
 def next_run(runs: list[dict[str, Any]], run: dict[str, Any], now: datetime) -> dict[str, str]:
     """When the next run is due after ``run`` (D-087): its retry, or the next slot."""
     slot = slot_of(run)
@@ -735,7 +752,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "retry":
         latest = latest_slot(now, active_crons())
         slot = a.slot or (latest.strftime("%Y-%m-%dT%H:%M:%SZ") if latest else "")
-        result = {"slot": slot, **retry_decision(_read_runs(a.runs), slot, a.run_at, now, a.due)}
+        got = retry_decision(_read_runs(a.runs), slot, a.run_at, now, a.due)
+        wait = retry_wait_s(got["at"], now) if got["retry"] == "true" else 0
+        result = {"slot": slot, **got, "wait_s": str(wait)}
     else:
         result = check_slot(_read_runs(a.runs), now, active_crons())
     for key, value in result.items():

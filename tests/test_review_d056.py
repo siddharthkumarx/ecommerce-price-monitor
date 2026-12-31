@@ -63,7 +63,8 @@ def test_after_a_crash_the_dashboard_shows_the_last_published_states(tmp_path: P
             + "\n"
         )
     page = build(cfg.data, stores, tmp_path / "site", now=day(1) + timedelta(hours=1)).read_text()
-    assert 'aria-hidden="true"></span>not updated</span>' in page  # takeya is not "updated"
+    # takeya was never read: it is not "updated", and it is new (D-102)
+    assert 'aria-hidden="true"></span>new on the list · waits for its first read</span>' in page
 
 
 def _blocked_late(times: int = 4) -> object:

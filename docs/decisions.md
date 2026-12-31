@@ -2575,3 +2575,20 @@ Tests: `tests/test_afterrun.py`, `tests/test_face.py`, `tests/test_recount.py`.
 - **Rejected:** telling pip-audit to skip the advisory. The package was not needed, so taking it out is the repair.
 - **Back** when a `kaggle` release no longer needs bleach, or bleach has a fix: add `kaggle==<version>` to the group,
   `uv lock`, and `kaggle=true` in the gate (`tests/test_dataset.py` holds the two together).
+
+## D-102 - The end of the daily run starts the second run, and a day that stopped early says so (2026-12-31, branch `monitor-fix-1231`)
+
+- **Problem.** INC-037. The rule of D-087 was right, its clock was not: GitHub starts a cron line hours late.
+- **The second run.** `retry.yml` also starts when `daily` ends. Its first job asks the unchanged rule whether
+  the run needs a second one; on a normal day that is all. If it does, two jobs wait, 43 minutes at most each
+  (no job over 45 minutes, D-020), and then the same step as before starts it, about 90 minutes after the end.
+  The cron lines stay as the second way. Still one retry a day: the look at the runs going, the run's name, and
+  the retry's own gate are unchanged. The lock is on the last job only, so a waiting run holds back no click.
+- **Unchanged on purpose:** the breaker, the pace, the handling of 429 and block pages, the 90 minutes, and that
+  the later parts of a stopped run ask nobody.
+- **The words.** A run that left stores unasked and published under 90 % says: "The run of ... stopped early,
+  after 15 of 158 stores. 139 others show their last good prices, each with its date. A second run is planned for
+  about 07:53 UTC the same day." The last sentence stands there only when the run's record plans one. A store
+  that no run has read yet says "new on the list · waits for its first read", with "-" and not 0.
+- **Rejected:** a cron line on the owner's server (one more hand step, one more place that can fail); one job
+  that sleeps 90 minutes (D-020); showing the run of the day before as if it were today's.

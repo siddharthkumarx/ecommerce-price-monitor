@@ -835,3 +835,22 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   effect from the next run, as it would if pushed a minute after the run.
 - **Regression tests:** `tests/test_inc036_hand_step_during_run.py` (the workflow's own
   step, in a small repository with a remote).
+
+## INC-037 - One refused machine ended the day after 15 of 158 stores, and the second run would have come in the evening (2026-12-31)
+
+- **Run:** `20261231T061709Z`, `partial`, 6 minutes, 61 requests. 15 stores were published, 138 were not
+  read; 104,364 prices stayed live, 91,607 of them with the date of an earlier run. No wrong price.
+- **What happened:** for 200 seconds every request was answered. Then, 212 to 223 seconds after the start,
+  four stores that have nothing to do with each other answered with a block page (HTTP 429): one on a
+  product's second source, two on a catalog page, and one on its robots.txt, its very first request of the
+  day. The circuit breaker (INC-001) stopped the run, and the later parts asked nobody.
+- **Cause:** the picture of INC-001 and INC-004: the shared edge in front of the stores refused that one
+  GitHub machine. Why it did is not known: our pace, our requests and the code were those of the days before.
+- **What was right:** the stop. Asking on, or on a fresh machine at once, would go round a refusal.
+- **What was wrong, 1:** the one same-day retry (D-087) was due at 07:53 UTC, but it waits for GitHub's cron,
+  which started 6.5 to 11 hours late on each of the ten days before. It was started by hand at 08:57 UTC.
+- **What was wrong, 2:** the dashboard said "15 of 158 stores (138 not reached by the run, ...)" and nothing
+  about the prices that were live or the second run to come. Four new stores stood there with "0" products.
+- **Fix:** D-102. Tests: `tests/test_d102_second_run_on_time.py`.
+- **Also found:** `tests/test_recount.py` needed a price drop in the newest run's sentence of the README. A day
+  without one turned the tests of the repo red. The test now changes whichever count comes first.
