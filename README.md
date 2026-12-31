@@ -2,11 +2,11 @@
 
 **Every price, sale and stock change from 158 US online stores, monitored daily and delivered as a clean spreadsheet.**
 
-Latest published run, 31 December 2026, 06:17 UTC: **104,364 prices live**, 15 of 158 stores updated, 16 of 16 products matched a second source.
+Latest published run, 31 December 2026, 08:58 UTC: **106,196 prices live**, 153 of 158 stores updated, 154 of 154 products matched a second source.
 
 **[Open the live monitor](https://monitor.steadydata.co/)** · **[Want this for your competitors? Free sample](https://steadydata.co/contact/)**
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 158 US online stores and record every price. 104,364 prices live; 12,757 of them read by the run of 31 December 2026 from 15 of 158 stores, 91,607 kept from earlier runs."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.svg"><img src="assets/hero.svg" width="100%" alt="Competitor prices change every day. Each day one run is due to read 158 US online stores and record every price. 106,196 prices live; 99,160 of them read by the run of 31 December 2026 from 153 of 158 stores, 7,036 kept from earlier runs."></picture></p>
 
 Built and run by Siddharth Kumar, Founder of [SteadyData](https://steadydata.co). SteadyData is a founder-led e-commerce price and stock monitoring service for DTC brands, Shopify stores and online retailers. This monitor is the public proof: the same kind of work, on stores anyone can check.
 
@@ -21,30 +21,31 @@ One row per product option (size, colour) per store, with today's price, the "wa
 
 | Store category | Price | Was | Off | In stock |
 |---|---:|---:|---:|:---:|
+| Audio | $34.99 | $69.99 | 50% | yes |
+| Outdoor | $59.50 | $119.00 | 50% | yes |
+| Apparel | $21.00 | $42.00 | 50% | yes |
+| Tech accessories | $35.00 | $70.00 | 50% | yes |
 | Beauty | $20.00 | $40.00 | 50% | yes |
-| Fitness | $14.88 | $29.99 | 50% | yes |
-| Apparel | $82.50 | $165.00 | 50% | yes |
-| Pet | $33.97 | $43.97 | 23% | yes |
-| Toys & kids | $224.10 | $289.00 | 22% | yes |
 
-The full table has 104,364 rows (12,757 read by the run of 31 December 2026, 91,607 kept from earlier runs for the stores it did not update): [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://monitor.steadydata.co/).
+The full table has 106,196 rows (99,160 read by the run of 31 December 2026, 7,036 kept from earlier runs for the stores it did not update): [CSV](https://raw.githubusercontent.com/siddharthkumarx/ecommerce-price-monitor/main/data/latest/snapshot.csv) · [daily history](https://github.com/siddharthkumarx/ecommerce-price-monitor/releases) · [dashboard](https://monitor.steadydata.co/).
 
 ### What changed today
 
-In the run of 31 December 2026: 27 items sold out, 67 items back in stock. The biggest moves:
+In the run of 31 December 2026: 26 price drops, 700 price rises, 687 sales ended, 415 items sold out, 520 items back in stock, 201 new product options, 150 product options removed. 3 stores joined the data in this run; their 1,781 product options are a starting point, not changes. The biggest moves:
 
 | Store category | What changed | Before | Now |
 |---|---|---:|---:|
-| Apparel | Back in stock | $200.00 | $200.00 |
-| Coffee & tea | Back in stock | $14.60 | $14.60 |
-| Toys & kids | Back in stock | $20.00 | $20.00 |
-| Outdoor | Back in stock | $210.00 | $210.00 |
+| Outdoor | Price up, Sale ended (+100.1%) | $9.99 | $19.99 |
+| Beauty | Price up, Sale ended (+59.3%) | $59.00 | $94.00 |
+| Audio | Price up, Sale ended (+46.7%) | $149.99 | $219.99 |
+| Home & kitchen | Price up (+11.8%) | $76.00 | $85.00 |
+| Apparel | Price down (-11.5%) | $260.00 | $230.00 |
 
 One row per store category, the biggest move in it. Every change is in the [daily change log](https://github.com/siddharthkumarx/ecommerce-price-monitor/tree/main/data/changes).
 
 ## Stores in the monitor
 
-158 US online stores in 10 categories, each due to be read once a day. The run of 31 December 2026 updated 15 of 158; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: 1 store (not read until 5 Jan 2027); its last good prices stay live.
+158 US online stores in 10 categories, each due to be read once a day. The run of 31 December 2026 updated 153 of 158; the others keep their last good prices, each marked with the day it was read. Resting after repeated rate limits: 1 store (not read until 5 Jan 2027); its last good prices stay live.
 
 | Category | Stores |
 |---|---:|
@@ -65,12 +66,12 @@ A store joins only after clean reads, and one that stops reading cleanly leaves:
 
 ## Why you can trust this data
 
-- **Checked against a second source.** One product from every store is compared with a second source on the same store. Latest run: 16 of 16 checked products matched exactly.
-- **Real US prices.** Every store must show US dollars on its own product page at least once a week, or its new prices are held. Latest run: 3 stores showed US dollars on their page, 12 more used a proof from the last 7 days.
+- **Checked against a second source.** One product from every store is compared with a second source on the same store. Latest run: 154 of 154 checked products matched exactly.
+- **Real US prices.** Every store must show US dollars on its own product page at least once a week, or its new prices are held. Latest run: 28 stores showed US dollars on their page, 125 more used a proof from the last 7 days.
 - **Doubtful data is held back, not guessed.** A row, a store or a whole run that looks wrong is held, and the last good data stays live. Latest run: 0 rows set aside, not held.
-- **Nothing silently missing.** A store that was not updated keeps its last good prices, marked with the day they were read. Latest run: 15 of 158 stores updated; 142 kept their previous prices; 1 resting.
+- **Nothing silently missing.** A store that was not updated keeps its last good prices, marked with the day they were read. Latest run: 153 of 158 stores updated; 4 kept their previous prices; 1 resting.
 - **A store that moved is taken out, not shown stale.** Now: none.
-- **Collected politely.** Public pages only, robots.txt respected, one page every few seconds. Latest run: 61 page requests in 6.0 minutes, and 4 stores blocked us (their last good prices stayed live); 4 stores asked us to slow down before their catalog was read: we stopped there, and the last good prices stayed live.
+- **Collected politely.** Public pages only, robots.txt respected, one page every few seconds. Latest run: 557 page requests in 53.7 minutes, and 2 stores asked us to slow down before their catalog was read: we stopped there, and the last good prices stayed live.
 
 Every rule behind these lines: [docs/method.md](docs/method.md).
 
@@ -86,7 +87,7 @@ The picture is a screenshot from the run of 8 December 2026; the [live dashboard
 
 ## What broke and how I fixed it
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Daily runs from 28 Nov to 11 Dec 2026: a teal dot when at least 90 % of the stores were updated, an amber dot when fewer. Real incident INC-015: on 3 Dec 59 of 117 stores were updated; the fix: a refusal now slows only that store. Due daily runs delivered complete so far: 54 of 64, 9 more in part."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/maintenance-loop-still.svg"><img src="assets/maintenance-loop.svg" width="100%" alt="Daily runs from 28 Nov to 11 Dec 2026: a teal dot when at least 90 % of the stores were updated, an amber dot when fewer. Real incident INC-015: on 3 Dec 59 of 117 stores were updated; the fix: a refusal now slows only that store. Due daily runs delivered complete so far: 55 of 64, 8 more in part."></picture></p>
 
 - **Half the stores missed on two days.** On 3 and 5 Dec, 53 to 58 of 117 stores kept the previous day's prices, because one store's refusal slowed every store. Now a refusal slows only the store that gave it.
 - **Free gifts looked like errors.** A price of zero held a whole run. Free items are now left out on purpose and counted separately.
@@ -112,7 +113,7 @@ SteadyData builds and runs monitors like this one for any set of online stores o
 ## FAQ
 
 **How fresh is the data?**
-Every store is due to be read once a day, at 06:17 UTC (early morning US time). 54 of 64 due runs so far were delivered complete (at least 90 % of the stores updated), and 9 more only in part (the stores not updated kept their last good prices); 1 was held by the checks and published nothing. Since the on-time trigger took over from GitHub's scheduler, 46 of 46 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.
+Every store is due to be read once a day, at 06:17 UTC (early morning US time). 55 of 64 due runs so far were delivered complete (at least 90 % of the stores updated), and 8 more only in part (the stores not updated kept their last good prices); 1 was held by the checks and published nothing. Since the on-time trigger took over from GitHub's scheduler, 46 of 46 started on time (within 2 hours). Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.
 
 **What happens when a site changes?**
 The checks notice it: a run that looks wrong is held and I get an alert, while the last good data stays live. I fix the collector, usually the same day, and the next run fills the gap.
