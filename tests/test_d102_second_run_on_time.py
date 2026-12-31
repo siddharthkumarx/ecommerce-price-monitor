@@ -35,7 +35,7 @@ HALT = "run halted: 4 stores answered challenge pages within 120s"
 def _halted(**over: Any) -> dict[str, Any]:
     """The run of 31 Dec 2026 in small: 15 published, 4 blocked, 137 not reached of 156,
     one resting, one new store never read."""
-    left = [
+    left: list[dict[str, Any]] = [
         {
             "store_id": f"b{i}",
             "status": "failed",
