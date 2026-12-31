@@ -848,7 +848,8 @@ Each entry: what happened, evidence, cause, fix, and how a repeat is detected.
   GitHub machine. Why it did is not known: our pace, our requests and the code were those of the days before.
 - **What was right:** the stop. Asking on, or on a fresh machine at once, would go round a refusal.
 - **What was wrong, 1:** the one same-day retry (D-087) was due at 07:53 UTC, but it waits for GitHub's cron,
-  which started 6.5 to 11 hours late on each of the ten days before. It was started by hand at 08:57 UTC.
+  which started 6.5 to 11 hours late on each of the ten days before. It was started by hand at 08:57 UTC
+  and published 153 of 158 stores (run `20261231T085809Z`, 54 minutes, no block page).
 - **What was wrong, 2:** the dashboard said "15 of 158 stores (138 not reached by the run, ...)" and nothing
   about the prices that were live or the second run to come. Four new stores stood there with "0" products.
 - **Fix:** D-102. Tests: `tests/test_d102_second_run_on_time.py`.
