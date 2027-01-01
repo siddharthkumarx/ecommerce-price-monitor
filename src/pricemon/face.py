@@ -6,7 +6,8 @@ asks the plain question for all of them, once a look, without knowing the run:
 - steadydata.co: every page of the sitemap opens, has a headline and text, shows no empty
   number, and links to no page of ours that is gone; the two request forms are there. A page
   with its own offer does not carry the words of the monthly plans (D-098). No title or
-  headline names a year in brackets that is over (D-099).
+  headline names a year in brackets that is over (D-099). No heading speaks of a day that
+  is still to come (D-107).
 - compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
   what is shown is at most two days old.
 - monitor.steadydata.co offers what the website offers: the same free sample and lowest price.
@@ -27,6 +28,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from html import unescape
 from urllib.parse import urljoin, urlsplit
 
 from pricemon.afterrun import USER_AGENT, Report, _empty_numbers, _read, _Reader
@@ -60,6 +62,16 @@ OWN_OFFER = (
 )
 HEADLINE = re.compile(r"<(title|h1)\b[^>]*>(.*?)</\1>", re.S)
 YEAR = re.compile(r"\((20\d\d)\)")
+HEADING = re.compile(r"<(title|h[1-3])\b[^>]*>(.*?)</\1>", re.S)
+# A date as our pages write it ("1 Dec 2027"), with the first day of its span if it ends one.
+_MONTH = (
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    r"(?:uary|ruary|ch|il|e|y|ust|tember|ober|ember)?"
+)
+DATE = re.compile(
+    rf"\b(?:(\d{{1,2}})(?: {_MONTH}(?: 20\d\d)?)?(?: to |\s?[-\u2013]\s?))?"
+    rf"(\d{{1,2}}) {_MONTH} (20\d\d)\b"
+)
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
 MAX_AGE = timedelta(hours=48)
@@ -126,6 +138,31 @@ def _links(url: str, html: str) -> set[str]:
     return found
 
 
+def _days_to_come(html: str, now: datetime) -> list[str]:
+    """The headings that name a day after tomorrow's start, hidden ones too: search engines
+    read them. A box of last year's numbers whose year turns by itself says 0 (D-107).
+    A span of days is judged by its first day: while it runs, its heading is right."""
+    found = []
+    for _, inner in HEADING.findall(html):
+        heading = " ".join(unescape(re.sub(r"<[^>]+>", " ", inner)).split())
+        for day, month, last_day, last_month, year in DATE.findall(heading):
+            try:
+                last = _day(last_day, last_month, year)
+                first = _day(day, month or last_month, year) if day else last
+            except ValueError:
+                continue  # 31 Feb is no date
+            if first > last:  # 30 Dec to 2 Jan 2028
+                first -= timedelta(days=365)
+            if first > now + timedelta(days=1):
+                found.append(heading)
+                break
+    return found
+
+
+def _day(day: str, month: str, year: str) -> datetime:
+    return datetime.strptime(f"{day} {month} {year}", "%d %b %Y").replace(tzinfo=UTC)
+
+
 def _site(
     report: Report,
     now: datetime,
@@ -162,6 +199,8 @@ def _site(
         heads = " ".join(m.group(2) for m in HEADLINE.finditer(answer[1]))
         for year in sorted({y for y in YEAR.findall(heads) if int(y) < now.year}):
             report.add("YELLOW", f"{url} still says ({year}) in its title or headline")
+        for heading in _days_to_come(answer[1], now):
+            report.add("YELLOW", f'{url} has a heading about a day to come: "{heading}"')
         if url in FORMS and not FORM_ACTION.search(answer[1]):
             report.add("RED", f"{url} has no request form")
         for target in _links(url, answer[1]):

@@ -2679,3 +2679,18 @@ Tests: `tests/test_d105_true_on_every_day.py`.
   a label and its number stood apart by their style alone. The page is built with a space between them (`apart`, as on
   the comparison since its D-031); it looks the same.
 - Tests: `tests/test_dashboard_clean.py`.
+
+## D-107 - The free check finds a heading about a day to come (2027-01-01, branch `fix-0101-heads`)
+
+- **Problem.** With the first run of 2027 the page text of steadydata.co/live-data/ said "Black Friday week, 26 Nov to
+  1 Dec 2027: what changed? 0 price drops". The box takes its year from the feed. It is hidden from visitors outside
+  that week, but search engines and AI readers get the text of hidden parts too. Repaired on the website the same day:
+  the box is in the page only while the feed holds a day of that week.
+- **Now.** `face.py` reads the title and every h1, h2 and h3 of each page of the sitemap, hidden or not. A heading with
+  a date (day, month, year) more than one day ahead is YELLOW. One day is left free, because midnight can pass while the
+  pages are read. A span ("26 Nov to 1 Dec 2027") is judged by its first day, so the box raises no alarm in its own
+  week (a fresh reviewer found that the first version did). Tried on all 59 built pages of 1 Jan 2027: it finds this one heading and no other.
+- **Limit.** Only headings, and only dates written as our pages write them, with their year ("1 Dec 2027"). A sentence may speak of the next run or of the day
+  a store rests until. An offer that is announced in a heading with a later date would be YELLOW too: then look, and
+  decide here.
+- Tests: `tests/test_face.py`.

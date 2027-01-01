@@ -86,6 +86,49 @@ def test_a_year_that_is_over_is_yellow_from_the_first_of_january() -> None:
     assert judge(fresh, new_year).verdict == "GREEN"  # a report on a month keeps its date
 
 
+def test_a_heading_about_a_day_to_come_is_yellow_also_when_it_is_hidden() -> None:
+    """1 Jan 2027: the year of a hidden box had turned with the calendar (D-107)."""
+    live = face.ROOT + "guides/g2/"
+    title = "Black Friday week, 26 Nov to <b>1&nbsp;Dec</b> 2027: what changed?"
+    box = f"<section hidden><h2 id='b'>{title}</h2><b>0</b> price drops</section>"
+    changed = {
+        face.COMPARE: (200, compare(prices="2026-12-31 14:27", held=False)),
+        face.JOBS: (200, jobs(day="2026-12-31")),
+        live: (200, f"<h1>Live data</h1>{TEXT}{box}"),
+    }
+    report = judge(changed, datetime(2027, 1, 1, 9, 11, tzinfo=UTC))
+    assert report.reasons == [
+        f'YELLOW: {live} has a heading about a day to come: "Black Friday week, 26 Nov to '
+        '1 Dec 2027: what changed?"'
+    ]
+
+
+@pytest.mark.parametrize("tag", ["title", "h1", "h2", "h3"])
+@pytest.mark.parametrize(
+    ("now", "heading", "to_come"),
+    [
+        ("2027-01-01 09:11", "Updated 3 Jan 2027", True),
+        ("2027-01-01 09:11", "Updated 3 January<br>2027", True),
+        ("2027-01-01 09:11", "Updated 2 Jan 2027", False),  # midnight passes while we read
+        ("2027-01-01 09:11", "Chapter 31 Feb 2028", False),  # no date at all
+        ("2027-01-01 09:11", "Top 10 Marketplaces 2028", False),
+        ("2027-01-01 09:11", "Black Friday week, 26 Nov to 1 Dec 2026", False),
+        # the week itself: right from its first day on, wrong before
+        ("2027-11-24 12:00", "Black Friday week, 26 Nov to 1 Dec 2027", True),
+        ("2027-11-26 08:00", "Black Friday week, 26 Nov to 1 Dec 2027", False),
+        ("2027-11-26 08:00", "Thanksgiving weekend, 26\u201330 Nov 2027", False),
+        ("2027-11-26 08:00", "26 Nov 2027 to 1 Dec 2027", False),
+        ("2027-12-31 08:00", "New Year, 30 Dec to 2 Jan 2028", False),
+    ],
+)
+def test_which_headings_are_about_a_day_to_come(
+    tag: str, now: str, heading: str, to_come: bool
+) -> None:
+    page = f"<{tag} class='h'>{heading}</{tag}><p>Next run: 24 Dec 2028</p>"
+    found = face._days_to_come(page, datetime.fromisoformat(now).replace(tzinfo=UTC))
+    assert bool(found) is to_come
+
+
 def test_old_data_is_yellow_after_two_days() -> None:
     late = datetime(2026, 12, 26, 15, 8, tzinfo=UTC)
     report = judge(now=late)
