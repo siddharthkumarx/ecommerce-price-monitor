@@ -10,7 +10,7 @@
       "resting_until": "2027-01-05T06:17:13Z"
     },
     "bad-birdie": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
@@ -18,39 +18,39 @@
       "resting_until": null
     },
     "bodyguardz": {
-      "clean_runs": 1,
+      "clean_runs": 0,
       "delay_s": 32.0,
-      "last_rate_limited": "2026-12-30T06:17:14Z",
-      "rate_limited_runs": 0,
+      "last_rate_limited": "2027-01-01T06:17:10Z",
+      "rate_limited_runs": 1,
       "resting_since": null,
       "resting_until": null
     },
     "exotic-nutrition": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-31T06:17:09Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
-    "freda-salvador": {
-      "clean_runs": 2,
-      "delay_s": 32.0,
-      "last_rate_limited": "2026-12-29T06:17:13Z",
-      "rate_limited_runs": 0,
-      "resting_since": null,
-      "resting_until": null
-    },
     "fringe-studio": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
+    "get-rx-d": {
+      "clean_runs": 0,
+      "delay_s": 8.0,
+      "last_rate_limited": "2027-01-01T06:17:10Z",
+      "rate_limited_runs": 1,
+      "resting_since": null,
+      "resting_until": null
+    },
     "gill-marine": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
@@ -58,7 +58,7 @@
       "resting_until": null
     },
     "hyperwear": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-31T06:17:09Z",
       "rate_limited_runs": 0,
@@ -66,15 +66,15 @@
       "resting_until": null
     },
     "maple-landmark": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-31T08:58:09Z",
-      "rate_limited_runs": 1,
+      "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
     "prodigal": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-31T06:17:09Z",
       "rate_limited_runs": 0,
@@ -82,7 +82,7 @@
       "resting_until": null
     },
     "sabrent": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
@@ -90,15 +90,15 @@
       "resting_until": null
     },
     "sey-coffee": {
-      "clean_runs": 0,
+      "clean_runs": 1,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-31T08:58:09Z",
-      "rate_limited_runs": 1,
+      "rate_limited_runs": 0,
       "resting_since": null,
       "resting_until": null
     },
     "sphero": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
@@ -106,7 +106,7 @@
       "resting_until": null
     },
     "taos-footwear": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 8.0,
       "last_rate_limited": "2026-12-31T06:17:09Z",
       "rate_limited_runs": 0,
@@ -114,7 +114,7 @@
       "resting_until": null
     },
     "wildbird": {
-      "clean_runs": 1,
+      "clean_runs": 2,
       "delay_s": 32.0,
       "last_rate_limited": "2026-12-30T06:17:14Z",
       "rate_limited_runs": 0,
@@ -122,5 +122,5 @@
       "resting_until": null
     }
   },
-  "updated_at": "2026-12-31T08:58:09Z"
+  "updated_at": "2027-01-01T06:17:10Z"
 }

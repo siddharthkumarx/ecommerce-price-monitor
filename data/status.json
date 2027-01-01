@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-31T09:51:48Z",
+  "generated_at": "2027-01-01T07:07:54Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 58,
-  "runs_total": 73,
-  "runs_good": 71,
+  "days_running": 59,
+  "runs_total": 74,
+  "runs_good": 72,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 63,
+    "delivered": 64,
     "complete_share": 0.9,
-    "delivered_complete": 55,
+    "delivered_complete": 56,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 46,
-      "on_time": 46,
+      "slots": 47,
+      "on_time": 47,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 64,
-    "on_time": 46,
+    "slots": 65,
+    "on_time": 47,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,48 +54,42 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20261231T085809Z",
-    "started_at": "2026-12-31T08:58:09Z",
+    "run_id": "20270101T061710Z",
+    "started_at": "2027-01-01T06:17:10Z",
     "status": "partial",
-    "duration_s": 3219.1,
-    "stores_ok": 153,
+    "duration_s": 3044.4,
+    "stores_ok": 154,
     "stores_total": 158,
-    "stores_published": 153,
-    "stores_stale": 5,
-    "stores_ok_share": 0.968,
-    "rows_live": 106196,
-    "rows_observed": 99321,
-    "rows_published": 99160,
-    "rows_carried": 7036,
+    "stores_published": 154,
+    "stores_stale": 4,
+    "stores_ok_share": 0.975,
+    "rows_live": 108289,
+    "rows_observed": 101607,
+    "rows_published": 101607,
+    "rows_carried": 6682,
     "hold_reasons": [
-      "grovia: rows fell from 230 to 161"
+      "grovia: rows fell from 230 to 162"
     ],
     "held_label": null,
-    "next_run_at": "2027-01-01T06:17:00Z",
+    "next_run_at": "2027-01-02T06:17:00Z",
     "stores_not_updated": [
       {
-        "last_ok_at": "2026-12-29T06:17:13Z",
-        "reason": "held by a check: grovia: rows fell from 230 to 161",
-        "status": "held",
-        "store_id": "grovia"
-      },
-      {
-        "last_ok_at": "2026-12-29T06:17:13Z",
+        "last_ok_at": "2026-12-31T08:58:09Z",
         "reason": "retries exhausted: http 429",
         "status": "failed",
-        "store_id": "maple-landmark"
+        "store_id": "get-rx-d"
+      },
+      {
+        "last_ok_at": "2026-12-31T08:58:09Z",
+        "reason": "retries exhausted: http 429",
+        "status": "failed",
+        "store_id": "bodyguardz"
       },
       {
         "last_ok_at": "2026-12-30T06:17:14Z",
         "reason": "/products.json page 1: http 404, not a catalog",
         "status": "failed",
         "store_id": "newton-baby"
-      },
-      {
-        "last_ok_at": null,
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "sey-coffee"
       }
     ],
     "stores_resting": 1,
@@ -107,7 +101,7 @@
       }
     ]
   },
-  "rows_today": 99160,
-  "stores_read_today": 153,
+  "rows_today": 101607,
+  "stores_read_today": 154,
   "stores_listed": 158
 }
