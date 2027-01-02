@@ -1,17 +1,17 @@
 {
-  "generated_at": "2027-01-01T07:07:54Z",
+  "generated_at": "2027-01-02T06:57:30Z",
   "first_run": "2026-11-04T08:46:55Z",
-  "days_running": 59,
-  "runs_total": 74,
-  "runs_good": 72,
+  "days_running": 60,
+  "runs_total": 75,
+  "runs_good": 73,
   "runs_held": 2,
   "missed_runs": 0,
   "missed_slots": [],
   "schedule": {
     "on_time_window_h": 2,
-    "delivered": 64,
+    "delivered": 65,
     "complete_share": 0.9,
-    "delivered_complete": 56,
+    "delivered_complete": 57,
     "partial": 8,
     "partial_slots": [
       "2026-11-05T06:17:00Z",
@@ -25,16 +25,16 @@
     ],
     "on_time_since": "2026-11-22T06:17:00Z",
     "since": {
-      "slots": 47,
-      "on_time": 47,
+      "slots": 48,
+      "on_time": 48,
       "late": 0,
       "held": 1,
       "missed": 0
     },
     "on_time_pct": 100.0,
     "note": "Before 22 Nov 2026, GitHub started the scheduled run 7-10 h late; every day was still delivered.",
-    "slots": 65,
-    "on_time": 47,
+    "slots": 66,
+    "on_time": 48,
     "late": 18,
     "held": 1,
     "missed": 0,
@@ -54,54 +54,27 @@
     "missed_slots": []
   },
   "last_run": {
-    "run_id": "20270101T061710Z",
-    "started_at": "2027-01-01T06:17:10Z",
-    "status": "partial",
-    "duration_s": 3044.4,
-    "stores_ok": 154,
-    "stores_total": 158,
-    "stores_published": 154,
-    "stores_stale": 4,
-    "stores_ok_share": 0.975,
-    "rows_live": 108289,
-    "rows_observed": 101607,
-    "rows_published": 101607,
-    "rows_carried": 6682,
-    "hold_reasons": [
-      "grovia: rows fell from 230 to 162"
-    ],
+    "run_id": "20270102T061711Z",
+    "started_at": "2027-01-02T06:17:11Z",
+    "status": "ok",
+    "duration_s": 2419.8,
+    "stores_ok": 156,
+    "stores_total": 156,
+    "stores_published": 156,
+    "stores_stale": 0,
+    "stores_ok_share": 1.0,
+    "rows_live": 103459,
+    "rows_observed": 103459,
+    "rows_published": 103459,
+    "rows_carried": 0,
+    "hold_reasons": [],
     "held_label": null,
-    "next_run_at": "2027-01-02T06:17:00Z",
-    "stores_not_updated": [
-      {
-        "last_ok_at": "2026-12-31T08:58:09Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "get-rx-d"
-      },
-      {
-        "last_ok_at": "2026-12-31T08:58:09Z",
-        "reason": "retries exhausted: http 429",
-        "status": "failed",
-        "store_id": "bodyguardz"
-      },
-      {
-        "last_ok_at": "2026-12-30T06:17:14Z",
-        "reason": "/products.json page 1: http 404, not a catalog",
-        "status": "failed",
-        "store_id": "newton-baby"
-      }
-    ],
-    "stores_resting": 1,
-    "resting": [
-      {
-        "store_id": "angel-dear",
-        "until": "2027-01-05T06:17:13Z",
-        "last_ok_at": "2026-12-24T06:17:14Z"
-      }
-    ]
+    "next_run_at": "2027-01-03T06:17:00Z",
+    "stores_not_updated": [],
+    "stores_resting": 0,
+    "resting": []
   },
-  "rows_today": 101607,
-  "stores_read_today": 154,
-  "stores_listed": 158
+  "rows_today": 103459,
+  "stores_read_today": 156,
+  "stores_listed": 156
 }
