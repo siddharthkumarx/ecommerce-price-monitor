@@ -2694,3 +2694,24 @@ Tests: `tests/test_d105_true_on_every_day.py`.
   a store rests until. An offer that is announced in a heading with a later date would be YELLOW too: then look, and
   decide here.
 - Tests: `tests/test_face.py`.
+
+## D-108 - The free check reads the jobs page's new words, and holds the website's number of companies against it (2027-01-02, branch `fix-0102-jobs-date`)
+
+- **Problem 1.** Since the evening of 1 January jobs.steadydata.co writes its date as "Numbers of 1 January 2027". The
+  check looked for "Latest run 2027-01-01", so it was YELLOW four times a day, and a page that had stopped would have
+  looked the same. It now reads the new sentence. Both words of the page that it needs ("Numbers of", "Companies
+  hiring") are YELLOW when they are gone.
+- **Problem 2.** The website said "61,148 open roles at 1,500 US tech companies" on its case study, its datasets page,
+  its Apify page and in llms.txt. 1,500 is the number of job boards on the list; 1,445 companies had an open job, as the
+  jobs page itself says since its audit. Repaired on the website the same day.
+- **Now.** Every "N US tech companies" on a page of the website is compared with the tile "Companies hiring" of the
+  jobs page. More than 2 in 100 apart is YELLOW (1,500 against 1,445 is 3.8), as is "more than N" with an N that is not
+  below the count. The website's text is written after the price run and can be a day or two behind, so the numbers need
+  not be equal. Tried on the built pages before and after the repair: 4 pages found, then none.
+- **Looked at and not changed:** the one-cent test listing "Mohannad Test 1" (FX-1231-04). The rule of D-091 reads
+  titles that begin with "test"; "Mohannad Test 1" and "Pregnancy Test 5" have the same shape, and the second one is a
+  product that must stay. One row of 103,459, no price a shopper compares: no rule by title.
+- Tests: `tests/test_face.py`.
+- Found with it: the run of 2 January took two stores off the list by itself (D-084), and the test that compares
+  `config/terms-read.yml` with the living list turned red, so the next push to `main` would have failed for a reason
+  that is none. A benched store may keep its line there (it can come back); any other extra line still fails.

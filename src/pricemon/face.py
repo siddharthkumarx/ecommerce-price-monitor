@@ -9,7 +9,8 @@ asks the plain question for all of them, once a look, without knowing the run:
   headline names a year in brackets that is over (D-099). No heading speaks of a day that
   is still to come (D-107).
 - compare.steadydata.co and jobs.steadydata.co: the main number is not 0 or missing, and
-  what is shown is at most two days old.
+  what is shown is at most two days old. The website names as many companies with open jobs
+  as the jobs page counts (D-108).
 - monitor.steadydata.co offers what the website offers: the same free sample and lowest price.
 - siddharthkumar.com opens and has text.
 
@@ -72,6 +73,10 @@ DATE = re.compile(
     rf"\b(?:(\d{{1,2}})(?: {_MONTH}(?: 20\d\d)?)?(?: to |\s?[-\u2013]\s?))?"
     rf"(\d{{1,2}}) {_MONTH} (20\d\d)\b"
 )
+COMPANIES = re.compile(r"\b(more than )?(\d[\d,]*) US tech companies\b", re.IGNORECASE)
+# The website's text is written after the price run, so it can be a day or two behind the
+# jobs page: 2 in 100 apart is no fault. 1,500 against 1,445 was 3.8 in 100.
+COMPANIES_APART = 0.02
 MIN_PAGES = 50  # 56 pages on 26 Dec 2026: a sitemap much shorter than that lost pages
 MIN_TEXT = 200
 MAX_AGE = timedelta(hours=48)
@@ -269,10 +274,28 @@ def _age(url: str, page: _Reader, pattern: str, now: datetime, report: Report) -
         report.add("YELLOW", f"{url} shows no date of its data")
         return
     day = found.group(1)
+    written = DATE.fullmatch(day)  # "1 January 2027"
+    if written:
+        day = f"{_day(*written.group(3, 4, 5)):%Y-%m-%d}"
     # A date without a time counts from the end of that day.
     shown = datetime.fromisoformat(day if " " in day else f"{day} 23:59").replace(tzinfo=UTC)
     if now - shown > MAX_AGE:
         report.add("YELLOW", f"{url} shows data of {day}, older than two days")
+
+
+def _companies(page: _Reader, words: dict[str, str], report: Report) -> None:
+    """The website's number of companies with open jobs, held against the jobs page (D-108)."""
+    _number(JOBS, page, "Companies hiring", report)
+    counted = int(re.sub(r"\D", "", _after(page, "Companies hiring") or "") or 0)
+    if not counted:
+        return
+    for url, said in words.items():
+        for more, number in sorted(set(COMPANIES.findall(said))):
+            n = int(number.replace(",", ""))
+            right = n < counted if more else abs(n - counted) <= COMPANIES_APART * counted
+            if not right:
+                found = f"{more}{number} US tech companies"
+                report.add("YELLOW", f'{url} says "{found}", {JOBS} counts {counted:,}')
 
 
 def check_face(
@@ -297,7 +320,8 @@ def check_face(
     page = _opens(JOBS, get(JOBS), report, last_look)
     if page is not None:
         _number(JOBS, page, "Open roles", report)
-        _age(JOBS, page, r"Latest run (\d{4}-\d\d-\d\d)", now, report)
+        _age(JOBS, page, rf"Numbers of (\d{{1,2}} {_MONTH} 20\d\d)\b", now, report)
+        _companies(page, words, report)
     _opens(FOUNDER, get(FOUNDER), report, last_look)
     if report.refused and not report.again:
         # RED for another reason: no second look follows, so the refusals are said now.

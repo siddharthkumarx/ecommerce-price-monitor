@@ -18,6 +18,7 @@ from pricemon.termsread import (
     READ_FILE,
     changes,
     due,
+    load_read_on,
     read_on_all,
     readings,
     render_read_on,
@@ -122,8 +123,14 @@ def test_every_listed_store_has_a_terms_reading_date() -> None:
     # reading they joined with (D-086).
     read_on = read_on_all(ROOT / "config" / READ_FILE, ROOT / "config" / "stores.yml")
     assert set(listed) <= set(read_on), sorted(set(listed) - set(read_on))
+    # A store that the daily run took off the list by itself (data/lineup.json) keeps its line:
+    # it can come back, and the file is written only after a Terms check.
+    lineup = json.loads((ROOT / "data" / "lineup.json").read_text(encoding="utf-8"))
+    benched = {store["id"] for store in lineup["benched"]}
+    left = set(load_read_on(ROOT / "config" / READ_FILE)) - set(listed)
+    assert left <= benched, sorted(left - benched)
     assert (
-        render_read_on(readings(ROOT / "checks" / "results"), listed)
+        render_read_on(readings(ROOT / "checks" / "results"), [*listed, *left])
         == (ROOT / "config" / READ_FILE).read_text()
     )
 

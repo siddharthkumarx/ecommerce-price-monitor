@@ -30,8 +30,11 @@ def compare(products: str = "51", prices: str = "2026-12-24 15:07", held: bool =
     return f"{when}<div>Products compared</div><div>{products}</div>{TEXT}"
 
 
-def jobs(roles: str = "61,459", day: str = "2026-12-26") -> str:
-    return f"<p>Latest run {day}: published</p><span>Open roles</span><b>{roles}</b>{TEXT}"
+def jobs(roles: str = "61,459", day: str = "2026-12-26", companies: str = "1,446") -> str:
+    when = datetime.fromisoformat(day)
+    status = f"<p>Numbers of {when.day} {when:%B %Y}. The next run is due on 27 December.</p>"
+    tiles = f"<span>Open roles</span><b>{roles}</b><span>Companies hiring</span><b>{companies}</b>"
+    return status + tiles + TEXT
 
 
 def pages() -> dict[str, tuple[int, str]]:
@@ -139,6 +142,43 @@ def test_old_data_is_yellow_after_two_days() -> None:
     assert judge(fresh, late).verdict == "GREEN"
     assert judge({face.JOBS: (200, jobs(day="2026-12-23"))}).verdict == "YELLOW"
     assert judge({face.JOBS: (200, jobs(day="2026-12-24"))}).verdict == "GREEN"
+
+
+def test_the_jobs_page_without_its_date_is_yellow() -> None:
+    page = jobs().replace("Numbers of", "Everything from")
+    assert judge({face.JOBS: (200, page)}).reasons == [
+        f"YELLOW: {face.JOBS} shows no date of its data"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("said", "right"),
+    [
+        ("61,148 open roles at 1,500 US tech companies", False),  # the site on 2 Jan 2027
+        ("61,148 open roles at 1,445 US tech companies", True),
+        ("61,148 open roles at 1,460 US tech companies", True),  # a day or two behind
+        ("61,148 open roles at 1,300 US tech companies", False),
+        ("jobs of more than 1,400 US tech companies", True),
+        ("jobs of more than 1,500 US tech companies", False),
+        ("1,464 separate company job boards", True),
+    ],
+)
+def test_the_site_counts_the_same_companies_as_the_jobs_page(said: str, right: bool) -> None:
+    """2 Jan 2027: 1,500 was the number of job boards on the list, not of companies (D-108)."""
+    page = face.ROOT + "guides/g3/"
+    report = judge({page: (200, f"<h1>Jobs</h1>{TEXT}<p>{said}.</p>")})
+    assert (report.verdict == "GREEN") is right
+    if not right:
+        assert len(report.reasons) == 1
+        assert report.reasons[0].endswith(f"{face.JOBS} counts 1,446")
+        assert report.reasons[0].startswith(f"YELLOW: {page} says ")
+
+
+def test_a_jobs_page_without_its_count_of_companies_needs_a_look() -> None:
+    page = jobs().replace("Companies hiring", "Employers")
+    assert judge({face.JOBS: (200, page)}).reasons == [
+        f'YELLOW: {face.JOBS} no longer says "Companies hiring": this check needs a new word'
+    ]
 
 
 @pytest.mark.parametrize(
